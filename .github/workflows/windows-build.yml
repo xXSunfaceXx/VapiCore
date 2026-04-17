@@ -76,3 +76,48 @@ jobs:
               -ContentType "application/octet-stream" `
               -InFile $_.FullName
           }
+
+      - name: Upload build files to Codeberg release
+        shell: pwsh
+        env:
+          CODEBERG_BASE_URL: ${{ secrets.CODEBERG_BASE_URL }}
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+          CODEBERG_REPO: xXSunfaceXx/VapiCore
+          RELEASE_TAG: build-${{ github.run_number }}
+          RELEASE_TITLE: Build ${{ github.run_number }}
+        run: |
+          $headers = @{
+            Authorization = "token $env:CODEBERG_TOKEN"
+            Accept = "application/json"
+          }
+
+          $releaseBody = @{
+            tag_name = $env:RELEASE_TAG
+            name = $env:RELEASE_TITLE
+            prerelease = $true
+            draft = $false
+          } | ConvertTo-Json
+
+          try {
+            $release = Invoke-RestMethod `
+              -Method Post `
+              -Uri "$env:CODEBERG_BASE_URL/api/v1/repos/$env:CODEBERG_REPO/releases" `
+              -Headers $headers `
+              -ContentType "application/json" `
+              -Body $releaseBody
+          } catch {
+            $release = Invoke-RestMethod `
+              -Method Get `
+              -Uri "$env:CODEBERG_BASE_URL/api/v1/repos/$env:CODEBERG_REPO/releases/tags/$env:RELEASE_TAG" `
+              -Headers $headers
+          }
+
+          Get-ChildItem -Path release -File | Where-Object { $_.Extension -in '.exe', '.zip' } | ForEach-Object {
+            $uploadUrl = "$env:CODEBERG_BASE_URL/api/v1/repos/$env:CODEBERG_REPO/releases/$($release.id)/assets?name=$($_.Name)"
+            Invoke-RestMethod `
+              -Method Post `
+              -Uri $uploadUrl `
+              -Headers @{ Authorization = "token $env:CODEBERG_TOKEN" } `
+              -ContentType "application/octet-stream" `
+              -InFile $_.FullName
+          }
