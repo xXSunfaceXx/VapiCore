@@ -1,0 +1,78 @@
+name: Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run clean
+      - run: npm run typecheck
+      - run: npx vite build
+      - run: npx tsc -p tsconfig.main.json
+      - run: npx electron-builder --win portable zip --x64 --config.win.signAndEditExecutable=false --publish=never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VapiCore-win
+          path: |
+            release/*.exe
+            release/*.zip
+
+      - name: Upload build files to Forgejo release
+        shell: pwsh
+        env:
+          FORGEJO_BASE_URL: ${{ secrets.FORGEJO_BASE_URL }}
+          FORGEJO_TOKEN: ${{ secrets.VAPICORE_FORGEJO_TOKEN }}
+          FORGEJO_REPO: xXSunfaceXx/VapiCore
+          RELEASE_TAG: build-${{ github.run_number }}
+          RELEASE_TITLE: Build ${{ github.run_number }}
+        run: |
+          $headers = @{
+            Authorization = "token $env:FORGEJO_TOKEN"
+            Accept = "application/json"
+          }
+
+          $releaseBody = @{
+            tag_name = $env:RELEASE_TAG
+            name = $env:RELEASE_TITLE
+            prerelease = $true
+            draft = $false
+          } | ConvertTo-Json
+
+          try {
+            $release = Invoke-RestMethod `
+              -Method Post `
+              -Uri "$env:FORGEJO_BASE_URL/api/v1/repos/$env:FORGEJO_REPO/releases" `
+              -Headers $headers `
+              -ContentType "application/json" `
+              -Body $releaseBody
+          } catch {
+            $release = Invoke-RestMethod `
+              -Method Get `
+              -Uri "$env:FORGEJO_BASE_URL/api/v1/repos/$env:FORGEJO_REPO/releases/tags/$env:RELEASE_TAG" `
+              -Headers $headers
+          }
+
+          Get-ChildItem -Path release -File | Where-Object { $_.Extension -in '.exe', '.zip' } | ForEach-Object {
+            $uploadUrl = "$env:FORGEJO_BASE_URL/api/v1/repos/$env:FORGEJO_REPO/releases/$($release.id)/assets?name=$($_.Name)"
+            Invoke-RestMethod `
+              -Method Post `
+              -Uri $uploadUrl `
+              -Headers @{ Authorization = "token $env:FORGEJO_TOKEN" } `
+              -ContentType "application/octet-stream" `
+              -InFile $_.FullName
+          }
