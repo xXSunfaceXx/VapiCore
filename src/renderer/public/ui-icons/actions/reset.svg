@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="09-zuruecksetzen-title">
+  <title id="09-zuruecksetzen-title">Zurücksetzen – Kreispfeil</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="09-zuruecksetzen-linear-gradient-1" x1="24" y1="26" x2="488" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ef7d00"/>
+      <stop offset="1" stop-color="#c35400"/>
+    </linearGradient>
+    <linearGradient id="09-zuruecksetzen-linear-gradient-2" x1="24" y1="20" x2="163.2" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb21a"/>
+      <stop offset="1" stop-color="#ef7d00"/>
+    </linearGradient>
+    <linearGradient id="09-zuruecksetzen-linear-gradient-3" x1="110.04" y1="96.411" x2="412.972" y2="389.178" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+    <linearGradient id="09-zuruecksetzen-linear-gradient-4" x1="95.487" y1="106.801" x2="220.181" y2="217.46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+  </defs>
+  <title>09-zuruecksetzen.svg</title>
+  <g id="09-zuruecksetzen-Layer_1" data-name="Layer 1">
+    <path d="M76 26 L436 26 C464.719 26 488 49.281 488 78 L488 438 C488 466.719 464.719 490 436 490 L76 490 C47.281 490 24 466.719 24 438 L24 78 C24 49.281 47.281 26 76 26 Z" fill="url(#09-zuruecksetzen-linear-gradient-1)"/>
+    <path d="M76 20 L436 20 C464.719 20 488 43.281 488 72 L488 432 C488 460.719 464.719 484 436 484 L76 484 C47.281 484 24 460.719 24 432 L24 72 C24 43.281 47.281 20 76 20 Z" fill="url(#09-zuruecksetzen-linear-gradient-2)"/>
+    <path d="M76 22 L436 22 C463.614 22 486 44.386 486 72 L486 432 C486 459.614 463.614 482 436 482 L76 482 C48.386 482 26 459.614 26 432 L26 72 C26 44.386 48.386 22 76 22 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.16"/>
+    <path d="M48 91 L48 74 C48 54 58 44 78 44 L411 44" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
+    <g id="09-zuruecksetzen-_09-zuruecksetzen-kontaktschatten" data-name="09-zuruecksetzen-kontaktschatten" opacity="0.14">
+      <g>
+        <g>
+          <path d="M131.366 179.749 C157.811 133.977 200.531 105.497 253.423 105.497 C336.829 105.497 404.977 173.646 404.977 257.051 C404.977 340.457 336.829 408.606 253.423 408.606 C187.309 408.606 132.383 367.92 112.04 312.994" fill="none" stroke="#132239" stroke-width="48.823" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M121.194 117.703 C117.126 114.312 114.752 115.669 114.074 121.771 L97.8 233.657 C96.444 242.472 99.495 243.829 106.954 237.726 L204.6 180.766 C210.703 176.697 210.364 172.629 203.583 168.56 Z" fill="#132239"/>
+        </g>
+        <g>
+          <path d="M131.366 174.663 C157.811 128.891 200.531 100.411 253.423 100.411 C336.829 100.411 404.977 168.56 404.977 251.966 C404.977 335.371 336.829 403.52 253.423 403.52 C187.309 403.52 132.383 362.834 112.04 307.909" fill="none" stroke="#132239" stroke-width="48.823" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M121.194 112.617 C117.126 109.227 114.752 110.583 114.074 116.686 L97.8 228.571 C96.444 237.387 99.495 238.743 106.954 232.64 L204.6 175.68 C210.703 171.611 210.364 167.543 203.583 163.474 Z" fill="#132239"/>
+        </g>
+      </g>
+    </g>
+    <g id="09-zuruecksetzen-_09-zuruecksetzen-motiv" data-name="09-zuruecksetzen-motiv">
+      <g id="09-zuruecksetzen-_09-zuruecksetzen-pfeiltiefe" data-name="09-zuruecksetzen-pfeiltiefe">
+        <path d="M129.366 175.749 C155.811 129.977 198.531 101.497 251.423 101.497 C334.829 101.497 402.977 169.646 402.977 253.051 C402.977 336.457 334.829 404.606 251.423 404.606 C185.309 404.606 130.383 363.92 110.04 308.994" fill="none" stroke="#c4a15b" stroke-width="48.823" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M119.194 113.703 C115.126 110.312 112.752 111.669 112.074 117.771 L95.8 229.657 C94.444 238.472 97.495 239.829 104.954 233.726 L202.6 176.766 C208.703 172.697 208.364 168.629 201.583 164.56 Z" fill="#c4a15b"/>
+      </g>
+      <g id="09-zuruecksetzen-_09-zuruecksetzen-kreispfeil" data-name="09-zuruecksetzen-kreispfeil">
+        <path d="M129.366 170.663 C155.811 124.891 198.531 96.411 251.423 96.411 C334.829 96.411 402.977 164.56 402.977 247.966 C402.977 331.371 334.829 399.52 251.423 399.52 C185.309 399.52 130.383 358.834 110.04 303.909" fill="none" stroke="url(#09-zuruecksetzen-linear-gradient-3)" stroke-width="48.823" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M119.194 108.617 C115.126 105.227 112.752 106.583 112.074 112.686 L95.8 224.571 C94.444 233.387 97.495 234.743 104.954 228.64 L202.6 171.68 C208.703 167.611 208.364 163.543 201.583 159.474 Z" fill="url(#09-zuruecksetzen-linear-gradient-4)"/>
+      </g>
+    </g>
+  </g>
+</svg>

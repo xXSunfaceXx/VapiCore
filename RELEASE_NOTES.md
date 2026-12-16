@@ -1,0 +1,26 @@
+# VapiCore v0.2.1 Beta
+
+## macOS
+
+**Beide macOS-Ausgaben sind experimentell.** Das Einrichten und Entsperren mit echten FIDO2- und OpenPGP-Schlüsseln konnten wir auf Intel und Apple Silicon bisher nur eingeschränkt testen. Wir freuen uns über Erfahrungen mit deinem Mac, besonders zum ersten Start, zu Updates und zur Nutzung von Hardware-Schlüsseln.
+
+Unter **Apple-Menü → Über diesen Mac** findest du die passende Ausgabe.
+
+| Angabe auf deinem Mac       | Datei                                                  |
+| --------------------------- | ------------------------------------------------------ |
+| Apple-Chip, etwa M1 oder M2 | `VapiCore-0.2.1-beta-darwin-arm64.dmg` (experimentell) |
+| Intel-Prozessor             | `VapiCore-0.2.1-beta-darwin-x64.dmg` (experimentell)   |
+
+Wenn etwas nicht funktioniert, erstelle bitte einen [Fehlerbericht auf GitHub](https://github.com/xXSunfaceXx/VapiCore/issues). Nenne die macOS-Version, den Chip, die VapiCore-Version und die Schritte bis zum Fehler. Prüfe Diagnoseberichte vor dem Teilen. Passwörter, PINs, Schlüsseldateien und Datenbanken gehören nicht in einen Fehlerbericht.
+
+## Linux
+
+Wer VapiCore als TAR.GZ verwendet, kann ein geprüftes Update über **Archiv speichern unter …** ablegen. Beende die App, entpacke das neue Archiv in einen eigenen Ordner und starte VapiCore von dort.
+
+Bei Flatpak öffnest du die neue `.flatpak`-Datei mit der Softwareverwaltung. Die bisherige Installation kann bestehen bleiben. Für eine Installation im eigenen Benutzerkonto kannst du auch im Downloadordner diesen Befehl ausführen.
+
+```sh
+flatpak install --user --or-update --bundle ./VapiCore-0.2.1-beta-linux-x64.flatpak
+```
+
+Nach dem Neustart findest du die Versionsnummer unter **Einstellungen → Info**.

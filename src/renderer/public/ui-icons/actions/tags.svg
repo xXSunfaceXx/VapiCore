@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="05-tags-title">
+  <title id="05-tags-title">Tags – Schlagwörter</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="05-tags-linear-gradient-1" x1="264.36" y1="-2.81" x2="534.084" y2="243.339" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9d6dea"/>
+      <stop offset="0.5" stop-color="#7544cb"/>
+      <stop offset="1" stop-color="#4b2296"/>
+    </linearGradient>
+    <linearGradient id="05-tags-linear-gradient-2" x1="43.254" y1="94.255" x2="408.404" y2="96.7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff06b"/>
+      <stop offset="0.5" stop-color="#ffc51d"/>
+      <stop offset="1" stop-color="#ee9400"/>
+    </linearGradient>
+  </defs>
+  <title>05-tags.svg</title>
+  <g id="05-tags-_05-tags-motiv" data-name="05-tags-motiv">
+    <g id="05-tags-_05-tags-hinteres-schild" data-name="05-tags-hinteres-schild">
+      <g>
+        <path d="M252.939 82.773 L338.718 35.281 C353.389 27.48 365.374 31.144 374.673 46.274 L419.231 133.613 C425.471 145.35 426.645 157.586 422.752 170.32 L339.277 443.354 C334.01 460.582 322.387 466.448 304.41 460.952 L165.084 418.356 C147.106 412.859 140.751 401.497 146.019 384.268 L229.493 111.235 C233.387 98.501 241.202 89.013 252.939 82.773 Z M356.746 116.967 C353.141 128.757 340.661 135.393 328.871 131.788 C317.08 128.184 310.445 115.704 314.049 103.913 C317.654 92.123 330.134 85.487 341.924 89.092 C353.715 92.697 360.351 105.177 356.746 116.967 Z" fill="#3e2087" fill-rule="evenodd"/>
+        <path d="M254.656 77.155 L340.436 29.663 C355.107 21.862 367.092 25.526 376.391 40.656 L420.948 127.995 C427.189 139.732 428.363 151.968 424.469 164.702 L340.995 437.736 C335.727 454.964 324.105 460.83 306.127 455.334 L166.802 412.738 C148.824 407.241 142.469 395.879 147.736 378.651 L231.211 105.617 C235.104 92.883 242.919 83.395 254.656 77.155 Z M358.463 111.349 C354.859 123.139 342.379 129.775 330.588 126.171 C318.798 122.566 312.162 110.086 315.767 98.295 C319.372 86.505 331.852 79.869 343.642 83.474 C355.432 87.079 362.068 99.559 358.463 111.349 Z" fill="url(#05-tags-linear-gradient-1)" fill-rule="evenodd"/>
+      </g>
+    </g>
+    <g id="05-tags-_05-tags-vorderes-schild" data-name="05-tags-vorderes-schild">
+      <g>
+        <path d="M95.227 164.009 L127.195 71.318 C132.878 55.704 144.237 50.407 161.271 55.428 L252.825 90.52 C265.316 95.066 274.376 103.374 280.003 115.442 L400.665 374.201 C408.278 390.529 403.566 402.665 386.529 410.61 L254.487 472.182 C237.449 480.127 225.124 475.935 217.51 459.607 L96.848 200.848 C91.221 188.78 90.68 176.5 95.227 164.009 Z M195.251 119.96 C200.462 131.134 195.627 144.416 184.453 149.626 C173.279 154.837 159.997 150.002 154.787 138.828 C149.576 127.655 154.411 114.372 165.585 109.162 C176.759 103.951 190.041 108.786 195.251 119.96 Z" fill="#b16b05" fill-rule="evenodd"/>
+        <path d="M89.55 160.174 L121.518 67.483 C127.201 51.869 138.559 46.573 155.593 51.594 L247.148 86.685 C259.639 91.232 268.698 99.539 274.326 111.607 L394.987 370.366 C402.601 386.694 397.889 398.83 380.851 406.775 L248.81 468.347 C231.772 476.292 219.446 472.101 211.833 455.773 L91.171 197.014 C85.544 184.945 85.003 172.666 89.55 160.174 Z M189.574 116.125 C194.784 127.299 189.95 140.581 178.776 145.792 C167.602 151.002 154.32 146.168 149.109 134.994 C143.899 123.82 148.733 110.538 159.907 105.327 C171.081 100.117 184.363 104.951 189.574 116.125 Z" fill="url(#05-tags-linear-gradient-2)" fill-rule="evenodd"/>
+        <path d="M118.283 205.113 L226.034 436.186 C231 446.835 239.162 449.511 250.52 444.214" fill="none" stroke="#fff3ac" stroke-width="8.225" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <path d="M180.943 258.864 L268.261 218.147" fill="none" stroke="#5c3709" stroke-width="19.974" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M204.281 308.912 L271.367 277.63" fill="none" stroke="#80500f" stroke-width="17.624" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M193.833 114.139 C200.141 127.665 194.289 143.744 180.762 150.051 C167.236 156.358 151.158 150.506 144.85 136.98 C138.543 123.454 144.395 107.375 157.921 101.068 C171.447 94.76 187.526 100.612 193.833 114.139 Z" fill="none" stroke="#d79112" stroke-width="8.225"/>
+      </g>
+    </g>
+  </g>
+</svg>

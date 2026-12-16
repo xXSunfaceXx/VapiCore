@@ -1,0 +1,1447 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="champagner-title"
+   version="1.1"
+   id="svg13"
+   sodipodi:docname="champagner.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview13"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.56347656"
+     inkscape:cx="155.28596"
+     inkscape:cy="221.83709"
+     inkscape:current-layer="svg13" />
+  <title
+     id="champagner-title">Champagner</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="radialGradient174"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop172"
+         offset="0"
+         style="stop-color:#cbc8be;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop173" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop174" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient171"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop169"
+         offset="0"
+         style="stop-color:#ccc8bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop170" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop171" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient168"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop166"
+         offset="0"
+         style="stop-color:#ccc8bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop167" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop168" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient165"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop163"
+         offset="0"
+         style="stop-color:#ccc8bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop164" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop165" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient162"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop160"
+         offset="0"
+         style="stop-color:#ccc8bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop161" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop162" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient159"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop157"
+         offset="0"
+         style="stop-color:#ccc8bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop158" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop159" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient156"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop154"
+         offset="0"
+         style="stop-color:#ccc8bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop155" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop156" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient153"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop151"
+         offset="0"
+         style="stop-color:#cac7bf;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop152" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop153" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient150"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop148"
+         offset="0"
+         style="stop-color:#d2ccb7;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop149" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop150" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient147"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop145"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop146" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop147" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient144"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop142"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop143" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop144" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient141"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop139"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop140" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop141" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient138"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop136"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop137" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop138" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient135"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop133"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop134" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop135" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient132"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop130"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop131" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop132" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient129"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop127"
+         offset="0"
+         style="stop-color:#d3ccb6;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop128" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop129" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient126"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop124"
+         offset="0"
+         style="stop-color:#d4cdb5;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop125" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop126" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient123"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop121"
+         offset="0"
+         style="stop-color:#d4cdb5;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop122" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop123" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient120"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop118"
+         offset="0"
+         style="stop-color:#d5ceb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop119" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop120" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient117"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop115"
+         offset="0"
+         style="stop-color:#d5ceb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop116" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop117" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient114"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop112"
+         offset="0"
+         style="stop-color:#d5cdb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop113" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop114" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient111"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop109"
+         offset="0"
+         style="stop-color:#d5cdb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop110" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop111" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient108"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop106"
+         offset="0"
+         style="stop-color:#d5cdb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop107" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop108" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient105"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop103"
+         offset="0"
+         style="stop-color:#d5ceb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop104" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop105" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient102"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop100"
+         offset="0"
+         style="stop-color:#d5ceb4;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop101" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop102" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient99"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop97"
+         offset="0"
+         style="stop-color:#d6ceb3;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop98" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop99" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient96"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop94"
+         offset="0"
+         style="stop-color:#d6ceb3;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop95" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop96" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient93"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop91"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.34716156;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop92" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop93" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient90"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop88"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.34279475;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop89" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop90" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient87"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop85"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.33842796;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop86" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop87" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient84"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop82"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.33406115;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop83" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop84" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient81"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop79"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.34279475;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop80" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop81" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient78"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop76"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.3951965;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop77" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop78" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient75"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop73"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.5;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop74" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop75" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient72"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop70"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.50436682;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop71" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop72" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient69"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop67"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.51310045;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop68" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop69" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient66"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop64"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.52183408;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop65" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop66" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient63"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop61"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.53493452;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop62" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop63" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient60"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop58"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.53493452;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop59" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop60" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient57"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop55"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.6048035;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop56" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop57" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient54"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop52"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.7532751;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop53" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop54" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient51"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop49"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.77510917;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop50" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop51" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient48"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop46"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.80567688;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop47" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop48" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient45"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop43"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.89301312;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop44" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop45" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient42"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop40"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.89737993;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop41" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop42" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient39"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop37"
+         offset="0"
+         style="stop-color:#ffe48a;stop-opacity:0.89737993;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop38" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop39" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient36"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop34"
+         offset="0"
+         style="stop-color:#fff8df;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop35" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop36" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient33"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop31"
+         offset="0"
+         style="stop-color:#fff8df;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop32" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop33" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient30"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop28"
+         offset="0"
+         style="stop-color:#fff8e1;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop29" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop30" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient27"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop25"
+         offset="0"
+         style="stop-color:#fff0bd;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop26" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop27" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient24"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop22"
+         offset="0"
+         style="stop-color:#ffeba7;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop23" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop24" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient21"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop19"
+         offset="0"
+         style="stop-color:#ffeaa5;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop20" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop21" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient18"
+       cx="0.30000001"
+       cy="0.25"
+       r="0.85000002"
+       fx="0.30000001"
+       fy="0.25"
+       fr="0"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         stop-color="#ffe48a"
+         id="stop16"
+         offset="0"
+         style="stop-color:#ffeaa3;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop17" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop18" />
+    </radialGradient>
+    <radialGradient
+       id="radialGradient15"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffe48a"
+         id="stop13"
+         offset="0"
+         style="stop-color:#ffe9a0;stop-opacity:1;" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop14" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop15" />
+    </radialGradient>
+    <radialGradient
+       id="champagner-glass"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffffff"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#d8edf4"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#8ca9bc"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="champagner-amber"
+       cx=".3"
+       cy=".25"
+       r=".85"
+       xlink:href="#radialGradient174">
+      <stop
+         stop-color="#ffe48a"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop6" />
+    </radialGradient>
+  </defs>
+  <ellipse
+     cx="64"
+     cy="115"
+     rx="26"
+     ry="7"
+     fill="url(#champagner-glass)"
+     stroke="#aec4ca"
+     stroke-width="1"
+     id="ellipse6" />
+  <path
+     d="M60 76H67L68 107Q69 110 79 113Q65 117 50 113Q59 110 60 107Z"
+     fill="url(#champagner-glass)"
+     id="path6" />
+  <path
+     d="M45 11H84L81 67C78 89 52 89 48 67Z"
+     fill="url(#champagner-glass)"
+     stroke="#a7bec6"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path7" />
+  <path
+     d="m 45.986504,27.122833 h 36.312437 l -2.504307,40.068895 c -3.756459,20.034448 -26.295212,20.034448 -30.051671,0 z"
+     fill="url(#champagner-amber)"
+     id="path8"
+     style="fill:#d7e3f4;stroke-width:1.25215" />
+  <ellipse
+     cx="64.142715"
+     cy="27.122833"
+     rx="18.156219"
+     ry="3.7564588"
+     fill="url(#champagner-amber)"
+     id="ellipse8"
+     style="fill:#d7e3f4;stroke-width:1.25215" />
+  <ellipse
+     cx="64.5"
+     cy="11"
+     rx="19.5"
+     ry="4"
+     fill="none"
+     stroke="#a7bec6"
+     stroke-width="1.2"
+     id="ellipse9" />
+  <ellipse
+     cx="60"
+     cy="66"
+     rx="1.4"
+     ry="1.4"
+     fill="#fff6b3"
+     opacity=".8"
+     id="ellipse10" />
+  <ellipse
+     cx="68"
+     cy="57"
+     rx="1.4"
+     ry="1.4"
+     fill="#fff6b3"
+     opacity=".8"
+     id="ellipse11" />
+  <ellipse
+     cx="62"
+     cy="44"
+     rx="1.4"
+     ry="1.4"
+     fill="#fff6b3"
+     opacity=".8"
+     id="ellipse12" />
+  <ellipse
+     cx="71"
+     cy="39"
+     rx="1.4"
+     ry="1.4"
+     fill="#fff6b3"
+     opacity=".8"
+     id="ellipse13" />
+  <path
+     d="m 49.721876,24.840513 5,46"
+     fill="none"
+     opacity="0.8"
+     stroke="#ffffff"
+     stroke-width="2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path13" />
+  <desc
+     id="desc13">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

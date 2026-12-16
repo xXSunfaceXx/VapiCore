@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="01-bearbeiten-title">
+<title id="01-bearbeiten-title">Bearbeiten · Bleistift</title>
+<desc>VapiCore Klarfarben v2. Freigestelltes Vektoricon mit kräftigen Farben und dezentem Relief. Lokal mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="01-bearbeiten-linear-gradient-1" x1="371.437" y1="17.271" x2="365.442" y2="214.881" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660"/>
+      <stop offset="0.5" stop-color="#f63638"/>
+      <stop offset="1" stop-color="#c91332"/>
+    </linearGradient>
+    <linearGradient id="01-bearbeiten-linear-gradient-2" x1="286.574" y1="108.275" x2="417.26" y2="358.894" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe6a9"/>
+      <stop offset="0.5" stop-color="#efbd70"/>
+      <stop offset="1" stop-color="#c7873b"/>
+    </linearGradient>
+    <linearGradient id="01-bearbeiten-linear-gradient-3" x1="279.823" y1="115.514" x2="370.574" y2="366.429" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff06b"/>
+      <stop offset="0.5" stop-color="#ffc51d"/>
+      <stop offset="1" stop-color="#ee9400"/>
+    </linearGradient>
+    <linearGradient id="01-bearbeiten-linear-gradient-4" x1="69.556" y1="411.492" x2="73.241" y2="488.373" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#56617a"/>
+      <stop offset="0.5" stop-color="#27344c"/>
+      <stop offset="1" stop-color="#141d2d"/>
+    </linearGradient>
+    <linearGradient id="01-bearbeiten-linear-gradient-5" x1="301.864" y1="87.732" x2="316.77" y2="219.559" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+  </defs>
+  <title>01-bearbeiten.svg</title>
+  <g id="01-bearbeiten-_01-bearbeiten-motiv" data-name="01-bearbeiten-motiv">
+    <g id="01-bearbeiten-_01-bearbeiten-bleistift" data-name="01-bearbeiten-bleistift">
+      <g>
+        <path d="M394.467 46.481 L452.379 100.484 C466.658 113.799 467.439 136.168 454.124 150.447 L412.657 194.915 C399.342 209.193 376.973 209.975 362.694 196.66 L304.782 142.656 C290.504 129.341 289.723 106.972 303.038 92.693 L344.505 48.225 C357.82 33.947 380.189 33.166 394.467 46.481 Z" fill="#a71940"/>
+        <path d="M397.291 41.38 L455.203 95.383 C469.481 108.698 470.262 131.067 456.947 145.346 L415.48 189.814 C402.165 204.093 379.796 204.874 365.518 191.559 L307.606 137.555 C293.327 124.24 292.546 101.871 305.861 87.592 L347.328 43.124 C360.643 28.846 383.012 28.065 397.291 41.38 Z" fill="url(#01-bearbeiten-linear-gradient-1)"/>
+        <path d="M353.267 69.93 L364.839 57.52 C371.268 50.626 378.964 51.357 387.926 59.715 L428.258 97.325" fill="none" stroke="#ffd0b3" stroke-width="9.898" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <path d="M283.751 113.376 L393.37 215.598 L201.463 421.392 L65.242 474.172 C49.44 480.059 43.925 474.916 48.696 458.742 L91.844 319.171 Z" fill="#9f6826"/>
+        <path d="M286.574 108.275 L396.193 210.497 L204.287 416.291 L68.065 469.071 C52.263 474.958 46.748 469.815 51.519 453.641 L94.667 314.07 Z" fill="url(#01-bearbeiten-linear-gradient-2)"/>
+        <polygon points="279.823,115.514 389.443,217.736 204.287,416.291 162.934,406.73 148.513,366.215 107.09,354.655 94.667,314.07" fill="url(#01-bearbeiten-linear-gradient-3)"/>
+        <polygon points="279.823,115.514 304.643,138.659 107.915,349.624 94.667,314.07" fill="#eba00a"/>
+        <polygon points="361.521,191.698 389.443,217.736 204.287,416.291 162.934,406.73" fill="#e38b00"/>
+        <line x1="299.555" y1="164.849" x2="140.436" y2="335.482" fill="none" stroke="#fff89a" stroke-width="11.312" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+        <path d="M148.513 366.215 L162.934 406.73 L68.065 469.071 C52.263 474.958 46.748 469.815 51.519 453.641 Z" fill="#cf934c" opacity="0.55"/>
+        <path d="M65.217 416.146 C83.412 421.513 96.511 433.728 104.514 452.791 L65.102 470.175 C51.919 474.637 47.093 470.137 50.624 456.674 Z" fill="url(#01-bearbeiten-linear-gradient-4)"/>
+        <line x1="74.048" y1="439.848" x2="61.511" y2="453.292" fill="none" stroke="#8c99b2" stroke-width="5.656" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+        <path d="M308.278 99.514 L405.488 190.163 C410.057 194.424 410.307 201.582 406.046 206.151 L378.08 236.141 C373.819 240.71 366.661 240.96 362.092 236.699 L264.882 146.05 C260.313 141.789 260.063 134.631 264.324 130.062 L292.29 100.072 C296.551 95.503 303.709 95.253 308.278 99.514 Z" fill="#6b7d94"/>
+        <path d="M310.137 95.447 L407.347 186.096 C411.916 190.357 412.166 197.515 407.905 202.084 L379.939 232.074 C375.678 236.643 368.52 236.893 363.951 232.633 L266.741 141.983 C262.172 137.723 261.922 130.564 266.183 125.995 L294.149 96.005 C298.41 91.436 305.568 91.186 310.137 95.447 Z" fill="url(#01-bearbeiten-linear-gradient-5)"/>
+        <line x1="302.632" y1="109.716" x2="392.602" y2="193.614" fill="none" stroke="#ffffff" stroke-width="7.07" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="281.486" y1="134.465" x2="370.422" y2="217.4" fill="none" stroke="#7f96b2" stroke-width="5.656" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+      </g>
+    </g>
+  </g>
+</svg>

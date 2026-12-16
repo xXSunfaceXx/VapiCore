@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="tabakblaetter-title"
+   version="1.1"
+   id="svg24"
+   sodipodi:docname="tabakblaetter.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview24"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="300.36742"
+     inkscape:current-layer="g24" />
+  <title
+     id="tabakblaetter-title">Tabakblätter</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="tabakblaetter-gold"
+       cx="-16.824782"
+       cy="-53.008026"
+       r="60.514266"
+       gradientTransform="scale(0.77384009,1.2922566)"
+       fx="-16.824782"
+       fy="-53.008026"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#ffe4a0"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#eaaa43"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#b66621"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="tabakblaetter-tabacco"
+       cx="-16.824782"
+       cy="-53.008026"
+       r="60.514266"
+       gradientTransform="scale(0.77384009,1.2922566)"
+       fx="-16.824782"
+       fy="-53.008026"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#dfbd72"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#a77836"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#644520"
+         id="stop6" />
+    </radialGradient>
+  </defs>
+  <g
+     transform="matrix(0.93,0,0,0.93,6,2.8890815)"
+     id="g24">
+    <g
+       transform="matrix(0.88818163,-0.4141659,0.4141659,0.88818163,68.858339,120.96874)"
+       id="g14">
+      <path
+         d="m 0,0 c -15,-7 -30,-21 -29,-42 0,-18 18,-36 31,-49 9,22 23,33 23,51 1,19 -15,32 -25,40 z"
+         fill="url(#tabakblaetter-tabacco)"
+         stroke="#856032"
+         stroke-width="1"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path6"
+         style="fill:url(#tabakblaetter-tabacco)" />
+      <path
+         d="M 0,-2 Q -4,-45 2,-84"
+         fill="none"
+         stroke="#e8c984"
+         stroke-width="1.4"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path7" />
+      <path
+         d="m 0,-10 q -6.048,-8 -15.12,-13 M 0,-10 q 9.072,-5 15.12,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#765020"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path8" />
+      <path
+         d="m 0,-19 q -7.56,-8 -18.9,-13 M 0,-19 q 11.34,-5 18.9,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#765020"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path9" />
+      <path
+         d="m 0,-28 q -7.728,-8 -19.32,-13 M 0,-28 q 11.592,-5 19.32,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#765020"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path10" />
+      <path
+         d="m 0,-37 q -6.216,-8 -15.54,-13 M 0,-37 q 9.324,-5 15.54,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#765020"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path11" />
+      <path
+         d="m -1,-46 q -10.2,-4 -13,-13 m 14,13 q 11.2,-3 14,-12"
+         fill="none"
+         stroke="#d4b377"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path12" />
+      <path
+         d="m -1,-58 q -7,-4 -9,-13 m 10,13 q 8,-3 10,-12"
+         fill="none"
+         stroke="#d4b377"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path13" />
+      <path
+         d="m -1,-70 q -2.2,-4 -3,-13 m 4,13 q 3.2,-3 4,-12"
+         fill="none"
+         stroke="#d4b377"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path14" />
+    </g>
+    <g
+       transform="matrix(0.9535834,0.50702929,-0.50702929,0.9535834,72,119)"
+       id="g23">
+      <path
+         d="m 0,0 c -15,-7 -30,-21 -29,-42 0,-18 18,-36 31,-49 9,22 23,33 23,51 1,19 -15,32 -25,40 z"
+         fill="url(#tabakblaetter-gold)"
+         stroke="#856032"
+         stroke-width="1"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path15"
+         style="fill:url(#tabakblaetter-gold)" />
+      <path
+         d="M 0,-2 Q -4,-45 2,-84"
+         fill="none"
+         stroke="#d5df9f"
+         stroke-width="1.4"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path16" />
+      <path
+         d="m 0,-10 q -6.048,-8 -15.12,-13 M 0,-10 q 9.072,-5 15.12,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path17" />
+      <path
+         d="m 0,-19 q -7.56,-8 -18.9,-13 M 0,-19 q 11.34,-5 18.9,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path18" />
+      <path
+         d="m 0,-28 q -7.728,-8 -19.32,-13 M 0,-28 q 11.592,-5 19.32,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path19" />
+      <path
+         d="m 0,-37 q -6.216,-8 -15.54,-13 M 0,-37 q 9.324,-5 15.54,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path20" />
+      <path
+         d="m -1,-46 q -10.2,-4 -13,-13 m 14,13 q 11.2,-3 14,-12"
+         fill="none"
+         stroke="#d4b377"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path21" />
+      <path
+         d="m -1,-58 q -7,-4 -9,-13 m 10,13 q 8,-3 10,-12"
+         fill="none"
+         stroke="#d4b377"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path22" />
+      <path
+         d="m -1,-70 q -2.2,-4 -3,-13 m 4,13 q 3.2,-3 4,-12"
+         fill="none"
+         stroke="#d4b377"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path23" />
+    </g>
+  </g>
+  <desc
+     id="desc24">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

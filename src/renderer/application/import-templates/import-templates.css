@@ -1,0 +1,117 @@
+.settings-content:has(> .import-template-settings) {
+  width: min(100%, 740px);
+}
+.import-template-settings,
+.import-template-example {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  width: 100%;
+  gap: 14px;
+}
+.import-template-settings p,
+.import-template-settings h2 {
+  margin: 0;
+}
+.import-template-settings h2 {
+  font-size: 1.05rem;
+}
+.import-template-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+.import-template-controls .settings-field {
+  width: min(100%, 210px);
+  gap: 5px;
+}
+.import-template-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.import-template-steps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  list-style: none;
+  padding: 12px 0;
+  margin: 0;
+  width: 100%;
+  border-block: 1px solid var(--line);
+}
+.import-template-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+}
+.import-template-step-number {
+  display: inline-grid;
+  place-content: center;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--hover);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+.import-template-example .table-scroll {
+  width: 100%;
+  flex: none;
+}
+.import-template-example .data-table :is(th, td) {
+  white-space: normal;
+  text-align: left;
+}
+.import-template-example .data-table .cell-value,
+.import-template-example .column-label > span:first-child {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.import-template-example .data-table td {
+  padding-block: 7px;
+}
+.import-template-example .data-table th {
+  padding-block: 5px;
+}
+.import-template-example .data-table td:nth-child(2) {
+  min-width: 68px;
+  text-align: center;
+}
+.import-template-example .data-table[data-header-sized] [data-column-id="header"] .cell-value {
+  contain: none;
+}
+.import-template-field-name {
+  display: inline-flex;
+  gap: 3px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.import-template-field-name code {
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.import-template-required {
+  font-weight: 700;
+}
+.import-template-example-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+.import-template-meaning {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.import-template-required-hint {
+  justify-self: center;
+  text-align: center;
+}

@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   role="img"
+   aria-labelledby="05-github-vape-title"
+   version="1.1"
+   id="svg57"
+   sodipodi:docname="GitHub.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview57"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.58007813"
+     inkscape:cx="-253.41414"
+     inkscape:cy="144.80808"
+     inkscape:current-layer="05-github-vape-motiv" />
+  <title
+     id="05-github-vape-title">GitHub · Vape-Edition</title>
+  <desc
+     id="desc1">VapiCore Klarfarben v2. Zusammenhängende Dampfform vom Mund bis zur weich gewellten Wolke. Figuren, Geräte, Farben und Positionen unverändert. Echte Vektoren ohne Rasterbilder oder Schnittmasken.</desc>
+  <defs
+     id="defs24">
+    <linearGradient
+       id="05-github-vape-silver"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0.35">
+      <stop
+         offset="0.0000"
+         stop-color="#ffffff"
+         id="stop1" />
+      <stop
+         offset="0.5000"
+         stop-color="#d9e3ed"
+         id="stop2" />
+      <stop
+         offset="1.0000"
+         stop-color="#9eaebf"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-blue"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0.0000"
+         stop-color="#319eff"
+         id="stop4" />
+      <stop
+         offset="0.5000"
+         stop-color="#0877e6"
+         id="stop5" />
+      <stop
+         offset="1.0000"
+         stop-color="#0752b7"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-gold"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0.0000"
+         stop-color="#fff06b"
+         id="stop7" />
+      <stop
+         offset="0.5000"
+         stop-color="#ffc51d"
+         id="stop8" />
+      <stop
+         offset="1.0000"
+         stop-color="#ee9400"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-glass"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0.2">
+      <stop
+         offset="0.0000"
+         stop-color="#ffffff"
+         id="stop10" />
+      <stop
+         offset="0.5000"
+         stop-color="#e9f4ff"
+         id="stop11" />
+      <stop
+         offset="1.0000"
+         stop-color="#91b8d8"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-graphite"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0.0000"
+         stop-color="#56617a"
+         id="stop13" />
+      <stop
+         offset="0.5000"
+         stop-color="#27344c"
+         id="stop14" />
+      <stop
+         offset="1.0000"
+         stop-color="#141d2d"
+         id="stop15" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-charcoal"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0.0000"
+         stop-color="#58677f"
+         id="stop16" />
+      <stop
+         offset="0.5000"
+         stop-color="#2f394e"
+         id="stop17" />
+      <stop
+         offset="1.0000"
+         stop-color="#121b2c"
+         id="stop18" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-cloud"
+       x1="0"
+       y1="0"
+       x2="0.25"
+       y2="1">
+      <stop
+         offset="0.0000"
+         stop-color="#ffffff"
+         id="stop19" />
+      <stop
+         offset="0.5000"
+         stop-color="#f9fcff"
+         id="stop20" />
+      <stop
+         offset="1.0000"
+         stop-color="#d7e5f1"
+         id="stop21" />
+    </linearGradient>
+    <linearGradient
+       id="05-github-vape-face"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0.0000"
+         stop-color="#fff8e7"
+         id="stop22" />
+      <stop
+         offset="0.5000"
+         stop-color="#f9e0bd"
+         id="stop23" />
+      <stop
+         offset="1.0000"
+         stop-color="#e6bc98"
+         id="stop24" />
+    </linearGradient>
+  </defs>
+  <g
+     id="05-github-vape-motiv"
+     transform="translate(256 254) scale(1.0747664) translate(-265.0 -245.0)">
+    <g
+       id="05-github-vape-geschwungener-schwanz">
+      <path
+         d="M 203,356 C 161,386 128,380 106,350 C 91,330 79,323 64,327 C 49,331 47,319 61,315 C 86,305 107,321 123,341 C 143,366 166,354 183,338 Z"
+         fill="#9aaec3"
+         transform="translate(1 2)"
+         id="path24" />
+      <path
+         d="M 203,356 C 161,386 128,380 106,350 C 91,330 79,323 64,327 C 49,331 47,319 61,315 C 86,305 107,321 123,341 C 143,366 166,354 183,338 Z"
+         fill="url(#05-github-vape-charcoal)"
+         id="path25" />
+    </g>
+    <path
+       d="M 69,321 Q 90,317 110,346 Q 133,378 166,365"
+       fill="none"
+       stroke="#94a7be"
+       stroke-width="5"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       opacity=".58"
+       id="path26" />
+    <g
+       id="05-github-vape-koerper">
+      <path
+         d="M 195,298 C 173,320 173,344 176,373 V 442 Q 176,456 192,457 H 224 V 396 Q 224,385 232,385 Q 239,385 239,396 V 458 H 270 V 396 Q 270,384 277,384 Q 285,384 285,396 V 458 H 311 Q 330,458 330,443 V 370 C 333,337 325,315 307,299 Z"
+         fill="#849ab4"
+         transform="translate(1 2)"
+         id="path27" />
+      <path
+         d="M 195,298 C 173,320 173,344 176,373 V 442 Q 176,456 192,457 H 224 V 396 Q 224,385 232,385 Q 239,385 239,396 V 458 H 270 V 396 Q 270,384 277,384 Q 285,384 285,396 V 458 H 311 Q 330,458 330,443 V 370 C 333,337 325,315 307,299 Z"
+         fill="url(#05-github-vape-charcoal)"
+         id="path28" />
+    </g>
+    <path
+       d="M 190,377 V 438"
+       fill="none"
+       stroke="#9cafc5"
+       stroke-width="5"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       opacity=".6"
+       id="path29" />
+    <g
+       id="05-github-vape-katzenkopf">
+      <path
+         d="M 118,174 C 109,148 112,114 122,93 C 150,92 180,104 199,119 C 229,111 273,111 304,119 C 325,103 353,92 379,94 C 390,117 392,150 382,176 C 399,201 403,229 394,253 C 382,290 352,312 309,320 C 278,327 223,328 188,320 C 145,311 114,289 104,258 C 95,230 102,201 118,174 Z"
+         fill="#92a9bf"
+         transform="translate(1 2)"
+         id="path30" />
+      <path
+         d="M 118,174 C 109,148 112,114 122,93 C 150,92 180,104 199,119 C 229,111 273,111 304,119 C 325,103 353,92 379,94 C 390,117 392,150 382,176 C 399,201 403,229 394,253 C 382,290 352,312 309,320 C 278,327 223,328 188,320 C 145,311 114,289 104,258 C 95,230 102,201 118,174 Z"
+         fill="url(#05-github-vape-charcoal)"
+         id="path31" />
+    </g>
+    <g
+       id="05-github-vape-ohren">
+      <path
+         d="M 126,111 Q 143,110 174,127 L 126,155 Z"
+         fill="#7b8ca4"
+         opacity=".6"
+         id="path32" />
+      <path
+         d="M 369,113 Q 348,113 326,127 L 375,155 Z"
+         fill="#697b96"
+         opacity=".48"
+         id="path33" />
+    </g>
+    <g
+       id="05-github-vape-kopf-lichtkante">
+      <path
+         d="M 114,224 Q 111,202 124,185 M 198,134 Q 249,121 300,134"
+         fill="none"
+         stroke="#a9b7c9"
+         stroke-width="6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         opacity=".55"
+         id="path34" />
+    </g>
+    <g
+       id="05-github-vape-gesicht">
+      <path
+         d="M 153,206 C 177,186 203,199 250,199 C 294,199 324,187 347,206 C 369,224 368,260 346,279 C 322,299 284,304 250,304 C 213,304 178,298 154,280 C 129,261 132,225 153,206 Z"
+         fill="#101b30"
+         transform="translate(1 3)"
+         id="path35" />
+      <path
+         d="M 153,206 C 177,186 203,199 250,199 C 294,199 324,187 347,206 C 369,224 368,260 346,279 C 322,299 284,304 250,304 C 213,304 178,298 154,280 C 129,261 132,225 153,206 Z"
+         fill="url(#05-github-vape-face)"
+         id="path36" />
+    </g>
+    <g
+       id="05-github-vape-auge-191">
+      <ellipse
+         cx="191"
+         cy="245"
+         rx="18"
+         ry="28"
+         fill="#b76d36"
+         id="ellipse36" />
+      <ellipse
+         cx="189"
+         cy="242"
+         rx="12"
+         ry="23"
+         fill="url(#05-github-vape-graphite)"
+         id="ellipse37" />
+      <ellipse
+         cx="186"
+         cy="234"
+         rx="4"
+         ry="7"
+         fill="#ffffff"
+         id="ellipse38" />
+    </g>
+    <g
+       id="05-github-vape-auge-306">
+      <ellipse
+         cx="306"
+         cy="245"
+         rx="18"
+         ry="28"
+         fill="#b76d36"
+         id="ellipse39" />
+      <ellipse
+         cx="304"
+         cy="242"
+         rx="12"
+         ry="23"
+         fill="url(#05-github-vape-graphite)"
+         id="ellipse40" />
+      <ellipse
+         cx="301"
+         cy="234"
+         rx="4"
+         ry="7"
+         fill="#ffffff"
+         id="ellipse41" />
+    </g>
+    <g
+       id="05-github-vape-mund">
+      <ellipse
+         cx="274"
+         cy="283"
+         rx="9"
+         ry="6"
+         fill="#65432e"
+         id="ellipse42" />
+    </g>
+    <g
+       id="05-github-vape-zusammenhaengender-dampf">
+      <path
+         d="M 281,278 C 314,280 343,270 357,249 C 369,229 353,211 350,193 C 337,166 346,149 362,138 C 345,144 328,135 329,119 C 311,120 298,108 302,92 C 291,77 303,59 321,61 C 317,42 335,29 353,34 C 365,17 389,24 395,40 C 414,26 438,34 441,52 C 462,49 479,66 476,87 C 491,101 484,124 466,130 C 470,150 454,168 435,166 C 424,185 410,193 400,199 C 388,210 393,227 394,242 C 392,264 373,281 349,290 C 330,300 306,301 281,290 Z"
+         fill="#a6bed3"
+         transform="translate(1 2)"
+         id="05-github-vape-dampf-kontaktschatten" />
+      <path
+         d="M 281,278 C 314,280 343,270 357,249 C 369,229 353,211 350,193 C 337,166 346,149 362,138 C 345,144 328,135 329,119 C 311,120 298,108 302,92 C 291,77 303,59 321,61 C 317,42 335,29 353,34 C 365,17 389,24 395,40 C 414,26 438,34 441,52 C 462,49 479,66 476,87 C 491,101 484,124 466,130 C 470,150 454,168 435,166 C 424,185 410,193 400,199 C 388,210 393,227 394,242 C 392,264 373,281 349,290 C 330,300 306,301 281,290 Z"
+         fill="url(#05-github-vape-cloud)"
+         id="05-github-vape-dampf-durchgehende-kontur" />
+      <path
+         d="M 356,165 C 365,146 396,152 409,137 C 422,120 413,100 395,99 C 382,98 376,109 382,117"
+         fill="none"
+         stroke="#b2ccdf"
+         stroke-width="4"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         opacity=".38"
+         id="path42" />
+      <path
+         d="M 313,88 C 304,74 317,67 329,73 M 361,47 C 369,32 383,36 387,47"
+         fill="none"
+         stroke="#ffffff"
+         stroke-width="6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         opacity=".82"
+         id="path43" />
+      <path
+         d="M 379,186 C 401,181 414,166 415,155"
+         fill="none"
+         stroke="#ffffff"
+         stroke-width="6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         opacity=".65"
+         id="path44" />
+    </g>
+    <g
+       id="05-github-vape-verdampfer">
+      <g
+         transform="translate(285 286) rotate(-25 38 12) scale(0.85)"
+         id="g55">
+        <path
+           d="M 2,74 Q 2,64 13,64 H 62 Q 75,64 75,77 V 171 Q 75,184 62,184 H 15 Q 2,184 2,171 Z"
+           fill="#263853"
+           transform="translate(1 3)"
+           id="path45" />
+        <path
+           d="M 2,74 Q 2,64 13,64 H 62 Q 75,64 75,77 V 171 Q 75,184 62,184 H 15 Q 2,184 2,171 Z"
+           fill="url(#05-github-vape-blue)"
+           id="path46" />
+        <path
+           d="M 59,65 H 64 Q 75,65 75,78 V 170 Q 75,184 61,184 H 58 Z"
+           fill="#152946"
+           opacity=".22"
+           id="path47" />
+        <path
+           d="M 13,83 V 166 Q 13,173 21,173"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="4"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity=".55"
+           id="path48" />
+        <rect
+           x="21"
+           y="89"
+           width="32"
+           height="47"
+           rx="7"
+           fill="#17253b"
+           id="rect48" />
+        <rect
+           x="27"
+           y="96"
+           width="20"
+           height="14"
+           rx="3"
+           fill="#8cdbff"
+           id="rect49" />
+        <path
+           d="M 28,117 H 45"
+           fill="none"
+           stroke="#ceeaff"
+           stroke-width="3"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path49" />
+        <circle
+           cx="37"
+           cy="153"
+           r="9"
+           fill="url(#05-github-vape-silver)"
+           id="circle49" />
+        <circle
+           cx="37"
+           cy="153"
+           r="4"
+           fill="#496180"
+           id="circle50" />
+        <rect
+           x="12"
+           y="29"
+           width="53"
+           height="38"
+           rx="8"
+           fill="url(#05-github-vape-glass)"
+           id="rect50" />
+        <rect
+           x="20"
+           y="41"
+           width="37"
+           height="20"
+           rx="4"
+           fill="url(#05-github-vape-gold)"
+           id="rect51" />
+        <rect
+           x="34"
+           y="31"
+           width="9"
+           height="30"
+           rx="2"
+           fill="url(#05-github-vape-silver)"
+           id="rect52" />
+        <path
+           d="M 20,34 V 55"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="4"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path52" />
+        <rect
+           x="9"
+           y="57"
+           width="59"
+           height="13"
+           rx="5"
+           fill="url(#05-github-vape-silver)"
+           id="rect53" />
+        <rect
+           x="9"
+           y="20"
+           width="59"
+           height="13"
+           rx="5"
+           fill="url(#05-github-vape-silver)"
+           id="rect54" />
+        <rect
+           x="24"
+           y="0"
+           width="28"
+           height="24"
+           rx="6"
+           fill="url(#05-github-vape-graphite)"
+           id="rect55" />
+        <path
+           d="M 31,6 V 15"
+           fill="none"
+           stroke="#78889f"
+           stroke-width="3"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path55" />
+      </g>
+    </g>
+    <g
+       id="05-github-vape-arm-am-verdampfer">
+      <path
+         d="M 306,393 Q 341,409 363,387"
+         fill="none"
+         stroke="url(#05-github-vape-charcoal)"
+         stroke-width="23"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path56" />
+      <path
+         d="M 311,388 Q 338,402 351,391"
+         fill="none"
+         stroke="#6a7d97"
+         stroke-width="5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path57" />
+    </g>
+  </g>
+</svg>

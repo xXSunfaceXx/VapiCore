@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="07-tab-abdocken-title">
+  <title id="07-tab-abdocken-title">Tab / Seite abdocken</title><desc>VapiCore Klarfarben v2. Schlichtes Kontextmenü-Symbol: Fenster mit herausgelöster Seite und goldenem Tab. Freigestellt, ohne Hintergrundkreis oder Richtungspfeile. Echte Vektorformen.</desc><defs>
+    <linearGradient id="07-tab-abdocken-linear-gradient-1" x1="34" y1="176.271" x2="214.707" y2="489.741" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b5c7da" />
+      <stop offset="1" stop-color="#6e88a7" />
+    </linearGradient>
+    <linearGradient id="07-tab-abdocken-linear-gradient-2" x1="46.955" y1="189.225" x2="182.864" y2="469.223" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#edf3f9" />
+      <stop offset="1" stop-color="#cedbe8" />
+    </linearGradient>
+    <linearGradient id="07-tab-abdocken-linear-gradient-3" x1="63.443" y1="201.003" x2="120.06" y2="259.79" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#d9e3ed" />
+      <stop offset="1" stop-color="#9eaebf" />
+    </linearGradient>
+    <linearGradient id="07-tab-abdocken-linear-gradient-4" x1="229.501" y1="47.899" x2="510.662" y2="292.894" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff" />
+      <stop offset="0.5" stop-color="#0877e6" />
+      <stop offset="1" stop-color="#0752b7" />
+    </linearGradient>
+    <linearGradient id="07-tab-abdocken-linear-gradient-5" x1="254.233" y1="59.676" x2="275.206" y2="118.1" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff06b" />
+      <stop offset="0.5" stop-color="#ffc51d" />
+      <stop offset="1" stop-color="#ee9400" />
+    </linearGradient>
+    <linearGradient id="07-tab-abdocken-linear-gradient-6" x1="243.634" y1="130.34" x2="347.049" y2="331.967" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fafdff" />
+      <stop offset="0.5" stop-color="#dceeff" />
+      <stop offset="1" stop-color="#aecde7" />
+    </linearGradient>
+  </defs>
+  <g id="07-tab-abdocken-_07-tab-abdocken-motiv" data-name="07-tab-abdocken-motiv">
+    <g id="07-tab-abdocken-_07-tab-abdocken-urspruengliches-fenster" data-name="07-tab-abdocken-urspruengliches-fenster">
+      <path d="M59.91 180.981 L353.162 180.981 C366.17 180.981 376.716 191.527 376.716 204.536 L376.716 437.724 C376.716 450.733 366.17 461.278 353.162 461.278 L59.91 461.278 C46.901 461.278 36.355 450.733 36.355 437.724 L36.355 204.536 C36.355 191.527 46.901 180.981 59.91 180.981 Z" fill="#526d8d" />
+      <path d="M57.554 176.271 L350.806 176.271 C363.815 176.271 374.361 186.816 374.361 199.825 L374.361 433.013 C374.361 446.022 363.815 456.568 350.806 456.568 L57.554 456.568 C44.546 456.568 34 446.022 34 433.013 L34 199.825 C34 186.816 44.546 176.271 57.554 176.271 Z" fill="url(#07-tab-abdocken-linear-gradient-1)" />
+      <path d="M61.088 189.225 L347.273 189.225 C355.078 189.225 361.406 195.553 361.406 203.358 L361.406 429.48 C361.406 437.285 355.078 443.613 347.273 443.613 L61.088 443.613 C53.282 443.613 46.955 437.285 46.955 429.48 L46.955 203.358 C46.955 195.553 53.282 189.225 61.088 189.225 Z" fill="url(#07-tab-abdocken-linear-gradient-2)" />
+      <path d="M46.955 236.334 L46.955 203.358 C46.955 193.936 52.058 189.225 62.265 189.225 L347.273 189.225 C356.695 189.225 361.406 193.936 361.406 203.358 L361.406 236.334 Z" fill="#7f99b4" />
+      <path d="M63.443 236.334 L63.443 209.247 C63.443 203.751 66.584 201.003 72.865 201.003 L142.35 201.003 C148.631 201.003 153.342 204.143 156.483 210.424 L168.26 236.334 Z" fill="url(#07-tab-abdocken-linear-gradient-3)" />
+      <path d="M184.748 212.78 L202.414 212.78 M217.724 212.78 L234.212 212.78" fill="none" stroke="#d5e4ef" stroke-width="5.889" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+      <path d="M64.621 255.178 L64.621 417.703 C64.621 425.554 69.332 429.48 78.753 429.48" fill="none" stroke="#ffffff" stroke-width="5.889" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    </g>
+    <g id="07-tab-abdocken-_07-tab-abdocken-abgedockter-tab" data-name="07-tab-abdocken-abgedockter-tab">
+      <path d="M243.634 86.764 L243.634 65.565 C243.634 56.928 248.345 52.61 257.767 52.61 L324.897 52.61 C335.103 52.61 342.562 57.321 347.273 66.743 L357.873 86.764 L453.268 86.764 C470.541 86.764 479.178 95.401 479.178 112.674 L479.178 310.53 C479.178 327.804 470.541 336.44 453.268 336.44 L257.767 336.44 C240.493 336.44 231.857 327.804 231.857 310.53 L231.857 112.674 C231.857 100.111 235.782 91.475 243.634 86.764 Z" fill="#104474" />
+      <path d="M241.279 82.053 L241.279 60.854 C241.279 52.218 245.989 47.899 255.411 47.899 L322.541 47.899 C332.748 47.899 340.207 52.61 344.918 62.032 L355.517 82.053 L450.912 82.053 C468.186 82.053 476.822 90.69 476.822 107.963 L476.822 305.82 C476.822 323.093 468.186 331.729 450.912 331.729 L255.411 331.729 C238.138 331.729 229.501 323.093 229.501 305.82 L229.501 107.963 C229.501 95.401 233.427 86.764 241.279 82.053 Z" fill="url(#07-tab-abdocken-linear-gradient-4)" />
+      <path d="M254.233 96.186 L254.233 67.92 C254.233 64.78 256.981 63.21 262.477 63.21 L319.008 63.21 C325.289 63.21 329.607 65.958 331.963 71.454 L346.095 96.186 Z" fill="#ad7117" />
+      <path d="M254.233 92.653 L254.233 64.387 C254.233 61.247 256.981 59.676 262.477 59.676 L319.008 59.676 C325.289 59.676 329.607 62.424 331.963 67.92 L346.095 92.653 Z" fill="url(#07-tab-abdocken-linear-gradient-5)" />
+      <path d="M264.833 66.743 L315.475 66.743 C318.615 66.743 321.363 68.706 323.719 72.631" fill="none" stroke="#fff4ad" stroke-width="3.533" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+      <path d="M254.233 130.34 L452.09 130.34 C457.944 130.34 462.69 135.085 462.69 140.939 L462.69 306.997 C462.69 312.851 457.944 317.597 452.09 317.597 L254.233 317.597 C248.379 317.597 243.634 312.851 243.634 306.997 L243.634 140.939 C243.634 135.085 248.379 130.34 254.233 130.34 Z" fill="url(#07-tab-abdocken-linear-gradient-6)" />
+      <line x1="243.634" y1="112.674" x2="461.512" y2="112.674" fill="none" stroke="#a6dcff" stroke-width="4.711" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+      <path d="M256.589 146.828 L256.589 294.042 C256.589 301.109 260.515 304.642 268.366 304.642" fill="none" stroke="#ffffff" stroke-width="5.889" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+    </g>
+  </g>
+</svg>

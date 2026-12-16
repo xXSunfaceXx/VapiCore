@@ -1,0 +1,54 @@
+{
+  "de": {
+    "ui.filter.starsAll": "Sterne: Alle",
+    "ui.filter.storageAll": "Lager: Alle",
+    "ui.filter.storageNone": "Ohne Lagerort",
+    "ui.filter.tagsAll": "Tags: Alle",
+    "ui.filter.storageMissing": "Lagerort nicht mehr vorhanden",
+    "ui.filter.stockAll": "Bestand: Alle",
+    "ui.filter.stockEmpty": "Leer",
+    "ui.filter.stockLow": "0-10 ml",
+    "ui.filter.stockAvailable": ">10 ml",
+    "ui.filter.categoriesAll": "Aromakategorie: Alle",
+    "ui.filter.categoryMissing": "Kategorie nicht mehr vorhanden"
+  },
+  "en": {
+    "ui.filter.starsAll": "Stars: All",
+    "ui.filter.storageAll": "Storage: All",
+    "ui.filter.storageNone": "Without storage",
+    "ui.filter.tagsAll": "Tags: All",
+    "ui.filter.storageMissing": "Storage location no longer available",
+    "ui.filter.stockAll": "Stock: All",
+    "ui.filter.stockEmpty": "Empty",
+    "ui.filter.stockLow": "0-10 ml",
+    "ui.filter.stockAvailable": ">10 ml",
+    "ui.filter.categoriesAll": "Flavor category: All",
+    "ui.filter.categoryMissing": "Category no longer available"
+  },
+  "fr": {
+    "ui.filter.starsAll": "Étoiles : toutes",
+    "ui.filter.storageAll": "Emplacement : tous",
+    "ui.filter.storageNone": "Sans emplacement",
+    "ui.filter.tagsAll": "Mots-clés : tous",
+    "ui.filter.storageMissing": "Emplacement de stockage supprimé",
+    "ui.filter.stockAll": "Stock : tous",
+    "ui.filter.stockEmpty": "Vide",
+    "ui.filter.stockLow": "0-10 ml",
+    "ui.filter.stockAvailable": ">10 ml",
+    "ui.filter.categoriesAll": "Catégorie aromatique : toutes",
+    "ui.filter.categoryMissing": "Catégorie supprimée"
+  },
+  "es": {
+    "ui.filter.starsAll": "Estrellas: Todas",
+    "ui.filter.storageAll": "Almacén: Todos",
+    "ui.filter.storageNone": "Sin almacén",
+    "ui.filter.tagsAll": "Etiquetas: Todas",
+    "ui.filter.storageMissing": "La ubicación ya no está disponible",
+    "ui.filter.stockAll": "Existencias: Todas",
+    "ui.filter.stockEmpty": "Sin existencias",
+    "ui.filter.stockLow": "0-10 ml",
+    "ui.filter.stockAvailable": ">10 ml",
+    "ui.filter.categoriesAll": "Categoría de aroma: Todas",
+    "ui.filter.categoryMissing": "La categoría ya no está disponible"
+  }
+}

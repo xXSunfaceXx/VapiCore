@@ -1,0 +1,46 @@
+.list-toolbar > :is(select, .rating-filter-trigger, .list-category-filter) {
+  flex: none;
+  width: min(100%, var(--list-filter-width, 12rem));
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.list-toolbar > select {
+  padding-inline: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-toolbar > .ingredient-type-filter {
+  --list-filter-width: 8.5rem;
+}
+
+.list-toolbar > .manufacturer-filter {
+  --list-filter-width: 11.75rem;
+}
+
+.list-toolbar > :is(.tag-filter, .rating-filter-trigger) {
+  --list-filter-width: 10.5rem;
+}
+
+.list-toolbar > .storage-filter {
+  --list-filter-width: 12.75rem;
+}
+
+.list-toolbar > .list-category-filter {
+  --list-filter-width: 180px;
+}
+
+.list-toolbar .rating-filter-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-category-filter .category-select-trigger {
+  min-height: var(--control-height, 30px);
+}
+
+select.manufacturer-filter option {
+  text-align: left;
+  justify-content: flex-start;
+}

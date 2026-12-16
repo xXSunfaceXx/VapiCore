@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="26.6495 34.587 69.7011 69.7011"
+   role="img"
+   aria-labelledby="sesam-title"
+   version="1.1"
+   id="svg22"
+   sodipodi:docname="sesam.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview22"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg22" />
+  <title
+     id="sesam-title">Sesam</title>
+  <defs
+     id="defs3">
+    <radialGradient
+       id="sesam-kernel"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#fff0c8"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#dcb779"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#ad7e45"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient22"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient23"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient24"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient25"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient26"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient27"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient28"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient29"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient30"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#sesam-kernel"
+       id="radialGradient31"
+       cx="-4.2736605"
+       cy="-4.3152657"
+       r="15.904865"
+       gradientTransform="scale(0.72525661,1.3788223)"
+       fx="-4.2736605"
+       fy="-4.3152657"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="rotate(-35,110.15812,-40.513794)"
+     id="g4">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path3"
+       style="fill:url(#radialGradient28)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path4" />
+  </g>
+  <g
+     transform="rotate(15,-197.29488,241.65113)"
+     id="g6">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path5"
+       style="fill:url(#radialGradient31)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6" />
+  </g>
+  <g
+     transform="rotate(34,-63.189345,146.58807)"
+     id="g8">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7"
+       style="fill:url(#radialGradient30)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path8" />
+  </g>
+  <g
+     transform="rotate(65,-9.9448346,97.083173)"
+     id="g10">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9"
+       style="fill:url(#radialGradient29)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10" />
+  </g>
+  <g
+     transform="rotate(-15,259.55758,-106.30104)"
+     id="g12">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11"
+       style="fill:url(#radialGradient27)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12" />
+  </g>
+  <g
+     transform="rotate(50,-51.536514,101.20474)"
+     id="g14">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13"
+       style="fill:url(#radialGradient25)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path14" />
+  </g>
+  <g
+     transform="rotate(-30,179.07159,-109.822)"
+     id="g16">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path15"
+       style="fill:url(#radialGradient24)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path16" />
+  </g>
+  <g
+     transform="rotate(10,-409.46601,297.38058)"
+     id="g18">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path17"
+       style="fill:url(#radialGradient26)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path18" />
+  </g>
+  <g
+     transform="rotate(-55,115.83984,-26.837719)"
+     id="g20">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path19"
+       style="fill:url(#radialGradient23)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path20" />
+  </g>
+  <g
+     transform="rotate(30,-112.38264,165.4446)"
+     id="g22">
+    <path
+       d="M 0,-12 C -10,-3 -8,11 0,13 8,12 8,0 0,-12 Z"
+       fill="url(#sesam-kernel)"
+       stroke="#c4a46f"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path21"
+       style="fill:url(#radialGradient22)" />
+    <path
+       d="M -2,-5 Q -5,4 -1,9"
+       fill="none"
+       stroke="#fff7de"
+       stroke-width="1.4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path22" />
+  </g>
+  <desc
+     id="desc22">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

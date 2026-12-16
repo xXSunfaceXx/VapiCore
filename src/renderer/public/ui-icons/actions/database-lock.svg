@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="03-datenbank-sperren-title">
+  <title id="03-datenbank-sperren-title">Datenbank sperren</title><desc>VapiCore Klarfarben v2. Eigenständiges rundes Datenbank-/TOTP-Icon mit kräftigen Farben, großem Motiv und kurzen Kontaktschatten. Reine Vektoren, außen transparent, ohne Richtungspfeile.</desc><defs>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9263c" />
+      <stop offset="1" stop-color="#891b32" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e65257" />
+      <stop offset="1" stop-color="#b9263c" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-3" x1="92.166" y1="135.889" x2="98.42" y2="219.071" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168cdd" />
+      <stop offset="1" stop-color="#084486" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-4" x1="92.166" y1="135.889" x2="292.206" y2="192.609" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40b6ff" />
+      <stop offset="0.5" stop-color="#137dda" />
+      <stop offset="1" stop-color="#0752a9" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-5" x1="92.166" y1="103.027" x2="101.393" y2="178.133" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbf4ff" />
+      <stop offset="0.5" stop-color="#8dd5ff" />
+      <stop offset="1" stop-color="#4aa8ef" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-6" x1="92.166" y1="200.084" x2="98.42" y2="283.265" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168cdd" />
+      <stop offset="1" stop-color="#084486" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-7" x1="92.166" y1="200.084" x2="292.206" y2="256.804" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40b6ff" />
+      <stop offset="0.5" stop-color="#137dda" />
+      <stop offset="1" stop-color="#0752a9" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-8" x1="92.166" y1="167.222" x2="101.393" y2="242.327" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbf4ff" />
+      <stop offset="0.5" stop-color="#8dd5ff" />
+      <stop offset="1" stop-color="#4aa8ef" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-9" x1="92.166" y1="264.278" x2="98.42" y2="347.46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168cdd" />
+      <stop offset="1" stop-color="#084486" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-10" x1="92.166" y1="264.278" x2="292.206" y2="320.998" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40b6ff" />
+      <stop offset="0.5" stop-color="#137dda" />
+      <stop offset="1" stop-color="#0752a9" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-11" x1="92.166" y1="231.417" x2="101.393" y2="306.522" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbf4ff" />
+      <stop offset="0.5" stop-color="#8dd5ff" />
+      <stop offset="1" stop-color="#4aa8ef" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-12" x1="298.564" y1="188.33" x2="391.523" y2="206.683" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#dbe7f2" />
+      <stop offset="1" stop-color="#8fa7bb" />
+    </linearGradient>
+    <linearGradient id="03-datenbank-sperren-linear-gradient-13" x1="268.576" y1="278.537" x2="315.337" y2="403.763" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff071" />
+      <stop offset="0.5" stop-color="#ffc522" />
+      <stop offset="1" stop-color="#e79b0b" />
+    </linearGradient>
+  </defs>
+  <g id="03-datenbank-sperren-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#03-datenbank-sperren-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#03-datenbank-sperren-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="03-datenbank-sperren-_03-datenbank-sperren-kontaktschatten" data-name="03-datenbank-sperren-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M95.166 141.889 L95.166 190.799 C95.166 232.831 309.148 232.831 309.148 190.799 L309.148 141.889 Z" fill="#132239" />
+          <path d="M95.166 141.889 L95.166 186.978 C95.166 227.482 309.148 227.482 309.148 186.978 L309.148 141.889 Z" fill="#132239" />
+          <ellipse cx="202.157" cy="141.889" rx="106.991" ry="32.862" fill="#132239" />
+          <path d="M98.987 141.125 C99.752 179.336 303.799 179.336 305.327 141.125" fill="none" stroke="#132239" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="107.394" y1="173.986" x2="107.394" y2="187.742" fill="none" stroke="#132239" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <path d="M95.166 206.084 L95.166 254.994 C95.166 297.026 309.148 297.026 309.148 254.994 L309.148 206.084 Z" fill="#132239" />
+          <path d="M95.166 206.084 L95.166 251.173 C95.166 291.677 309.148 291.677 309.148 251.173 L309.148 206.084 Z" fill="#132239" />
+          <ellipse cx="202.157" cy="206.084" rx="106.991" ry="32.862" fill="#132239" />
+          <path d="M98.987 205.319 C99.752 243.531 303.799 243.531 305.327 205.319" fill="none" stroke="#132239" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="107.394" y1="238.181" x2="107.394" y2="251.937" fill="none" stroke="#132239" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="121.15" cy="250.409" r="4.356" fill="#132239" opacity="0.86" />
+          <line x1="137.963" y1="251.173" x2="158.597" y2="255.758" fill="none" stroke="#132239" stroke-width="3.057" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <path d="M95.166 270.278 L95.166 319.189 C95.166 361.221 309.148 361.221 309.148 319.189 L309.148 270.278 Z" fill="#132239" />
+          <path d="M95.166 270.278 L95.166 315.367 C95.166 355.871 309.148 355.871 309.148 315.367 L309.148 270.278 Z" fill="#132239" />
+          <ellipse cx="202.157" cy="270.278" rx="106.991" ry="32.862" fill="#132239" />
+          <path d="M98.987 269.514 C99.752 307.725 303.799 307.725 305.327 269.514" fill="none" stroke="#132239" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="107.394" y1="302.376" x2="107.394" y2="316.132" fill="none" stroke="#132239" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="121.15" cy="314.603" r="4.356" fill="#132239" opacity="0.86" />
+          <line x1="137.963" y1="315.367" x2="158.597" y2="319.953" fill="none" stroke="#132239" stroke-width="3.057" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <ellipse cx="186.873" cy="131.954" rx="63.43" ry="13.756" fill="#132239" opacity="0.29" />
+        </g>
+        <g>
+          <path d="M302.532 291.309 L302.532 242.94 C302.532 181.996 395.399 181.996 395.399 242.94 L395.399 291.309" fill="none" stroke="#132239" stroke-width="22.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M301.564 288.407 L301.564 240.038 C301.564 179.094 394.432 179.094 394.432 240.038 L394.432 288.407" fill="none" stroke="#132239" stroke-width="18.38" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M296.727 267.125 L296.727 241.973 C296.727 218.756 307.691 206.503 329.618 205.213" fill="none" stroke="#132239" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M289.956 289.374 L406.04 289.374 C416.191 289.374 424.42 297.603 424.42 307.754 L424.42 385.144 C424.42 395.295 416.191 403.524 406.04 403.524 L289.956 403.524 C279.805 403.524 271.576 395.295 271.576 385.144 L271.576 307.754 C271.576 297.603 279.805 289.374 289.956 289.374 Z" fill="#132239" />
+          <path d="M289.956 284.537 L406.04 284.537 C416.191 284.537 424.42 292.766 424.42 302.917 L424.42 380.307 C424.42 390.458 416.191 398.687 406.04 398.687 L289.956 398.687 C279.805 398.687 271.576 390.458 271.576 380.307 L271.576 302.917 C271.576 292.766 279.805 284.537 289.956 284.537 Z" fill="#132239" />
+          <path d="M285.119 300.983 C285.119 297.113 287.699 295.178 292.858 295.178 L404.105 295.178" fill="none" stroke="#132239" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="285.119" y1="312.591" x2="285.119" y2="375.47" fill="none" stroke="#132239" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="347.998" cy="328.069" r="10.564" fill="#132239" />
+            <path d="M343.596 334.231 L339.195 353.598 C345.064 355.945 350.932 355.945 356.801 353.598 L352.4 334.231 Z" fill="#132239" />
+          </g>
+          <line x1="285.119" y1="389.013" x2="409.91" y2="389.013" fill="none" stroke="#132239" stroke-width="2.128" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M94.166 139.889 L94.166 188.799 C94.166 230.831 308.148 230.831 308.148 188.799 L308.148 139.889 Z" fill="#132239" />
+          <path d="M94.166 139.889 L94.166 184.978 C94.166 225.482 308.148 225.482 308.148 184.978 L308.148 139.889 Z" fill="#132239" />
+          <ellipse cx="201.157" cy="139.889" rx="106.991" ry="32.862" fill="#132239" />
+          <path d="M97.987 139.125 C98.752 177.336 302.799 177.336 304.327 139.125" fill="none" stroke="#132239" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="106.394" y1="171.986" x2="106.394" y2="185.742" fill="none" stroke="#132239" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <path d="M94.166 204.084 L94.166 252.994 C94.166 295.026 308.148 295.026 308.148 252.994 L308.148 204.084 Z" fill="#132239" />
+          <path d="M94.166 204.084 L94.166 249.173 C94.166 289.677 308.148 289.677 308.148 249.173 L308.148 204.084 Z" fill="#132239" />
+          <ellipse cx="201.157" cy="204.084" rx="106.991" ry="32.862" fill="#132239" />
+          <path d="M97.987 203.319 C98.752 241.531 302.799 241.531 304.327 203.319" fill="none" stroke="#132239" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="106.394" y1="236.181" x2="106.394" y2="249.937" fill="none" stroke="#132239" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="120.15" cy="248.409" r="4.356" fill="#132239" opacity="0.86" />
+          <line x1="136.963" y1="249.173" x2="157.597" y2="253.758" fill="none" stroke="#132239" stroke-width="3.057" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <path d="M94.166 268.278 L94.166 317.189 C94.166 359.221 308.148 359.221 308.148 317.189 L308.148 268.278 Z" fill="#132239" />
+          <path d="M94.166 268.278 L94.166 313.367 C94.166 353.871 308.148 353.871 308.148 313.367 L308.148 268.278 Z" fill="#132239" />
+          <ellipse cx="201.157" cy="268.278" rx="106.991" ry="32.862" fill="#132239" />
+          <path d="M97.987 267.514 C98.752 305.725 302.799 305.725 304.327 267.514" fill="none" stroke="#132239" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="106.394" y1="300.376" x2="106.394" y2="314.132" fill="none" stroke="#132239" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="120.15" cy="312.603" r="4.356" fill="#132239" opacity="0.86" />
+          <line x1="136.963" y1="313.367" x2="157.597" y2="317.953" fill="none" stroke="#132239" stroke-width="3.057" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <ellipse cx="185.873" cy="129.954" rx="63.43" ry="13.756" fill="#132239" opacity="0.29" />
+        </g>
+        <g>
+          <path d="M301.532 289.309 L301.532 240.94 C301.532 179.996 394.399 179.996 394.399 240.94 L394.399 289.309" fill="none" stroke="#132239" stroke-width="22.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M300.564 286.407 L300.564 238.038 C300.564 177.094 393.432 177.094 393.432 238.038 L393.432 286.407" fill="none" stroke="#132239" stroke-width="18.38" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M295.727 265.125 L295.727 239.973 C295.727 216.756 306.691 204.503 328.618 203.213" fill="none" stroke="#132239" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M288.956 287.374 L405.04 287.374 C415.191 287.374 423.42 295.603 423.42 305.754 L423.42 383.144 C423.42 393.295 415.191 401.524 405.04 401.524 L288.956 401.524 C278.805 401.524 270.576 393.295 270.576 383.144 L270.576 305.754 C270.576 295.603 278.805 287.374 288.956 287.374 Z" fill="#132239" />
+          <path d="M288.956 282.537 L405.04 282.537 C415.191 282.537 423.42 290.766 423.42 300.917 L423.42 378.307 C423.42 388.458 415.191 396.687 405.04 396.687 L288.956 396.687 C278.805 396.687 270.576 388.458 270.576 378.307 L270.576 300.917 C270.576 290.766 278.805 282.537 288.956 282.537 Z" fill="#132239" />
+          <path d="M284.119 298.983 C284.119 295.113 286.699 293.178 291.858 293.178 L403.105 293.178" fill="none" stroke="#132239" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="284.119" y1="310.591" x2="284.119" y2="373.47" fill="none" stroke="#132239" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="346.998" cy="326.069" r="10.564" fill="#132239" />
+            <path d="M342.596 332.231 L338.195 351.598 C344.064 353.945 349.932 353.945 355.801 351.598 L351.4 332.231 Z" fill="#132239" />
+          </g>
+          <line x1="284.119" y1="387.013" x2="408.91" y2="387.013" fill="none" stroke="#132239" stroke-width="2.128" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+    </g>
+    <g id="03-datenbank-sperren-_03-datenbank-sperren-motiv" data-name="03-datenbank-sperren-motiv">
+      <g id="03-datenbank-sperren-_03-datenbank-sperren-datenbank" data-name="03-datenbank-sperren-datenbank">
+        <g>
+          <path d="M92.166 135.889 L92.166 184.799 C92.166 226.831 306.148 226.831 306.148 184.799 L306.148 135.889 Z" fill="url(#03-datenbank-sperren-linear-gradient-3)" />
+          <path d="M92.166 135.889 L92.166 180.978 C92.166 221.482 306.148 221.482 306.148 180.978 L306.148 135.889 Z" fill="url(#03-datenbank-sperren-linear-gradient-4)" />
+          <ellipse cx="199.157" cy="135.889" rx="106.991" ry="32.862" fill="url(#03-datenbank-sperren-linear-gradient-5)" />
+          <path d="M95.987 135.125 C96.752 173.336 300.799 173.336 302.327 135.125" fill="none" stroke="#c4eaff" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="104.394" y1="167.986" x2="104.394" y2="181.742" fill="none" stroke="#c6efff" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <path d="M92.166 200.084 L92.166 248.994 C92.166 291.026 306.148 291.026 306.148 248.994 L306.148 200.084 Z" fill="url(#03-datenbank-sperren-linear-gradient-6)" />
+          <path d="M92.166 200.084 L92.166 245.173 C92.166 285.677 306.148 285.677 306.148 245.173 L306.148 200.084 Z" fill="url(#03-datenbank-sperren-linear-gradient-7)" />
+          <ellipse cx="199.157" cy="200.084" rx="106.991" ry="32.862" fill="url(#03-datenbank-sperren-linear-gradient-8)" />
+          <path d="M95.987 199.319 C96.752 237.531 300.799 237.531 302.327 199.319" fill="none" stroke="#c4eaff" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="104.394" y1="232.181" x2="104.394" y2="245.937" fill="none" stroke="#c6efff" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="118.15" cy="244.409" r="4.356" fill="#b9ebff" opacity="0.86" />
+          <line x1="134.963" y1="245.173" x2="155.597" y2="249.758" fill="none" stroke="#a0d9ff" stroke-width="3.057" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <path d="M92.166 264.278 L92.166 313.189 C92.166 355.221 306.148 355.221 306.148 313.189 L306.148 264.278 Z" fill="url(#03-datenbank-sperren-linear-gradient-9)" />
+          <path d="M92.166 264.278 L92.166 309.367 C92.166 349.871 306.148 349.871 306.148 309.367 L306.148 264.278 Z" fill="url(#03-datenbank-sperren-linear-gradient-10)" />
+          <ellipse cx="199.157" cy="264.278" rx="106.991" ry="32.862" fill="url(#03-datenbank-sperren-linear-gradient-11)" />
+          <path d="M95.987 263.514 C96.752 301.725 300.799 301.725 302.327 263.514" fill="none" stroke="#c4eaff" stroke-width="1.911" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="104.394" y1="296.376" x2="104.394" y2="310.132" fill="none" stroke="#c6efff" stroke-width="3.821" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="118.15" cy="308.603" r="4.356" fill="#b9ebff" opacity="0.86" />
+          <line x1="134.963" y1="309.367" x2="155.597" y2="313.953" fill="none" stroke="#a0d9ff" stroke-width="3.057" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <ellipse cx="183.873" cy="125.954" rx="63.43" ry="13.756" fill="#e7faff" opacity="0.29" />
+        </g>
+      </g>
+      <g id="03-datenbank-sperren-_03-datenbank-sperren-geschlossenes-schloss" data-name="03-datenbank-sperren-geschlossenes-schloss">
+        <g>
+          <path d="M299.532 285.309 L299.532 236.94 C299.532 175.996 392.399 175.996 392.399 236.94 L392.399 285.309" fill="none" stroke="#638099" stroke-width="22.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M298.564 282.407 L298.564 234.038 C298.564 173.094 391.432 173.094 391.432 234.038 L391.432 282.407" fill="none" stroke="url(#03-datenbank-sperren-linear-gradient-12)" stroke-width="18.38" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M293.727 261.125 L293.727 235.973 C293.727 212.756 304.691 200.503 326.618 199.213" fill="none" stroke="#ffffff" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M286.956 283.374 L403.04 283.374 C413.191 283.374 421.42 291.603 421.42 301.754 L421.42 379.144 C421.42 389.295 413.191 397.524 403.04 397.524 L286.956 397.524 C276.805 397.524 268.576 389.295 268.576 379.144 L268.576 301.754 C268.576 291.603 276.805 283.374 286.956 283.374 Z" fill="#b8760c" />
+          <path d="M286.956 278.537 L403.04 278.537 C413.191 278.537 421.42 286.766 421.42 296.917 L421.42 374.307 C421.42 384.458 413.191 392.687 403.04 392.687 L286.956 392.687 C276.805 392.687 268.576 384.458 268.576 374.307 L268.576 296.917 C268.576 286.766 276.805 278.537 286.956 278.537 Z" fill="url(#03-datenbank-sperren-linear-gradient-13)" />
+          <path d="M282.119 294.983 C282.119 291.113 284.699 289.178 289.858 289.178 L401.105 289.178" fill="none" stroke="#fff5b0" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="282.119" y1="306.591" x2="282.119" y2="369.47" fill="none" stroke="#ffed7a" stroke-width="3.869" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="344.998" cy="322.069" r="10.564" fill="#85580d" />
+            <path d="M340.596 328.231 L336.195 347.598 C342.064 349.945 347.932 349.945 353.801 347.598 L349.4 328.231 Z" fill="#85580d" />
+          </g>
+          <line x1="282.119" y1="383.013" x2="406.91" y2="383.013" fill="none" stroke="#cb8f0d" stroke-width="2.128" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

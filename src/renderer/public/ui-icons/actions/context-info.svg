@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="03-information-title">
+<title id="03-information-title">Information · Details anzeigen</title>
+<desc>VapiCore Klarfarben v2. Freigestelltes Vektoricon mit kräftigen Farben und dezentem Relief. Lokal mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="03-information-linear-gradient-1" x1="159.015" y1="190.091" x2="422.688" y2="371.104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+    <linearGradient id="03-information-linear-gradient-2" x1="198.258" y1="32" x2="312.621" y2="146.364" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+  </defs>
+  <title>03-information.svg</title>
+  <g id="03-information-_03-information-motiv" data-name="03-information-motiv">
+    <g id="03-information-_03-information-i-stamm" data-name="03-information-i-stamm">
+      <path d="M183.682 194.576 L287.955 194.576 C297.672 194.576 302.53 199.808 302.53 210.273 L302.53 414.333 L340.652 414.333 C349.621 414.333 354.106 418.818 354.106 427.788 L354.106 463.667 C354.106 472.636 349.621 477.121 340.652 477.121 L173.591 477.121 C164.621 477.121 160.136 472.636 160.136 463.667 L160.136 428.909 C160.136 419.939 164.621 415.455 173.591 415.455 L211.712 415.455 L211.712 258.485 L183.682 258.485 C174.712 258.485 170.227 254 170.227 245.03 L170.227 209.152 C170.227 199.434 174.712 194.576 183.682 194.576 Z" fill="#084789"/>
+      <path d="M182.561 190.091 L286.833 190.091 C296.551 190.091 301.409 195.323 301.409 205.788 L301.409 409.848 L339.53 409.848 C348.5 409.848 352.985 414.333 352.985 423.303 L352.985 459.182 C352.985 468.152 348.5 472.636 339.53 472.636 L172.47 472.636 C163.5 472.636 159.015 468.152 159.015 459.182 L159.015 424.424 C159.015 415.455 163.5 410.97 172.47 410.97 L210.591 410.97 L210.591 254 L182.561 254 C173.591 254 169.106 249.515 169.106 240.545 L169.106 204.667 C169.106 194.95 173.591 190.091 182.561 190.091 Z" fill="url(#03-information-linear-gradient-1)"/>
+    </g>
+    <g id="03-information-_03-information-stamm-lichtkante" data-name="03-information-stamm-lichtkante">
+      <path d="M184.803 206.909 L274.5 206.909 C281.975 206.909 285.712 210.646 285.712 218.121 L285.712 394.152" fill="none" stroke="#8bd2ff" stroke-width="6.727" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    </g>
+    <line x1="176.955" y1="427.788" x2="207.227" y2="427.788" fill="none" stroke="#9edcff" stroke-width="6.727" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <g id="03-information-_03-information-i-punkt" data-name="03-information-i-punkt">
+      <circle cx="256.561" cy="93.667" r="57.182" fill="#084789"/>
+      <circle cx="255.439" cy="89.182" r="57.182" fill="url(#03-information-linear-gradient-2)"/>
+    </g>
+    <g id="03-information-_03-information-punkt-lichtkante" data-name="03-information-punkt-lichtkante">
+      <path d="M215.076 86.939 C215.823 63.02 228.904 50.313 254.318 48.818" fill="none" stroke="#a9e0ff" stroke-width="7.848" stroke-linecap="round" stroke-linejoin="round" opacity="0.86"/>
+    </g>
+  </g>
+</svg>

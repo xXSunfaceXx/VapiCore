@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="01-hell-dunkel-theme-title">
+  <title id="01-hell-dunkel-theme-title">Hell / Dunkel</title><desc>VapiCore Klarfarben v2. Sonne und silberne Mondsichel. Kräftige Kreisfarbe, großes Motiv, kurze Schatten. Echte Vektoren, außen transparent.</desc><defs>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#273761" />
+      <stop offset="1" stop-color="#192541" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#43539b" />
+      <stop offset="1" stop-color="#273761" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-3" x1="109.942" y1="334.361" x2="116.175" y2="355.137" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-4" x1="109.942" y1="145.913" x2="116.175" y2="166.688" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-5" x1="114.874" y1="152.943" x2="314.234" y2="352.304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2ad11" />
+      <stop offset="1" stop-color="#ba7210" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-6" x1="114.874" y1="147.696" x2="174.682" y2="347.057" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-7" x1="178.879" y1="91.036" x2="403.508" y2="373.848" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffef4" />
+      <stop offset="0.5" stop-color="#e8edf7" />
+      <stop offset="1" stop-color="#afbdd4" />
+    </linearGradient>
+    <linearGradient id="01-hell-dunkel-theme-linear-gradient-8" x1="390.831" y1="120.416" x2="407.199" y2="174.977" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+  </defs>
+  <g id="01-hell-dunkel-theme-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#01-hell-dunkel-theme-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#01-hell-dunkel-theme-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="01-hell-dunkel-theme-_01-hell-dunkel-theme-kontaktschatten" data-name="01-hell-dunkel-theme-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <line x1="218.603" y1="378.24" x2="218.603" y2="407.619" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="217.554" y1="375.092" x2="217.554" y2="404.471" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="134.767" y1="343.509" x2="113.991" y2="364.284" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="133.718" y1="340.361" x2="112.942" y2="361.137" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="100.036" y1="259.672" x2="70.657" y2="259.672" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="98.987" y1="256.525" x2="69.607" y2="256.525" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="134.767" y1="175.836" x2="113.991" y2="155.061" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="133.718" y1="172.688" x2="112.942" y2="151.913" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="218.603" y1="141.105" x2="218.603" y2="111.726" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="217.554" y1="137.957" x2="217.554" y2="108.578" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="217.554" cy="258.623" r="99.68" fill="#132239" />
+          <circle cx="217.554" cy="253.377" r="99.68" fill="#132239" />
+          <path d="M138.859 229.244 C147.253 197.066 167.539 177.48 199.716 170.485" fill="none" stroke="#132239" stroke-width="7.345" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+          <path d="M237.825 189.863 C245.47 200.781 233.196 222.565 210.411 238.52 C187.626 254.474 162.957 258.557 155.312 247.639 C147.667 236.721 159.941 214.937 182.726 198.982 C205.512 183.028 230.18 178.945 237.825 189.863 Z" fill="#132239" opacity="0.2" />
+        </g>
+        <g>
+          <path d="M362.353 101.233 C322.481 131.662 314.087 182.027 330.875 222.948 C352.909 278.559 405.373 304.791 456.787 286.953 C447.343 358.304 390.683 411.816 319.333 410.767 C242.736 410.767 183.977 349.909 183.977 273.313 C183.977 188.322 265.82 111.726 362.353 101.233 Z" fill="#132239" />
+          <path d="M360.254 97.036 C320.382 127.465 311.988 177.83 328.776 218.751 C350.811 274.362 403.274 300.594 454.688 282.756 C445.245 354.106 388.584 407.619 317.234 406.57 C240.638 406.57 181.879 345.712 181.879 269.116 C181.879 184.125 263.722 107.529 360.254 97.036 Z" fill="#132239" />
+        </g>
+        <path d="M332.973 111.726 C272.116 127.465 220.702 172.583 206.012 223.997" fill="none" stroke="#132239" stroke-width="5.246" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <path d="M201.815 298.495 C215.455 350.959 258.475 381.387 311.988 383.486 C359.205 385.584 403.274 362.501 431.604 326.826 C406.422 375.092 366.55 403.422 317.234 406.57 C257.426 408.668 212.308 363.55 201.815 298.495 Z" fill="#132239" opacity="0.25" />
+        <g>
+          <path d="M421.112 126.416 C424.749 141.329 433.843 150.423 448.393 153.696 C433.843 156.97 424.749 166.064 421.112 180.977 C417.474 166.064 408.381 156.97 393.831 153.696 C408.381 150.423 417.474 141.329 421.112 126.416 Z" fill="#132239" />
+          <path d="M438.949 213.505 C440.768 220.961 445.315 225.508 452.59 227.145 C445.315 228.782 440.768 233.329 438.949 240.786 C437.131 233.329 432.584 228.782 425.309 227.145 C432.584 225.508 437.131 220.961 438.949 213.505 Z" fill="#132239" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <line x1="217.603" y1="376.24" x2="217.603" y2="405.619" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="216.554" y1="373.092" x2="216.554" y2="402.471" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="133.767" y1="341.509" x2="112.991" y2="362.284" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="132.718" y1="338.361" x2="111.942" y2="359.137" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="99.036" y1="257.672" x2="69.657" y2="257.672" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="97.987" y1="254.525" x2="68.607" y2="254.525" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="133.767" y1="173.836" x2="112.991" y2="153.061" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="132.718" y1="170.688" x2="111.942" y2="149.913" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="217.603" y1="139.105" x2="217.603" y2="109.726" fill="none" stroke="#132239" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="216.554" y1="135.957" x2="216.554" y2="106.578" fill="none" stroke="#132239" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="216.554" cy="256.623" r="99.68" fill="#132239" />
+          <circle cx="216.554" cy="251.377" r="99.68" fill="#132239" />
+          <path d="M137.859 227.244 C146.253 195.066 166.539 175.48 198.716 168.485" fill="none" stroke="#132239" stroke-width="7.345" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+          <path d="M236.825 187.863 C244.47 198.781 232.196 220.565 209.411 236.52 C186.626 252.474 161.957 256.557 154.312 245.639 C146.667 234.721 158.941 212.937 181.726 196.982 C204.512 181.028 229.18 176.945 236.825 187.863 Z" fill="#132239" opacity="0.2" />
+        </g>
+        <g>
+          <path d="M361.353 99.233 C321.481 129.662 313.087 180.027 329.875 220.948 C351.909 276.559 404.373 302.791 455.787 284.953 C446.343 356.304 389.683 409.816 318.333 408.767 C241.736 408.767 182.977 347.909 182.977 271.313 C182.977 186.322 264.82 109.726 361.353 99.233 Z" fill="#132239" />
+          <path d="M359.254 95.036 C319.382 125.465 310.988 175.83 327.776 216.751 C349.811 272.362 402.274 298.594 453.688 280.756 C444.245 352.106 387.584 405.619 316.234 404.57 C239.638 404.57 180.879 343.712 180.879 267.116 C180.879 182.125 262.722 105.529 359.254 95.036 Z" fill="#132239" />
+        </g>
+        <path d="M331.973 109.726 C271.116 125.465 219.702 170.583 205.012 221.997" fill="none" stroke="#132239" stroke-width="5.246" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <path d="M200.815 296.495 C214.455 348.959 257.475 379.387 310.988 381.486 C358.205 383.584 402.274 360.501 430.604 324.826 C405.422 373.092 365.55 401.422 316.234 404.57 C256.426 406.668 211.308 361.55 200.815 296.495 Z" fill="#132239" opacity="0.25" />
+        <g>
+          <path d="M420.112 124.416 C423.749 139.329 432.843 148.423 447.393 151.696 C432.843 154.97 423.749 164.064 420.112 178.977 C416.474 164.064 407.381 154.97 392.831 151.696 C407.381 148.423 416.474 139.329 420.112 124.416 Z" fill="#132239" />
+          <path d="M437.949 211.505 C439.768 218.961 444.315 223.508 451.59 225.145 C444.315 226.782 439.768 231.329 437.949 238.786 C436.131 231.329 431.584 226.782 424.309 225.145 C431.584 223.508 436.131 218.961 437.949 211.505 Z" fill="#132239" />
+        </g>
+      </g>
+    </g>
+    <g id="01-hell-dunkel-theme-_01-hell-dunkel-theme-motiv" data-name="01-hell-dunkel-theme-motiv">
+      <g id="01-hell-dunkel-theme-_01-hell-dunkel-theme-sonne" data-name="01-hell-dunkel-theme-sonne">
+        <line x1="215.603" y1="372.24" x2="215.603" y2="401.619" fill="none" stroke="#b67517" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="131.767" y1="337.509" x2="110.991" y2="358.284" fill="none" stroke="#b67517" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="130.718" y1="334.361" x2="109.942" y2="355.137" fill="none" stroke="url(#01-hell-dunkel-theme-linear-gradient-3)" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="97.036" y1="253.672" x2="67.657" y2="253.672" fill="none" stroke="#b67517" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="131.767" y1="169.836" x2="110.991" y2="149.061" fill="none" stroke="#b67517" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="130.718" y1="166.688" x2="109.942" y2="145.913" fill="none" stroke="url(#01-hell-dunkel-theme-linear-gradient-4)" stroke-width="15.739" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="215.603" y1="135.105" x2="215.603" y2="105.726" fill="none" stroke="#b67517" stroke-width="17.838" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="214.554" cy="252.623" r="99.68" fill="url(#01-hell-dunkel-theme-linear-gradient-5)" />
+        <circle cx="214.554" cy="247.377" r="99.68" fill="url(#01-hell-dunkel-theme-linear-gradient-6)" />
+        <path d="M135.859 223.244 C144.253 191.066 164.539 171.48 196.716 164.485" fill="none" stroke="#fffbd3" stroke-width="7.345" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        <path d="M234.825 183.863 C242.47 194.781 230.196 216.565 207.411 232.52 C184.626 248.474 159.957 252.557 152.312 241.639 C144.667 230.721 156.941 208.937 179.726 192.982 C202.512 177.028 227.18 172.945 234.825 183.863 Z" fill="#fff5ad" opacity="0.2" />
+      </g>
+      <g id="01-hell-dunkel-theme-_01-hell-dunkel-theme-mondsichel" data-name="01-hell-dunkel-theme-mondsichel">
+        <path d="M359.353 95.233 C319.481 125.662 311.087 176.027 327.875 216.948 C349.909 272.559 402.373 298.791 453.787 280.953 C444.343 352.304 387.683 405.816 316.333 404.767 C239.736 404.767 180.977 343.909 180.977 267.313 C180.977 182.322 262.82 105.726 359.353 95.233 Z" fill="#7187a9" />
+        <path d="M357.254 91.036 C317.382 121.465 308.988 171.83 325.776 212.751 C347.811 268.362 400.274 294.594 451.688 276.756 C442.245 348.106 385.584 401.619 314.234 400.57 C237.638 400.57 178.879 339.712 178.879 263.116 C178.879 178.125 260.722 101.529 357.254 91.036 Z" fill="url(#01-hell-dunkel-theme-linear-gradient-7)" />
+      </g>
+      <path d="M329.973 105.726 C269.116 121.465 217.702 166.583 203.012 217.997" fill="none" stroke="#ffffff" stroke-width="5.246" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+      <path d="M198.815 292.495 C212.455 344.959 255.475 375.387 308.988 377.486 C356.205 379.584 400.274 356.501 428.604 320.826 C403.422 369.092 363.55 397.422 314.234 400.57 C254.426 402.668 209.308 357.55 198.815 292.495 Z" fill="#98aeca" opacity="0.25" />
+      <g id="01-hell-dunkel-theme-_01-hell-dunkel-theme-nachtsterne" data-name="01-hell-dunkel-theme-nachtsterne">
+        <path d="M418.112 120.416 C421.749 135.329 430.843 144.423 445.393 147.696 C430.843 150.97 421.749 160.064 418.112 174.977 C414.474 160.064 405.381 150.97 390.831 147.696 C405.381 144.423 414.474 135.329 418.112 120.416 Z" fill="url(#01-hell-dunkel-theme-linear-gradient-8)" />
+        <path d="M435.949 207.505 C437.768 214.961 442.315 219.508 449.59 221.145 C442.315 222.782 437.768 227.329 435.949 234.786 C434.131 227.329 429.584 222.782 422.309 221.145 C429.584 219.508 434.131 214.961 435.949 207.505 Z" fill="#f4f8ff" />
+      </g>
+    </g>
+  </g>
+</svg>

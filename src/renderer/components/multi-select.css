@@ -1,0 +1,60 @@
+.multi-select {
+  min-width: 0;
+  width: min(100%, 380px);
+}
+.multi-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.multi-select-trigger > span:first-child {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.multi-select-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 0;
+  overflow: hidden;
+}
+.multi-select-menu > input {
+  width: calc(100% - 16px);
+  margin-inline: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.multi-select-menu label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  cursor: pointer;
+}
+.multi-select-menu label:is(:hover, :focus-within) {
+  background: var(--hover);
+}
+.multi-select-menu label input {
+  flex-shrink: 0;
+}
+.multi-select-menu label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.multi-select-color {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.multi-select-all {
+  border-bottom: 1px solid var(--line);
+}
+.multi-select-options {
+  overflow: auto;
+  min-height: 0;
+}

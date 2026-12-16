@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="rhabarber-title"
+   version="1.1"
+   id="svg30"
+   sodipodi:docname="rhabarber.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview30"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="265.31716"
+     inkscape:current-layer="g30" />
+  <title
+     id="rhabarber-title">Rhabarber</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="rhabarber-herb"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#b2d77d"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#6ca83e"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#2e632d"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="rhabarber-rhubarb"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffc6bc"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#db6671"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#8e354f"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#rhabarber-herb"
+       id="radialGradient30"
+       cx="-10.156838"
+       cy="-38.85052"
+       r="44.542572"
+       gradientTransform="scale(0.90350061,1.1068061)"
+       fx="-10.156838"
+       fy="-38.85052"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#rhabarber-rhubarb"
+       id="radialGradient31"
+       cx="-6.7859052"
+       cy="-24.40694"
+       r="28.840102"
+       gradientTransform="scale(0.43619791,2.2925373)"
+       fx="-6.7859052"
+       fy="-24.40694"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#rhabarber-rhubarb"
+       id="radialGradient32"
+       cx="-6.9155267"
+       cy="-24.912517"
+       r="29.390993"
+       gradientTransform="scale(0.42802203,2.3363283)"
+       fx="-6.9155267"
+       fy="-24.912517"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#rhabarber-herb"
+       id="radialGradient33"
+       cx="-10.156838"
+       cy="-38.85052"
+       r="44.542572"
+       gradientTransform="scale(0.90350061,1.1068061)"
+       fx="-10.156838"
+       fy="-38.85052"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="translate(8 13) scale(.87)"
+     id="g30">
+    <g
+       transform="rotate(-12,567.82446,-252.33893)"
+       id="g7">
+      <path
+         d="m -6,0 q 3,-42.9 -1,-78 H 7 Q 3,-39 6,0 1,4 -6,0 Z"
+         fill="url(#rhabarber-rhubarb)"
+         stroke="#a94c5c"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path6"
+         style="fill:url(#radialGradient32)" />
+      <path
+         d="m -2,-3 q 1,-36 -1,-71"
+         fill="none"
+         stroke="#ffd9c2"
+         stroke-width="1.7"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path7" />
+    </g>
+    <g
+       transform="matrix(0.53798118,-0.11435143,0.11435143,0.53798118,48.655429,36.24762)"
+       id="g13">
+      <path
+         d="m 0,0 c -16,-5 -26,-19 -22,-32 3,-12 14,-19 22,-25 14,8 26,22 23,33 C 21,-10 9,-3 0,0 Z"
+         fill="url(#rhabarber-herb)"
+         stroke="#406c35"
+         stroke-width="1"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path8"
+         style="fill:url(#radialGradient33)" />
+      <path
+         d="M 0,-2 Q 2,-26 0,-49"
+         fill="none"
+         stroke="#d5df9f"
+         stroke-width="1.4"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path9" />
+      <path
+         d="m 0,-10 q -4.896,-8 -12.24,-13 M 0,-10 q 7.344,-5 12.24,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path10" />
+      <path
+         d="m 0,-19 q -6.12,-8 -15.3,-13 M 0,-19 q 9.18,-5 15.3,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path11" />
+      <path
+         d="m 0,-28 q -6.256,-8 -15.64,-13 M 0,-28 q 9.384,-5 15.64,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path12" />
+      <path
+         d="m 0,-37 q -5.032,-8 -12.58,-13 M 0,-37 q 7.548,-5 12.58,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path13" />
+    </g>
+    <g
+       transform="translate(65 114) rotate(2)"
+       id="g15">
+      <path
+         d="M-6 0 Q-3 -49.50000000000001-7 -90 L7 -90 Q3 -45.0 6 0 Q1 4-6 0Z"
+         fill="url(#rhabarber-rhubarb)"
+         stroke="#a94c5c"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path14" />
+      <path
+         d="M-2-3 Q-1 -45.0-3 -86"
+         fill="none"
+         stroke="#ffd9c2"
+         stroke-width="1.7"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path15" />
+    </g>
+    <g
+       transform="translate(68.14095470322509 24.054825568281387) rotate(2) scale(0.55 0.55)"
+       id="g21">
+      <path
+         d="M0 0 C-16-5-26-19-22-32 C-19-44-8-51 0-57 C14-49 26-35 23-24 C21-10 9-3 0 0Z"
+         fill="url(#rhabarber-herb)"
+         stroke="#406c35"
+         stroke-width="1"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path16" />
+      <path
+         d="M0-2 Q2-26 0-49"
+         fill="none"
+         stroke="#d5df9f"
+         stroke-width="1.4"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path17" />
+      <path
+         d="M0 -10 Q-4.896000000000001 -18 -12.24 -23 M0 -10 Q7.343999999999999 -15 12.24 -22"
+         fill="none"
+         opacity=".4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path18" />
+      <path
+         d="M0 -19 Q-6.120000000000001 -27 -15.30 -32 M0 -19 Q9.18 -24 15.30 -31"
+         fill="none"
+         opacity=".4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path19" />
+      <path
+         d="M0 -28 Q-6.256 -36 -15.64 -41 M0 -28 Q9.384 -33 15.64 -40"
+         fill="none"
+         opacity=".4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path20" />
+      <path
+         d="M0 -37 Q-5.032 -45 -12.58 -50 M0 -37 Q7.548 -42 12.58 -49"
+         fill="none"
+         opacity=".4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path21" />
+    </g>
+    <g
+       transform="rotate(15,-410.05512,312.87841)"
+       id="g23">
+      <path
+         d="m -6,0 q 3,-41.25 -1,-75 H 7 Q 3,-37.5 6,0 1,4 -6,0 Z"
+         fill="url(#rhabarber-rhubarb)"
+         stroke="#a94c5c"
+         stroke-width="0.8"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path22"
+         style="fill:url(#radialGradient31)" />
+      <path
+         d="m -2,-3 q 1,-34.5 -1,-68"
+         fill="none"
+         stroke="#ffd9c2"
+         stroke-width="1.7"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path23" />
+    </g>
+    <g
+       transform="matrix(0.5312592,0.14235047,-0.14235047,0.5312592,86.418031,44.346711)"
+       id="g29">
+      <path
+         d="m 0,0 c -16,-5 -26,-19 -22,-32 3,-12 14,-19 22,-25 14,8 26,22 23,33 C 21,-10 9,-3 0,0 Z"
+         fill="url(#rhabarber-herb)"
+         stroke="#406c35"
+         stroke-width="1"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path24"
+         style="fill:url(#radialGradient30)" />
+      <path
+         d="M 0,-2 Q 2,-26 0,-49"
+         fill="none"
+         stroke="#d5df9f"
+         stroke-width="1.4"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path25" />
+      <path
+         d="m 0,-10 q -4.896,-8 -12.24,-13 M 0,-10 q 7.344,-5 12.24,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path26" />
+      <path
+         d="m 0,-19 q -6.12,-8 -15.3,-13 M 0,-19 q 9.18,-5 15.3,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path27" />
+      <path
+         d="m 0,-28 q -6.256,-8 -15.64,-13 M 0,-28 q 9.384,-5 15.64,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path28" />
+      <path
+         d="m 0,-37 q -5.032,-8 -12.58,-13 M 0,-37 q 7.548,-5 12.58,-12"
+         fill="none"
+         opacity="0.4"
+         stroke="#376b37"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path29" />
+    </g>
+  </g>
+  <desc
+     id="desc30">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

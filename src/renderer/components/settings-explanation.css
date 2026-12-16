@@ -1,0 +1,26 @@
+.settings-explanation {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.settings-explanation > summary {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--field-radius);
+  cursor: pointer;
+}
+.settings-explanation > summary:hover {
+  background: var(--hover);
+}
+.settings-explanation > summary:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 2px;
+}
+.settings-explanation-content {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 0.75rem 0.25rem;
+  min-width: 0;
+}

@@ -1,0 +1,169 @@
+.base-mix-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-width: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  container: base-mix / inline-size;
+}
+.base-mix-top {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.base-mix-page fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+}
+.base-mix-page legend {
+  padding-inline: 6px;
+  text-align: center;
+  font-weight: 700;
+}
+.base-mix-page label:not(.check-field) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.base-mix-page input:not([type="checkbox"]),
+.base-mix-page select {
+  width: 100%;
+  min-width: 0;
+}
+.base-mix-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.base-mix-fields input,
+.base-mix-identity input {
+  text-align: center;
+}
+.base-mix-target:disabled {
+  color: var(--muted);
+}
+.base-mix-output {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+}
+.base-mix-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(100px, 1fr);
+  gap: 14px;
+}
+.base-mix-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.base-mix-result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  text-align: center;
+  gap: 10px;
+}
+.base-mix-result dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.base-mix-result dd {
+  margin: 5px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.base-mix-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.base-mix-toolbar .check-field {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 7px;
+  margin: 0 4px;
+  font-size: 0.9rem;
+}
+.base-mix-page .table-scroll {
+  flex: none;
+  min-width: 0;
+  max-height: none;
+  overflow: auto;
+}
+.base-source-type {
+  font-weight: 700;
+}
+.base-mix-page select.base-source-type {
+  max-width: 240px;
+}
+.base-mix-page td[data-column-id="source"] .cell-value {
+  text-align: left;
+}
+.base-number-field {
+  position: relative;
+  width: max(76px, calc(6ch + 18px));
+  margin-inline: auto;
+}
+.base-number-field.with-unit {
+  width: max(82px, calc(6ch + 32px));
+}
+.base-number-field input {
+  text-align: center;
+  padding: 2px 6px;
+  height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.base-number-field.with-unit input {
+  padding-inline: 23px;
+}
+.base-number-field > span {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+  font-weight: 700;
+}
+.base-result-number {
+  font-variant-numeric: tabular-nums;
+}
+@container base-mix (max-width: 650px) {
+  .base-mix-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .base-mix-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container base-mix (max-width: 380px) {
+  .base-mix-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .base-mix-identity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .base-mix-result {
+    gap: 6px;
+  }
+}

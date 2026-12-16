@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="trauben-dunkel-title"
+   version="1.1"
+   id="svg19"
+   sodipodi:docname="trauben-dunkel.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview19"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="g19" />
+  <title
+     id="trauben-dunkel-title">Dunkle Trauben</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="trauben-dunkel-leaf"
+       cx="7.3456061"
+       cy="-20.188811"
+       r="23.141331"
+       gradientTransform="scale(0.83640869,1.1955878)"
+       fx="7.3456061"
+       fy="-20.188811"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#c5dc76"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#72a343"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#38632b"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="trauben-dunkel-grape"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#c6a4e1"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#8155af"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#492d6b"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#trauben-dunkel-grape"
+       id="radialGradient19"
+       cx="59.22093"
+       cy="92.59626"
+       r="26.341597"
+       gradientTransform="matrix(0.99429307,0,0,1.0057397,-1.9441773,-6.5152701)"
+       fx="59.22093"
+       fy="92.59626"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#trauben-dunkel-grape"
+       id="radialGradient20"
+       cx="59.524853"
+       cy="110.50733"
+       r="11.228259"
+       gradientTransform="matrix(0.98220742,0,0,1.0181149,-11.033208,-10.982869)"
+       fx="59.524853"
+       fy="110.50733"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#trauben-dunkel-grape"
+       id="radialGradient21"
+       cx="86.827443"
+       cy="49.307429"
+       r="24.65484"
+       gradientTransform="matrix(0.99372249,0,0,1.0063172,-3.1444362,-1.1323469)"
+       fx="86.827443"
+       fy="49.307429"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="translate(1.92 1.92) scale(.97)"
+     id="g19">
+    <path
+       d="M65 44 Q63 26 80 15"
+       fill="none"
+       stroke="#79613c"
+       stroke-width="4"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6" />
+    <path
+       d="M65 44 Q63 26 80 15"
+       fill="none"
+       stroke="#b9a075"
+       stroke-width="1.2"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7" />
+    <g
+       transform="matrix(0.52900673,0.72811529,-0.72811529,0.52900673,69.1888,30.959335)"
+       id="g10">
+      <path
+         d="M 0,0 C -2,-14 3,-27 21,-32 24,-20 19,-3 0,0 Z"
+         fill="url(#trauben-dunkel-leaf)"
+         stroke="#527332"
+         stroke-width="0.55"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path8"
+         style="fill:url(#trauben-dunkel-leaf)" />
+      <path
+         d="m 1,-2 q 9,-15 19,-28"
+         fill="none"
+         stroke="#537835"
+         stroke-width="1.25"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path9" />
+      <path
+         d="m 7,-12 -2,-8 m 6,3 6,1 m -3,-6 -1,-5"
+         fill="none"
+         opacity="0.6"
+         stroke="#d2df92"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path10" />
+    </g>
+    <path
+       d="M36 46 C35 36.9 45.1 31 51 33 C59.4 33 63 43.4 62 48 C62 57.7 51 60 46.4 59 C38.6 59 36 51.2 36 46Z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11" />
+    <ellipse
+       cx="45.1"
+       cy="40.8"
+       rx="3.25"
+       ry="1.8200000000000003"
+       fill="#fffce0"
+       opacity=".33"
+       transform="rotate(-35 49 46)"
+       id="ellipse11" />
+    <path
+       d="M58 45 C57 35.2 67.8 29 74 31 C83.2 31 87 42.2 86 47 C86 57.6 74 60 69.2 59 C60.8 59 58 50.6 58 45Z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12" />
+    <ellipse
+       cx="67.8"
+       cy="39.4"
+       rx="3.5"
+       ry="1.9600000000000002"
+       fill="#fffce0"
+       opacity=".33"
+       transform="rotate(-35 72 45)"
+       id="ellipse12" />
+    <path
+       d="m 74.855564,55.867653 c -1,-9.8 9.8,-16 16,-14 9.199996,0 12.999996,11.2 11.999996,16 0,10.6 -11.999996,13 -16.799996,12 -8.4,0 -11.2,-8.4 -11.2,-14 z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13"
+       style="fill:url(#radialGradient21)" />
+    <ellipse
+       cx="36.541851"
+       cy="91.129562"
+       rx="3.5"
+       ry="1.96"
+       fill="#fffce0"
+       opacity="0.33"
+       transform="rotate(-35)"
+       id="ellipse13" />
+    <path
+       d="M20 65 C19 55.2 29.8 49 36 51 C45.2 51 49 62.2 48 67 C48 77.6 36 80 31.2 79 C22.799999999999997 79 20 70.6 20 65Z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path14" />
+    <ellipse
+       cx="29.8"
+       cy="59.4"
+       rx="3.5"
+       ry="1.9600000000000002"
+       fill="#fffce0"
+       opacity=".33"
+       transform="rotate(-35 34 65)"
+       id="ellipse14" />
+    <path
+       d="M44 65 C43 53.8 55.2 47 62 49 C72.8 49 77 61.8 76 67 C76 79.4 62 82 56.8 81 C47.2 81 44 71.4 44 65Z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path15" />
+    <ellipse
+       cx="55.2"
+       cy="58.6"
+       rx="4.0"
+       ry="2.24"
+       fill="#fffce0"
+       opacity=".33"
+       transform="rotate(-35 60 65)"
+       id="ellipse15" />
+    <path
+       d="M66 77 C65 65.8 77.2 59 84 61 C94.8 61 99 73.8 98 79 C98 91.4 84 94 78.8 93 C69.2 93 66 83.4 66 77Z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path16" />
+    <ellipse
+       cx="77.2"
+       cy="70.6"
+       rx="4.0"
+       ry="2.24"
+       fill="#fffce0"
+       opacity=".33"
+       transform="rotate(-35 82 77)"
+       id="ellipse16" />
+    <path
+       d="M27 88 C26 76.8 38.2 70 45 72 C55.8 72 60 84.8 59 90 C59 102.4 45 105 39.8 104 C30.2 104 27 94.4 27 88Z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path17" />
+    <ellipse
+       cx="38.2"
+       cy="81.6"
+       rx="4.0"
+       ry="2.24"
+       fill="#fffce0"
+       opacity=".33"
+       transform="rotate(-35 43 88)"
+       id="ellipse17" />
+    <path
+       d="m 48.055823,94.48473 c -1,-10.5 10.5,-17 17,-15 10,0 14,12 13,17 0,11.5 -13,14 -18,13 -9,0 -12,-9 -12,-15 z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path18"
+       style="fill:url(#radialGradient19)" />
+    <ellipse
+       cx="-7.0419087"
+       cy="107.5647"
+       rx="3.75"
+       ry="2.0999999"
+       fill="#fffce0"
+       opacity="0.33"
+       transform="rotate(-35)"
+       id="ellipse18" />
+    <path
+       d="m 43.966792,105.01713 c -1,-4.2 4.2,-7.999999 8,-5.999999 2.8,0 5,4.799999 4,7.999999 0,3.4 -4,5 -7.2,4 -3.6,0 -4.8,-3.6 -4.8,-6 z"
+       fill="url(#trauben-dunkel-grape)"
+       stroke="#634083"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path19"
+       style="fill:url(#radialGradient20)" />
+    <ellipse
+       cx="-21.104952"
+       cy="112.28477"
+       rx="1.5"
+       ry="0.83999997"
+       fill="#fffce0"
+       opacity="0.33"
+       transform="rotate(-35)"
+       id="ellipse19" />
+  </g>
+  <desc
+     id="desc19">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

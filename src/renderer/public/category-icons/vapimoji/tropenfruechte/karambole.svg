@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="karambole-title"
+   version="1.1"
+   id="svg10"
+   sodipodi:docname="karambole.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview10"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="234.03813"
+     inkscape:cy="259.99307"
+     inkscape:current-layer="g10" />
+  <title
+     id="karambole-title">Karambole / Sternfrucht</title>
+  <defs
+     id="defs3">
+    <radialGradient
+       id="karambole-starfruit"
+       cx="76.634455"
+       cy="76.702445"
+       r="43.756429"
+       gradientTransform="matrix(1.3674261,0,0,1.2900247,-58.134167,-54.60678)"
+       fx="76.634455"
+       fy="76.702445"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#fff2a0"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#edcc4b"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#b9a035"
+         id="stop3" />
+    </radialGradient>
+  </defs>
+  <g
+     transform="translate(1.92 1.92) scale(.97)"
+     id="g10">
+    <path
+       d="M 61.400388,21.098438 74.682006,47.661672 103.90156,50.317996 82.650976,71.568583 86.635461,103.44446 58.744065,88.834686 30.852669,103.44446 36.165315,71.568583 14.914728,48.989834 46.790609,46.33351 Z"
+       fill="#a9a94b"
+       stroke="#8d9439"
+       stroke-width="0.796897"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7" />
+    <path
+       d="M 61.400388,27.739246 72.025682,52.974319 95.932593,55.630642 76.010167,72.896745 79.994652,94.147332 58.744065,82.193877 38.821639,94.147332 44.134286,70.240421 25.540022,54.302481 50.775094,52.974319 Z"
+       fill="url(#karambole-starfruit)"
+       id="path8"
+       style="fill:url(#karambole-starfruit);stroke-width:1.32816" />
+    <path
+       d="M 58.744065,58.286966 70.69752,64.927775 66.713035,79.537554 50.775094,78.209392 46.790609,63.599613 Z"
+       fill="#f9eab1"
+       id="path9"
+       style="stroke-width:1.32816" />
+    <ellipse
+       cx="74.637672"
+       cy="48.20739"
+       rx="1.9922426"
+       ry="4.3829336"
+       fill="#a3743b"
+       transform="rotate(18)"
+       id="ellipse9"
+       style="stroke-width:1.32816" />
+    <ellipse
+       cx="33.079823"
+       cy="89.121849"
+       rx="1.5937941"
+       ry="3.7188528"
+       fill="#a3743b"
+       transform="rotate(-22)"
+       id="ellipse10"
+       style="stroke-width:1.32816" />
+  </g>
+  <desc
+     id="desc10">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

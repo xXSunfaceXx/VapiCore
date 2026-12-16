@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="08-schluesseldatei-title">
+  <title id="08-schluesseldatei-title">Schlüsseldatei</title><desc>VapiCore Klarfarben v2. Eigenständig gestaltetes Optionsicon für Schlüsseldatei. Kräftige Kreisfarbe, großes Motiv und kurze Schatten. Echte Vektoren, außen transparent; ohne Richtungspfeile.</desc><defs>
+    <linearGradient id="08-schluesseldatei-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#466d21" />
+      <stop offset="1" stop-color="#304d1c" />
+    </linearGradient>
+    <linearGradient id="08-schluesseldatei-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#789e30" />
+      <stop offset="1" stop-color="#466d21" />
+    </linearGradient>
+    <linearGradient id="08-schluesseldatei-linear-gradient-3" x1="108.36" y1="90.74" x2="350.596" y2="359.518" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#fffdf3" />
+      <stop offset="1" stop-color="#e7e8df" />
+    </linearGradient>
+    <linearGradient id="08-schluesseldatei-linear-gradient-4" x1="301.297" y1="73.86" x2="379.729" y2="138.673" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#e5edf3" />
+      <stop offset="1" stop-color="#bccbd8" />
+    </linearGradient>
+    <linearGradient id="08-schluesseldatei-linear-gradient-5" x1="236.305" y1="254.964" x2="342.457" y2="248.599" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff071" />
+      <stop offset="0.5" stop-color="#ffc522" />
+      <stop offset="1" stop-color="#e79b0b" />
+    </linearGradient>
+    <linearGradient id="08-schluesseldatei-linear-gradient-6" x1="169.271" y1="220.795" x2="258.006" y2="257.433" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff071" />
+      <stop offset="0.5" stop-color="#ffc522" />
+      <stop offset="1" stop-color="#e79b0b" />
+    </linearGradient>
+  </defs>
+  <g id="08-schluesseldatei-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#08-schluesseldatei-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#08-schluesseldatei-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="08-schluesseldatei-_08-schluesseldatei-kontaktschatten" data-name="08-schluesseldatei-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M127.999 100.714 C119.376 101.469 115.474 106.517 116.291 115.858 L142.789 418.737 C143.669 428.797 149.499 433.356 160.277 432.413 L392.017 412.138 C402.796 411.195 407.714 405.334 406.771 394.555 L385.365 149.881 L308.002 84.966 Z" fill="#132239" />
+          <path d="M124.294 95.608 C115.671 96.362 111.768 101.41 112.586 110.752 L139.084 413.631 C139.964 423.691 145.794 428.249 156.572 427.306 L388.312 407.031 C399.091 406.088 404.009 400.228 403.066 389.449 L381.66 144.775 L304.297 79.86 Z" fill="#132239" />
+          <path d="M304.297 79.86 L309.483 139.142 C310.238 147.765 315.286 151.668 324.627 150.85 L381.754 145.853 Z" fill="#132239" />
+          <path d="M311.221 146.593 C313.161 152.216 318.474 155.009 327.16 154.973 L381.053 150.258 L380.676 145.947 L324.627 150.85 Z" fill="#132239" opacity="0.45" />
+          <line x1="129.185" y1="126.677" x2="152.665" y2="395.065" fill="none" stroke="#132239" stroke-width="4.328" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+          <line x1="150.001" y1="141.148" x2="257.787" y2="131.718" fill="none" stroke="#132239" stroke-width="8.656" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="152.17" y1="165.939" x2="230.853" y2="159.055" fill="none" stroke="#132239" stroke-width="5.41" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="169.898" y1="368.576" x2="220.557" y2="364.144" fill="none" stroke="#132239" stroke-width="5.41" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="171.595" y1="387.978" x2="254.591" y2="380.717" fill="none" stroke="#132239" stroke-width="4.328" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M243.971 262.241 L268.273 241.116 L321.085 301.87 L337.286 287.787 L351.369 303.988 L335.168 318.071 L346.611 331.234 L357.749 321.552 L370.952 336.74 L340.575 363.146 C337.2 366.08 333.752 365.522 330.231 361.472 Z" fill="#132239" />
+          <path d="M239.305 260.964 L263.607 239.839 L316.419 300.593 L332.62 286.509 L346.703 302.71 L330.502 316.794 L341.945 329.957 L353.083 320.275 L366.286 335.463 L335.909 361.869 C332.534 364.803 329.086 364.245 325.565 360.195 Z" fill="#132239" />
+          <path d="M209.339 199.906 C191.113 215.75 189.26 242.248 205.103 260.474 C220.947 278.701 247.446 280.553 265.672 264.71 C283.898 248.866 285.751 222.368 269.907 204.141 C254.063 185.915 227.565 184.062 209.339 199.906 Z M221.662 214.082 C216.629 218.457 216.095 226.084 220.47 231.117 C224.845 236.15 232.472 236.683 237.505 232.308 C242.538 227.933 243.072 220.306 238.696 215.273 C234.321 210.24 226.695 209.707 221.662 214.082 Z" fill="#132239" fill-rule="evenodd" />
+          <path d="M204.673 198.629 C186.447 214.473 184.594 240.971 200.438 259.197 C216.281 277.423 242.78 279.276 261.006 263.433 C279.232 247.589 281.085 221.09 265.241 202.864 C249.398 184.638 222.899 182.785 204.673 198.629 Z M216.996 212.805 C211.963 217.18 211.43 224.807 215.805 229.84 C220.18 234.872 227.807 235.406 232.84 231.031 C237.872 226.656 238.406 219.029 234.031 213.996 C229.656 208.963 222.029 208.43 216.996 212.805 Z" fill="#132239" fill-rule="evenodd" />
+          <path d="M205.414 242.427 C215.214 256.426 226.936 261.05 240.583 256.298" fill="none" stroke="#132239" stroke-width="4.025" stroke-linecap="round" stroke-linejoin="round" opacity="0.62" />
+          <line x1="258.584" y1="270.871" x2="324.599" y2="346.813" fill="none" stroke="#132239" stroke-width="4.025" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M126.999 98.714 C118.376 99.469 114.474 104.517 115.291 113.858 L141.789 416.737 C142.669 426.797 148.499 431.356 159.277 430.413 L391.017 410.138 C401.796 409.195 406.714 403.334 405.771 392.555 L384.365 147.881 L307.002 82.966 Z" fill="#132239" />
+          <path d="M123.294 93.608 C114.671 94.362 110.768 99.41 111.586 108.752 L138.084 411.631 C138.964 421.691 144.794 426.249 155.572 425.306 L387.312 405.031 C398.091 404.088 403.009 398.228 402.066 387.449 L380.66 142.775 L303.297 77.86 Z" fill="#132239" />
+          <path d="M303.297 77.86 L308.483 137.142 C309.238 145.765 314.286 149.668 323.627 148.85 L380.754 143.853 Z" fill="#132239" />
+          <path d="M310.221 144.593 C312.161 150.216 317.474 153.009 326.16 152.973 L380.053 148.258 L379.676 143.947 L323.627 148.85 Z" fill="#132239" opacity="0.45" />
+          <line x1="128.185" y1="124.677" x2="151.665" y2="393.065" fill="none" stroke="#132239" stroke-width="4.328" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+          <line x1="149.001" y1="139.148" x2="256.787" y2="129.718" fill="none" stroke="#132239" stroke-width="8.656" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="151.17" y1="163.939" x2="229.853" y2="157.055" fill="none" stroke="#132239" stroke-width="5.41" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="168.898" y1="366.576" x2="219.557" y2="362.144" fill="none" stroke="#132239" stroke-width="5.41" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="170.595" y1="385.978" x2="253.591" y2="378.717" fill="none" stroke="#132239" stroke-width="4.328" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M242.971 260.241 L267.273 239.116 L320.085 299.87 L336.286 285.787 L350.369 301.988 L334.168 316.071 L345.611 329.234 L356.749 319.552 L369.952 334.74 L339.575 361.146 C336.2 364.08 332.752 363.522 329.231 359.472 Z" fill="#132239" />
+          <path d="M238.305 258.964 L262.607 237.839 L315.419 298.593 L331.62 284.509 L345.703 300.71 L329.502 314.794 L340.945 327.957 L352.083 318.275 L365.286 333.463 L334.909 359.869 C331.534 362.803 328.086 362.245 324.565 358.195 Z" fill="#132239" />
+          <path d="M208.339 197.906 C190.113 213.75 188.26 240.248 204.103 258.474 C219.947 276.701 246.446 278.553 264.672 262.71 C282.898 246.866 284.751 220.368 268.907 202.141 C253.063 183.915 226.565 182.062 208.339 197.906 Z M220.662 212.082 C215.629 216.457 215.095 224.084 219.47 229.117 C223.845 234.15 231.472 234.683 236.505 230.308 C241.538 225.933 242.072 218.306 237.696 213.273 C233.321 208.24 225.695 207.707 220.662 212.082 Z" fill="#132239" fill-rule="evenodd" />
+          <path d="M203.673 196.629 C185.447 212.473 183.594 238.971 199.438 257.197 C215.281 275.423 241.78 277.276 260.006 261.433 C278.232 245.589 280.085 219.09 264.241 200.864 C248.398 182.638 221.899 180.785 203.673 196.629 Z M215.996 210.805 C210.963 215.18 210.43 222.807 214.805 227.84 C219.18 232.872 226.807 233.406 231.84 229.031 C236.872 224.656 237.406 217.029 233.031 211.996 C228.656 206.963 221.029 206.43 215.996 210.805 Z" fill="#132239" fill-rule="evenodd" />
+          <path d="M204.414 240.427 C214.214 254.426 225.936 259.05 239.583 254.298" fill="none" stroke="#132239" stroke-width="4.025" stroke-linecap="round" stroke-linejoin="round" opacity="0.62" />
+          <line x1="257.584" y1="268.871" x2="323.599" y2="344.813" fill="none" stroke="#132239" stroke-width="4.025" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+        </g>
+      </g>
+    </g>
+    <g id="08-schluesseldatei-_08-schluesseldatei-motiv" data-name="08-schluesseldatei-motiv">
+      <g id="08-schluesseldatei-_08-schluesseldatei-schluesseldokument" data-name="08-schluesseldatei-schluesseldokument">
+        <g>
+          <path d="M124.999 94.714 C116.376 95.469 112.474 100.517 113.291 109.858 L139.789 412.737 C140.669 422.797 146.499 427.356 157.277 426.413 L389.017 406.138 C399.796 405.195 404.714 399.334 403.771 388.555 L382.365 143.881 L305.002 78.966 Z" fill="#8193a5" />
+          <path d="M121.294 89.608 C112.671 90.362 108.768 95.41 109.586 104.752 L136.084 407.631 C136.964 417.691 142.794 422.249 153.572 421.306 L385.312 401.031 C396.091 400.088 401.009 394.228 400.066 383.449 L378.66 138.775 L301.297 73.86 Z" fill="url(#08-schluesseldatei-linear-gradient-3)" />
+          <path d="M301.297 73.86 L306.483 133.142 C307.238 141.765 312.286 145.668 321.627 144.85 L378.754 139.853 Z" fill="url(#08-schluesseldatei-linear-gradient-4)" />
+          <path d="M308.221 140.593 C310.161 146.216 315.474 149.009 324.16 148.973 L378.053 144.258 L377.676 139.947 L321.627 144.85 Z" fill="#a7bbc9" opacity="0.45" />
+          <line x1="126.185" y1="120.677" x2="149.665" y2="389.065" fill="none" stroke="#ffffff" stroke-width="4.328" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+          <line x1="147.001" y1="135.148" x2="254.787" y2="125.718" fill="none" stroke="#4f91c9" stroke-width="8.656" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="149.17" y1="159.939" x2="227.853" y2="153.055" fill="none" stroke="#aebfcc" stroke-width="5.41" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="166.898" y1="362.576" x2="217.557" y2="358.144" fill="none" stroke="#bcc8ce" stroke-width="5.41" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="168.595" y1="381.978" x2="251.591" y2="374.717" fill="none" stroke="#d0d8db" stroke-width="4.328" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="08-schluesseldatei-_08-schluesseldatei-dateischluessel" data-name="08-schluesseldatei-dateischluessel">
+        <g>
+          <path d="M240.971 256.241 L265.273 235.116 L318.085 295.87 L334.286 281.787 L348.369 297.988 L332.168 312.071 L343.611 325.234 L354.749 315.552 L367.952 330.74 L337.575 357.146 C334.2 360.08 330.752 359.522 327.231 355.472 Z" fill="#a77112" />
+          <path d="M236.305 254.964 L260.607 233.839 L313.419 294.593 L329.62 280.509 L343.703 296.71 L327.502 310.794 L338.945 323.957 L350.083 314.275 L363.286 329.463 L332.909 355.869 C329.534 358.803 326.086 358.245 322.565 354.195 Z" fill="url(#08-schluesseldatei-linear-gradient-5)" />
+          <path d="M206.339 193.906 C188.113 209.75 186.26 236.248 202.103 254.474 C217.947 272.701 244.446 274.553 262.672 258.71 C280.898 242.866 282.751 216.368 266.907 198.141 C251.063 179.915 224.565 178.062 206.339 193.906 Z M218.662 208.082 C213.629 212.457 213.095 220.084 217.47 225.117 C221.845 230.15 229.472 230.683 234.505 226.308 C239.538 221.933 240.072 214.306 235.696 209.273 C231.321 204.24 223.695 203.707 218.662 208.082 Z" fill="#a77112" fill-rule="evenodd" />
+          <path d="M201.673 192.629 C183.447 208.473 181.594 234.971 197.438 253.197 C213.281 271.423 239.78 273.276 258.006 257.433 C276.232 241.589 278.085 215.09 262.241 196.864 C246.398 178.638 219.899 176.785 201.673 192.629 Z M213.996 206.805 C208.963 211.18 208.43 218.807 212.805 223.84 C217.18 228.872 224.807 229.406 229.84 225.031 C234.872 220.656 235.406 213.029 231.031 207.996 C226.656 202.963 219.029 202.43 213.996 206.805 Z" fill="url(#08-schluesseldatei-linear-gradient-6)" fill-rule="evenodd" />
+          <path d="M202.414 236.427 C212.214 250.426 223.936 255.05 237.583 250.298" fill="none" stroke="#ffffff" stroke-width="4.025" stroke-linecap="round" stroke-linejoin="round" opacity="0.62" />
+          <line x1="255.584" y1="264.871" x2="321.599" y2="340.813" fill="none" stroke="#ffffff" stroke-width="4.025" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+Blobmoji Graphics Attribution
+=============================
+
+This directory contains selected Blobmoji SVG graphics.
+
+Upstream: https://github.com/C1710/blobmoji
+License: Apache License 2.0
+License URL: https://www.apache.org/licenses/LICENSE-2.0
+
+See these files at the root of the VapiCore source tree or app archive.
+- licenses/Apache-2.0.txt
+- THIRD_PARTY_NOTICES.md

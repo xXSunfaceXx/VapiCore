@@ -1,0 +1,76 @@
+.diagnostics-settings,
+.diagnostics-settings section {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.diagnostics-settings section {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.diagnostics-settings h2,
+.diagnostics-settings p {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.diagnostics-settings h2 {
+  font-size: 1.1rem;
+}
+.diagnostics-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+.diagnostics-actions,
+.diagnostics-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+.diagnostics-actions {
+  flex-wrap: wrap;
+}
+.diagnostics-settings button {
+  max-width: 100%;
+  white-space: normal;
+}
+.diagnostics-output {
+  width: 100%;
+  min-width: 0;
+  height: 14rem;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+  font: 0.8rem/1.5 monospace;
+}
+.diagnostics-log {
+  margin: 0;
+  padding: 6px 8px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--field-radius);
+  background: var(--input);
+  color: var(--text);
+  user-select: text;
+}
+.diagnostics-log [data-log-level="info"] {
+  color: var(--status-info);
+}
+.diagnostics-log [data-log-level="warn"] {
+  color: var(--status-warning);
+}
+.diagnostics-log [data-log-level="error"] {
+  color: var(--status-error);
+}
+.diagnostics-log [data-log-level="debug"] {
+  color: var(--muted);
+}

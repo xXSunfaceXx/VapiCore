@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="295.1315"
+   height="327.94931"
+   viewBox="0 0 295.1315 327.94931"
+   role="img"
+   aria-labelledby="07-statistik-title"
+   version="1.1"
+   id="svg67"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="07-statistik-title">Statistik</title>
+  <desc
+     id="desc1">VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs
+     id="defs22">
+    <linearGradient
+       id="07-statistik-linear-gradient-3"
+       x1="192.63499"
+       y1="296.59201"
+       x2="216.595"
+       y2="299.12399"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#fff06b"
+         id="stop5" />
+      <stop
+         offset="0.5"
+         stop-color="#ffc51d"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-color="#ee9400"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       id="07-statistik-linear-gradient-4"
+       x1="121.815"
+       y1="296.59201"
+       x2="227.11"
+       y2="365.93201"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#fff06b"
+         id="stop8" />
+      <stop
+         offset="0.5"
+         stop-color="#ffc51d"
+         id="stop9" />
+      <stop
+         offset="1"
+         stop-color="#ee9400"
+         id="stop10" />
+    </linearGradient>
+    <linearGradient
+       id="07-statistik-linear-gradient-5"
+       x1="291.41"
+       y1="244.409"
+       x2="315.51099"
+       y2="246.159"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffb536"
+         id="stop11" />
+      <stop
+         offset="0.5"
+         stop-color="#ff8b00"
+         id="stop12" />
+      <stop
+         offset="1"
+         stop-color="#e65600"
+         id="stop13" />
+    </linearGradient>
+    <linearGradient
+       id="07-statistik-linear-gradient-6"
+       x1="220.59"
+       y1="244.409"
+       x2="345.89001"
+       y2="301.10901"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffb536"
+         id="stop14" />
+      <stop
+         offset="0.5"
+         stop-color="#ff8b00"
+         id="stop15" />
+      <stop
+         offset="1"
+         stop-color="#e65600"
+         id="stop16" />
+    </linearGradient>
+    <linearGradient
+       id="07-statistik-linear-gradient-7"
+       x1="390.185"
+       y1="187.567"
+       x2="414.34201"
+       y2="188.875"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ff7660"
+         id="stop17" />
+      <stop
+         offset="0.5"
+         stop-color="#f63638"
+         id="stop18" />
+      <stop
+         offset="1"
+         stop-color="#c91332"
+         id="stop19" />
+    </linearGradient>
+    <linearGradient
+       id="07-statistik-linear-gradient-8"
+       x1="319.36499"
+       y1="187.567"
+       x2="454.88599"
+       y2="233.30499"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ff7660"
+         id="stop20" />
+      <stop
+         offset="0.5"
+         stop-color="#f63638"
+         id="stop21" />
+      <stop
+         offset="1"
+         stop-color="#c91332"
+         id="stop22" />
+    </linearGradient>
+  </defs>
+  <title
+     id="title22">07-statistik.svg</title>
+  <g
+     id="07-statistik-Layer_1"
+     data-name="Layer 1"
+     transform="translate(-110.1675,-89.258698)">
+    <g
+       id="07-statistik-_07-statistik-kontaktschatten"
+       data-name="07-statistik-kontaktschatten">
+      <g
+         opacity="0.035"
+         id="g40">
+        <g
+           id="g29">
+          <path
+             d="m 195.635,302.592 12.114,10.25 v 99.707 l -12.114,4.659 z"
+             fill="#132239"
+             id="path26" />
+          <path
+             d="m 195.635,302.592 12.114,10.25 v 99.707 l -12.114,4.659 z"
+             fill="#132239"
+             opacity="0.18"
+             id="path27" />
+          <path
+             d="m 132.27,302.592 h 60.569 c 4.118,0 7.455,3.337 7.455,7.455 v 99.706 c 0,4.117 -3.337,7.455 -7.455,7.455 H 132.27 c -4.117,0 -7.455,-3.338 -7.455,-7.455 v -99.706 c 0,-4.118 3.338,-7.455 7.455,-7.455 z"
+             fill="#132239"
+             id="path28" />
+          <path
+             d="m 134.134,315.638 v 90.388"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.727"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.38"
+             id="path29" />
+        </g>
+        <g
+           id="g33">
+          <path
+             d="m 294.41,250.409 12.114,10.25 v 151.89 l -12.114,4.659 z"
+             fill="#132239"
+             id="path30" />
+          <path
+             d="m 294.41,250.409 12.114,10.25 v 151.89 l -12.114,4.659 z"
+             fill="#132239"
+             opacity="0.18"
+             id="path31" />
+          <path
+             d="m 231.045,250.409 h 60.569 c 4.117,0 7.455,3.338 7.455,7.455 v 151.889 c 0,4.117 -3.338,7.455 -7.455,7.455 h -60.569 c -4.117,0 -7.455,-3.338 -7.455,-7.455 V 257.864 c 0,-4.117 3.338,-7.455 7.455,-7.455 z"
+             fill="#132239"
+             id="path32" />
+          <path
+             d="M 232.909,263.455 V 406.026"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.727"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.38"
+             id="path33" />
+        </g>
+        <g
+           id="g37">
+          <path
+             d="m 393.185,193.567 12.114,10.25 v 208.732 l -12.114,4.659 z"
+             fill="#132239"
+             id="path34" />
+          <path
+             d="m 393.185,193.567 12.114,10.25 v 208.732 l -12.114,4.659 z"
+             fill="#132239"
+             opacity="0.18"
+             id="path35" />
+          <path
+             d="m 329.82,193.567 h 60.569 c 4.117,0 7.455,3.337 7.455,7.455 v 208.731 c 0,4.117 -3.338,7.455 -7.455,7.455 H 329.82 c -4.117,0 -7.455,-3.338 -7.455,-7.455 V 201.022 c 0,-4.118 3.338,-7.455 7.455,-7.455 z"
+             fill="#132239"
+             id="path36" />
+          <path
+             d="M 331.683,206.613 V 406.026"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.727"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.38"
+             id="path37" />
+        </g>
+        <g
+           id="g39">
+          <path
+             d="m 122.02,273.705 c 30.75,-31.683 85.729,-43.796 130.457,-69.888 45.66,-27.023 79.206,-59.638 102.502,-95.047 m -31.682,5.591 33.546,-8.387 3.727,33.546"
+             fill="none"
+             stroke="#132239"
+             stroke-width="16.773"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.18"
+             id="path38" />
+          <path
+             d="m 121.088,270.909 c 30.751,-31.682 85.729,-43.796 130.457,-69.887 45.66,-27.024 79.207,-59.638 102.502,-95.048 m -31.682,5.591 33.546,-8.386 3.727,33.546"
+             fill="none"
+             stroke="#132239"
+             stroke-width="15.841"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path39" />
+        </g>
+      </g>
+      <g
+         opacity="0.12"
+         id="g54">
+        <g
+           id="g43">
+          <path
+             d="m 194.635,300.592 12.114,10.25 v 99.707 l -12.114,4.659 z"
+             fill="#132239"
+             id="path40" />
+          <path
+             d="m 194.635,300.592 12.114,10.25 v 99.707 l -12.114,4.659 z"
+             fill="#132239"
+             opacity="0.18"
+             id="path41" />
+          <path
+             d="m 131.27,300.592 h 60.569 c 4.118,0 7.455,3.337 7.455,7.455 v 99.706 c 0,4.117 -3.337,7.455 -7.455,7.455 H 131.27 c -4.117,0 -7.455,-3.338 -7.455,-7.455 v -99.706 c 0,-4.118 3.338,-7.455 7.455,-7.455 z"
+             fill="#132239"
+             id="path42" />
+          <path
+             d="m 133.134,313.638 v 90.388"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.727"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.38"
+             id="path43" />
+        </g>
+        <g
+           id="g47">
+          <path
+             d="m 293.41,248.409 12.114,10.25 v 151.89 l -12.114,4.659 z"
+             fill="#132239"
+             id="path44" />
+          <path
+             d="m 293.41,248.409 12.114,10.25 v 151.89 l -12.114,4.659 z"
+             fill="#132239"
+             opacity="0.18"
+             id="path45" />
+          <path
+             d="m 230.045,248.409 h 60.569 c 4.117,0 7.455,3.338 7.455,7.455 v 151.889 c 0,4.117 -3.338,7.455 -7.455,7.455 h -60.569 c -4.117,0 -7.455,-3.338 -7.455,-7.455 V 255.864 c 0,-4.117 3.338,-7.455 7.455,-7.455 z"
+             fill="#132239"
+             id="path46" />
+          <path
+             d="M 231.909,261.455 V 404.026"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.727"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.38"
+             id="path47" />
+        </g>
+        <g
+           id="g51">
+          <path
+             d="m 392.185,191.567 12.114,10.25 v 208.732 l -12.114,4.659 z"
+             fill="#132239"
+             id="path48" />
+          <path
+             d="m 392.185,191.567 12.114,10.25 v 208.732 l -12.114,4.659 z"
+             fill="#132239"
+             opacity="0.18"
+             id="path49" />
+          <path
+             d="m 328.82,191.567 h 60.569 c 4.117,0 7.455,3.337 7.455,7.455 v 208.731 c 0,4.117 -3.338,7.455 -7.455,7.455 H 328.82 c -4.117,0 -7.455,-3.338 -7.455,-7.455 V 199.022 c 0,-4.118 3.338,-7.455 7.455,-7.455 z"
+             fill="#132239"
+             id="path50" />
+          <path
+             d="M 330.683,204.613 V 404.026"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.727"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.38"
+             id="path51" />
+        </g>
+        <g
+           id="g53">
+          <path
+             d="m 121.02,271.705 c 30.75,-31.683 85.729,-43.796 130.457,-69.888 45.66,-27.023 79.206,-59.638 102.502,-95.047 m -31.682,5.591 33.546,-8.387 3.727,33.546"
+             fill="none"
+             stroke="#132239"
+             stroke-width="16.773"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.18"
+             id="path52" />
+          <path
+             d="m 120.088,268.909 c 30.751,-31.682 85.729,-43.796 130.457,-69.887 45.66,-27.024 79.207,-59.638 102.502,-95.048 m -31.682,5.591 33.546,-8.386 3.727,33.546"
+             fill="none"
+             stroke="#132239"
+             stroke-width="15.841"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path53" />
+        </g>
+      </g>
+    </g>
+    <g
+       id="07-statistik-_07-statistik-motiv"
+       data-name="07-statistik-motiv">
+      <g
+         id="07-statistik-_07-statistik-balken-gold"
+         data-name="07-statistik-balken-gold">
+        <path
+           d="m 192.635,296.592 12.114,10.25 v 99.707 l -12.114,4.659 z"
+           fill="url(#07-statistik-linear-gradient-3)"
+           id="path54"
+           style="fill:url(#07-statistik-linear-gradient-3)" />
+        <path
+           d="m 192.635,296.592 12.114,10.25 v 99.707 l -12.114,4.659 z"
+           fill="#751d34"
+           opacity="0.18"
+           id="path55" />
+        <path
+           d="m 129.27,296.592 h 60.569 c 4.118,0 7.455,3.337 7.455,7.455 v 99.706 c 0,4.117 -3.337,7.455 -7.455,7.455 H 129.27 c -4.117,0 -7.455,-3.338 -7.455,-7.455 v -99.706 c 0,-4.118 3.338,-7.455 7.455,-7.455 z"
+           fill="url(#07-statistik-linear-gradient-4)"
+           id="path56"
+           style="fill:url(#07-statistik-linear-gradient-4)" />
+        <path
+           d="m 131.134,309.638 v 90.388"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="3.727"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.38"
+           id="path57" />
+      </g>
+      <g
+         id="07-statistik-_07-statistik-balken-orange"
+         data-name="07-statistik-balken-orange">
+        <path
+           d="m 291.41,244.409 12.114,10.25 v 151.89 l -12.114,4.659 z"
+           fill="url(#07-statistik-linear-gradient-5)"
+           id="path58"
+           style="fill:url(#07-statistik-linear-gradient-5)" />
+        <path
+           d="m 291.41,244.409 12.114,10.25 v 151.89 l -12.114,4.659 z"
+           fill="#751d34"
+           opacity="0.18"
+           id="path59" />
+        <path
+           d="m 228.045,244.409 h 60.569 c 4.117,0 7.455,3.338 7.455,7.455 v 151.889 c 0,4.117 -3.338,7.455 -7.455,7.455 h -60.569 c -4.117,0 -7.455,-3.338 -7.455,-7.455 V 251.864 c 0,-4.117 3.338,-7.455 7.455,-7.455 z"
+           fill="url(#07-statistik-linear-gradient-6)"
+           id="path60"
+           style="fill:url(#07-statistik-linear-gradient-6)" />
+        <path
+           d="M 229.909,257.455 V 400.026"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="3.727"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.38"
+           id="path61" />
+      </g>
+      <g
+         id="07-statistik-_07-statistik-balken-red"
+         data-name="07-statistik-balken-red">
+        <path
+           d="m 390.185,187.567 12.114,10.25 v 208.732 l -12.114,4.659 z"
+           fill="url(#07-statistik-linear-gradient-7)"
+           id="path62"
+           style="fill:url(#07-statistik-linear-gradient-7)" />
+        <path
+           d="m 390.185,187.567 12.114,10.25 v 208.732 l -12.114,4.659 z"
+           fill="#751d34"
+           opacity="0.18"
+           id="path63" />
+        <path
+           d="m 326.82,187.567 h 60.569 c 4.117,0 7.455,3.337 7.455,7.455 v 208.731 c 0,4.117 -3.338,7.455 -7.455,7.455 H 326.82 c -4.117,0 -7.455,-3.338 -7.455,-7.455 V 195.022 c 0,-4.118 3.338,-7.455 7.455,-7.455 z"
+           fill="url(#07-statistik-linear-gradient-8)"
+           id="path64"
+           style="fill:url(#07-statistik-linear-gradient-8)" />
+        <path
+           d="M 328.683,200.613 V 400.026"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="3.727"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.38"
+           id="path65" />
+      </g>
+      <g
+         id="07-statistik-_07-statistik-trendkurve"
+         data-name="07-statistik-trendkurve">
+        <path
+           d="m 119.02,267.705 c 30.75,-31.683 85.729,-43.796 130.457,-69.888 45.66,-27.023 79.206,-59.638 102.502,-95.047 m -31.682,5.591 33.546,-8.387 3.727,33.546"
+           fill="none"
+           stroke="#412074"
+           stroke-width="16.773"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.18"
+           id="path66" />
+        <path
+           d="m 118.088,264.909 c 30.751,-31.682 85.729,-43.796 130.457,-69.887 45.66,-27.024 79.207,-59.638 102.502,-95.048 m -31.682,5.591 33.546,-8.386 3.727,33.546"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="15.841"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path67" />
+      </g>
+    </g>
+  </g>
+  <metadata
+     id="metadata67">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Statistik</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

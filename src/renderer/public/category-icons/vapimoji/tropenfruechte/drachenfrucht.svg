@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="drachenfrucht-title"
+   version="1.1"
+   id="svg52"
+   sodipodi:docname="drachenfrucht.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview52"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.7968762"
+     inkscape:cx="532.70508"
+     inkscape:cy="198.27421"
+     inkscape:current-layer="g52" />
+  <title
+     id="drachenfrucht-title">Drachenfrucht</title>
+  <defs
+     id="defs9">
+    <radialGradient
+       id="drachenfrucht-leaf"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#c5dc76"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#72a343"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#38632b"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="drachenfrucht-dragon"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffc0c1"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#e85e8b"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#aa326b"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       id="drachenfrucht-dragonmeat"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#fffff8"
+         id="stop7" />
+      <stop
+         offset=".48"
+         stop-color="#f4f2e9"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#d8d8cf"
+         id="stop9" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient52"
+       cx="97.571818"
+       cy="63.918039"
+       r="26.806127"
+       gradientTransform="matrix(0.62503533,0,0,0.70949942,21.872445,0.0595866)"
+       fx="97.571818"
+       fy="63.918039"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient53"
+       cx="103.27348"
+       cy="28.12066"
+       r="24.798433"
+       gradientTransform="matrix(0.56151056,0,0,0.78976644,20.178691,6.008168)"
+       fx="103.27348"
+       fy="28.12066"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient54"
+       cx="109.18678"
+       cy="9.3430998"
+       r="17.67143"
+       gradientTransform="matrix(0.33890699,0,0,1.0780551,26.009735,12.000451)"
+       fx="109.18678"
+       fy="9.3430998"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient55"
+       cx="33.167738"
+       cy="14.995693"
+       r="22.99966"
+       gradientTransform="matrix(0.57057566,0.26718699,-0.29849774,0.63743953,32.771417,-1.0666783)"
+       fx="33.167738"
+       fy="14.995693"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient56"
+       cx="16.266933"
+       cy="38.164768"
+       r="23.881172"
+       gradientTransform="matrix(0.62765526,0.18440571,-0.19108706,0.65039632,32.598865,4.9565203)"
+       fx="16.266933"
+       fy="38.164768"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient57"
+       cx="17.355806"
+       cy="58.353537"
+       r="24.55541"
+       gradientTransform="matrix(0.59011914,0,0,0.75147909,9.3281196,-3.6391622)"
+       fx="17.355806"
+       fy="58.353537"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient58"
+       cx="20.498779"
+       cy="98.260352"
+       r="25.996062"
+       gradientTransform="matrix(0.64605718,0.23671979,-0.2217374,0.60516715,31.222256,-1.079723)"
+       fx="20.498779"
+       fy="98.260352"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#drachenfrucht-leaf"
+       id="radialGradient59"
+       cx="88.934169"
+       cy="78.826365"
+       r="22.096847"
+       gradientTransform="matrix(0.53103476,0,0,0.83509074,10.230327,8.7105314)"
+       fx="88.934169"
+       fy="78.826365"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="translate(1.92 1.92) scale(.97)"
+     id="g52">
+    <path
+       d="M53 23 C31 21 17 40 15 69 C13 100 32 120 55 120 C78 120 95 101 93 73 C92 43 77 24 53 23Z"
+       fill="url(#drachenfrucht-dragon)"
+       stroke="#b64c79"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9" />
+    <path
+       d="M 46.933848,28.360386 Q 42.803364,18.337583 44.703697,11.138867 55.109142,21.894104 51.873294,35.085373 Z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10"
+       style="fill:url(#radialGradient55)" />
+    <path
+       d="M 37.532865,42.498084 Q 32.94501,32.12718 31.703329,26.903841 43.994445,34.679438 43.698227,49.86208 Z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11"
+       style="fill:url(#radialGradient56)" />
+    <path
+       d="m 61.064463,33.345876 q 0,-13.340891 4.929571,-16.676113 3.834111,12.673845 -0.547731,22.01247 z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.362671"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12"
+       style="fill:url(#radialGradient54)" />
+    <path
+       d="M 73.453057,36.640929 Q 80.778282,25.320126 89.435367,22.656408 88.103508,33.977211 78.780494,45.298014 Z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13"
+       style="fill:url(#radialGradient53)" />
+    <path
+       d="M 24.644499,51.632993 Q 14.655555,42.975908 14.655555,34.984753 27.308217,40.31219 31.303794,56.2945 Z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path14"
+       style="fill:url(#radialGradient57)" />
+    <path
+       d="m 25.404196,74.803147 q -9.025983,-8.271751 -6.839947,-18.109132 10.901818,8.959069 12.73954,25.235352 z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path15"
+       style="fill:url(#radialGradient58)" />
+    <path
+       d="m 53.515749,85.958363 q 8.657085,-7.991155 11.986733,-16.64824 4.661507,13.984522 -5.993367,21.309747 z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path16"
+       style="fill:url(#radialGradient59)" />
+    <path
+       d="M 77.1446,54.665812 Q 86.467614,44.010939 96.456558,40.015361 93.12691,53.999882 83.137966,61.991037 Z"
+       fill="url(#drachenfrucht-leaf)"
+       stroke="#689948"
+       stroke-width="0.399558"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path17"
+       style="fill:url(#radialGradient52)" />
+    <path
+       d="M68 55 C85 46 106 59 115 77 C127 102 114 121 94 122 C71 122 54 105 53 87 C51 72 58 62 68 55Z"
+       fill="#d85184"
+       stroke="#9b3b6d"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path18" />
+    <path
+       d="M70 61 C85 53 102 64 110 80 C119 100 109 116 93 116 C75 116 60 102 59 87 C58 76 62 66 70 61Z"
+       fill="url(#drachenfrucht-dragonmeat)"
+       id="path19" />
+    <ellipse
+       cx="88.49470026491454"
+       cy="87.0"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(0 88.49470026491454 87.0)"
+       id="ellipse19" />
+    <ellipse
+       cx="82.56162209179097"
+       cy="90.15593255655385"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(43 82.56162209179097 90.15593255655385)"
+       id="ellipse20" />
+    <ellipse
+       cx="86.52250810271079"
+       cy="80.91163718614028"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(86 86.52250810271079 80.91163718614028)"
+       id="ellipse21" />
+    <ellipse
+       cx="90.44198194463452"
+       cy="92.75923574821702"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(129 90.44198194463452 92.75923574821702)"
+       id="ellipse22" />
+    <ellipse
+       cx="77.84700338954629"
+       cy="85.5902234931231"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(172 77.84700338954629 85.5902234931231)"
+       id="ellipse23" />
+    <ellipse
+       cx="93.71017361427205"
+       cy="82.04309876065635"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(215 93.71017361427205 82.04309876065635)"
+       id="ellipse24" />
+    <ellipse
+       cx="83.46519725250351"
+       cy="96.65148929541547"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(258 83.46519725250351 96.65148929541547)"
+       id="ellipse25" />
+    <ellipse
+       cx="80.99032316085275"
+       cy="77.51114168695945"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(301 80.99032316085275 77.51114168695945)"
+       id="ellipse26" />
+    <ellipse
+       cx="96.76836521927008"
+       cy="90.83880556312417"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(344 96.76836521927008 90.83880556312417)"
+       id="ellipse27" />
+    <ellipse
+       cx="74.86184112143498"
+       cy="91.71108883086636"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(387 74.86184112143498 91.71108883086636)"
+       id="ellipse28" />
+    <ellipse
+       cx="91.28031761608253"
+       cy="75.42718657459774"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(430 91.28031761608253 75.42718657459774)"
+       id="ellipse29" />
+    <ellipse
+       cx="90.12029653119926"
+       cy="99.66466520403446"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(473 90.12029653119926 99.66466520403446)"
+       id="ellipse30" />
+    <ellipse
+       cx="73.90260362385291"
+       cy="80.17486903546244"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(516 73.90260362385291 80.17486903546244)"
+       id="ellipse31" />
+    <ellipse
+       cx="100.06241308994196"
+       cy="83.72329839900752"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(559 100.06241308994196 83.72329839900752)"
+       id="ellipse32" />
+    <ellipse
+       cx="77.55724993339639"
+       cy="99.35989604067906"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(602 77.55724993339639 99.35989604067906)"
+       id="ellipse33" />
+    <ellipse
+       cx="83.78917562349672"
+       cy="71.67948636862327"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(645 83.78917562349672 71.67948636862327)"
+       id="ellipse34" />
+    <ellipse
+       cx="98.37160385789755"
+       cy="97.10485644952996"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(688 98.37160385789755 97.10485644952996)"
+       id="ellipse35" />
+    <ellipse
+       cx="69.57370790772059"
+       cy="87.94892439682175"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(731 69.57370790772059 87.94892439682175)"
+       id="ellipse36" />
+    <ellipse
+       cx="97.78458699477625"
+       cy="74.85891840470022"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(774 97.78458699477625 74.85891840470022)"
+       id="ellipse37" />
+    <ellipse
+       cx="85.51522680298767"
+       cy="104.36681235627444"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(817 85.51522680298767 104.36681235627444)"
+       id="ellipse38" />
+    <ellipse
+       cx="74.32392436573572"
+       cy="73.54380225387052"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(860 74.32392436573572 73.54380225387052)"
+       id="ellipse39" />
+    <ellipse
+       cx="104.12971695627557"
+       cy="89.0669268527807"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(903 104.12971695627557 89.0669268527807)"
+       id="ellipse40" />
+    <ellipse
+       cx="70.90506960021474"
+       cy="97.98456750557173"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(946 70.90506960021474 97.98456750557173)"
+       id="ellipse41" />
+    <ellipse
+       cx="89.77446967216294"
+       cy="68.29626108816322"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(989 89.77446967216294 68.29626108816322)"
+       id="ellipse42" />
+    <ellipse
+       cx="96.07537587224962"
+       cy="103.67699298886154"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1032 96.07537587224962 103.67699298886154)"
+       id="ellipse43" />
+    <ellipse
+       cx="66.9209609937194"
+       cy="81.41570163369809"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1075 66.9209609937194 81.41570163369809)"
+       id="ellipse44" />
+    <ellipse
+       cx="104.1796076399956"
+       cy="78.04149525689223"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1118 104.1796076399956 78.04149525689223)"
+       id="ellipse45" />
+    <ellipse
+       cx="78.52686233231628"
+       cy="106.24744081964481"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1161 78.52686233231628 106.24744081964481)"
+       id="ellipse46" />
+    <ellipse
+       cx="78.35466293135339"
+       cy="67.41890173299588"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1204 78.35466293135339 67.41890173299588)"
+       id="ellipse47" />
+    <ellipse
+       cx="105.20259990484507"
+       cy="96.417513931986"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1247 105.20259990484507 96.417513931986)"
+       id="ellipse48" />
+    <ellipse
+       cx="65.1389985093257"
+       cy="93.14872768141527"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1290 65.1389985093257 93.14872768141527)"
+       id="ellipse49" />
+    <ellipse
+       cx="97.39379966665486"
+       cy="68.05987360180336"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1333 97.39379966665486 68.05987360180336)"
+       id="ellipse50" />
+    <ellipse
+       cx="90.48302669628265"
+       cy="109.00018986266615"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1376 90.48302669628265 109.00018986266615)"
+       id="ellipse51" />
+    <ellipse
+       cx="67.54232826204858"
+       cy="73.62169443104314"
+       rx="0.8"
+       ry="1.25"
+       fill="#433e40"
+       transform="rotate(1419 67.54232826204858 73.62169443104314)"
+       id="ellipse52" />
+  </g>
+  <desc
+     id="desc52">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

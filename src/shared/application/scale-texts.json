@@ -1,0 +1,46 @@
+{
+  "de": {
+    "changed": "Skalierung: {{value}}%",
+    "control": "Skalierung",
+    "decrease": "Verkleinern",
+    "enableAuto": "Auto-Zoom aktivieren",
+    "hint": "Auto Zoom passt die Skalierung an die Fenstergröße an.",
+    "increase": "Vergrößern",
+    "modeManual": "Manuell",
+    "reset": "Auf 100 % zurücksetzen",
+    "wheelHint": "Mit STRG + Mausrad kannst du die Oberfläche zoomen."
+  },
+  "en": {
+    "changed": "Scale: {{value}}%",
+    "control": "Scale",
+    "decrease": "Decrease",
+    "enableAuto": "Enable auto zoom",
+    "hint": "Auto zoom adjusts the scale to the window size.",
+    "increase": "Increase",
+    "modeManual": "Manual",
+    "reset": "Reset to 100%",
+    "wheelHint": "Use Ctrl + mouse wheel to zoom the interface."
+  },
+  "fr": {
+    "changed": "Zoom : {{value}} %",
+    "control": "Zoom",
+    "decrease": "Réduire",
+    "enableAuto": "Activer le zoom automatique",
+    "hint": "Le zoom automatique adapte l’affichage à la taille de la fenêtre.",
+    "increase": "Agrandir",
+    "modeManual": "Manuel",
+    "reset": "Revenir à 100 %",
+    "wheelHint": "Utilisez Ctrl + la molette de la souris pour zoomer dans l’interface."
+  },
+  "es": {
+    "changed": "Escala: {{value}}%",
+    "control": "Escala",
+    "decrease": "Reducir",
+    "enableAuto": "Activar zoom automático",
+    "hint": "El zoom automático adapta la escala al tamaño de la ventana.",
+    "increase": "Aumentar",
+    "modeManual": "Manual",
+    "reset": "Restablecer al 100%",
+    "wheelHint": "Usa Ctrl + rueda del ratón para ajustar el zoom de la interfaz."
+  }
+}

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="02-debug-kaefer-title">
+  <title id="02-debug-kaefer-title">Debug</title><desc>VapiCore Klarfarben v2. Grüner Käfer mit sechs Beinen und zwei Fühlern. Kräftige Kreisfarbe, großes Motiv, kurze Schatten. Echte Vektoren, außen transparent.</desc><defs>
+    <linearGradient id="02-debug-kaefer-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b88019" />
+      <stop offset="1" stop-color="#845b14" />
+    </linearGradient>
+    <linearGradient id="02-debug-kaefer-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e4ad2b" />
+      <stop offset="1" stop-color="#b88019" />
+    </linearGradient>
+    <linearGradient id="02-debug-kaefer-linear-gradient-3" x1="93.286" y1="182.901" x2="175.625" y2="427.807" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d677b" />
+      <stop offset="0.5" stop-color="#243849" />
+      <stop offset="1" stop-color="#122330" />
+    </linearGradient>
+    <linearGradient id="02-debug-kaefer-linear-gradient-4" x1="200.644" y1="109.093" x2="246.609" y2="211.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d677b" />
+      <stop offset="0.5" stop-color="#243849" />
+      <stop offset="1" stop-color="#122330" />
+    </linearGradient>
+    <linearGradient id="02-debug-kaefer-linear-gradient-5" x1="151.438" y1="142.642" x2="313.227" y2="383.385" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d677b" />
+      <stop offset="0.5" stop-color="#243849" />
+      <stop offset="1" stop-color="#122330" />
+    </linearGradient>
+    <linearGradient id="02-debug-kaefer-linear-gradient-6" x1="159.266" y1="168.363" x2="267.487" y2="188.13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b4ec6a" />
+      <stop offset="0.5" stop-color="#63c936" />
+      <stop offset="1" stop-color="#26963b" />
+    </linearGradient>
+    <linearGradient id="02-debug-kaefer-linear-gradient-7" x1="262.151" y1="168.363" x2="416.626" y2="231.063" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#81d958" />
+      <stop offset="0.5" stop-color="#37ab3e" />
+      <stop offset="1" stop-color="#14763a" />
+    </linearGradient>
+  </defs>
+  <g id="02-debug-kaefer-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#02-debug-kaefer-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#02-debug-kaefer-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="02-debug-kaefer-_02-debug-kaefer-kontaktschatten" data-name="02-debug-kaefer-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M184.632 223.569 L142.137 192.256 L109.705 196.73 M164.503 279.485 L122.007 276.13 L97.404 300.732 M183.514 346.583 L136.545 379.014 L125.362 410.327 M334.486 223.569 L376.982 192.256 L409.413 196.73 M354.616 279.485 L397.111 276.13 L421.714 300.732 M335.604 346.583 L382.573 379.014 L393.756 410.327" fill="none" stroke="#132239" stroke-width="19.011" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M183.514 220.214 L141.018 188.901 L108.587 193.375 M163.384 276.13 L120.889 272.775 L96.286 297.378 M182.396 343.228 L135.427 375.659 L124.244 406.972 M333.368 220.214 L375.864 188.901 L408.295 193.375 M353.497 276.13 L395.993 272.775 L420.596 297.378 M334.486 343.228 L381.455 375.659 L392.638 406.972" fill="none" stroke="#132239" stroke-width="16.775" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <path d="M179.041 216.859 L141.018 190.02 L110.824 194.493 M170.094 276.13 L123.125 275.011 M183.514 346.583 L138.782 377.896 M337.841 216.859 L375.864 190.02 L406.058 194.493 M346.787 276.13 L393.756 275.011 M333.368 346.583 L378.1 377.896" fill="none" stroke="#132239" stroke-width="3.355" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        <g>
+          <path d="M238.311 137.459 C232.347 115.093 220.418 97.945 202.525 86.017 M278.57 137.459 C284.535 115.093 296.463 97.945 314.356 86.017" fill="none" stroke="#132239" stroke-width="11.183" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="202.525" cy="86.017" r="7.828" fill="#132239" />
+          <circle cx="314.356" cy="86.017" r="7.828" fill="#132239" />
+        </g>
+        <g>
+          <ellipse cx="259.559" cy="169.89" rx="54.797" ry="49.206" fill="#132239" />
+          <ellipse cx="258.441" cy="164.299" rx="54.797" ry="49.206" fill="#132239" />
+          <path d="M223.773 151.997 C232.72 139.323 245.021 132.986 260.677 132.986" fill="none" stroke="#132239" stroke-width="5.592" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+        <g>
+          <ellipse cx="259.559" cy="294.023" rx="104.003" ry="140.907" fill="#132239" />
+          <ellipse cx="258.441" cy="288.431" rx="104.003" ry="139.789" fill="#132239" />
+        </g>
+        <g>
+          <path d="M251.731 174.363 C193.579 177.718 162.266 224.687 162.266 285.076 C162.266 353.293 198.052 410.327 251.731 419.273 Z" fill="#132239" />
+          <path d="M265.151 174.363 C323.303 177.718 354.616 224.687 354.616 285.076 C354.616 353.293 318.83 410.327 265.151 419.273 Z" fill="#132239" />
+        </g>
+        <path d="M180.159 275.011 C181.277 234.752 201.407 202.321 233.838 193.375" fill="none" stroke="#132239" stroke-width="7.828" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        <path d="M281.925 193.375 C314.356 204.558 335.604 238.107 336.723 270.538" fill="none" stroke="#132239" stroke-width="5.592" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+        <line x1="250.613" y1="188.901" x2="250.613" y2="398.026" fill="none" stroke="#132239" stroke-width="2.237" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+        <line x1="266.269" y1="188.901" x2="266.269" y2="398.026" fill="none" stroke="#132239" stroke-width="3.355" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M183.632 221.569 L141.137 190.256 L108.705 194.73 M163.503 277.485 L121.007 274.13 L96.404 298.732 M182.514 344.583 L135.545 377.014 L124.362 408.327 M333.486 221.569 L375.982 190.256 L408.413 194.73 M353.616 277.485 L396.111 274.13 L420.714 298.732 M334.604 344.583 L381.573 377.014 L392.756 408.327" fill="none" stroke="#132239" stroke-width="19.011" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M182.514 218.214 L140.018 186.901 L107.587 191.375 M162.384 274.13 L119.889 270.775 L95.286 295.378 M181.396 341.228 L134.427 373.659 L123.244 404.972 M332.368 218.214 L374.864 186.901 L407.295 191.375 M352.497 274.13 L394.993 270.775 L419.596 295.378 M333.486 341.228 L380.455 373.659 L391.638 404.972" fill="none" stroke="#132239" stroke-width="16.775" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <path d="M178.041 214.859 L140.018 188.02 L109.824 192.493 M169.094 274.13 L122.125 273.011 M182.514 344.583 L137.782 375.896 M336.841 214.859 L374.864 188.02 L405.058 192.493 M345.787 274.13 L392.756 273.011 M332.368 344.583 L377.1 375.896" fill="none" stroke="#132239" stroke-width="3.355" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        <g>
+          <path d="M237.311 135.459 C231.347 113.093 219.418 95.945 201.525 84.017 M277.57 135.459 C283.535 113.093 295.463 95.945 313.356 84.017" fill="none" stroke="#132239" stroke-width="11.183" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="201.525" cy="84.017" r="7.828" fill="#132239" />
+          <circle cx="313.356" cy="84.017" r="7.828" fill="#132239" />
+        </g>
+        <g>
+          <ellipse cx="258.559" cy="167.89" rx="54.797" ry="49.206" fill="#132239" />
+          <ellipse cx="257.441" cy="162.299" rx="54.797" ry="49.206" fill="#132239" />
+          <path d="M222.773 149.997 C231.72 137.323 244.021 130.986 259.677 130.986" fill="none" stroke="#132239" stroke-width="5.592" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+        <g>
+          <ellipse cx="258.559" cy="292.023" rx="104.003" ry="140.907" fill="#132239" />
+          <ellipse cx="257.441" cy="286.431" rx="104.003" ry="139.789" fill="#132239" />
+        </g>
+        <g>
+          <path d="M250.731 172.363 C192.579 175.718 161.266 222.687 161.266 283.076 C161.266 351.293 197.052 408.327 250.731 417.273 Z" fill="#132239" />
+          <path d="M264.151 172.363 C322.303 175.718 353.616 222.687 353.616 283.076 C353.616 351.293 317.83 408.327 264.151 417.273 Z" fill="#132239" />
+        </g>
+        <path d="M179.159 273.011 C180.277 232.752 200.407 200.321 232.838 191.375" fill="none" stroke="#132239" stroke-width="7.828" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        <path d="M280.925 191.375 C313.356 202.558 334.604 236.107 335.723 268.538" fill="none" stroke="#132239" stroke-width="5.592" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+        <line x1="249.613" y1="186.901" x2="249.613" y2="396.026" fill="none" stroke="#132239" stroke-width="2.237" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+        <line x1="265.269" y1="186.901" x2="265.269" y2="396.026" fill="none" stroke="#132239" stroke-width="3.355" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+      </g>
+    </g>
+    <g id="02-debug-kaefer-_02-debug-kaefer-motiv" data-name="02-debug-kaefer-motiv">
+      <g id="02-debug-kaefer-_02-debug-kaefer-sechs-beine" data-name="02-debug-kaefer-sechs-beine">
+        <path d="M181.632 217.569 L139.137 186.256 L106.705 190.73 M161.503 273.485 L119.007 270.13 L94.404 294.732 M180.514 340.583 L133.545 373.014 L122.362 404.327 M331.486 217.569 L373.982 186.256 L406.413 190.73 M351.616 273.485 L394.111 270.13 L418.714 294.732 M332.604 340.583 L379.573 373.014 L390.756 404.327" fill="none" stroke="#1b2939" stroke-width="19.011" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M180.514 214.214 L138.018 182.901 L105.587 187.375 M160.384 270.13 L117.889 266.775 L93.286 291.378 M179.396 337.228 L132.427 369.659 L121.244 400.972 M330.368 214.214 L372.864 182.901 L405.295 187.375 M350.497 270.13 L392.993 266.775 L417.596 291.378 M331.486 337.228 L378.455 369.659 L389.638 400.972" fill="none" stroke="url(#02-debug-kaefer-linear-gradient-3)" stroke-width="16.775" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <path d="M176.041 210.859 L138.018 184.02 L107.824 188.493 M167.094 270.13 L120.125 269.011 M180.514 340.583 L135.782 371.896 M334.841 210.859 L372.864 184.02 L403.058 188.493 M343.787 270.13 L390.756 269.011 M330.368 340.583 L375.1 371.896" fill="none" stroke="#65847f" stroke-width="3.355" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+      <g id="02-debug-kaefer-_02-debug-kaefer-fuehler" data-name="02-debug-kaefer-fuehler">
+        <path d="M235.311 131.459 C229.347 109.093 217.418 91.945 199.525 80.017 M275.57 131.459 C281.535 109.093 293.463 91.945 311.356 80.017" fill="none" stroke="#253c43" stroke-width="11.183" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="199.525" cy="80.017" r="7.828" fill="#314d53" />
+        <circle cx="311.356" cy="80.017" r="7.828" fill="#314d53" />
+      </g>
+      <g id="02-debug-kaefer-_02-debug-kaefer-kaeferkopf" data-name="02-debug-kaefer-kaeferkopf">
+        <ellipse cx="256.559" cy="163.89" rx="54.797" ry="49.206" fill="#142a30" />
+        <ellipse cx="255.441" cy="158.299" rx="54.797" ry="49.206" fill="url(#02-debug-kaefer-linear-gradient-4)" />
+        <path d="M220.773 145.997 C229.72 133.323 242.021 126.986 257.677 126.986" fill="none" stroke="#829b99" stroke-width="5.592" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+      </g>
+      <g id="02-debug-kaefer-_02-debug-kaefer-kaeferkoerper" data-name="02-debug-kaefer-kaeferkoerper">
+        <ellipse cx="256.559" cy="288.023" rx="104.003" ry="140.907" fill="#143c29" />
+        <ellipse cx="255.441" cy="282.431" rx="104.003" ry="139.789" fill="url(#02-debug-kaefer-linear-gradient-5)" />
+      </g>
+      <g id="02-debug-kaefer-_02-debug-kaefer-gruene-fluegeldecken" data-name="02-debug-kaefer-gruene-fluegeldecken">
+        <path d="M248.731 168.363 C190.579 171.718 159.266 218.687 159.266 279.076 C159.266 347.293 195.052 404.327 248.731 413.273 Z" fill="url(#02-debug-kaefer-linear-gradient-6)" />
+        <path d="M262.151 168.363 C320.303 171.718 351.616 218.687 351.616 279.076 C351.616 347.293 315.83 404.327 262.151 413.273 Z" fill="url(#02-debug-kaefer-linear-gradient-7)" />
+      </g>
+      <path d="M177.159 269.011 C178.277 228.752 198.407 196.321 230.838 187.375" fill="none" stroke="#e2ffb1" stroke-width="7.828" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+      <path d="M278.925 187.375 C311.356 198.558 332.604 232.107 333.723 264.538" fill="none" stroke="#b9f48a" stroke-width="5.592" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+      <line x1="247.613" y1="182.901" x2="247.613" y2="392.026" fill="none" stroke="#a2e562" stroke-width="2.237" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+      <line x1="263.269" y1="182.901" x2="263.269" y2="392.026" fill="none" stroke="#0f6231" stroke-width="3.355" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+    </g>
+  </g>
+</svg>

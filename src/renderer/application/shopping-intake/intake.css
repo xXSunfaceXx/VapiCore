@@ -1,0 +1,19 @@
+.shopping-intake .intake-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  width: 100%;
+  align-items: center;
+}
+.intake-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shopping-intake .intake-toolbar .package-navigation {
+  grid-column: 2;
+  margin: 0;
+  justify-content: center;
+}
+.shopping-intake .intake-fields {
+  display: contents;
+}

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="37.3818 52.6005 74.0489 74.0489"
+   role="img"
+   aria-labelledby="nelken-title"
+   version="1.1"
+   id="svg11"
+   sodipodi:docname="nelken.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview11"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="362.4818"
+     inkscape:current-layer="svg11" />
+  <title
+     id="nelken-title">Gewürznelken</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="nelken-brown"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ad7750"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#775035"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#432f25"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="nelken-pod"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#cab07e"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#876239"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#463426"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#nelken-pod"
+       id="radialGradient11"
+       cx="-6.8836623"
+       cy="-18.529971"
+       r="33.997242"
+       gradientTransform="scale(0.61987002,1.6132414)"
+       fx="-6.8836623"
+       fy="-18.529971"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#nelken-brown"
+       id="radialGradient12"
+       cx="-3.6373065"
+       cy="-48.497423"
+       r="11.777946"
+       gradientTransform="scale(1.1547005,0.8660254)"
+       fx="-3.6373065"
+       fy="-48.497423"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#nelken-pod"
+       id="radialGradient13"
+       cx="-6.8836623"
+       cy="-18.529971"
+       r="33.997242"
+       gradientTransform="scale(0.61987002,1.6132414)"
+       fx="-6.8836623"
+       fy="-18.529971"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#nelken-brown"
+       id="radialGradient14"
+       cx="-3.6373065"
+       cy="-48.497423"
+       r="11.777946"
+       gradientTransform="scale(1.1547005,0.8660254)"
+       fx="-3.6373065"
+       fy="-48.497423"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="rotate(-24,283.87632,-115.26705)"
+     id="g7">
+    <path
+       d="m -3,18 -2,-45 q -7,-2 -6,-8 c -2,-10 11,-14 19,-7 9,4 3,13 -3,14 L 2,18 Z"
+       fill="url(#nelken-pod)"
+       stroke="#6e4a2c"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6"
+       style="fill:url(#radialGradient11)" />
+    <ellipse
+       cx="-1"
+       cy="-39"
+       rx="8"
+       ry="6"
+       fill="url(#nelken-brown)"
+       id="ellipse6"
+       style="fill:url(#radialGradient12)" />
+    <path
+       d="m -2,-26 1,37"
+       fill="none"
+       stroke="#c6a473"
+       stroke-width="1.2"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7" />
+  </g>
+  <g
+     transform="translate(67 103) rotate(23) scale(1.08)"
+     id="g9">
+    <path
+       d="M-3 18 L-5-27 Q-12-29-11-35 C-13-45 0-49 8-42 C17-38 11-29 5-28 L2 18Z"
+       fill="url(#nelken-pod)"
+       stroke="#6e4a2c"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path8" />
+    <ellipse
+       cx="-1"
+       cy="-39"
+       rx="8"
+       ry="6"
+       fill="url(#nelken-brown)"
+       id="ellipse8" />
+    <path
+       d="M-2-26 L-1 11"
+       fill="none"
+       stroke="#c6a473"
+       stroke-width="1.2"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9" />
+  </g>
+  <g
+     transform="matrix(0.42663247,0.76966534,-0.76966534,0.42663247,67.456915,103.86048)"
+     id="g11">
+    <path
+       d="m -3,18 -2,-45 q -7,-2 -6,-8 c -2,-10 11,-14 19,-7 9,4 3,13 -3,14 L 2,18 Z"
+       fill="url(#nelken-pod)"
+       stroke="#6e4a2c"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10"
+       style="fill:url(#radialGradient13)" />
+    <ellipse
+       cx="-1"
+       cy="-39"
+       rx="8"
+       ry="6"
+       fill="url(#nelken-brown)"
+       id="ellipse10"
+       style="fill:url(#radialGradient14)" />
+    <path
+       d="m -2,-26 1,37"
+       fill="none"
+       stroke="#c6a473"
+       stroke-width="1.2"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11" />
+  </g>
+  <desc
+     id="desc11">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

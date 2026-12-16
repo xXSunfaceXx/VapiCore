@@ -1,0 +1,954 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="datteln-title"
+   version="1.1"
+   id="svg94"
+   sodipodi:docname="datteln.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview94"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="177.69151"
+     inkscape:cy="266.64818"
+     inkscape:current-layer="svg94" />
+  <title
+     id="datteln-title">Datteln</title>
+  <defs
+     id="defs9">
+    <radialGradient
+       id="datteln-nature-date"
+       cx=".26"
+       cy=".21"
+       r=".88">
+      <stop
+         stop-color="#cc8b52"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#92502b"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#4d2b20"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="datteln-nature-dateflesh"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#f4cd91"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#c38a48"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#956030"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       id="datteln-nature-pit"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#c0a26d"
+         id="stop7" />
+      <stop
+         offset=".48"
+         stop-color="#a28551"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#6e5337"
+         id="stop9" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#datteln-nature-date"
+       id="radialGradient94"
+       cx="-13.905485"
+       cy="-16.072516"
+       r="50.986775"
+       gradientTransform="scale(0.80169807,1.2473524)"
+       fx="-13.905485"
+       fy="-16.072516"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="matrix(0.82863607,-0.42221116,0.42221116,0.82863607,50.860896,66.332422)"
+     id="g35">
+    <path
+       d="m -7,-34 c -10,1 -14,13 -14,25 l -2,7 2,12 c 1,11 7,21 17,25 6,4 15,1 20,-5 L 20,22 21,11 23,3 21,-9 C 21,-22 14,-32 6,-35 l -6,1 z"
+       fill="url(#datteln-nature-date)"
+       stroke="#623720"
+       stroke-width="0.45"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9"
+       style="fill:url(#radialGradient94)" />
+    <path
+       d="m -13,-29 c -6,12 -5,34 0,47 3,11 8,12 9,16 -12,-6 -17,-22 -15,-41 -1,-11 2,-18 6,-22 z"
+       fill="#d49765"
+       opacity="0.27"
+       id="path10" />
+    <path
+       d="m -8,-28 c -4,7 0,12 -4,18 -4,7 3,11 0,18 -3,7 5,11 4,19"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g12">
+      <path
+         d="m -8,-28 c -4,7 0,12 -4,18 -4,7 3,11 0,18 -3,7 5,11 4,19"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.495"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path12" />
+    </g>
+    <path
+       d="m 2,-31 c -4,6 1,9 -2,15 -3,6 3,9 -1,15 -4,8 4,11 1,18 -2,5 2,10 0,15"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="1.3"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g14">
+      <path
+         d="m 2,-31 c -4,6 1,9 -2,15 -3,6 3,9 -1,15 -4,8 4,11 1,18 -2,5 2,10 0,15"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.715"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path14" />
+    </g>
+    <path
+       d="m 12,-25 c -5,5 1,9 -2,15 -2,5 3,11 0,16 -4,6 2,13 -2,20"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path15" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g16">
+      <path
+         d="m 12,-25 c -5,5 1,9 -2,15 -2,5 3,11 0,16 -4,6 2,13 -2,20"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.605"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path16" />
+    </g>
+    <path
+       d="m -17,-13 c 5,-2 8,-4 10,-9"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path17" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g18">
+      <path
+         d="m -17,-13 c 5,-2 8,-4 10,-9"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path18" />
+    </g>
+    <path
+       d="M -11,8 Q -6,7 -3,2"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.65"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path19" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g20">
+      <path
+         d="M -11,8 Q -6,7 -3,2"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.3575"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path20" />
+    </g>
+    <path
+       d="M 0,18 Q 4,17 7,13"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path21" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g22">
+      <path
+         d="M 0,18 Q 4,17 7,13"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path22" />
+    </g>
+    <path
+       d="m 10,-9 q 4,-1 7,-6"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path23" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g24">
+      <path
+         d="m 10,-9 q 4,-1 7,-6"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path24" />
+    </g>
+    <path
+       d="m -7,27 q 4,-2 6,-1"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path25" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g26">
+      <path
+         d="m -7,27 q 4,-2 6,-1"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path26" />
+    </g>
+    <path
+       d="m -16,14 q 3,-1 4,-3"
+       fill="none"
+       opacity="0.55"
+       stroke="#532d1d"
+       stroke-width="0.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path27" />
+    <g
+       transform="translate(-0.7,-0.6)"
+       id="g28">
+      <path
+         d="m -16,14 q 3,-1 4,-3"
+         fill="none"
+         opacity="0.45"
+         stroke="#d69b65"
+         stroke-width="0.275"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path28" />
+    </g>
+    <path
+       d="m -13,-18 q -2,7 0,11"
+       fill="none"
+       opacity="0.28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path29" />
+    <path
+       d="M -7,-4 Q -6,2 -8,6"
+       fill="none"
+       opacity="0.28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path30" />
+    <path
+       d="m 4,-26 q 1,6 -1,9"
+       fill="none"
+       opacity="0.28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path31" />
+    <path
+       d="m 13,8 q 1,6 -2,10"
+       fill="none"
+       opacity="0.28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path32" />
+    <path
+       d="m -4,19 q -1,5 1,8"
+       fill="none"
+       opacity="0.28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path33" />
+    <path
+       d="m -8,-31 q 8,-7 16,-1 l -1,4 q -7,-2 -13,1 z"
+       fill="#795037"
+       id="path34" />
+    <path
+       d="m -5,-31 q 6,-2 10,0"
+       fill="none"
+       stroke="#bf9463"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path35" />
+  </g>
+  <g
+     transform="translate(82 52) rotate(20) scale(.98)"
+     id="g62">
+    <path
+       d="M-7 -34C-17 -33 -21 -21 -21 -9L-23 -2L-21 10C-20 21 -14 31 -4 35C2 39 11 36 16 30L20 22L21 11L23 3L21 -9C21 -22 14 -32 6 -35L0 -34Z"
+       fill="url(#datteln-nature-date)"
+       stroke="#623720"
+       stroke-width="0.45"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path36" />
+    <path
+       d="M-13 -29C-19 -17 -18 5 -13 18C-10 29 -5 30 -4 34C-16 28 -21 12 -19 -7C-20 -18 -17 -25 -13 -29Z"
+       fill="#d49765"
+       opacity=".27"
+       id="path37" />
+    <path
+       d="M-8 -28C-12 -21 -8 -16 -12 -10C-16 -3 -9 1 -12 8C-15 15 -7 19 -8 27"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path38" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g39">
+      <path
+         d="M-8 -28C-12 -21 -8 -16 -12 -10C-16 -3 -9 1 -12 8C-15 15 -7 19 -8 27"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.49500000000000005"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path39" />
+    </g>
+    <path
+       d="M2 -31C-2 -25 3 -22 0 -16C-3 -10 3 -7 -1 -1C-5 7 3 10 0 17C-2 22 2 27 0 32"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="1.3"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path40" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g41">
+      <path
+         d="M2 -31C-2 -25 3 -22 0 -16C-3 -10 3 -7 -1 -1C-5 7 3 10 0 17C-2 22 2 27 0 32"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.7150000000000001"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path41" />
+    </g>
+    <path
+       d="M12 -25C7 -20 13 -16 10 -10C8 -5 13 1 10 6C6 12 12 19 8 26"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path42" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g43">
+      <path
+         d="M12 -25C7 -20 13 -16 10 -10C8 -5 13 1 10 6C6 12 12 19 8 26"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.6050000000000001"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path43" />
+    </g>
+    <path
+       d="M-17 -13C-12 -15 -9 -17 -7 -22"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path44" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g45">
+      <path
+         d="M-17 -13C-12 -15 -9 -17 -7 -22"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path45" />
+    </g>
+    <path
+       d="M-11 8Q-6 7 -3 2"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.65"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path46" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g47">
+      <path
+         d="M-11 8Q-6 7 -3 2"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.35750000000000004"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path47" />
+    </g>
+    <path
+       d="M0 18Q4 17 7 13"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path48" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g49">
+      <path
+         d="M0 18Q4 17 7 13"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path49" />
+    </g>
+    <path
+       d="M10 -9Q14 -10 17 -15"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path50" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g51">
+      <path
+         d="M10 -9Q14 -10 17 -15"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path51" />
+    </g>
+    <path
+       d="M-7 27Q-3 25 -1 26"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path52" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g53">
+      <path
+         d="M-7 27Q-3 25 -1 26"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path53" />
+    </g>
+    <path
+       d="M-16 14Q-13 13 -12 11"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path54" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g55">
+      <path
+         d="M-16 14Q-13 13 -12 11"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.275"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path55" />
+    </g>
+    <path
+       d="M-13 -18Q-15 -11 -13 -7"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path56" />
+    <path
+       d="M-7 -4Q-6 2 -8 6"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path57" />
+    <path
+       d="M4 -26Q5 -20 3 -17"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path58" />
+    <path
+       d="M13 8Q14 14 11 18"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path59" />
+    <path
+       d="M-4 19Q-5 24 -3 27"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path60" />
+    <path
+       d="M-8 -31Q0 -38 8 -32L7 -28Q0 -30 -6 -27Z"
+       fill="#795037"
+       id="path61" />
+    <path
+       d="M-5 -31Q1 -33 5 -31"
+       fill="none"
+       stroke="#bf9463"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path62" />
+  </g>
+  <g
+     transform="translate(63 89) rotate(62) scale(.82)"
+     id="g94">
+    <path
+       d="M-7 -34C-17 -33 -21 -21 -21 -9L-23 -2L-21 10C-20 21 -14 31 -4 35C2 39 11 36 16 30L20 22L21 11L23 3L21 -9C21 -22 14 -32 6 -35L0 -34Z"
+       fill="url(#datteln-nature-date)"
+       stroke="#623720"
+       stroke-width="0.45"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path63" />
+    <path
+       d="M-13 -29C-19 -17 -18 5 -13 18C-10 29 -5 30 -4 34C-16 28 -21 12 -19 -7C-20 -18 -17 -25 -13 -29Z"
+       fill="#d49765"
+       opacity=".27"
+       id="path64" />
+    <path
+       d="M-8 -28C-12 -21 -8 -16 -12 -10C-16 -3 -9 1 -12 8C-15 15 -7 19 -8 27"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path65" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g66">
+      <path
+         d="M-8 -28C-12 -21 -8 -16 -12 -10C-16 -3 -9 1 -12 8C-15 15 -7 19 -8 27"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.49500000000000005"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path66" />
+    </g>
+    <path
+       d="M2 -31C-2 -25 3 -22 0 -16C-3 -10 3 -7 -1 -1C-5 7 3 10 0 17C-2 22 2 27 0 32"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="1.3"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path67" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g68">
+      <path
+         d="M2 -31C-2 -25 3 -22 0 -16C-3 -10 3 -7 -1 -1C-5 7 3 10 0 17C-2 22 2 27 0 32"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.7150000000000001"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path68" />
+    </g>
+    <path
+       d="M12 -25C7 -20 13 -16 10 -10C8 -5 13 1 10 6C6 12 12 19 8 26"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path69" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g70">
+      <path
+         d="M12 -25C7 -20 13 -16 10 -10C8 -5 13 1 10 6C6 12 12 19 8 26"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.6050000000000001"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path70" />
+    </g>
+    <path
+       d="M-17 -13C-12 -15 -9 -17 -7 -22"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path71" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g72">
+      <path
+         d="M-17 -13C-12 -15 -9 -17 -7 -22"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path72" />
+    </g>
+    <path
+       d="M-11 8Q-6 7 -3 2"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.65"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path73" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g74">
+      <path
+         d="M-11 8Q-6 7 -3 2"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.35750000000000004"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path74" />
+    </g>
+    <path
+       d="M0 18Q4 17 7 13"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path75" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g76">
+      <path
+         d="M0 18Q4 17 7 13"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path76" />
+    </g>
+    <path
+       d="M10 -9Q14 -10 17 -15"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path77" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g78">
+      <path
+         d="M10 -9Q14 -10 17 -15"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path78" />
+    </g>
+    <path
+       d="M-7 27Q-3 25 -1 26"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path79" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g80">
+      <path
+         d="M-7 27Q-3 25 -1 26"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.33"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path80" />
+    </g>
+    <path
+       d="M-16 14Q-13 13 -12 11"
+       fill="none"
+       opacity=".55"
+       stroke="#532d1d"
+       stroke-width="0.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path81" />
+    <g
+       transform="translate(-.7 -.6)"
+       id="g82">
+      <path
+         d="M-16 14Q-13 13 -12 11"
+         fill="none"
+         opacity=".45"
+         stroke="#d69b65"
+         stroke-width="0.275"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path82" />
+    </g>
+    <path
+       d="M-13 -18Q-15 -11 -13 -7"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path83" />
+    <path
+       d="M-7 -4Q-6 2 -8 6"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path84" />
+    <path
+       d="M4 -26Q5 -20 3 -17"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path85" />
+    <path
+       d="M13 8Q14 14 11 18"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path86" />
+    <path
+       d="M-4 19Q-5 24 -3 27"
+       fill="none"
+       opacity=".28"
+       stroke="#e4b482"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path87" />
+    <path
+       d="M-8 -31Q0 -38 8 -32L7 -28Q0 -30 -6 -27Z"
+       fill="#795037"
+       id="path88" />
+    <path
+       d="M-5 -31Q1 -33 5 -31"
+       fill="none"
+       stroke="#bf9463"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path89" />
+    <path
+       d="M-5 -27C-12 -16 -11 -6 -10 5C-11 18 -4 28 2 29C11 25 15 17 14 5C15 -7 12 -20 5 -27C2 -29 -1 -27 -5 -27Z"
+       fill="url(#datteln-nature-dateflesh)"
+       stroke="#7b4c29"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path90" />
+    <path
+       d="M-4 -20C-8 -9 -5 8 -4 17C-2 25 2 27 7 20C13 10 11 -4 5 -18Z"
+       fill="#b07e43"
+       opacity=".6"
+       id="path91" />
+    <path
+       d="M0 -20C-8 -9 -7 12 0 22C9 14 10 -5 5 -17C4 -21 2 -23 0 -20Z"
+       fill="url(#datteln-nature-pit)"
+       stroke="#704c2a"
+       stroke-width="0.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path92" />
+    <path
+       d="M1 -16C-1 -6 4 10 1 18"
+       fill="none"
+       stroke="#63452b"
+       stroke-width="0.65"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path93" />
+    <path
+       d="M-5 -22Q-10 -5 -7 13"
+       fill="none"
+       opacity=".65"
+       stroke="#f6c995"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path94" />
+  </g>
+  <desc
+     id="desc94">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

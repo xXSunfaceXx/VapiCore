@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="vanillecustard-title"
+   version="1.1"
+   id="svg17"
+   sodipodi:docname="vanillecustard.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview17"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg17" />
+  <title
+     id="vanillecustard-title">Vanille-Custard</title>
+  <defs
+     id="defs9">
+    <radialGradient
+       id="vanillecustard-white"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffffff"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#edf0ee"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#b8c4cd"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="vanillecustard-custard"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#fff5c7"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#f4ce73"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#bf8635"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       id="vanillecustard-ceramic"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#8fc2de"
+         id="stop7" />
+      <stop
+         offset=".48"
+         stop-color="#4f8aaf"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#2f5a7b"
+         id="stop9" />
+    </radialGradient>
+  </defs>
+  <path
+     d="M13 62 C16 90 34 111 65 112 C96 112 112 91 116 62Z"
+     fill="url(#vanillecustard-ceramic)"
+     stroke="#719bb3"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path9" />
+  <path
+     d="M21 74 C33 98 50 102 65 103 C81 103 98 96 108 80 C100 105 82 114 63 114 C42 113 27 99 21 74Z"
+     fill="#244a65"
+     opacity=".22"
+     id="path10" />
+  <ellipse
+     cx="64"
+     cy="61"
+     rx="51"
+     ry="18"
+     fill="url(#vanillecustard-white)"
+     stroke="#719bb3"
+     stroke-width="1"
+     id="ellipse10" />
+  <ellipse
+     cx="64"
+     cy="59"
+     rx="45"
+     ry="13"
+     fill="url(#vanillecustard-custard)"
+     stroke="#d7c7a7"
+     stroke-width=".6"
+     id="ellipse11" />
+  <path
+     d="M30 61 C36 50 82 47 95 56 C106 65 79 71 59 67 C43 64 47 56 67 56 C81 56 86 60 77 62 C70 65 60 62 64 60"
+     fill="none"
+     stroke="#d49f49"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path11" />
+  <path
+     d="M36 57 C50 51 77 51 87 55"
+     fill="none"
+     opacity="0.8"
+     stroke="#fffaf0"
+     stroke-width="2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path12" />
+  <path
+     d="M25 79 Q34 97 51 101"
+     fill="none"
+     opacity="0.55"
+     stroke="#ffffff"
+     stroke-width="2.6"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path13" />
+  <ellipse
+     cx="44"
+     cy="57"
+     rx="0.5"
+     ry="0.65"
+     fill="#9e722e"
+     opacity=".7"
+     id="ellipse14" />
+  <ellipse
+     cx="62"
+     cy="63"
+     rx="0.5"
+     ry="0.65"
+     fill="#9e722e"
+     opacity=".7"
+     id="ellipse15" />
+  <ellipse
+     cx="84"
+     cy="59"
+     rx="0.5"
+     ry="0.65"
+     fill="#9e722e"
+     opacity=".7"
+     id="ellipse16" />
+  <ellipse
+     cx="72"
+     cy="47"
+     rx="0.5"
+     ry="0.65"
+     fill="#9e722e"
+     opacity=".7"
+     id="ellipse17" />
+  <desc
+     id="desc17">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

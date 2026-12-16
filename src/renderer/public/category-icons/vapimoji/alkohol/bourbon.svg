@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="bourbon-title"
+   version="1.1"
+   id="svg14"
+   sodipodi:docname="bourbon.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview14"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg14" />
+  <title
+     id="bourbon-title">Bourbon</title>
+  <defs
+     id="defs9">
+    <radialGradient
+       id="bourbon-brown"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ad7750"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#775035"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#432f25"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="bourbon-glass"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffffff"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#d8edf4"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#8ca9bc"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       id="bourbon-amber"
+       cx="58.285802"
+       cy="70.781389"
+       r="42.072855"
+       gradientTransform="matrix(1.0821925,0,0,1.104278,-6.5578453,-8.0491137)"
+       fx="58.285802"
+       fy="70.781389"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#ffe48a"
+         id="stop7" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop9" />
+    </radialGradient>
+  </defs>
+  <path
+     d="M52 21H77V37C78 43 95 45 97 56V110Q74 119 38 110V56C39 45 52 44 52 37Z"
+     fill="url(#bourbon-glass)"
+     stroke="#a5b7bc"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path9" />
+  <path
+     d="m 40.448873,56.448477 q 27.329488,6.559077 53.565796,0 v 51.379433 q -25.143129,6.55908 -53.565796,0 z"
+     fill="url(#bourbon-amber)"
+     id="path10"
+     style="fill:url(#bourbon-amber);stroke-width:1.09318" />
+  <rect
+     x="50"
+     y="9"
+     width="29"
+     height="16"
+     rx="3"
+     fill="url(#bourbon-brown)"
+     id="rect10" />
+  <path
+     d="M53 13H76"
+     fill="none"
+     opacity=".65"
+     stroke="#f4dfb2"
+     stroke-width="1"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path11" />
+  <path
+     d="M43 70Q67 75 91 70V95Q67 100 43 95Z"
+     fill="#f7e7c1"
+     stroke="#c0b48c"
+     stroke-width="0.7"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path12" />
+  <path
+     d="M58 80L66 76L77 82L73 91L61 91Z"
+     fill="#ba823b"
+     id="path13" />
+  <path
+     d="M47 55V65M47 99V105"
+     fill="none"
+     opacity=".85"
+     stroke="#fff"
+     stroke-width="2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path14" />
+  <desc
+     id="desc14">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

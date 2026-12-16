@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="gruener-tee-title"
+   version="1.1"
+   id="svg16"
+   sodipodi:docname="gruener-tee.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview16"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg16" />
+  <title
+     id="gruener-tee-title">Grüner Tee</title>
+  <defs
+     id="defs9">
+    <radialGradient
+       id="gruener-tee-white"
+       cx="25.327001"
+       cy="66.001974"
+       r="39.946746"
+       gradientTransform="matrix(1.7278004,0,0,0.57877057,3.4896412,10.437685)"
+       fx="25.327001"
+       fy="66.001974"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#ffffff"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#edf0ee"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#b8c4cd"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="gruener-tee-porcelain"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffffff"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#ebf0ee"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#aab8bc"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       id="gruener-tee-greenjuice"
+       cx="23.965452"
+       cy="79.176477"
+       r="30.998791"
+       gradientTransform="matrix(1.9194297,0,0,0.52098807,3.4896412,10.437685)"
+       fx="23.965452"
+       fy="79.176477"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#d5e57d"
+         id="stop7" />
+      <stop
+         offset=".48"
+         stop-color="#87b747"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#477335"
+         id="stop9" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#gruener-tee-porcelain"
+       id="radialGradient16"
+       cx="115.25476"
+       cy="47.575079"
+       r="28.466755"
+       gradientTransform="matrix(0.85925305,0,0,1.1638015,1.8302214,8.2798683)"
+       fx="115.25476"
+       fy="47.575079"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#gruener-tee-porcelain"
+       id="radialGradient17"
+       cx="35.991458"
+       cy="70.73701"
+       r="56.671329"
+       gradientTransform="matrix(1.2163998,0,0,0.82209813,3.4896412,10.437685)"
+       fx="35.991458"
+       fy="70.73701"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <ellipse
+     cx="62"
+     cy="102"
+     rx="51"
+     ry="15"
+     fill="url(#gruener-tee-porcelain)"
+     stroke="#b4bdba"
+     stroke-width="1"
+     id="ellipse9" />
+  <ellipse
+     cx="62"
+     cy="101"
+     rx="36"
+     ry="8"
+     fill="#9aa5a3"
+     opacity=".38"
+     id="ellipse10" />
+  <path
+     d="m 94.830221,56.279868 c 27.999999,-10 34.999999,25 10.999999,35 l -12.999999,1 2,-10 c 17.999999,2 25.999999,-24 4.999999,-17 z"
+     fill="url(#gruener-tee-porcelain)"
+     stroke="#aebabb"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path10"
+     style="fill:url(#radialGradient16)" />
+  <path
+     d="m 23.489641,56.437685 c 2,24 3,41 22,49.999995 17,7 41,0 49,-15.999995 5.999999,-12 7.999999,-23 8.999999,-35 z"
+     fill="url(#gruener-tee-porcelain)"
+     stroke="#aebabb"
+     stroke-width="1.1"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path11"
+     style="fill:url(#radialGradient17)" />
+  <ellipse
+     cx="63.489643"
+     cy="55.437683"
+     rx="40"
+     ry="13"
+     fill="url(#gruener-tee-white)"
+     stroke="#b5bdbd"
+     stroke-width="1.2"
+     id="ellipse11"
+     style="fill:url(#gruener-tee-white)" />
+  <ellipse
+     cx="63.489643"
+     cy="56.437683"
+     rx="35"
+     ry="9.5"
+     fill="url(#gruener-tee-greenjuice)"
+     id="ellipse12"
+     style="fill:url(#gruener-tee-greenjuice)" />
+  <path
+     d="m 30.489641,66.437685 c 4,17 3,26 15,32 -7,-15 -8,-24 -8,-30 z"
+     fill="#ffffff"
+     opacity="0.8"
+     id="path12" />
+  <path
+     d="M 99.96676,78.075062 110.7057,84.2116 v 18.40962 l -16.875479,3.06826 V 87.279868 Z"
+     fill="#e4b665"
+     id="path14"
+     style="stroke-width:1.53413" />
+  <path
+     d="m 96.195341,60.058902 q 4.999999,8 4.999999,23"
+     fill="none"
+     stroke="#94794b"
+     stroke-width="0.8"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path15" />
+  <path
+     d="m 56.97008,47.103952 c -15,-11 11,-17 0,-26 21,11 -5,17 9,27 z"
+     fill="#d4cbbd"
+     opacity="0.45"
+     id="path16" />
+  <desc
+     id="desc16">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

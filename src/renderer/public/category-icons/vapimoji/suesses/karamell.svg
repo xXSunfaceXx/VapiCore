@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="karamell-title"
+   version="1.1"
+   id="svg17"
+   sodipodi:docname="karamell.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview17"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg17" />
+  <title
+     id="karamell-title">Karamell</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="karamell-gold"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffe4a0"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#eaaa43"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#b66621"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="karamell-syrup"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#f6c65e"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#ba7228"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#7f3d17"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#karamell-syrup"
+       id="radialGradient17"
+       cx="13.691188"
+       cy="11.498688"
+       r="37.229798"
+       gradientTransform="scale(0.99771677,1.0022885)"
+       fx="13.691188"
+       fy="11.498688"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#karamell-gold"
+       id="radialGradient18"
+       cx="9.6166526"
+       cy="8.8388348"
+       r="25.243713"
+       gradientTransform="scale(1.4142136,0.70710678)"
+       fx="9.6166526"
+       fy="8.8388348"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#karamell-syrup"
+       id="radialGradient19"
+       cx="13.691188"
+       cy="11.498688"
+       r="37.229798"
+       gradientTransform="scale(0.99771677,1.0022885)"
+       fx="13.691188"
+       fy="11.498688"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#karamell-gold"
+       id="radialGradient20"
+       cx="9.6166526"
+       cy="8.8388348"
+       r="25.243713"
+       gradientTransform="scale(1.4142136,0.70710678)"
+       fx="9.6166526"
+       fy="8.8388348"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="matrix(1.1558944,0,0,1.1558944,40.137571,16.232022)"
+     id="g9">
+    <path
+       d="M 1,12 Q 9,5 23,1 l 20,10 q 2,11 -1,23 L 21,44 Q 10,42 1,34 Z"
+       fill="url(#karamell-syrup)"
+       stroke="#a36a2d"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6"
+       style="fill:url(#radialGradient17)" />
+    <path
+       d="M 1,12 Q 12,5 23,1 L 43,11 Q 32,17 21,22 10,19 1,12 Z"
+       fill="url(#karamell-gold)"
+       id="path7"
+       style="fill:url(#radialGradient18)" />
+    <path
+       d="M 21,24 V 42"
+       fill="none"
+       stroke="#ad7334"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path8" />
+    <path
+       d="m 5,12 16,7 18,-8"
+       fill="none"
+       opacity="0.65"
+       stroke="#ffe0a0"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9" />
+  </g>
+  <g
+     transform="translate(15 55) scale(1.15)"
+     id="g13">
+    <path
+       d="M1 12 Q9 5 23 1 L43 11 Q45 22 42 34 L21 44 Q10 42 1 34Z"
+       fill="url(#karamell-syrup)"
+       stroke="#a36a2d"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10" />
+    <path
+       d="M1 12 Q12 5 23 1 L43 11 Q32 17 21 22 Q10 19 1 12Z"
+       fill="url(#karamell-gold)"
+       id="path11" />
+    <path
+       d="M21 24 L21 42"
+       fill="none"
+       stroke="#ad7334"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12" />
+    <path
+       d="M5 12 L21 19 39 11"
+       fill="none"
+       opacity="0.65"
+       stroke="#ffe0a0"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13" />
+  </g>
+  <g
+     transform="matrix(1.1015971,0,0,1.1015971,63.348403,54.430835)"
+     id="g17">
+    <path
+       d="M 1,12 Q 9,5 23,1 l 20,10 q 2,11 -1,23 L 21,44 Q 10,42 1,34 Z"
+       fill="url(#karamell-syrup)"
+       stroke="#a36a2d"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path14"
+       style="fill:url(#radialGradient19)" />
+    <path
+       d="M 1,12 Q 12,5 23,1 L 43,11 Q 32,17 21,22 10,19 1,12 Z"
+       fill="url(#karamell-gold)"
+       id="path15"
+       style="fill:url(#radialGradient20)" />
+    <path
+       d="M 21,24 V 42"
+       fill="none"
+       stroke="#ad7334"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path16" />
+    <path
+       d="m 5,12 16,7 18,-8"
+       fill="none"
+       opacity="0.65"
+       stroke="#ffe0a0"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path17" />
+  </g>
+  <desc
+     id="desc17">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

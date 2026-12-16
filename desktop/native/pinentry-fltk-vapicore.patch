@@ -1,0 +1,323 @@
+--- a/fltk/passwindow.h
++++ b/fltk/passwindow.h
+@@ -38,6 +38,8 @@
+ 	PassWindow();
+ 
+ public:
++	virtual void showModal(const int argc, char *argv[]) override;
++	using PinWindow::showModal;
+ 	virtual void prompt(const char *message);
+ 	virtual void description(const char *desc);
+ 	virtual void error(const char *err);
+--- a/fltk/passwindow.cxx
++++ b/fltk/passwindow.cxx
+@@ -25,6 +25,14 @@
+ 
+ #include "passwindow.h"
+ 
++#include <algorithm>
++#include <cctype>
++#include <cstdlib>
++#include <cstring>
++#include <typeinfo>
++#include <FL/Fl.H>
++#include <FL/Fl_Button.H>
++#include <FL/fl_draw.H>
+ #include <FL/Fl_Window.H>
+ #include <FL/Fl_Box.H>
+ #include <FL/Fl_Input.H>
+@@ -84,3 +92,97 @@
+ 	 p->input_->take_focus();
+ 	 return p;
+ }
++
++namespace {
++enum PaletteIndex { background, field, text, muted, border, primary, onPrimary, paletteSize };
++Fl_Color colors[paletteSize];
++const Fl_Boxtype fieldBox = FL_FREE_BOXTYPE;
++
++bool readPalette(const char *value)
++{
++	if (!value || std::strlen(value) != paletteSize * 8 - 1) return false;
++	for (int i = 0; i < paletteSize; ++i) {
++		const char *part = value + i * 8;
++		if (part[0] != '#' || (i + 1 < paletteSize && part[7] != ',')) return false;
++		for (int digit = 1; digit <= 6; ++digit)
++			if (!std::isxdigit(static_cast<unsigned char>(part[digit]))) return false;
++		const unsigned long rgb = std::strtoul(part + 1, NULL, 16);
++		colors[i] = fl_rgb_color((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255);
++	}
++	return true;
++}
++
++void roundedControl(int x, int y, int w, int h, Fl_Color fill)
++{
++	fl_color(fill);
++	fl_rounded_rectf(x, y, w, h, 7);
++	fl_color(colors[border]);
++	fl_rounded_rect(x, y, w, h, 7);
++}
++
++int wrappedHeight(const char *label, int width)
++{
++	if (!label || !*label) return 0;
++	fl_font(FL_HELVETICA, 15);
++	int height = 0;
++	fl_measure(label, width, height, 0);
++	return height + 8;
++}
++}
++
++void PassWindow::showModal(const int argc, char *argv[])
++{
++	// QualityPassWindow adds its own fields below the PIN input.
++	if (typeid(*this) == typeid(PassWindow)) {
++		if (!readPalette(std::getenv("VAPICORE_PIN_COLORS")))
++			readPalette("#101625,#172033,#e8edfa,#a7b2c8,#2b3853,#4f46e5,#ffffff");
++		int sx, sy, sw, sh;
++		Fl::screen_work_area(sx, sy, sw, sh);
++		const int w = std::min(496, std::max(240, sw - 36));
++		const int pad = 24, inner = w - pad * 2;
++		const int descriptionHeight = wrappedHeight(message_->label(), inner - 8);
++		const int errorHeight = wrappedHeight(error_->label(), inner - 8);
++		const int inputY = 62 + descriptionHeight + 10;
++		const int buttonsY = inputY + 40 + errorHeight + 18;
++		const int h = buttonsY + 36 + pad;
++
++		Fl::set_boxtype(fieldBox, roundedControl, 8, 3, 16, 6);
++		window_->color(colors[background]);
++		window_->size(w, h);
++		icon_->image(NULL);
++		icon_->copy_label(input_->label());
++		icon_->resize(pad, 19, inner, 32);
++		icon_->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
++		icon_->labelfont(FL_HELVETICA_BOLD);
++		icon_->labelsize(21);
++		icon_->labelcolor(colors[text]);
++		message_->resize(pad, 58, inner, descriptionHeight);
++		message_->align(FL_ALIGN_TOP_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
++		message_->labelsize(15);
++		message_->labelcolor(colors[muted]);
++		input_->resize(pad, inputY, inner, 40);
++		input_->box(fieldBox);
++		input_->color(colors[field]);
++		input_->textcolor(colors[text]);
++		input_->cursor_color(colors[text]);
++		input_->selection_color(colors[primary]);
++		input_->textsize(18);
++		input_->labeltype(FL_NO_LABEL);
++		error_->resize(pad, inputY + 43, inner, errorHeight);
++		error_->labelsize(15);
++
++		const int gap = 10, bw = (inner - gap) / 2;
++		cancel_->resize(pad, buttonsY, bw, 36);
++		ok_->resize(pad + bw + gap, buttonsY, inner - bw - gap, 36);
++		cancel_->box(fieldBox);
++		ok_->box(fieldBox);
++		cancel_->color(colors[field]);
++		ok_->color(colors[primary]);
++		cancel_->labelcolor(colors[text]);
++		ok_->labelcolor(colors[onPrimary]);
++		cancel_->labelsize(15);
++		ok_->labelsize(15);
++		ok_->labelfont(FL_HELVETICA_BOLD);
++	}
++	PinWindow::showModal(argc, argv);
++}
+--- a/fltk/pinwindow.cxx
++++ b/fltk/pinwindow.cxx
+@@ -24,6 +24,7 @@
+ */
+ 
+ #include <FL/Fl.H>
++#include <FL/fl_utf8.h>
+ #include <FL/Fl_Window.H>
+ #include <FL/Fl_Box.H>
+ #include <FL/Fl_Input.H>
+@@ -39,12 +40,107 @@
+ 
+ #include "pinwindow.h"
+ 
++// Keep Return and keypad Enter handling from FLTK while drawing the themed action as a normal button.
++class PinSubmit : public Fl_Return_Button
++{
++public:
++	using Fl_Return_Button::Fl_Return_Button;
++protected:
++	void draw() override
++	{
++		if (box() == FL_FREE_BOXTYPE) Fl_Button::draw();
++		else Fl_Return_Button::draw();
++	}
++};
++
++// A single in-window action keeps the PIN timeout and cancellation on the
++// normal event loop. Nothing reads the clipboard until the user chooses Paste.
++class PinPaste : public Fl_Button
++{
++public:
++	Fl_Color text = FL_FOREGROUND_COLOR;
++	PinPaste() : Fl_Button(0, 0, 112, 32)
++	{
++		const char *label = fl_getenv("VAPICORE_PIN_PASTE");
++		copy_label(label && *label ? label : "Paste");
++		labelsize(15);
++		box(FL_FREE_BOXTYPE);
++		hide();
++	}
++
++	int handle(int event) override
++	{
++		if (event == FL_ENTER || event == FL_LEAVE) redraw();
++		return Fl_Button::handle(event);
++	}
++
++	void draw() override
++	{
++		const bool hover = Fl::belowmouse() == this || value();
++		draw_box(box(), hover ? selection_color() : color());
++		labelcolor(fl_contrast(text, hover ? selection_color() : color()));
++		draw_label();
++	}
++};
++
++class PinDialog : public Fl_Window
++{
++	Fl_Input *pin_ = nullptr;
++	PinPaste *paste_ = nullptr;
++
++	void dismiss(bool paste)
++	{
++		paste_->hide();
++		pin_->take_focus();
++		if (paste) Fl::paste(*pin_, 1);
++	}
++
++public:
++	using Fl_Window::Fl_Window;
++	void pin(Fl_Input *field) { pin_ = field; }
++
++	int handle(int event) override
++	{
++		if (!pin_ || pin_->box() != FL_FREE_BOXTYPE) return Fl_Window::handle(event);
++		const bool mouse = event == FL_PUSH && Fl::event_button() == FL_RIGHT_MOUSE && Fl::event_inside(pin_);
++		const int key = Fl::event_key();
++		const bool keyboard = event == FL_KEYDOWN && Fl::focus() == pin_ &&
++			(key == FL_Menu || (key == FL_F + 10 && Fl::event_shift()));
++		if (mouse || keyboard) {
++			if (!paste_) {
++				paste_ = new PinPaste();
++				add(paste_);
++				paste_->callback([](Fl_Widget *, void *data) { static_cast<PinDialog *>(data)->dismiss(true); }, this);
++			}
++			paste_->text = pin_->textcolor();
++			paste_->color(pin_->color());
++			paste_->selection_color(pin_->selection_color());
++			paste_->position(pin_->x() + pin_->w() - paste_->w() - 4, pin_->y() + 4);
++			paste_->show();
++			paste_->take_focus();
++			return 1;
++		}
++		if (paste_ && paste_->visible()) {
++			if (event == FL_UNFOCUS && !contains(Fl::focus())) paste_->hide();
++			if (event == FL_PUSH && (!Fl::event_inside(paste_) || Fl::event_button() != FL_LEFT_MOUSE)) {
++				dismiss(false);
++				return 1;
++			}
++			if (event == FL_KEYDOWN) {
++				dismiss(key == FL_Enter || key == FL_KP_Enter || (key == 'v' && Fl::event_state(FL_COMMAND)));
++				return 1;
++			}
++		}
++		return Fl_Window::handle(event);
++	}
++};
++
+ const char *PinWindow::TITLE 		= "Password";
+ const char *PinWindow::BUTTON_OK 	= "OK";
+ const char *PinWindow::BUTTON_CANCEL = "Cancel";
+ const char *PinWindow::PROMPT		= "Passphrase:";
+ 
+-static const char *timeout_format = "%s(%d)";
++static const char *timeout_format = "%s (%u)";
+ 
+ static Fl_Pixmap encrypt(encrypt_xpm);
+ static Fl_Pixmap icon(icon_xpm);
+@@ -58,6 +154,7 @@
+ 
+ PinWindow::~PinWindow()
+ {
++	Fl::remove_timeout(timeout_cb, this);
+ 	wipe();
+ 	release();
+ 	delete window_;
+@@ -141,7 +238,8 @@
+ int PinWindow::init(const int cx, const int cy)
+ {
+ 	assert(NULL == window_);
+-	window_ = new Fl_Window(cx, cy, TITLE);
++	PinDialog *dialog = new PinDialog(cx, cy, TITLE);
++	window_ = dialog;
+ 
+ 	Fl_RGB_Image app(&icon);
+ 	window_->icon(&app);
+@@ -153,11 +251,12 @@
+ 	message_->align(Fl_Align(FL_ALIGN_LEFT_TOP | FL_ALIGN_WRAP | FL_ALIGN_INSIDE)); // left
+ 
+ 	input_ = new Fl_Secret_Input(79, 59, cx-99, 25);
++	dialog->pin(input_);
+ 	input_->labeltype(FL_NO_LABEL);
+ 
+ 
+ 	const int button_y = cy-40;
+-    ok_ = new Fl_Return_Button(cx-300, button_y, 120, 25, BUTTON_OK);
++    ok_ = new PinSubmit(cx-300, button_y, 120, 25, BUTTON_OK);
+ 	ok_->callback(ok_cb, this);
+ 
+ 	cancel_ = new Fl_Button(cx-160, button_y, 120, 25);
+@@ -191,6 +290,7 @@
+ 	PinWindow *self = reinterpret_cast<PinWindow*>(val);
+ 	if (self->timeout_ == 0)
+ 	{
++		self->timedOut_ = true;
+ 		cancel_cb(self->cancel_, self);
+ 	}
+ 	else
+--- a/fltk/pinwindow.h
++++ b/fltk/pinwindow.h
+@@ -59,6 +59,7 @@
+ 
+ 	std::string cancel_name_;
+ 	char *passwd_;			// SECURE_MEMORY
++	bool timedOut_ = false;
+ 	unsigned int timeout_; 	// click cancel if timeout
+ 
+ public:
+@@ -68,6 +69,7 @@
+ 
+ 	inline const char*   passwd() const { return passwd_; }
+ 
++	bool timedOut() const { return timedOut_; }
+ 	virtual void timeout(unsigned int time);						// 0 - infinity, seconds
+ 	virtual void title(const char *title);
+ 	virtual void ok(const char* ok);
+--- a/fltk/main.cxx
++++ b/fltk/main.cxx
+@@ -36,6 +36,7 @@
+ 
+ #include <memory>
+ 
++#include <gpg-error.h>
+ #include <pinentry.h>
+ #ifdef FALLBACK_CURSES
+ #include <pinentry-curses.h>
+@@ -202,7 +203,9 @@
+ 			window->ok(ok.c_str());
+ 			window->cancel(cancel.c_str());
+ 			window->title(title.c_str());
++			if (pe->timeout > 0) window->timeout(pe->timeout);
+ 			window->showModal((NULL != application)?1:0, &application);
++			if (window->timedOut()) pe->specific_err = gpg_error(GPG_ERR_TIMEOUT);
+ 
+ 			if (NULL == window->passwd())
+ 				throw cancel_exception();

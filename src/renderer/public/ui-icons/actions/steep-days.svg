@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="03-stoppuhr-title">
+  <title id="03-stoppuhr-title">Stoppuhr – Reifezeit</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="03-stoppuhr-linear-gradient-1" x1="239.239" y1="64.616" x2="276.332" y2="72.499" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-2" x1="207.749" y1="25" x2="245.459" y2="102.023" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660"/>
+      <stop offset="0.5" stop-color="#f63638"/>
+      <stop offset="1" stop-color="#c91332"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-3" x1="99.545" y1="117.457" x2="129.464" y2="102.214" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-4" x1="68.977" y1="112.98" x2="128.052" y2="141.075" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34476c"/>
+      <stop offset="0.5" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#101a30"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-5" x1="389.457" y1="98.695" x2="411.485" y2="124.038" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-6" x1="386.406" y1="67.952" x2="373.437" y2="132.07" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34476c"/>
+      <stop offset="0.5" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#101a30"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-7" x1="72.648" y1="102.201" x2="440.368" y2="230.903" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-8" x1="92.964" y1="122.517" x2="420.052" y2="449.605" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-9" x1="112.264" y1="138.77" x2="400.752" y2="427.257" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-10" x1="211.813" y1="256.603" x2="234.947" y2="295.754" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34476c"/>
+      <stop offset="0.5" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#101a30"/>
+    </linearGradient>
+    <linearGradient id="03-stoppuhr-linear-gradient-11" x1="243.302" y1="208.86" x2="329.912" y2="264.143" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660"/>
+      <stop offset="0.5" stop-color="#f63638"/>
+      <stop offset="1" stop-color="#c91332"/>
+    </linearGradient>
+  </defs>
+  <title>03-stoppuhr.svg</title>
+  <g id="03-stoppuhr-_03-stoppuhr-motiv" data-name="03-stoppuhr-motiv">
+    <g id="03-stoppuhr-_03-stoppuhr-oberer-knopf" data-name="03-stoppuhr-oberer-knopf">
+      <path d="M247.366 64.616 L265.65 64.616 C270.138 64.616 273.777 68.255 273.777 72.743 L273.777 113.375 C273.777 117.863 270.138 121.501 265.65 121.501 L247.366 121.501 C242.878 121.501 239.239 117.863 239.239 113.375 L239.239 72.743 C239.239 68.255 242.878 64.616 247.366 64.616 Z" fill="url(#03-stoppuhr-linear-gradient-1)"/>
+      <path d="M220.955 25 L292.061 25 C299.354 25 305.266 30.912 305.266 38.205 L305.266 59.537 C305.266 66.83 299.354 72.743 292.061 72.743 L220.955 72.743 C213.662 72.743 207.749 66.83 207.749 59.537 L207.749 38.205 C207.749 30.912 213.662 25 220.955 25 Z" fill="url(#03-stoppuhr-linear-gradient-2)"/>
+      <path d="M221.971 36.174 L290.029 36.174" fill="none" stroke="#ffbeb1" stroke-width="6.095" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-seitenknopf-133" data-name="03-stoppuhr-seitenknopf-133">
+      <g>
+        <path d="M104.348 113.704 L118.756 102.447 C121.409 100.375 125.239 100.845 127.311 103.498 L153.578 137.117 C155.65 139.77 155.18 143.6 152.527 145.672 L138.119 156.929 C135.466 159.002 131.636 158.531 129.564 155.879 L103.297 122.26 C101.225 119.607 101.695 115.777 104.348 113.704 Z" fill="url(#03-stoppuhr-linear-gradient-3)"/>
+        <path d="M76.981 106.726 L118.605 74.206 C123.026 70.752 129.41 71.536 132.864 75.956 L142.87 88.764 C146.324 93.185 145.54 99.568 141.119 103.022 L99.495 135.543 C95.074 138.996 88.691 138.213 85.237 133.792 L75.231 120.984 C71.777 116.564 72.56 110.18 76.981 106.726 Z" fill="url(#03-stoppuhr-linear-gradient-4)"/>
+        <path d="M84.386 111.253 L121.207 82.486" fill="none" stroke="#9eb0c9" stroke-width="5.079" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-seitenknopf-379" data-name="03-stoppuhr-seitenknopf-379">
+      <g>
+        <path d="M394.26 102.447 L408.668 113.704 C411.321 115.777 411.791 119.607 409.719 122.26 L383.452 155.879 C381.38 158.531 377.55 159.002 374.897 156.929 L360.489 145.672 C357.836 143.6 357.366 139.77 359.438 137.117 L385.705 103.498 C387.777 100.845 391.607 100.375 394.26 102.447 Z" fill="url(#03-stoppuhr-linear-gradient-5)"/>
+        <path d="M394.411 74.206 L436.035 106.726 C440.455 110.18 441.239 116.564 437.785 120.984 L427.779 133.792 C424.325 138.213 417.941 138.997 413.521 135.543 L371.896 103.022 C367.476 99.568 366.692 93.185 370.146 88.764 L380.152 75.956 C383.606 71.536 389.99 70.752 394.411 74.206 Z" fill="url(#03-stoppuhr-linear-gradient-6)"/>
+        <path d="M391.809 82.486 L428.63 111.253" fill="none" stroke="#9eb0c9" stroke-width="5.079" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-gehaeuse" data-name="03-stoppuhr-gehaeuse">
+      <path d="M440.368 292.156 C440.368 393.699 358.051 476.016 256.508 476.016 C154.965 476.016 72.648 393.699 72.648 292.156 C72.648 190.613 154.965 108.296 256.508 108.296 C358.051 108.296 440.368 190.613 440.368 292.156 Z" fill="#60758f"/>
+      <path d="M440.368 286.061 C440.368 387.604 358.051 469.921 256.508 469.921 C154.965 469.921 72.648 387.604 72.648 286.061 C72.648 184.518 154.965 102.201 256.508 102.201 C358.051 102.201 440.368 184.518 440.368 286.061 Z" fill="url(#03-stoppuhr-linear-gradient-7)"/>
+      <path d="M420.052 286.061 C420.052 376.384 346.831 449.605 256.508 449.605 C166.185 449.605 92.964 376.384 92.964 286.061 C92.964 195.738 166.185 122.517 256.508 122.517 C346.831 122.517 420.052 195.738 420.052 286.061 Z" fill="url(#03-stoppuhr-linear-gradient-8)"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-ziffernblatt" data-name="03-stoppuhr-ziffernblatt">
+      <path d="M403.799 287.077 C403.799 368.423 337.855 434.368 256.508 434.368 C175.161 434.368 109.217 368.423 109.217 287.077 C109.217 205.73 175.161 139.786 256.508 139.786 C337.855 139.786 403.799 205.73 403.799 287.077 Z" fill="#244267"/>
+      <path d="M400.752 283.014 C400.752 362.677 336.172 427.257 256.508 427.257 C176.844 427.257 112.264 362.677 112.264 283.014 C112.264 203.35 176.844 138.77 256.508 138.77 C336.172 138.77 400.752 203.35 400.752 283.014 Z" fill="url(#03-stoppuhr-linear-gradient-9)"/>
+    </g>
+    <path d="M256.508 176.354 L256.508 155.023" fill="none" stroke="#253654" stroke-width="10.158" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M312.885 185.366 L320.503 172.17" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M354.156 226.637 L367.351 219.018" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M363.167 283.014 L384.499 283.014" fill="none" stroke="#253654" stroke-width="10.158" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M354.156 339.391 L367.351 347.009" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M312.885 380.662 L320.503 393.857" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256.508 389.673 L256.508 411.005" fill="none" stroke="#253654" stroke-width="10.158" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200.131 380.662 L192.512 393.857" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M158.86 339.391 L145.665 347.009" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M149.849 283.014 L128.517 283.014" fill="none" stroke="#253654" stroke-width="10.158" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M158.86 226.637 L145.665 219.018" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200.131 185.366 L192.512 172.17" fill="none" stroke="#253654" stroke-width="7.111" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="03-stoppuhr-_03-stoppuhr-ziffer-12" data-name="03-stoppuhr-ziffer-12">
+      <path d="M237.7 206.67 L243.096 206.67 L243.096 191.353 L237.557 192.496 L237.557 188.338 L243.064 187.195 L248.874 187.195 L248.874 206.67 L254.27 206.67 L254.27 210.892 L237.7 210.892 Z" fill="#344260"/>
+      <path d="M265.872 206.4 L276.3 206.4 L276.3 210.892 L259.079 210.892 L259.079 206.4 L267.729 198.766 C268.502 198.067 269.073 197.385 269.444 196.718 C269.814 196.051 269.999 195.358 269.999 194.639 C269.999 193.528 269.626 192.634 268.88 191.956 C268.134 191.279 267.142 190.941 265.904 190.941 C264.952 190.941 263.91 191.144 262.777 191.552 C261.645 191.959 260.434 192.565 259.143 193.369 L259.143 188.163 C260.518 187.708 261.878 187.362 263.222 187.123 C264.566 186.885 265.883 186.766 267.174 186.766 C270.01 186.766 272.213 187.391 273.784 188.639 C275.356 189.888 276.141 191.628 276.141 193.861 C276.141 195.152 275.808 196.356 275.142 197.472 C274.475 198.588 273.073 200.083 270.935 201.956 Z" fill="#344260"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-ziffer-3" data-name="03-stoppuhr-ziffer-3">
+      <path d="M347.7 282.426 C349.298 282.839 350.512 283.556 351.342 284.577 C352.173 285.598 352.588 286.897 352.588 288.473 C352.588 290.823 351.689 292.608 349.89 293.83 C348.091 295.052 345.467 295.663 342.018 295.663 C340.801 295.663 339.581 295.566 338.359 295.37 C337.137 295.174 335.928 294.88 334.733 294.489 L334.733 289.775 C335.875 290.346 337.01 290.778 338.137 291.069 C339.264 291.36 340.372 291.505 341.462 291.505 C343.081 291.505 344.322 291.225 345.184 290.664 C346.047 290.103 346.478 289.299 346.478 288.251 C346.478 287.172 346.036 286.355 345.152 285.799 C344.269 285.244 342.965 284.966 341.24 284.966 L338.796 284.966 L338.796 281.03 L341.367 281.03 C342.901 281.03 344.044 280.789 344.795 280.307 C345.547 279.826 345.922 279.093 345.922 278.109 C345.922 277.199 345.557 276.495 344.827 275.998 C344.097 275.501 343.065 275.252 341.732 275.252 C340.748 275.252 339.753 275.363 338.748 275.586 C337.743 275.808 336.743 276.136 335.748 276.57 L335.748 272.094 C336.955 271.755 338.15 271.501 339.335 271.332 C340.521 271.163 341.684 271.078 342.827 271.078 C345.906 271.078 348.21 271.583 349.739 272.594 C351.268 273.604 352.033 275.125 352.033 277.157 C352.033 278.543 351.668 279.678 350.938 280.561 C350.208 281.445 349.128 282.067 347.7 282.426 Z" fill="#344260"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-ziffer-6" data-name="03-stoppuhr-ziffer-6">
+      <path d="M256.96 369.849 C255.892 369.849 255.09 370.195 254.556 370.888 C254.021 371.581 253.754 372.621 253.754 374.007 C253.754 375.393 254.021 376.433 254.556 377.126 C255.09 377.819 255.892 378.166 256.96 378.166 C258.04 378.166 258.846 377.819 259.381 377.126 C259.915 376.433 260.182 375.393 260.182 374.007 C260.182 372.621 259.915 371.581 259.381 370.888 C258.846 370.195 258.04 369.849 256.96 369.849 Z M264.515 358.469 L264.515 362.849 C263.51 362.373 262.563 362.021 261.674 361.794 C260.785 361.566 259.918 361.452 259.071 361.452 C257.251 361.452 255.833 361.958 254.818 362.968 C253.802 363.979 253.209 365.479 253.04 367.468 C253.738 366.949 254.495 366.561 255.31 366.301 C256.124 366.042 257.013 365.912 257.976 365.912 C260.399 365.912 262.354 366.621 263.841 368.039 C265.327 369.457 266.071 371.314 266.071 373.61 C266.071 376.15 265.24 378.184 263.579 379.713 C261.918 381.242 259.69 382.007 256.897 382.007 C253.818 382.007 251.434 380.967 249.746 378.888 C248.059 376.809 247.215 373.859 247.215 370.039 C247.215 366.124 248.202 363.048 250.175 360.81 C252.148 358.572 254.855 357.453 258.293 357.453 C259.383 357.453 260.441 357.537 261.468 357.707 C262.494 357.876 263.51 358.13 264.515 358.469 Z" fill="#344260"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-ziffer-9" data-name="03-stoppuhr-ziffer-9">
+      <path d="M161.094 294.679 L161.094 290.299 C162.067 290.754 162.999 291.095 163.887 291.322 C164.776 291.55 165.655 291.664 166.522 291.664 C168.342 291.664 169.76 291.158 170.776 290.148 C171.792 289.137 172.389 287.638 172.569 285.648 C171.85 286.177 171.083 286.574 170.268 286.839 C169.453 287.103 168.57 287.235 167.617 287.235 C165.194 287.235 163.239 286.529 161.753 285.117 C160.266 283.704 159.523 281.844 159.523 279.538 C159.523 276.988 160.351 274.945 162.007 273.411 C163.663 271.877 165.882 271.11 168.665 271.11 C171.755 271.11 174.146 272.152 175.839 274.236 C177.532 276.321 178.378 279.268 178.378 283.077 C178.378 286.992 177.389 290.069 175.41 292.307 C173.432 294.544 170.718 295.663 167.268 295.663 C166.157 295.663 165.094 295.581 164.078 295.417 C163.062 295.253 162.067 295.007 161.094 294.679 Z M168.633 283.268 C169.702 283.268 170.506 282.921 171.046 282.228 C171.585 281.535 171.855 280.495 171.855 279.109 C171.855 277.734 171.585 276.697 171.046 275.998 C170.506 275.3 169.702 274.951 168.633 274.951 C167.564 274.951 166.76 275.3 166.221 275.998 C165.681 276.697 165.411 277.734 165.411 279.109 C165.411 280.495 165.681 281.535 166.221 282.228 C166.76 282.921 167.564 283.268 168.633 283.268 Z" fill="#344260"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-kurzer-zeiger" data-name="03-stoppuhr-kurzer-zeiger">
+      <path d="M257.524 286.061 L212.828 259.65" fill="none" stroke="#a5b3c4" stroke-width="17.269" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M256.508 283.014 L211.813 256.603" fill="none" stroke="url(#03-stoppuhr-linear-gradient-10)" stroke-width="17.269" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-langer-zeiger" data-name="03-stoppuhr-langer-zeiger">
+      <path d="M245.334 307.393 L306.282 211.907" fill="none" stroke="#adbdcf" stroke-width="11.174" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M243.302 304.345 L304.251 208.86" fill="none" stroke="url(#03-stoppuhr-linear-gradient-11)" stroke-width="11.174" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-zeigerachse" data-name="03-stoppuhr-zeigerachse">
+      <path d="M271.745 283.014 C271.745 291.429 264.923 298.251 256.508 298.251 C248.093 298.251 241.271 291.429 241.271 283.014 C241.271 274.598 248.093 267.777 256.508 267.777 C264.923 267.777 271.745 274.598 271.745 283.014 Z" fill="#273954"/>
+      <path d="M258.54 278.95 C258.54 282.316 255.811 285.045 252.445 285.045 C249.079 285.045 246.35 282.316 246.35 278.95 C246.35 275.584 249.079 272.856 252.445 272.856 C255.811 272.856 258.54 275.584 258.54 278.95 Z" fill="#ffffff"/>
+    </g>
+    <g id="03-stoppuhr-_03-stoppuhr-metallreflex" data-name="03-stoppuhr-metallreflex">
+      <path d="M88.901 261.682 C97.659 196.053 143.588 141.413 206.734 121.501" fill="none" stroke="#ffffff" stroke-width="6.095" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+    </g>
+  </g>
+</svg>

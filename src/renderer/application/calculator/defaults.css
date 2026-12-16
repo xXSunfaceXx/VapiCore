@@ -1,0 +1,61 @@
+.calculator-defaults {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 27rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+.calculator-defaults fieldset {
+  margin: 0;
+  padding: 0.625rem 0.75rem 0.75rem;
+  min-width: 0;
+}
+.calculator-defaults legend {
+  margin-inline: auto;
+  max-width: 100%;
+  font-weight: 600;
+}
+.defaults-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem 1rem;
+  justify-items: center;
+}
+.defaults-hint {
+  margin: 0.625rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.defaults-fields > label:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.defaults-fields label {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.defaults-fields input {
+  width: min(100%, 6.5rem);
+  min-width: 0;
+  text-align: center;
+}
+.calculator-defaults .defaults-fields label:has(> input[name^="density"][disabled]) {
+  opacity: 0.5;
+}
+.calculator-defaults .button-row {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.625rem;
+}
+.calculator-defaults .density-edit-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 0 auto 0.75rem;
+}

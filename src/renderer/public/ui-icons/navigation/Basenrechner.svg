@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   role="img"
+   aria-labelledby="10-destillierkolben-title"
+   version="1.1"
+   id="svg72"
+   sodipodi:docname="Basenrechner.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview72"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.1601563"
+     inkscape:cx="214.62626"
+     inkscape:cy="233.58923"
+     inkscape:current-layer="10-destillierkolben-Layer_1" />
+  <title
+     id="10-destillierkolben-title">Labor – Destillierkolben</title>
+  <desc
+     id="desc1">VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs
+     id="defs25">
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-1"
+       x1="24"
+       y1="23"
+       x2="488"
+       y2="487"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#10445f"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#0b2e46"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-2"
+       x1="24"
+       y1="18"
+       x2="163.2"
+       y2="482"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#216582"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#10445f"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-3"
+       x1="215.486"
+       y1="72.137"
+       x2="382.366"
+       y2="165.788"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop5" />
+      <stop
+         offset="0.5"
+         stop-color="#e9f4ff"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-color="#91b8d8"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-4"
+       x1="95.278"
+       y1="72.137"
+       x2="335.693"
+       y2="120.22"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop8" />
+      <stop
+         offset="0.5"
+         stop-color="#e9f4ff"
+         id="stop9" />
+      <stop
+         offset="1"
+         stop-color="#91b8d8"
+         id="stop10" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-5"
+       x1="109.525"
+       y1="203.92"
+       x2="178.074"
+       y2="359.982"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#fff06b"
+         id="stop11" />
+      <stop
+         offset="0.5"
+         stop-color="#ffc51d"
+         id="stop12" />
+      <stop
+         offset="1"
+         stop-color="#ee9400"
+         id="stop13" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-6"
+       x1="97.949"
+       y1="295.634"
+       x2="130.374"
+       y2="299.89"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop14" />
+      <stop
+         offset="0.5"
+         stop-color="#d9e3ed"
+         id="stop15" />
+      <stop
+         offset="1"
+         stop-color="#9eaebf"
+         id="stop16" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-7"
+       x1="298.295"
+       y1="295.634"
+       x2="331.668"
+       y2="300.147"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop17" />
+      <stop
+         offset="0.5"
+         stop-color="#d9e3ed"
+         id="stop18" />
+      <stop
+         offset="1"
+         stop-color="#9eaebf"
+         id="stop19" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-8"
+       x1="205.691"
+       y1="300.977"
+       x2="227.533"
+       y2="302.766"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop20" />
+      <stop
+         offset="0.5"
+         stop-color="#d9e3ed"
+         id="stop21" />
+      <stop
+         offset="1"
+         stop-color="#9eaebf"
+         id="stop22" />
+    </linearGradient>
+    <linearGradient
+       id="10-destillierkolben-linear-gradient-9"
+       x1="87.264"
+       y1="282.278"
+       x2="115.286"
+       y2="367.279"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop23" />
+      <stop
+         offset="0.5"
+         stop-color="#d9e3ed"
+         id="stop24" />
+      <stop
+         offset="1"
+         stop-color="#9eaebf"
+         id="stop25" />
+    </linearGradient>
+  </defs>
+  <title
+     id="title25">10-destillierkolben.svg</title>
+  <g
+     id="10-destillierkolben-Layer_1"
+     data-name="Layer 1">
+    <path
+       d="M488 255 C488 383.13 384.13 487 256 487 C127.87 487 24 383.13 24 255 C24 126.87 127.87 23 256 23 C384.13 23 488 126.87 488 255 Z"
+       fill="url(#10-destillierkolben-linear-gradient-1)"
+       id="path25" />
+    <path
+       d="M488 250 C488 378.13 384.13 482 256 482 C127.87 482 24 378.13 24 250 C24 121.87 127.87 18 256 18 C384.13 18 488 121.87 488 250 Z"
+       fill="url(#10-destillierkolben-linear-gradient-2)"
+       id="path26" />
+    <path
+       d="M486 250 C486 377.025 383.025 480 256 480 C128.975 480 26 377.025 26 250 C26 122.975 128.975 20 256 20 C383.025 20 486 122.975 486 250 Z"
+       fill="none"
+       stroke="#ffffff"
+       stroke-width="2"
+       opacity="0.15"
+       id="path27" />
+    <path
+       d="M102 81 C174.57 14.961 281.147 2.494 367 50"
+       fill="none"
+       stroke="#ffffff"
+       stroke-width="2"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       opacity="0.25"
+       id="path28" />
+    <g
+       id="10-destillierkolben-_10-destillierkolben-kontaktschatten"
+       data-name="10-destillierkolben-kontaktschatten"
+       opacity="0.14"
+       transform="translate(24.0415,24.4875)">
+      <g
+         id="g51">
+        <g
+           id="g30">
+          <path
+             d="m 219.266,79.699 c 50.755,1.781 150.483,21.37 199.456,44.521 10.685,5.343 13.95,13.06 9.795,23.151 -3.562,7.717 -10.685,9.498 -21.37,5.343 L 267.349,128.672 Z"
+             fill="#132239"
+             id="path29" />
+          <path
+             d="m 217.486,76.137 c 50.754,1.781 150.482,21.37 199.455,44.521 10.685,5.343 13.95,13.06 9.795,23.152 -3.562,7.717 -10.685,9.497 -21.37,5.342 L 265.569,125.111 Z"
+             fill="#132239"
+             id="path30" />
+        </g>
+        <path
+           d="m 273.582,89.493 c 43.928,11.279 88.153,23.745 132.674,37.398"
+           fill="none"
+           stroke="#132239"
+           stroke-width="7.123"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.85"
+           id="path31" />
+        <g
+           id="g33">
+          <path
+             d="m 426.559,142.023 c -3.795,7.449 -10.78,11.497 -15.599,9.041 -4.82,-2.456 -5.651,-10.485 -1.855,-17.934 3.795,-7.449 10.779,-11.497 15.599,-9.041 4.82,2.456 5.65,10.485 1.855,17.934 z"
+             fill="#132239"
+             id="path32" />
+          <path
+             d="m 421.799,139.598 c -2.233,4.382 -5.819,7.029 -8.01,5.912 -2.191,-1.116 -2.157,-5.573 0.076,-9.955 2.232,-4.381 5.818,-7.028 8.009,-5.912 2.191,1.116 2.157,5.573 -0.075,9.955 z"
+             fill="#132239"
+             id="path33" />
+        </g>
+        <g
+           id="g35">
+          <path
+             d="m 339.474,199.907 c 0,66.388 -53.819,120.207 -120.208,120.207 -66.389,0 -120.207,-53.819 -120.207,-120.207 0,-66.389 53.818,-120.208 120.207,-120.208 66.389,0 120.208,53.819 120.208,120.208 z"
+             fill="#132239"
+             id="path34" />
+          <path
+             d="m 337.693,196.345 c 0,66.389 -53.819,120.208 -120.207,120.208 -66.389,0 -120.208,-53.819 -120.208,-120.208 0,-66.389 53.819,-120.208 120.208,-120.208 66.388,0 120.207,53.819 120.207,120.208 z"
+             fill="#132239"
+             id="path35" />
+        </g>
+        <g
+           id="g37">
+          <path
+             d="m 111.525,207.92 c 70.64,8.311 141.281,8.311 211.921,0 -6.917,53.244 -52.27,93.086 -105.96,93.086 -53.691,0 -99.044,-39.842 -105.961,-93.086 z"
+             fill="#132239"
+             id="path36" />
+          <path
+             d="m 323.446,207.92 c 0,5.902 -47.44,10.686 -105.96,10.686 -58.521,0 -105.961,-4.784 -105.961,-10.686 0,-5.901 47.44,-10.685 105.961,-10.685 58.52,0 105.96,4.784 105.96,10.685 z"
+             fill="#132239"
+             id="path37" />
+        </g>
+        <g
+           id="g39">
+          <path
+             d="m 205.02,253.332 c 0,6.393 -5.183,11.576 -11.576,11.576 -6.393,0 -11.576,-5.183 -11.576,-11.576 0,-6.393 5.183,-11.575 11.576,-11.575 6.393,0 11.576,5.182 11.576,11.575 z"
+             fill="#132239"
+             opacity="0.75"
+             id="path38" />
+          <path
+             d="m 256.664,231.071 c 0,3.935 -3.189,7.124 -7.123,7.124 -3.934,0 -7.123,-3.189 -7.123,-7.124 0,-3.934 3.189,-7.123 7.123,-7.123 3.934,0 7.123,3.189 7.123,7.123 z"
+             fill="#132239"
+             opacity="0.8"
+             id="path39" />
+        </g>
+        <g
+           id="g41">
+          <path
+             d="m 132.004,182.098 c 4.952,-35.224 30.588,-64.02 65.002,-73.015"
+             fill="none"
+             stroke="#132239"
+             stroke-width="12.466"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.9"
+             id="path40" />
+          <path
+             d="m 129.333,225.729 c 4.749,25.526 16.622,43.928 35.617,55.206"
+             fill="none"
+             stroke="#132239"
+             stroke-width="7.123"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.73"
+             id="path41" />
+        </g>
+        <path
+           d="M 131.114,303.196 101.73,381.554"
+           fill="none"
+           stroke="#132239"
+           stroke-width="20.48"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path42" />
+        <path
+           d="M 129.333,299.634 99.949,377.992"
+           fill="none"
+           stroke="#132239"
+           stroke-width="19.589"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path43" />
+        <path
+           d="m 302.076,303.196 30.275,78.358"
+           fill="none"
+           stroke="#132239"
+           stroke-width="20.48"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path44" />
+        <path
+           d="m 300.295,299.634 30.275,78.358"
+           fill="none"
+           stroke="#132239"
+           stroke-width="19.589"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path45" />
+        <g
+           id="g47">
+          <path
+             d="m 219.266,308.539 v 0 c 5.41,0 9.795,4.385 9.795,9.794 v 64.111 c 0,5.41 -4.385,9.795 -9.795,9.795 v 0 c -5.409,0 -9.794,-4.385 -9.794,-9.795 v -64.111 c 0,-5.409 4.385,-9.794 9.794,-9.794 z"
+             fill="#132239"
+             id="path46" />
+          <path
+             d="m 217.486,304.977 v 0 c 5.409,0 9.794,4.385 9.794,9.795 v 64.11 c 0,5.41 -4.385,9.795 -9.794,9.795 v 0 c -5.41,0 -9.795,-4.385 -9.795,-9.795 v -64.11 c 0,-5.41 4.385,-9.795 9.795,-9.795 z"
+             fill="#132239"
+             id="path47" />
+        </g>
+        <g
+           id="g50">
+          <path
+             d="m 102.62,290.73 h 231.512 c 6.393,0 11.575,5.183 11.575,11.576 v 6.233 c 0,6.393 -5.182,11.575 -11.575,11.575 H 102.62 c -6.393,0 -11.575,-5.182 -11.575,-11.575 v -6.233 c 0,-6.393 5.182,-11.576 11.575,-11.576 z"
+             fill="#132239"
+             id="path48" />
+          <path
+             d="m 100.84,286.278 h 231.511 c 6.393,0 11.575,5.183 11.575,11.576 v 6.233 c 0,6.393 -5.182,11.575 -11.575,11.575 H 100.84 c -6.393,0 -11.576,-5.182 -11.576,-11.575 v -6.233 c 0,-6.393 5.183,-11.576 11.576,-11.576 z"
+             fill="#132239"
+             id="path49" />
+          <path
+             d="M 103.511,293.401 H 326.118"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.452"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path50" />
+        </g>
+      </g>
+    </g>
+    <g
+       id="10-destillierkolben-_10-destillierkolben-motiv"
+       data-name="10-destillierkolben-motiv"
+       transform="translate(24.2615,24.9255)">
+      <g
+         id="10-destillierkolben-_10-destillierkolben-destillationsrohr"
+         data-name="10-destillierkolben-destillationsrohr">
+        <path
+           d="m 217.266,75.699 c 50.755,1.781 150.483,21.37 199.456,44.521 10.685,5.343 13.95,13.06 9.795,23.151 -3.562,7.717 -10.685,9.498 -21.37,5.343 L 265.349,124.672 Z"
+           fill="#7892ac"
+           id="path51" />
+        <path
+           d="m 215.486,72.137 c 50.754,1.781 150.482,21.37 199.455,44.521 10.685,5.343 13.95,13.06 9.795,23.152 -3.562,7.717 -10.685,9.497 -21.37,5.342 L 263.569,121.111 Z"
+           fill="url(#10-destillierkolben-linear-gradient-3)"
+           id="path52"
+           style="fill:url(#10-destillierkolben-linear-gradient-3)" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-rohrreflex"
+         data-name="10-destillierkolben-rohrreflex">
+        <path
+           d="m 271.582,85.493 c 43.928,11.279 88.153,23.745 132.674,37.398"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="7.123"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.85"
+           id="path53" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-rohrmuendung"
+         data-name="10-destillierkolben-rohrmuendung"
+         transform="translate(4.5803218,4.9419203)">
+        <path
+           d="m 424.559,138.023 c -3.795,7.449 -10.78,11.497 -15.599,9.041 -4.82,-2.456 -5.651,-10.485 -1.855,-17.934 3.795,-7.449 10.779,-11.497 15.599,-9.041 4.82,2.456 5.65,10.485 1.855,17.934 z"
+           fill="#6585a3"
+           id="path54" />
+        <path
+           d="m 419.799,135.598 c -2.233,4.382 -5.819,7.029 -8.01,5.912 -2.191,-1.116 -2.157,-5.573 0.076,-9.955 2.232,-4.381 5.818,-7.028 8.009,-5.912 2.191,1.116 2.157,5.573 -0.075,9.955 z"
+           fill="#2b4867"
+           id="path55" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-glaskolben"
+         data-name="10-destillierkolben-glaskolben">
+        <path
+           d="m 337.474,195.907 c 0,66.388 -53.819,120.207 -120.208,120.207 -66.389,0 -120.207,-53.819 -120.207,-120.207 0,-66.389 53.818,-120.208 120.207,-120.208 66.389,0 120.208,53.819 120.208,120.208 z"
+           fill="#547b9c"
+           id="path56" />
+        <path
+           d="m 335.693,192.345 c 0,66.389 -53.819,120.208 -120.207,120.208 -66.389,0 -120.208,-53.819 -120.208,-120.208 0,-66.389 53.819,-120.208 120.208,-120.208 66.388,0 120.207,53.819 120.207,120.208 z"
+           fill="url(#10-destillierkolben-linear-gradient-4)"
+           id="path57"
+           style="fill:url(#10-destillierkolben-linear-gradient-4)" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-goldenes-destillat"
+         data-name="10-destillierkolben-goldenes-destillat">
+        <path
+           d="m 109.525,203.92 c 70.64,8.311 141.281,8.311 211.921,0 -6.917,53.244 -52.27,93.086 -105.96,93.086 -53.691,0 -99.044,-39.842 -105.961,-93.086 z"
+           fill="url(#10-destillierkolben-linear-gradient-5)"
+           id="path58"
+           style="fill:url(#10-destillierkolben-linear-gradient-5)" />
+        <path
+           d="m 321.446,203.92 c 0,5.902 -47.44,10.686 -105.96,10.686 -58.521,0 -105.961,-4.784 -105.961,-10.686 0,-5.901 47.44,-10.685 105.961,-10.685 58.52,0 105.96,4.784 105.96,10.685 z"
+           fill="#ffe36a"
+           id="path59" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-blasen"
+         data-name="10-destillierkolben-blasen">
+        <path
+           d="m 203.02,249.332 c 0,6.393 -5.183,11.576 -11.576,11.576 -6.393,0 -11.576,-5.183 -11.576,-11.576 0,-6.393 5.183,-11.575 11.576,-11.575 6.393,0 11.576,5.182 11.576,11.575 z"
+           fill="#fff5bb"
+           opacity="0.75"
+           id="path60" />
+        <path
+           d="m 254.664,227.071 c 0,3.935 -3.189,7.124 -7.123,7.124 -3.934,0 -7.123,-3.189 -7.123,-7.124 0,-3.934 3.189,-7.123 7.123,-7.123 3.934,0 7.123,3.189 7.123,7.123 z"
+           fill="#fff8cb"
+           opacity="0.8"
+           id="path61" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-glasreflex"
+         data-name="10-destillierkolben-glasreflex">
+        <path
+           d="m 130.004,178.098 c 4.952,-35.224 30.588,-64.02 65.002,-73.015"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="12.466"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.9"
+           id="path62" />
+        <path
+           d="m 127.333,221.729 c 4.749,25.526 16.622,43.928 35.617,55.206"
+           fill="none"
+           stroke="#fffef0"
+           stroke-width="7.123"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.73"
+           id="path63" />
+      </g>
+      <path
+         d="M 129.114,299.196 99.73,377.554"
+         fill="none"
+         stroke="#243c52"
+         stroke-width="20.48"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path64" />
+      <path
+         d="M 127.333,295.634 97.949,373.992"
+         fill="none"
+         stroke="url(#10-destillierkolben-linear-gradient-6)"
+         stroke-width="19.589"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path65"
+         style="stroke:url(#10-destillierkolben-linear-gradient-6)" />
+      <path
+         d="m 300.076,299.196 30.275,78.358"
+         fill="none"
+         stroke="#243c52"
+         stroke-width="20.48"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path66" />
+      <path
+         d="m 298.295,295.634 30.275,78.358"
+         fill="none"
+         stroke="url(#10-destillierkolben-linear-gradient-7)"
+         stroke-width="19.589"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path67"
+         style="stroke:url(#10-destillierkolben-linear-gradient-7)" />
+      <g
+         id="10-destillierkolben-_10-destillierkolben-mittleres-stativbein"
+         data-name="10-destillierkolben-mittleres-stativbein">
+        <path
+           d="m 217.266,304.539 v 0 c 5.41,0 9.795,4.385 9.795,9.794 v 64.111 c 0,5.41 -4.385,9.795 -9.795,9.795 v 0 c -5.409,0 -9.794,-4.385 -9.794,-9.795 v -64.111 c 0,-5.409 4.385,-9.794 9.794,-9.794 z"
+           fill="#243c52"
+           id="path68" />
+        <path
+           d="m 215.486,300.977 v 0 c 5.409,0 9.794,4.385 9.794,9.795 v 64.11 c 0,5.41 -4.385,9.795 -9.794,9.795 v 0 c -5.41,0 -9.795,-4.385 -9.795,-9.795 v -64.11 c 0,-5.41 4.385,-9.795 9.795,-9.795 z"
+           fill="url(#10-destillierkolben-linear-gradient-8)"
+           id="path69"
+           style="fill:url(#10-destillierkolben-linear-gradient-8)" />
+      </g>
+      <g
+         id="10-destillierkolben-_10-destillierkolben-dreifuss"
+         data-name="10-destillierkolben-dreifuss">
+        <path
+           d="m 100.62,286.73 h 231.512 c 6.393,0 11.575,5.183 11.575,11.576 v 6.233 c 0,6.393 -5.182,11.575 -11.575,11.575 H 100.62 c -6.393,0 -11.575,-5.182 -11.575,-11.575 v -6.233 c 0,-6.393 5.182,-11.576 11.575,-11.576 z"
+           fill="#243c52"
+           id="path70" />
+        <path
+           d="m 98.84,282.278 h 231.511 c 6.393,0 11.575,5.183 11.575,11.576 v 6.233 c 0,6.393 -5.182,11.575 -11.575,11.575 H 98.84 c -6.393,0 -11.576,-5.182 -11.576,-11.575 v -6.233 c 0,-6.393 5.183,-11.576 11.576,-11.576 z"
+           fill="url(#10-destillierkolben-linear-gradient-9)"
+           id="path71"
+           style="fill:url(#10-destillierkolben-linear-gradient-9)" />
+        <path
+           d="M 101.511,289.401 H 324.118"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="4.452"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path72" />
+      </g>
+    </g>
+  </g>
+</svg>

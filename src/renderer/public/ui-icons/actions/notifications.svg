@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="03-popup-meldungen-title">
+  <title id="03-popup-meldungen-title">Popup-Meldungen</title><desc>VapiCore Klarfarben v2. Meldungsfenster mit goldener Glocke. Kräftige Kreisfarbe, großes Motiv, kurze Schatten. Echte Vektoren, außen transparent.</desc><defs>
+    <linearGradient id="03-popup-meldungen-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c75b17" />
+      <stop offset="1" stop-color="#954117" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f89027" />
+      <stop offset="1" stop-color="#c75b17" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-3" x1="84.178" y1="110.621" x2="227.937" y2="381.399" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#fffdf3" />
+      <stop offset="1" stop-color="#e7e8df" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-4" x1="95.442" y1="120.763" x2="121.129" y2="227.288" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff" />
+      <stop offset="0.5" stop-color="#0877e6" />
+      <stop offset="1" stop-color="#0752b7" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-5" x1="116.868" y1="283.848" x2="146.865" y2="351.609" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff" />
+      <stop offset="0.5" stop-color="#0877e6" />
+      <stop offset="1" stop-color="#0752b7" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-6" x1="318.699" y1="198.554" x2="327.702" y2="228.564" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-7" x1="310.125" y1="359.322" x2="357.284" y2="406.48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2ad11" />
+      <stop offset="1" stop-color="#ba7210" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-8" x1="314.412" y1="367.896" x2="320.152" y2="392.245" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-9" x1="253.99" y1="231.78" x2="292.518" y2="375.672" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff578" />
+      <stop offset="0.5" stop-color="#ffca23" />
+      <stop offset="1" stop-color="#f19a0c" />
+    </linearGradient>
+    <linearGradient id="03-popup-meldungen-linear-gradient-10" x1="362.643" y1="200.698" x2="414.088" y2="252.144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660" />
+      <stop offset="0.5" stop-color="#f63638" />
+      <stop offset="1" stop-color="#c91332" />
+    </linearGradient>
+  </defs>
+  <g id="03-popup-meldungen-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#03-popup-meldungen-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#03-popup-meldungen-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="03-popup-meldungen-_03-popup-meldungen-kontaktschatten" data-name="03-popup-meldungen-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M110.597 163.096 L379.12 125.358 C390.843 123.71 401.683 131.878 403.33 143.601 L431.075 341.013 C432.722 352.736 424.554 363.576 412.831 365.223 L144.308 402.962 C132.585 404.609 121.746 396.441 120.098 384.718 L92.354 187.306 C90.706 175.583 98.874 164.743 110.597 163.096 Z" fill="#132239" />
+          <path d="M107.878 159.149 L376.401 121.41 C388.124 119.763 398.963 127.931 400.611 139.654 L428.355 337.066 C430.003 348.789 421.835 359.629 410.111 361.276 L141.589 399.015 C129.866 400.662 119.026 392.494 117.379 380.771 L89.634 183.359 C87.987 171.636 96.155 160.796 107.878 159.149 Z" fill="#132239" />
+        </g>
+        <g>
+          <path d="M111.005 120.738 L388.217 106.21 C400.039 105.59 410.125 114.672 410.745 126.494 L421.515 331.995 C422.134 343.817 413.052 353.904 401.23 354.523 L124.018 369.051 C112.196 369.671 102.11 360.589 101.49 348.767 L90.721 143.266 C90.101 131.444 99.183 121.358 111.005 120.738 Z" fill="#132239" />
+          <path d="M108.584 115.499 L385.795 100.971 C397.618 100.351 407.704 109.433 408.324 121.255 L419.093 326.756 C419.713 338.578 410.631 348.664 398.809 349.284 L121.597 363.812 C109.775 364.431 99.689 355.35 99.069 343.527 L88.299 138.027 C87.68 126.204 96.761 116.118 108.584 115.499 Z" fill="#132239" />
+          <path d="M111.285 126.09 L384.216 111.786 C391.309 111.414 397.361 116.863 397.733 123.957 L399.303 153.925 C399.675 161.019 394.226 167.071 387.133 167.442 L114.202 181.746 C107.109 182.118 101.057 176.669 100.685 169.575 L99.115 139.607 C98.743 132.513 104.192 126.461 111.285 126.09 Z" fill="#132239" />
+          <path d="M127.672 152.062 C127.827 155.018 125.557 157.539 122.601 157.694 C119.645 157.849 117.124 155.579 116.969 152.623 C116.814 149.668 119.085 147.146 122.04 146.991 C124.996 146.836 127.517 149.107 127.672 152.062 Z" fill="#132239" />
+          <line x1="141.586" y1="151.333" x2="267.883" y2="144.714" fill="none" stroke="#132239" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M370.241 131.837 L384.884 145.022 M384.155 131.108 L370.97 145.751" fill="none" stroke="#132239" stroke-width="3.215" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="121.181" y1="212.505" x2="325.611" y2="201.791" fill="none" stroke="#132239" stroke-width="9.646" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="122.583" y1="239.263" x2="283.13" y2="230.849" fill="none" stroke="#132239" stroke-width="7.502" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M130.571 289.287 L212.985 284.968 C218.896 284.658 223.939 289.199 224.249 295.11 L225.203 313.305 C225.512 319.217 220.972 324.26 215.06 324.569 L132.646 328.889 C126.735 329.198 121.692 324.658 121.382 318.746 L120.429 300.551 C120.119 294.64 124.66 289.597 130.571 289.287 Z" fill="#132239" />
+          <line x1="141.213" y1="308.048" x2="203.292" y2="304.794" fill="none" stroke="#132239" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <circle cx="337.776" cy="222.775" r="15.005" fill="#132239" />
+          <circle cx="336.704" cy="219.559" r="15.005" fill="#132239" />
+          <circle cx="336.704" cy="388.901" r="23.579" fill="#132239" />
+          <ellipse cx="332.417" cy="385.686" rx="15.005" ry="11.79" fill="#132239" />
+          <path d="M262.751 357.819 C277.042 345.673 284.187 325.666 284.187 297.8 C284.187 263.502 302.407 242.067 337.776 242.067 C373.145 242.067 392.437 263.502 392.437 297.8 C392.437 325.666 399.582 345.673 413.873 357.819 C420.303 365.679 418.517 371.395 408.514 374.968 C362.07 386.4 315.626 386.4 269.182 374.968 C258.464 372.11 256.321 366.394 262.751 357.819 Z" fill="#132239" />
+          <path d="M260.608 353.532 C274.898 341.385 282.043 321.379 282.043 293.512 C282.043 259.215 300.264 237.78 335.633 237.78 C371.001 237.78 390.294 259.215 390.294 293.512 C390.294 321.379 397.439 341.385 411.729 353.532 C418.16 361.392 416.374 367.108 406.37 370.681 C359.926 382.113 313.482 382.113 267.038 370.681 C256.321 367.823 254.177 362.107 260.608 353.532 Z" fill="#132239" />
+          <path d="M295.977 309.589 L295.977 291.369 C295.977 272.791 303.479 261.359 318.484 257.072" fill="none" stroke="#132239" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+          <path d="M273.469 361.035 C315.626 370.324 357.426 370.324 398.868 361.035" fill="none" stroke="#132239" stroke-width="5.359" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="392.437" cy="235.636" r="25.723" fill="#132239" />
+          <circle cx="391.365" cy="232.421" r="25.723" fill="#132239" />
+          <circle cx="391.365" cy="232.421" r="6.431" fill="#132239" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M109.597 161.096 L378.12 123.358 C389.843 121.71 400.683 129.878 402.33 141.601 L430.075 339.013 C431.722 350.736 423.554 361.576 411.831 363.223 L143.308 400.962 C131.585 402.609 120.746 394.441 119.098 382.718 L91.354 185.306 C89.706 173.583 97.874 162.743 109.597 161.096 Z" fill="#132239" />
+          <path d="M106.878 157.149 L375.401 119.41 C387.124 117.763 397.963 125.931 399.611 137.654 L427.355 335.066 C429.003 346.789 420.835 357.629 409.111 359.276 L140.589 397.015 C128.866 398.662 118.026 390.494 116.379 378.771 L88.634 181.359 C86.987 169.636 95.155 158.796 106.878 157.149 Z" fill="#132239" />
+        </g>
+        <g>
+          <path d="M110.005 118.738 L387.217 104.21 C399.039 103.59 409.125 112.672 409.745 124.494 L420.515 329.995 C421.134 341.817 412.052 351.904 400.23 352.523 L123.018 367.051 C111.196 367.671 101.11 358.589 100.49 346.767 L89.721 141.266 C89.101 129.444 98.183 119.358 110.005 118.738 Z" fill="#132239" />
+          <path d="M107.584 113.499 L384.795 98.971 C396.618 98.351 406.704 107.433 407.324 119.255 L418.093 324.756 C418.713 336.578 409.631 346.664 397.809 347.284 L120.597 361.812 C108.775 362.431 98.689 353.35 98.069 341.527 L87.299 136.027 C86.68 124.204 95.761 114.118 107.584 113.499 Z" fill="#132239" />
+          <path d="M110.285 124.09 L383.216 109.786 C390.309 109.414 396.361 114.863 396.733 121.957 L398.303 151.925 C398.675 159.019 393.226 165.071 386.133 165.442 L113.202 179.746 C106.109 180.118 100.057 174.669 99.685 167.575 L98.115 137.607 C97.743 130.513 103.192 124.461 110.285 124.09 Z" fill="#132239" />
+          <path d="M126.672 150.062 C126.827 153.018 124.557 155.539 121.601 155.694 C118.645 155.849 116.124 153.579 115.969 150.623 C115.814 147.668 118.085 145.146 121.04 144.991 C123.996 144.836 126.517 147.107 126.672 150.062 Z" fill="#132239" />
+          <line x1="140.586" y1="149.333" x2="266.883" y2="142.714" fill="none" stroke="#132239" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M369.241 129.837 L383.884 143.022 M383.155 129.108 L369.97 143.751" fill="none" stroke="#132239" stroke-width="3.215" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="120.181" y1="210.505" x2="324.611" y2="199.791" fill="none" stroke="#132239" stroke-width="9.646" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="121.583" y1="237.263" x2="282.13" y2="228.849" fill="none" stroke="#132239" stroke-width="7.502" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M129.571 287.287 L211.985 282.968 C217.896 282.658 222.939 287.199 223.249 293.11 L224.203 311.305 C224.512 317.217 219.972 322.26 214.06 322.569 L131.646 326.889 C125.735 327.198 120.692 322.658 120.382 316.746 L119.429 298.551 C119.119 292.64 123.66 287.597 129.571 287.287 Z" fill="#132239" />
+          <line x1="140.213" y1="306.048" x2="202.292" y2="302.794" fill="none" stroke="#132239" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <circle cx="336.776" cy="220.775" r="15.005" fill="#132239" />
+          <circle cx="335.704" cy="217.559" r="15.005" fill="#132239" />
+          <circle cx="335.704" cy="386.901" r="23.579" fill="#132239" />
+          <ellipse cx="331.417" cy="383.686" rx="15.005" ry="11.79" fill="#132239" />
+          <path d="M261.751 355.819 C276.042 343.673 283.187 323.666 283.187 295.8 C283.187 261.502 301.407 240.067 336.776 240.067 C372.145 240.067 391.437 261.502 391.437 295.8 C391.437 323.666 398.582 343.673 412.873 355.819 C419.303 363.679 417.517 369.395 407.514 372.968 C361.07 384.4 314.626 384.4 268.182 372.968 C257.464 370.11 255.321 364.394 261.751 355.819 Z" fill="#132239" />
+          <path d="M259.608 351.532 C273.898 339.385 281.043 319.379 281.043 291.512 C281.043 257.215 299.264 235.78 334.633 235.78 C370.001 235.78 389.294 257.215 389.294 291.512 C389.294 319.379 396.439 339.385 410.729 351.532 C417.16 359.392 415.374 365.108 405.37 368.681 C358.926 380.113 312.482 380.113 266.038 368.681 C255.321 365.823 253.177 360.107 259.608 351.532 Z" fill="#132239" />
+          <path d="M294.977 307.589 L294.977 289.369 C294.977 270.791 302.479 259.359 317.484 255.072" fill="none" stroke="#132239" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+          <path d="M272.469 359.035 C314.626 368.324 356.426 368.324 397.868 359.035" fill="none" stroke="#132239" stroke-width="5.359" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="391.437" cy="233.636" r="25.723" fill="#132239" />
+          <circle cx="390.365" cy="230.421" r="25.723" fill="#132239" />
+          <circle cx="390.365" cy="230.421" r="6.431" fill="#132239" />
+        </g>
+      </g>
+    </g>
+    <g id="03-popup-meldungen-_03-popup-meldungen-motiv" data-name="03-popup-meldungen-motiv">
+      <g id="03-popup-meldungen-_03-popup-meldungen-hinteres-fenster" data-name="03-popup-meldungen-hinteres-fenster">
+        <g>
+          <path d="M107.597 157.096 L376.12 119.358 C387.843 117.71 398.683 125.878 400.33 137.601 L428.075 335.013 C429.722 346.736 421.554 357.576 409.831 359.223 L141.308 396.962 C129.585 398.609 118.746 390.441 117.098 378.718 L89.354 181.306 C87.706 169.583 95.874 158.743 107.597 157.096 Z" fill="#bb7a2b" />
+          <path d="M104.878 153.149 L373.401 115.41 C385.124 113.763 395.963 121.931 397.611 133.654 L425.355 331.066 C427.003 342.789 418.835 353.629 407.111 355.276 L138.589 393.015 C126.866 394.662 116.026 386.494 114.379 374.771 L86.634 177.359 C84.987 165.636 93.155 154.796 104.878 153.149 Z" fill="#d6e2eb" />
+        </g>
+      </g>
+      <g id="03-popup-meldungen-_03-popup-meldungen-meldungsfenster" data-name="03-popup-meldungen-meldungsfenster">
+        <g>
+          <path d="M108.005 114.738 L385.217 100.21 C397.039 99.59 407.125 108.672 407.745 120.494 L418.515 325.995 C419.134 337.817 410.052 347.904 398.23 348.523 L121.018 363.051 C109.196 363.671 99.11 354.589 98.49 342.767 L87.721 137.266 C87.101 125.444 96.183 115.358 108.005 114.738 Z" fill="#738da8" />
+          <path d="M105.584 109.499 L382.795 94.971 C394.618 94.351 404.704 103.433 405.324 115.255 L416.093 320.756 C416.713 332.578 407.631 342.664 395.809 343.284 L118.597 357.812 C106.775 358.431 96.689 349.35 96.069 337.527 L85.299 132.027 C84.68 120.204 93.761 110.118 105.584 109.499 Z" fill="url(#03-popup-meldungen-linear-gradient-3)" />
+          <path d="M108.285 120.09 L381.216 105.786 C388.309 105.414 394.361 110.863 394.733 117.957 L396.303 147.925 C396.675 155.019 391.226 161.071 384.133 161.442 L111.202 175.746 C104.109 176.118 98.057 170.669 97.685 163.575 L96.115 133.607 C95.743 126.513 101.192 120.461 108.285 120.09 Z" fill="url(#03-popup-meldungen-linear-gradient-4)" />
+          <path d="M124.672 146.062 C124.827 149.018 122.557 151.539 119.601 151.694 C116.645 151.849 114.124 149.579 113.969 146.623 C113.814 143.668 116.085 141.146 119.04 140.991 C121.996 140.836 124.517 143.107 124.672 146.062 Z" fill="#d4eeff" />
+          <line x1="138.586" y1="145.333" x2="264.883" y2="138.714" fill="none" stroke="#d8f1ff" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M367.241 125.837 L381.884 139.022 M381.155 125.108 L367.97 139.751" fill="none" stroke="#eef9ff" stroke-width="3.215" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="118.181" y1="206.505" x2="322.611" y2="195.791" fill="none" stroke="#8ca8bf" stroke-width="9.646" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="119.583" y1="233.263" x2="280.13" y2="224.849" fill="none" stroke="#b5c7d5" stroke-width="7.502" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M127.571 283.287 L209.985 278.968 C215.896 278.658 220.939 283.199 221.249 289.11 L222.203 307.305 C222.512 313.217 217.972 318.26 212.06 318.569 L129.646 322.889 C123.735 323.198 118.692 318.658 118.382 312.746 L117.429 294.551 C117.119 288.64 121.66 283.597 127.571 283.287 Z" fill="url(#03-popup-meldungen-linear-gradient-5)" />
+          <line x1="138.213" y1="302.048" x2="200.292" y2="298.794" fill="none" stroke="#d2edff" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="03-popup-meldungen-_03-popup-meldungen-benachrichtigungsglocke" data-name="03-popup-meldungen-benachrichtigungsglocke">
+        <circle cx="334.776" cy="216.775" r="15.005" fill="#c17b13" />
+        <circle cx="333.704" cy="213.559" r="15.005" fill="url(#03-popup-meldungen-linear-gradient-6)" />
+        <circle cx="333.704" cy="382.901" r="23.579" fill="url(#03-popup-meldungen-linear-gradient-7)" />
+        <ellipse cx="329.417" cy="379.686" rx="15.005" ry="11.79" fill="url(#03-popup-meldungen-linear-gradient-8)" />
+        <path d="M259.751 351.819 C274.042 339.673 281.187 319.666 281.187 291.8 C281.187 257.502 299.407 236.067 334.776 236.067 C370.145 236.067 389.437 257.502 389.437 291.8 C389.437 319.666 396.582 339.673 410.873 351.819 C417.303 359.679 415.517 365.395 405.514 368.968 C359.07 380.4 312.626 380.4 266.182 368.968 C255.464 366.11 253.321 360.394 259.751 351.819 Z" fill="#98621b" />
+        <path d="M257.608 347.532 C271.898 335.385 279.043 315.379 279.043 287.512 C279.043 253.215 297.264 231.78 332.633 231.78 C368.001 231.78 387.294 253.215 387.294 287.512 C387.294 315.379 394.439 335.385 408.729 347.532 C415.16 355.392 413.374 361.108 403.37 364.681 C356.926 376.113 310.482 376.113 264.038 364.681 C253.321 361.823 251.177 356.107 257.608 347.532 Z" fill="url(#03-popup-meldungen-linear-gradient-9)" />
+        <path d="M292.977 303.589 L292.977 285.369 C292.977 266.791 300.479 255.359 315.484 251.072" fill="none" stroke="#fff7bd" stroke-width="6.431" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <path d="M270.469 355.035 C312.626 364.324 354.426 364.324 395.868 355.035" fill="none" stroke="#e89e12" stroke-width="5.359" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="389.437" cy="229.636" r="25.723" fill="#a62b30" />
+        <circle cx="388.365" cy="226.421" r="25.723" fill="url(#03-popup-meldungen-linear-gradient-10)" />
+        <circle cx="388.365" cy="226.421" r="6.431" fill="#fff4e8" />
+      </g>
+    </g>
+  </g>
+</svg>

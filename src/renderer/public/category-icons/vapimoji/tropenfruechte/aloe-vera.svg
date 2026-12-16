@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="aloe-vera-title"
+   version="1.1"
+   id="svg19"
+   sodipodi:docname="aloe-vera.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview19"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.5937524"
+     inkscape:cx="221.17614"
+     inkscape:cy="215.84281"
+     inkscape:current-layer="g19" />
+  <title
+     id="aloe-vera-title">Aloe vera</title>
+  <defs
+     id="defs3">
+    <radialGradient
+       id="aloe-vera-aloe"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#b9d6a4"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#6c9b6a"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#3e7258"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#aloe-vera-aloe"
+       id="radialGradient19"
+       cx="34.399202"
+       cy="77.402409"
+       r="46.05232"
+       gradientTransform="matrix(0.97269724,0,0,1.0280691,4,1)"
+       fx="34.399202"
+       fy="77.402409"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#aloe-vera-aloe"
+       id="radialGradient20"
+       cx="34.916918"
+       cy="44.862256"
+       r="57.856743"
+       gradientTransform="matrix(0.80362238,0,0,1.2443655,10,1)"
+       fx="34.916918"
+       fy="44.862256"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#aloe-vera-aloe"
+       id="radialGradient21"
+       cx="94.981431"
+       cy="73.565397"
+       r="45.057914"
+       gradientTransform="matrix(0.91870597,0,0,1.0884875,-6.5,0)"
+       fx="94.981431"
+       fy="73.565397"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#aloe-vera-aloe"
+       id="radialGradient22"
+       cx="121.03663"
+       cy="30.841648"
+       r="57.086763"
+       gradientTransform="matrix(0.68045516,0,0,1.4696046,-2.5,4)"
+       fx="121.03663"
+       fy="30.841648"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="translate(1.92 1.92) scale(.97)"
+     id="g19">
+    <path
+       d="M 68,120 C 49,102 31,72 22,36 46,57 65,84 76,114 Z"
+       fill="url(#aloe-vera-aloe)"
+       stroke="#4f7c58"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path3"
+       style="fill:url(#radialGradient20)" />
+    <path
+       d="M65 118 C49 82 44 40 52 9 C64 34 70 79 72 117Z"
+       fill="url(#aloe-vera-aloe)"
+       stroke="#4f7c58"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path4" />
+    <path
+       d="m 66.5,121 c 5,-41 23,-83 45,-96 -8,33 -24,70 -35,98 z"
+       fill="url(#aloe-vera-aloe)"
+       stroke="#4f7c58"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path5"
+       style="fill:url(#radialGradient22)" />
+    <path
+       d="M 66,122 C 47,115 29,92 22,67 45,80 60,99 74,120 Z"
+       fill="url(#aloe-vera-aloe)"
+       stroke="#4f7c58"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6"
+       style="fill:url(#radialGradient19)" />
+    <path
+       d="M66 122 C65 91 68 52 81 25 C88 53 81 98 76 122Z"
+       fill="url(#aloe-vera-aloe)"
+       stroke="#4f7c58"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7" />
+    <path
+       d="m 66.5,121 c 12,-24 30,-47 48,-55 -6,26 -22,49 -39,57 z"
+       fill="url(#aloe-vera-aloe)"
+       stroke="#4f7c58"
+       stroke-width="0.7"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path8"
+       style="fill:url(#radialGradient21)" />
+    <path
+       d="M 64.004172,101.58226 C 57.291403,69.238925 53.468179,45.544277 52.857927,18.693201 m 18.663219,90.242719 c 3.051259,-30.512585 7.444847,-57.873427 8.66535,-75.570727 M 52.910155,89.184589 C 37.04361,59.892505 34.574686,54.969578 26.641413,44.595299 M 74.722915,117.63557 C 90.375846,98.305829 101.18764,84.151973 106.99796,75.478571"
+       fill="none"
+       opacity="0.7"
+       stroke="#d4e2b8"
+       stroke-width="1.00692"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9"
+       sodipodi:nodetypes="cccccccc" />
+    <path
+       d="m 48.894331,28.802895 -3.732051,-2.464102 3.598076,0.232051 z"
+       fill="#d5ddae"
+       id="path10" />
+    <path
+       d="m 47.894331,43.802895 -3.732051,-2.464102 3.598076,0.232051 z"
+       fill="#d5ddae"
+       id="path11" />
+    <path
+       d="m 49.894331,58.802895 -3.732051,-2.464102 3.598076,0.232051 z"
+       fill="#d5ddae"
+       id="path12" />
+    <path
+       d="m 74.598449,50.285419 -0.122143,-4.470468 1.873687,3.080471 z"
+       fill="#d5ddae"
+       id="path13" />
+    <path
+       d="m 79.598308,66.756414 -0.122143,-4.470467 1.873687,3.08047 z"
+       fill="#d5ddae"
+       id="path14" />
+    <path
+       d="M96 47 l-2 -4 l3 2Z"
+       fill="#d5ddae"
+       transform="rotate(30 96 47)"
+       id="path15" />
+    <path
+       d="M89 62 l-2 -4 l3 2Z"
+       fill="#d5ddae"
+       transform="rotate(30 89 62)"
+       id="path16" />
+    <path
+       d="M31 65 l-2 -4 l3 2Z"
+       fill="#d5ddae"
+       transform="rotate(-40 31 65)"
+       id="path17" />
+    <path
+       d="M38 78 l-2 -4 l3 2Z"
+       fill="#d5ddae"
+       transform="rotate(-40 38 78)"
+       id="path18" />
+    <path
+       d="m 100.14858,88.501726 1.03906,-4.349753 1.01256,3.460452 z"
+       fill="#d5ddae"
+       id="path19" />
+  </g>
+  <desc
+     id="desc19">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

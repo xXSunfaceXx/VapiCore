@@ -1,0 +1,4896 @@
+{
+  "groups": [
+    {
+      "id": "fruechte",
+      "label": "Früchte",
+      "order": 0
+    },
+    {
+      "id": "beeren",
+      "label": "Beeren",
+      "order": 1
+    },
+    {
+      "id": "tropenfruechte",
+      "label": "Tropenfrüchte",
+      "order": 2
+    },
+    {
+      "id": "zitrusfruechte",
+      "label": "Zitrusfrüchte",
+      "order": 3
+    },
+    {
+      "id": "baeckerei",
+      "label": "Backwaren",
+      "order": 4
+    },
+    {
+      "id": "molkerei",
+      "label": "Molkerei",
+      "order": 5
+    },
+    {
+      "id": "suesses",
+      "label": "Süßes",
+      "order": 6
+    },
+    {
+      "id": "nuesse",
+      "label": "Nüsse",
+      "order": 7
+    },
+    {
+      "id": "getranke",
+      "label": "Getränke",
+      "order": 8
+    },
+    {
+      "id": "alkohol",
+      "label": "Alkohol",
+      "order": 9
+    },
+    {
+      "id": "gewuerze",
+      "label": "Gewürze",
+      "order": 10
+    },
+    {
+      "id": "gemuese",
+      "label": "Gemüse",
+      "order": 11
+    },
+    {
+      "id": "kraeuter",
+      "label": "Kräuter",
+      "order": 12
+    },
+    {
+      "id": "minze",
+      "label": "Kühle & Minze",
+      "order": 13
+    },
+    {
+      "id": "florales",
+      "label": "Florales",
+      "order": 14
+    },
+    {
+      "id": "tabak",
+      "label": "Tabak",
+      "order": 15
+    },
+    {
+      "id": "zerealien",
+      "label": "Zerealien",
+      "order": 16
+    },
+    {
+      "id": "herzhaft",
+      "label": "Herzhaft",
+      "order": 17
+    },
+    {
+      "id": "natur",
+      "label": "Natur",
+      "order": 18
+    },
+    {
+      "id": "symbole",
+      "label": "Symbole",
+      "order": 19
+    },
+    {
+      "id": "zahlen",
+      "label": "Zahlen",
+      "order": 20
+    },
+    {
+      "id": "farben",
+      "label": "Farben",
+      "order": 21
+    },
+    {
+      "id": "bucher",
+      "label": "Bücher",
+      "order": 22
+    },
+    {
+      "id": "sterne",
+      "label": "Sterne",
+      "order": 23
+    },
+    {
+      "id": "glaser",
+      "label": "Gläser",
+      "order": 24
+    },
+    {
+      "id": "uhrzeit",
+      "label": "Uhrzeit",
+      "order": 25
+    }
+  ],
+  "choices": [
+    {
+      "id": "vapimoji:apfel-gruen",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/apfel-gruen.svg",
+      "labelKey": "ui.categoryIconNames.apfel_gruen"
+    },
+    {
+      "id": "vapimoji:apfel-rot",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/apfel-rot.svg",
+      "labelKey": "ui.categoryIconNames.apfel_rot"
+    },
+    {
+      "id": "vapimoji:apfelschnitz",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/apfelschnitz.svg",
+      "labelKey": "ui.categoryIconNames.apfelschnitz"
+    },
+    {
+      "id": "vapimoji:aprikose",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/aprikose.svg",
+      "labelKey": "ui.categoryIconNames.aprikose"
+    },
+    {
+      "id": "vapimoji:birne-gelb",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/birne-gelb.svg",
+      "labelKey": "ui.categoryIconNames.birne_gelb"
+    },
+    {
+      "id": "vapimoji:birne",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/birne.svg",
+      "labelKey": "ui.categoryIconNames.birne"
+    },
+    {
+      "id": "vapimoji:datteln",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/datteln.svg",
+      "labelKey": "ui.categoryIconNames.datteln"
+    },
+    {
+      "id": "vapimoji:feige",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/feige.svg",
+      "labelKey": "ui.categoryIconNames.feige"
+    },
+    {
+      "id": "vapimoji:kaki",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/kaki.svg",
+      "labelKey": "ui.categoryIconNames.kaki"
+    },
+    {
+      "id": "vapimoji:kirschen",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/kirschen.svg",
+      "labelKey": "ui.categoryIconNames.kirschen"
+    },
+    {
+      "id": "vapimoji:mirabelle",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/mirabelle.svg",
+      "labelKey": "ui.categoryIconNames.mirabelle"
+    },
+    {
+      "id": "vapimoji:nektarine",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/nektarine.svg",
+      "labelKey": "ui.categoryIconNames.nektarine"
+    },
+    {
+      "id": "vapimoji:pfirsich",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/pfirsich.svg",
+      "labelKey": "ui.categoryIconNames.pfirsich"
+    },
+    {
+      "id": "vapimoji:pflaume",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/pflaume.svg",
+      "labelKey": "ui.categoryIconNames.pflaume"
+    },
+    {
+      "id": "vapimoji:quitte",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/quitte.svg",
+      "labelKey": "ui.categoryIconNames.quitte"
+    },
+    {
+      "id": "vapimoji:sauerkirschen",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/sauerkirschen.svg",
+      "labelKey": "ui.categoryIconNames.sauerkirschen"
+    },
+    {
+      "id": "vapimoji:trauben-dunkel",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/trauben-dunkel.svg",
+      "labelKey": "ui.categoryIconNames.trauben_dunkel"
+    },
+    {
+      "id": "vapimoji:trauben-hell",
+      "packId": "vapimoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/vapimoji/fruechte/trauben-hell.svg",
+      "labelKey": "ui.categoryIconNames.trauben_hell"
+    },
+    {
+      "id": "twemoji:essen:1f34e.svg",
+      "packId": "twemoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34e.svg",
+      "labelKey": "ui.categoryIconNames.apfel_rot"
+    },
+    {
+      "id": "twemoji:essen:1f34f.svg",
+      "packId": "twemoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34f.svg",
+      "labelKey": "ui.categoryIconNames.apfel_gruen"
+    },
+    {
+      "id": "twemoji:essen:1f347.svg",
+      "packId": "twemoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/twemoji/essen/1f347.svg",
+      "labelKey": "ui.categoryIconNames.emoji_grapes"
+    },
+    {
+      "id": "twemoji:essen:1f350.svg",
+      "packId": "twemoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/twemoji/essen/1f350.svg",
+      "labelKey": "ui.categoryIconNames.birne"
+    },
+    {
+      "id": "twemoji:essen:1f351.svg",
+      "packId": "twemoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/twemoji/essen/1f351.svg",
+      "labelKey": "ui.categoryIconNames.pfirsich"
+    },
+    {
+      "id": "twemoji:essen:1f352.svg",
+      "packId": "twemoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/twemoji/essen/1f352.svg",
+      "labelKey": "ui.categoryIconNames.kirschen"
+    },
+    {
+      "id": "openmoji:essen:1F34E.svg",
+      "packId": "openmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/openmoji/essen/1F34E.svg",
+      "labelKey": "ui.categoryIconNames.apfel_rot"
+    },
+    {
+      "id": "openmoji:essen:1F34F.svg",
+      "packId": "openmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/openmoji/essen/1F34F.svg",
+      "labelKey": "ui.categoryIconNames.apfel_gruen"
+    },
+    {
+      "id": "openmoji:essen:1F347.svg",
+      "packId": "openmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/openmoji/essen/1F347.svg",
+      "labelKey": "ui.categoryIconNames.emoji_grapes"
+    },
+    {
+      "id": "openmoji:essen:1F350.svg",
+      "packId": "openmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/openmoji/essen/1F350.svg",
+      "labelKey": "ui.categoryIconNames.birne"
+    },
+    {
+      "id": "openmoji:essen:1F351.svg",
+      "packId": "openmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/openmoji/essen/1F351.svg",
+      "labelKey": "ui.categoryIconNames.pfirsich"
+    },
+    {
+      "id": "openmoji:essen:1F352.svg",
+      "packId": "openmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/openmoji/essen/1F352.svg",
+      "labelKey": "ui.categoryIconNames.kirschen"
+    },
+    {
+      "id": "blobmoji:essen:1F347.svg",
+      "packId": "blobmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/blobmoji/essen/1F347.svg",
+      "labelKey": "ui.categoryIconNames.emoji_grapes"
+    },
+    {
+      "id": "blobmoji:essen:1F350.svg",
+      "packId": "blobmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/blobmoji/essen/1F350.svg",
+      "labelKey": "ui.categoryIconNames.birne"
+    },
+    {
+      "id": "blobmoji:essen:1F351.svg",
+      "packId": "blobmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/blobmoji/essen/1F351.svg",
+      "labelKey": "ui.categoryIconNames.pfirsich"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f34e.svg",
+      "packId": "blobmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f34e.svg",
+      "labelKey": "ui.categoryIconNames.apfel_rot"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f34f.svg",
+      "packId": "blobmoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f34f.svg",
+      "labelKey": "ui.categoryIconNames.apfel_gruen"
+    },
+    {
+      "id": "notomoji:essen:1F34E.svg",
+      "packId": "notomoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/notomoji/essen/1F34E.svg",
+      "labelKey": "ui.categoryIconNames.apfel_rot"
+    },
+    {
+      "id": "notomoji:essen:1F34F.svg",
+      "packId": "notomoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/notomoji/essen/1F34F.svg",
+      "labelKey": "ui.categoryIconNames.apfel_gruen"
+    },
+    {
+      "id": "notomoji:essen:1F347.svg",
+      "packId": "notomoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/notomoji/essen/1F347.svg",
+      "labelKey": "ui.categoryIconNames.emoji_grapes"
+    },
+    {
+      "id": "notomoji:essen:1F350.svg",
+      "packId": "notomoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/notomoji/essen/1F350.svg",
+      "labelKey": "ui.categoryIconNames.birne"
+    },
+    {
+      "id": "notomoji:essen:1F351.svg",
+      "packId": "notomoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/notomoji/essen/1F351.svg",
+      "labelKey": "ui.categoryIconNames.pfirsich"
+    },
+    {
+      "id": "notomoji:essen:1F352.svg",
+      "packId": "notomoji",
+      "groupId": "fruechte",
+      "assetPath": "category-icons/notomoji/essen/1F352.svg",
+      "labelKey": "ui.categoryIconNames.kirschen"
+    },
+    {
+      "id": "vapimoji:blue-raspberry",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/blue-raspberry.svg",
+      "labelKey": "ui.categoryIconNames.blue_raspberry"
+    },
+    {
+      "id": "vapimoji:brombeere",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/brombeere.svg",
+      "labelKey": "ui.categoryIconNames.brombeere"
+    },
+    {
+      "id": "vapimoji:cranberry",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/cranberry.svg",
+      "labelKey": "ui.categoryIconNames.cranberry"
+    },
+    {
+      "id": "vapimoji:erdbeere",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/erdbeere.svg",
+      "labelKey": "ui.categoryIconNames.erdbeere"
+    },
+    {
+      "id": "vapimoji:heidelbeere",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/heidelbeere.svg",
+      "labelKey": "ui.categoryIconNames.heidelbeere"
+    },
+    {
+      "id": "vapimoji:himbeere",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/himbeere.svg",
+      "labelKey": "ui.categoryIconNames.himbeere"
+    },
+    {
+      "id": "vapimoji:holunderbeeren",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/holunderbeeren.svg",
+      "labelKey": "ui.categoryIconNames.holunderbeeren"
+    },
+    {
+      "id": "vapimoji:stachelbeere",
+      "packId": "vapimoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/vapimoji/beeren/stachelbeere.svg",
+      "labelKey": "ui.categoryIconNames.stachelbeere"
+    },
+    {
+      "id": "twemoji:essen:1f353.svg",
+      "packId": "twemoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/twemoji/essen/1f353.svg",
+      "labelKey": "ui.categoryIconNames.erdbeere"
+    },
+    {
+      "id": "twemoji:essen:1fad0.svg",
+      "packId": "twemoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/twemoji/essen/1fad0.svg",
+      "labelKey": "ui.categoryIconNames.heidelbeere"
+    },
+    {
+      "id": "openmoji:essen:1F353.svg",
+      "packId": "openmoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/openmoji/essen/1F353.svg",
+      "labelKey": "ui.categoryIconNames.erdbeere"
+    },
+    {
+      "id": "openmoji:essen:1FAD0.svg",
+      "packId": "openmoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/openmoji/essen/1FAD0.svg",
+      "labelKey": "ui.categoryIconNames.heidelbeere"
+    },
+    {
+      "id": "openmoji:essen:E1C9.svg",
+      "packId": "openmoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/openmoji/essen/E1C9.svg",
+      "labelKey": "ui.categoryIconNames.himbeere"
+    },
+    {
+      "id": "blobmoji:essen:1F353.svg",
+      "packId": "blobmoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/blobmoji/essen/1F353.svg",
+      "labelKey": "ui.categoryIconNames.erdbeere"
+    },
+    {
+      "id": "blobmoji:essen:blueberries.svg",
+      "packId": "blobmoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/blobmoji/essen/blueberries.svg",
+      "labelKey": "ui.categoryIconNames.heidelbeere"
+    },
+    {
+      "id": "notomoji:essen:1F353.svg",
+      "packId": "notomoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/notomoji/essen/1F353.svg",
+      "labelKey": "ui.categoryIconNames.erdbeere"
+    },
+    {
+      "id": "notomoji:essen:1FAD0.svg",
+      "packId": "notomoji",
+      "groupId": "beeren",
+      "assetPath": "category-icons/notomoji/essen/1FAD0.svg",
+      "labelKey": "ui.categoryIconNames.heidelbeere"
+    },
+    {
+      "id": "vapimoji:aloe-vera",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/aloe-vera.svg",
+      "labelKey": "ui.categoryIconNames.aloe_vera"
+    },
+    {
+      "id": "vapimoji:ananas",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/ananas.svg",
+      "labelKey": "ui.categoryIconNames.ananas"
+    },
+    {
+      "id": "vapimoji:banane",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/banane.svg",
+      "labelKey": "ui.categoryIconNames.banane"
+    },
+    {
+      "id": "vapimoji:cantaloupe",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/cantaloupe.svg",
+      "labelKey": "ui.categoryIconNames.cantaloupe"
+    },
+    {
+      "id": "vapimoji:drachenfrucht",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/drachenfrucht.svg",
+      "labelKey": "ui.categoryIconNames.drachenfrucht"
+    },
+    {
+      "id": "vapimoji:granatapfel",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/granatapfel.svg",
+      "labelKey": "ui.categoryIconNames.granatapfel"
+    },
+    {
+      "id": "vapimoji:guave",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/guave.svg",
+      "labelKey": "ui.categoryIconNames.guave"
+    },
+    {
+      "id": "vapimoji:honigmelone",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/honigmelone.svg",
+      "labelKey": "ui.categoryIconNames.honigmelone"
+    },
+    {
+      "id": "vapimoji:kaktus",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/kaktus.svg",
+      "labelKey": "ui.categoryIconNames.kaktus"
+    },
+    {
+      "id": "vapimoji:kaktusfeige",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/kaktusfeige.svg",
+      "labelKey": "ui.categoryIconNames.kaktusfeige"
+    },
+    {
+      "id": "vapimoji:karambole",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/karambole.svg",
+      "labelKey": "ui.categoryIconNames.karambole"
+    },
+    {
+      "id": "vapimoji:kiwi",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/kiwi.svg",
+      "labelKey": "ui.categoryIconNames.kiwi"
+    },
+    {
+      "id": "vapimoji:lychee",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/lychee.svg",
+      "labelKey": "ui.categoryIconNames.lychee"
+    },
+    {
+      "id": "vapimoji:mango",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/mango.svg",
+      "labelKey": "ui.categoryIconNames.mango"
+    },
+    {
+      "id": "vapimoji:maracuja",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/maracuja.svg",
+      "labelKey": "ui.categoryIconNames.maracuja"
+    },
+    {
+      "id": "vapimoji:papaya",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/papaya.svg",
+      "labelKey": "ui.categoryIconNames.papaya"
+    },
+    {
+      "id": "vapimoji:passionsfrucht",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/passionsfrucht.svg",
+      "labelKey": "ui.categoryIconNames.passionsfrucht"
+    },
+    {
+      "id": "vapimoji:wassermelone",
+      "packId": "vapimoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/vapimoji/tropenfruechte/wassermelone.svg",
+      "labelKey": "ui.categoryIconNames.wassermelone"
+    },
+    {
+      "id": "twemoji:essen:1f34c.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34c.svg",
+      "labelKey": "ui.categoryIconNames.banane"
+    },
+    {
+      "id": "twemoji:essen:1f34d.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34d.svg",
+      "labelKey": "ui.categoryIconNames.ananas"
+    },
+    {
+      "id": "twemoji:essen:1f95d.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f95d.svg",
+      "labelKey": "ui.categoryIconNames.kiwi"
+    },
+    {
+      "id": "twemoji:essen:1f96d.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f96d.svg",
+      "labelKey": "ui.categoryIconNames.mango"
+    },
+    {
+      "id": "twemoji:essen:1F335.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1F335.svg",
+      "labelKey": "ui.categoryIconNames.kaktus"
+    },
+    {
+      "id": "twemoji:essen:1F348.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1F348.svg",
+      "labelKey": "ui.categoryIconNames.honigmelone"
+    },
+    {
+      "id": "twemoji:essen:1f349.svg",
+      "packId": "twemoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f349.svg",
+      "labelKey": "ui.categoryIconNames.wassermelone"
+    },
+    {
+      "id": "openmoji:essen:1F34C.svg",
+      "packId": "openmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F34C.svg",
+      "labelKey": "ui.categoryIconNames.banane"
+    },
+    {
+      "id": "openmoji:essen:1F95D.svg",
+      "packId": "openmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F95D.svg",
+      "labelKey": "ui.categoryIconNames.kiwi"
+    },
+    {
+      "id": "openmoji:essen:1F96D.svg",
+      "packId": "openmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F96D.svg",
+      "labelKey": "ui.categoryIconNames.mango"
+    },
+    {
+      "id": "openmoji:essen:1F349.svg",
+      "packId": "openmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F349.svg",
+      "labelKey": "ui.categoryIconNames.wassermelone"
+    },
+    {
+      "id": "openmoji:essen:E0C4.svg",
+      "packId": "openmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/openmoji/essen/E0C4.svg",
+      "labelKey": "ui.categoryIconNames.granatapfel"
+    },
+    {
+      "id": "blobmoji:essen:1F349.svg",
+      "packId": "blobmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/blobmoji/essen/1F349.svg",
+      "labelKey": "ui.categoryIconNames.wassermelone"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f34d.svg",
+      "packId": "blobmoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f34d.svg",
+      "labelKey": "ui.categoryIconNames.ananas"
+    },
+    {
+      "id": "notomoji:essen:1F34C.svg",
+      "packId": "notomoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F34C.svg",
+      "labelKey": "ui.categoryIconNames.banane"
+    },
+    {
+      "id": "notomoji:essen:1F34D.svg",
+      "packId": "notomoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F34D.svg",
+      "labelKey": "ui.categoryIconNames.ananas"
+    },
+    {
+      "id": "notomoji:essen:1F95D.svg",
+      "packId": "notomoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F95D.svg",
+      "labelKey": "ui.categoryIconNames.kiwi"
+    },
+    {
+      "id": "notomoji:essen:1F96D.svg",
+      "packId": "notomoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F96D.svg",
+      "labelKey": "ui.categoryIconNames.mango"
+    },
+    {
+      "id": "notomoji:essen:1F335.svg",
+      "packId": "notomoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F335.svg",
+      "labelKey": "ui.categoryIconNames.kaktus"
+    },
+    {
+      "id": "notomoji:essen:1F349.svg",
+      "packId": "notomoji",
+      "groupId": "tropenfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F349.svg",
+      "labelKey": "ui.categoryIconNames.wassermelone"
+    },
+    {
+      "id": "vapimoji:bergamotte",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/bergamotte.svg",
+      "labelKey": "ui.categoryIconNames.bergamotte"
+    },
+    {
+      "id": "vapimoji:blutorange",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/blutorange.svg",
+      "labelKey": "ui.categoryIconNames.blutorange"
+    },
+    {
+      "id": "vapimoji:grapefruit",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/grapefruit.svg",
+      "labelKey": "ui.categoryIconNames.grapefruit"
+    },
+    {
+      "id": "vapimoji:kumquat",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/kumquat.svg",
+      "labelKey": "ui.categoryIconNames.kumquat"
+    },
+    {
+      "id": "vapimoji:limette",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/limette.svg",
+      "labelKey": "ui.categoryIconNames.limette"
+    },
+    {
+      "id": "vapimoji:mandarine",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/mandarine.svg",
+      "labelKey": "ui.categoryIconNames.mandarine"
+    },
+    {
+      "id": "vapimoji:orange",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/orange.svg",
+      "labelKey": "ui.categoryIconNames.orange"
+    },
+    {
+      "id": "vapimoji:pampelmuse",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/pampelmuse.svg",
+      "labelKey": "ui.categoryIconNames.pampelmuse"
+    },
+    {
+      "id": "vapimoji:zitrone",
+      "packId": "vapimoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/vapimoji/zitrusfruechte/zitrone.svg",
+      "labelKey": "ui.categoryIconNames.zitrone"
+    },
+    {
+      "id": "twemoji:essen:1f34a.svg",
+      "packId": "twemoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34a.svg",
+      "labelKey": "ui.categoryIconNames.mandarine"
+    },
+    {
+      "id": "twemoji:essen:1f34b-200d-1f7e9.svg",
+      "packId": "twemoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34b-200d-1f7e9.svg",
+      "labelKey": "ui.categoryIconNames.limette"
+    },
+    {
+      "id": "twemoji:essen:1f34b.svg",
+      "packId": "twemoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/twemoji/essen/1f34b.svg",
+      "labelKey": "ui.categoryIconNames.zitrone"
+    },
+    {
+      "id": "openmoji:essen:1F34A.svg",
+      "packId": "openmoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F34A.svg",
+      "labelKey": "ui.categoryIconNames.mandarine"
+    },
+    {
+      "id": "openmoji:essen:1F34B-200D-1F7E9.svg",
+      "packId": "openmoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F34B-200D-1F7E9.svg",
+      "labelKey": "ui.categoryIconNames.limette"
+    },
+    {
+      "id": "openmoji:essen:1F34B.svg",
+      "packId": "openmoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/openmoji/essen/1F34B.svg",
+      "labelKey": "ui.categoryIconNames.zitrone"
+    },
+    {
+      "id": "openmoji:essen:E0C0.svg",
+      "packId": "openmoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/openmoji/essen/E0C0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_slice"
+    },
+    {
+      "id": "notomoji:essen:1F34A.svg",
+      "packId": "notomoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F34A.svg",
+      "labelKey": "ui.categoryIconNames.mandarine"
+    },
+    {
+      "id": "notomoji:essen:1F34B.svg",
+      "packId": "notomoji",
+      "groupId": "zitrusfruechte",
+      "assetPath": "category-icons/notomoji/essen/1F34B.svg",
+      "labelKey": "ui.categoryIconNames.zitrone"
+    },
+    {
+      "id": "vapimoji:apfeltasche",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/apfeltasche.svg",
+      "labelKey": "ui.categoryIconNames.apfeltasche"
+    },
+    {
+      "id": "vapimoji:berliner",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/berliner.svg",
+      "labelKey": "ui.categoryIconNames.berliner"
+    },
+    {
+      "id": "vapimoji:brownie",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/brownie.svg",
+      "labelKey": "ui.categoryIconNames.brownie"
+    },
+    {
+      "id": "vapimoji:butterkeks",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/butterkeks.svg",
+      "labelKey": "ui.categoryIconNames.butterkeks"
+    },
+    {
+      "id": "vapimoji:chocolate-chip-cookie",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/chocolate-chip-cookie.svg",
+      "labelKey": "ui.categoryIconNames.chocolate_chip_cookie"
+    },
+    {
+      "id": "vapimoji:croissant",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/croissant.svg",
+      "labelKey": "ui.categoryIconNames.croissant"
+    },
+    {
+      "id": "vapimoji:donut-erdbeer",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/donut-erdbeer.svg",
+      "labelKey": "ui.categoryIconNames.donut_erdbeer"
+    },
+    {
+      "id": "vapimoji:donut-glasur",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/donut-glasur.svg",
+      "labelKey": "ui.categoryIconNames.donut_glasur"
+    },
+    {
+      "id": "vapimoji:donut-schoko",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/donut-schoko.svg",
+      "labelKey": "ui.categoryIconNames.donut_schoko"
+    },
+    {
+      "id": "vapimoji:eclair",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/eclair.svg",
+      "labelKey": "ui.categoryIconNames.eclair"
+    },
+    {
+      "id": "vapimoji:erdbeertorte",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/erdbeertorte.svg",
+      "labelKey": "ui.categoryIconNames.erdbeertorte"
+    },
+    {
+      "id": "vapimoji:frosting",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/frosting.svg",
+      "labelKey": "ui.categoryIconNames.frosting"
+    },
+    {
+      "id": "vapimoji:haferkeks",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/haferkeks.svg",
+      "labelKey": "ui.categoryIconNames.haferkeks"
+    },
+    {
+      "id": "vapimoji:kaesekuchen",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/kaesekuchen.svg",
+      "labelKey": "ui.categoryIconNames.kaesekuchen"
+    },
+    {
+      "id": "vapimoji:karottenkuchen",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/karottenkuchen.svg",
+      "labelKey": "ui.categoryIconNames.karottenkuchen"
+    },
+    {
+      "id": "vapimoji:muffin-blaubeere",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/muffin-blaubeere.svg",
+      "labelKey": "ui.categoryIconNames.muffin_blaubeere"
+    },
+    {
+      "id": "vapimoji:muffin-schoko",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/muffin-schoko.svg",
+      "labelKey": "ui.categoryIconNames.muffin_schoko"
+    },
+    {
+      "id": "vapimoji:muffin-vanille",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/muffin-vanille.svg",
+      "labelKey": "ui.categoryIconNames.muffin_vanille"
+    },
+    {
+      "id": "vapimoji:pancakes",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/pancakes.svg",
+      "labelKey": "ui.categoryIconNames.pancakes"
+    },
+    {
+      "id": "vapimoji:sandwichkeks",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/sandwichkeks.svg",
+      "labelKey": "ui.categoryIconNames.sandwichkeks"
+    },
+    {
+      "id": "vapimoji:schokoladenkuchen",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/schokoladenkuchen.svg",
+      "labelKey": "ui.categoryIconNames.schokoladenkuchen"
+    },
+    {
+      "id": "vapimoji:vanillekuchen",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/vanillekuchen.svg",
+      "labelKey": "ui.categoryIconNames.vanillekuchen"
+    },
+    {
+      "id": "vapimoji:waffel",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/waffel.svg",
+      "labelKey": "ui.categoryIconNames.waffel"
+    },
+    {
+      "id": "vapimoji:zimtschnecke",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/zimtschnecke.svg",
+      "labelKey": "ui.categoryIconNames.zimtschnecke"
+    },
+    {
+      "id": "vapimoji:zitronenkuchen",
+      "packId": "vapimoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/vapimoji/baeckerei/zitronenkuchen.svg",
+      "labelKey": "ui.categoryIconNames.zitronenkuchen"
+    },
+    {
+      "id": "twemoji:essen:1f9c1.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f9c1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cupcake"
+    },
+    {
+      "id": "twemoji:essen:1f9c7.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f9c7.svg",
+      "labelKey": "ui.categoryIconNames.waffel"
+    },
+    {
+      "id": "twemoji:essen:1f36a.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f36a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cookie"
+    },
+    {
+      "id": "twemoji:essen:1f95e.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f95e.svg",
+      "labelKey": "ui.categoryIconNames.pancakes"
+    },
+    {
+      "id": "twemoji:essen:1F96E.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1F96E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_moon_cake"
+    },
+    {
+      "id": "twemoji:essen:1f369.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f369.svg",
+      "labelKey": "ui.categoryIconNames.emoji_doughnut"
+    },
+    {
+      "id": "twemoji:essen:1f950.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f950.svg",
+      "labelKey": "ui.categoryIconNames.croissant"
+    },
+    {
+      "id": "twemoji:essen:1f967.svg",
+      "packId": "twemoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/twemoji/essen/1f967.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pie"
+    },
+    {
+      "id": "openmoji:essen:1F9C1.svg",
+      "packId": "openmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/openmoji/essen/1F9C1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cupcake"
+    },
+    {
+      "id": "openmoji:essen:1F36A.svg",
+      "packId": "openmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/openmoji/essen/1F36A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cookie"
+    },
+    {
+      "id": "openmoji:essen:1F369.svg",
+      "packId": "openmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/openmoji/essen/1F369.svg",
+      "labelKey": "ui.categoryIconNames.emoji_doughnut"
+    },
+    {
+      "id": "openmoji:essen:1F370.svg",
+      "packId": "openmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/openmoji/essen/1F370.svg",
+      "labelKey": "ui.categoryIconNames.emoji_slice_of_cake"
+    },
+    {
+      "id": "blobmoji:essen:1F95E.svg",
+      "packId": "blobmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/blobmoji/essen/1F95E.svg",
+      "labelKey": "ui.categoryIconNames.pancakes"
+    },
+    {
+      "id": "blobmoji:essen:1F967.svg",
+      "packId": "blobmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/blobmoji/essen/1F967.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pie"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f9c1.svg",
+      "packId": "blobmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f9c1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cupcake"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f9c7.svg",
+      "packId": "blobmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f9c7.svg",
+      "labelKey": "ui.categoryIconNames.waffel"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f967.svg",
+      "packId": "blobmoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f967.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pie"
+    },
+    {
+      "id": "notomoji:essen:1F9C1.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F9C1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cupcake"
+    },
+    {
+      "id": "notomoji:essen:1F9C7.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F9C7.svg",
+      "labelKey": "ui.categoryIconNames.waffel"
+    },
+    {
+      "id": "notomoji:essen:1F36A.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F36A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cookie"
+    },
+    {
+      "id": "notomoji:essen:1F95E.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F95E.svg",
+      "labelKey": "ui.categoryIconNames.pancakes"
+    },
+    {
+      "id": "notomoji:essen:1F370.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F370.svg",
+      "labelKey": "ui.categoryIconNames.emoji_slice_of_cake"
+    },
+    {
+      "id": "notomoji:essen:1F950.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F950.svg",
+      "labelKey": "ui.categoryIconNames.croissant"
+    },
+    {
+      "id": "notomoji:essen:1F967.svg",
+      "packId": "notomoji",
+      "groupId": "baeckerei",
+      "assetPath": "category-icons/notomoji/essen/1F967.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pie"
+    },
+    {
+      "id": "vapimoji:butter",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/butter.svg",
+      "labelKey": "ui.categoryIconNames.butter"
+    },
+    {
+      "id": "vapimoji:dulce-de-leche",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/dulce-de-leche.svg",
+      "labelKey": "ui.categoryIconNames.dulce_de_leche"
+    },
+    {
+      "id": "vapimoji:erdbeereis",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/erdbeereis.svg",
+      "labelKey": "ui.categoryIconNames.erdbeereis"
+    },
+    {
+      "id": "vapimoji:joghurt",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/joghurt.svg",
+      "labelKey": "ui.categoryIconNames.joghurt"
+    },
+    {
+      "id": "vapimoji:kondensmilch",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/kondensmilch.svg",
+      "labelKey": "ui.categoryIconNames.kondensmilch"
+    },
+    {
+      "id": "vapimoji:milch",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/milch.svg",
+      "labelKey": "ui.categoryIconNames.milch"
+    },
+    {
+      "id": "vapimoji:milchcreme",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/milchcreme.svg",
+      "labelKey": "ui.categoryIconNames.milchcreme"
+    },
+    {
+      "id": "vapimoji:milchshake",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/milchshake.svg",
+      "labelKey": "ui.categoryIconNames.milchshake"
+    },
+    {
+      "id": "vapimoji:quark",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/quark.svg",
+      "labelKey": "ui.categoryIconNames.quark"
+    },
+    {
+      "id": "vapimoji:sahne",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/sahne.svg",
+      "labelKey": "ui.categoryIconNames.sahne"
+    },
+    {
+      "id": "vapimoji:schlagsahne",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/schlagsahne.svg",
+      "labelKey": "ui.categoryIconNames.schlagsahne"
+    },
+    {
+      "id": "vapimoji:schokoladeneis",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/schokoladeneis.svg",
+      "labelKey": "ui.categoryIconNames.schokoladeneis"
+    },
+    {
+      "id": "vapimoji:schokopudding",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/schokopudding.svg",
+      "labelKey": "ui.categoryIconNames.schokopudding"
+    },
+    {
+      "id": "vapimoji:vanillecustard",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/vanillecustard.svg",
+      "labelKey": "ui.categoryIconNames.vanillecustard"
+    },
+    {
+      "id": "vapimoji:vanilleeis",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/vanilleeis.svg",
+      "labelKey": "ui.categoryIconNames.vanilleeis"
+    },
+    {
+      "id": "vapimoji:vanillepudding",
+      "packId": "vapimoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/vapimoji/molkerei/vanillepudding.svg",
+      "labelKey": "ui.categoryIconNames.vanillepudding"
+    },
+    {
+      "id": "twemoji:essen:1f9c0.svg",
+      "packId": "twemoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/twemoji/essen/1f9c0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cheese_wedge"
+    },
+    {
+      "id": "twemoji:essen:1f9c8.svg",
+      "packId": "twemoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/twemoji/essen/1f9c8.svg",
+      "labelKey": "ui.categoryIconNames.butter"
+    },
+    {
+      "id": "twemoji:essen:1F36E.svg",
+      "packId": "twemoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/twemoji/essen/1F36E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_custard"
+    },
+    {
+      "id": "twemoji:essen:1f366.svg",
+      "packId": "twemoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/twemoji/essen/1f366.svg",
+      "labelKey": "ui.categoryIconNames.emoji_soft_ice_cream"
+    },
+    {
+      "id": "blobmoji:essen:1F366.svg",
+      "packId": "blobmoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/blobmoji/essen/1F366.svg",
+      "labelKey": "ui.categoryIconNames.emoji_soft_ice_cream"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f9c8.svg",
+      "packId": "blobmoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f9c8.svg",
+      "labelKey": "ui.categoryIconNames.butter"
+    },
+    {
+      "id": "notomoji:essen:1F9C0.svg",
+      "packId": "notomoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/notomoji/essen/1F9C0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cheese_wedge"
+    },
+    {
+      "id": "notomoji:essen:1F9C8.svg",
+      "packId": "notomoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/notomoji/essen/1F9C8.svg",
+      "labelKey": "ui.categoryIconNames.butter"
+    },
+    {
+      "id": "notomoji:essen:1F366.svg",
+      "packId": "notomoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/notomoji/essen/1F366.svg",
+      "labelKey": "ui.categoryIconNames.emoji_soft_ice_cream"
+    },
+    {
+      "id": "notomoji:essen:1F368.svg",
+      "packId": "notomoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/notomoji/essen/1F368.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ice_cream"
+    },
+    {
+      "id": "twemoji:getranke:1f37c.svg",
+      "packId": "twemoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/twemoji/getranke/1f37c.svg",
+      "labelKey": "ui.categoryIconNames.emoji_baby_bottle"
+    },
+    {
+      "id": "twemoji:getranke:1F95B.svg",
+      "packId": "twemoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/twemoji/getranke/1F95B.svg",
+      "labelKey": "ui.categoryIconNames.milch"
+    },
+    {
+      "id": "blobmoji:getranke:1F37C.svg",
+      "packId": "blobmoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/blobmoji/getranke/1F37C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_baby_bottle"
+    },
+    {
+      "id": "blobmoji:getranke:1F95B.svg",
+      "packId": "blobmoji",
+      "groupId": "molkerei",
+      "assetPath": "category-icons/blobmoji/getranke/1F95B.svg",
+      "labelKey": "ui.categoryIconNames.milch"
+    },
+    {
+      "id": "vapimoji:ahornsirup",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/ahornsirup.svg",
+      "labelKey": "ui.categoryIconNames.ahornsirup"
+    },
+    {
+      "id": "vapimoji:baiser",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/baiser.svg",
+      "labelKey": "ui.categoryIconNames.baiser"
+    },
+    {
+      "id": "vapimoji:butterscotch",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/butterscotch.svg",
+      "labelKey": "ui.categoryIconNames.butterscotch"
+    },
+    {
+      "id": "vapimoji:fruchtbonbon",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/fruchtbonbon.svg",
+      "labelKey": "ui.categoryIconNames.fruchtbonbon"
+    },
+    {
+      "id": "vapimoji:fruchtgummi",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/fruchtgummi.svg",
+      "labelKey": "ui.categoryIconNames.fruchtgummi"
+    },
+    {
+      "id": "vapimoji:golden-syrup",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/golden-syrup.svg",
+      "labelKey": "ui.categoryIconNames.golden_syrup"
+    },
+    {
+      "id": "vapimoji:honig",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/honig.svg",
+      "labelKey": "ui.categoryIconNames.honig"
+    },
+    {
+      "id": "vapimoji:honigwabe",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/honigwabe.svg",
+      "labelKey": "ui.categoryIconNames.honigwabe"
+    },
+    {
+      "id": "vapimoji:karamell",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/karamell.svg",
+      "labelKey": "ui.categoryIconNames.karamell"
+    },
+    {
+      "id": "vapimoji:kaugummi",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/kaugummi.svg",
+      "labelKey": "ui.categoryIconNames.kaugummi"
+    },
+    {
+      "id": "vapimoji:lakritz",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/lakritz.svg",
+      "labelKey": "ui.categoryIconNames.lakritz"
+    },
+    {
+      "id": "vapimoji:lutscher",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/lutscher.svg",
+      "labelKey": "ui.categoryIconNames.lutscher"
+    },
+    {
+      "id": "vapimoji:marshmallow",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/marshmallow.svg",
+      "labelKey": "ui.categoryIconNames.marshmallow"
+    },
+    {
+      "id": "vapimoji:marzipan",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/marzipan.svg",
+      "labelKey": "ui.categoryIconNames.marzipan"
+    },
+    {
+      "id": "vapimoji:nougat",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/nougat.svg",
+      "labelKey": "ui.categoryIconNames.nougat"
+    },
+    {
+      "id": "vapimoji:popcorn",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/popcorn.svg",
+      "labelKey": "ui.categoryIconNames.popcorn"
+    },
+    {
+      "id": "vapimoji:schokolade-dunkel",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/schokolade-dunkel.svg",
+      "labelKey": "ui.categoryIconNames.schokolade_dunkel"
+    },
+    {
+      "id": "vapimoji:schokolade-vollmilch",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/schokolade-vollmilch.svg",
+      "labelKey": "ui.categoryIconNames.schokolade_vollmilch"
+    },
+    {
+      "id": "vapimoji:schokolade-weiss",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/schokolade-weiss.svg",
+      "labelKey": "ui.categoryIconNames.schokolade_weiss"
+    },
+    {
+      "id": "vapimoji:toffee",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/toffee.svg",
+      "labelKey": "ui.categoryIconNames.toffee"
+    },
+    {
+      "id": "vapimoji:vanille",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/vanille.svg",
+      "labelKey": "ui.categoryIconNames.vanille"
+    },
+    {
+      "id": "vapimoji:zucker-braun",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/zucker-braun.svg",
+      "labelKey": "ui.categoryIconNames.zucker_braun"
+    },
+    {
+      "id": "vapimoji:zuckerstange",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/zuckerstange.svg",
+      "labelKey": "ui.categoryIconNames.zuckerstange"
+    },
+    {
+      "id": "vapimoji:zuckerwatte",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/zuckerwatte.svg",
+      "labelKey": "ui.categoryIconNames.zuckerwatte"
+    },
+    {
+      "id": "vapimoji:zuckerwuerfel",
+      "packId": "vapimoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/vapimoji/suesses/zuckerwuerfel.svg",
+      "labelKey": "ui.categoryIconNames.zuckerwuerfel"
+    },
+    {
+      "id": "twemoji:essen:1f36b.svg",
+      "packId": "twemoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/twemoji/essen/1f36b.svg",
+      "labelKey": "ui.categoryIconNames.emoji_chocolate_bar"
+    },
+    {
+      "id": "twemoji:essen:1f36c.svg",
+      "packId": "twemoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/twemoji/essen/1f36c.svg",
+      "labelKey": "ui.categoryIconNames.emoji_candy"
+    },
+    {
+      "id": "twemoji:essen:1f36d.svg",
+      "packId": "twemoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/twemoji/essen/1f36d.svg",
+      "labelKey": "ui.categoryIconNames.lutscher"
+    },
+    {
+      "id": "twemoji:essen:1f36f.svg",
+      "packId": "twemoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/twemoji/essen/1f36f.svg",
+      "labelKey": "ui.categoryIconNames.honig"
+    },
+    {
+      "id": "twemoji:essen:1f37f.svg",
+      "packId": "twemoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/twemoji/essen/1f37f.svg",
+      "labelKey": "ui.categoryIconNames.popcorn"
+    },
+    {
+      "id": "openmoji:essen:1F36B.svg",
+      "packId": "openmoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/openmoji/essen/1F36B.svg",
+      "labelKey": "ui.categoryIconNames.emoji_chocolate_bar"
+    },
+    {
+      "id": "openmoji:essen:1F36F.svg",
+      "packId": "openmoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/openmoji/essen/1F36F.svg",
+      "labelKey": "ui.categoryIconNames.honig"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f36b.svg",
+      "packId": "blobmoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f36b.svg",
+      "labelKey": "ui.categoryIconNames.emoji_chocolate_bar"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f36f.svg",
+      "packId": "blobmoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f36f.svg",
+      "labelKey": "ui.categoryIconNames.honig"
+    },
+    {
+      "id": "notomoji:essen:1F36B.svg",
+      "packId": "notomoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/notomoji/essen/1F36B.svg",
+      "labelKey": "ui.categoryIconNames.emoji_chocolate_bar"
+    },
+    {
+      "id": "notomoji:essen:1F36D.svg",
+      "packId": "notomoji",
+      "groupId": "suesses",
+      "assetPath": "category-icons/notomoji/essen/1F36D.svg",
+      "labelKey": "ui.categoryIconNames.lutscher"
+    },
+    {
+      "id": "vapimoji:cashew",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/cashew.svg",
+      "labelKey": "ui.categoryIconNames.cashew"
+    },
+    {
+      "id": "vapimoji:erdnuss",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/erdnuss.svg",
+      "labelKey": "ui.categoryIconNames.erdnuss"
+    },
+    {
+      "id": "vapimoji:erdnussbutter",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/erdnussbutter.svg",
+      "labelKey": "ui.categoryIconNames.erdnussbutter"
+    },
+    {
+      "id": "vapimoji:haselnuss",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/haselnuss.svg",
+      "labelKey": "ui.categoryIconNames.haselnuss"
+    },
+    {
+      "id": "vapimoji:kastanie",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/kastanie.svg",
+      "labelKey": "ui.categoryIconNames.kastanie"
+    },
+    {
+      "id": "vapimoji:kokosnuss",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/kokosnuss.svg",
+      "labelKey": "ui.categoryIconNames.kokosnuss"
+    },
+    {
+      "id": "vapimoji:macadamia",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/macadamia.svg",
+      "labelKey": "ui.categoryIconNames.macadamia"
+    },
+    {
+      "id": "vapimoji:mandel",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/mandel.svg",
+      "labelKey": "ui.categoryIconNames.mandel"
+    },
+    {
+      "id": "vapimoji:nussmix",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/nussmix.svg",
+      "labelKey": "ui.categoryIconNames.nussmix"
+    },
+    {
+      "id": "vapimoji:paranuss",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/paranuss.svg",
+      "labelKey": "ui.categoryIconNames.paranuss"
+    },
+    {
+      "id": "vapimoji:pekannuss",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/pekannuss.svg",
+      "labelKey": "ui.categoryIconNames.pekannuss"
+    },
+    {
+      "id": "vapimoji:pistazie",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/pistazie.svg",
+      "labelKey": "ui.categoryIconNames.pistazie"
+    },
+    {
+      "id": "vapimoji:sesam",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/sesam.svg",
+      "labelKey": "ui.categoryIconNames.sesam"
+    },
+    {
+      "id": "vapimoji:walnuss",
+      "packId": "vapimoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/vapimoji/nuesse/walnuss.svg",
+      "labelKey": "ui.categoryIconNames.walnuss"
+    },
+    {
+      "id": "twemoji:essen:1f95c.svg",
+      "packId": "twemoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/twemoji/essen/1f95c.svg",
+      "labelKey": "ui.categoryIconNames.erdnuss"
+    },
+    {
+      "id": "twemoji:essen:1f330.svg",
+      "packId": "twemoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/twemoji/essen/1f330.svg",
+      "labelKey": "ui.categoryIconNames.kastanie"
+    },
+    {
+      "id": "twemoji:essen:1f965.svg",
+      "packId": "twemoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/twemoji/essen/1f965.svg",
+      "labelKey": "ui.categoryIconNames.kokosnuss"
+    },
+    {
+      "id": "openmoji:essen:1F330.svg",
+      "packId": "openmoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/openmoji/essen/1F330.svg",
+      "labelKey": "ui.categoryIconNames.kastanie"
+    },
+    {
+      "id": "openmoji:essen:1F965.svg",
+      "packId": "openmoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/openmoji/essen/1F965.svg",
+      "labelKey": "ui.categoryIconNames.kokosnuss"
+    },
+    {
+      "id": "blobmoji:essen:1F965.svg",
+      "packId": "blobmoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/blobmoji/essen/1F965.svg",
+      "labelKey": "ui.categoryIconNames.kokosnuss"
+    },
+    {
+      "id": "notomoji:essen:1F95C.svg",
+      "packId": "notomoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/notomoji/essen/1F95C.svg",
+      "labelKey": "ui.categoryIconNames.erdnuss"
+    },
+    {
+      "id": "notomoji:essen:1F330.svg",
+      "packId": "notomoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/notomoji/essen/1F330.svg",
+      "labelKey": "ui.categoryIconNames.kastanie"
+    },
+    {
+      "id": "notomoji:essen:1F965.svg",
+      "packId": "notomoji",
+      "groupId": "nuesse",
+      "assetPath": "category-icons/notomoji/essen/1F965.svg",
+      "labelKey": "ui.categoryIconNames.kokosnuss"
+    },
+    {
+      "id": "vapimoji:beerensmoothie",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/beerensmoothie.svg",
+      "labelKey": "ui.categoryIconNames.beerensmoothie"
+    },
+    {
+      "id": "vapimoji:cappuccino",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/cappuccino.svg",
+      "labelKey": "ui.categoryIconNames.cappuccino"
+    },
+    {
+      "id": "vapimoji:cola",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/cola.svg",
+      "labelKey": "ui.categoryIconNames.cola"
+    },
+    {
+      "id": "vapimoji:eistee",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/eistee.svg",
+      "labelKey": "ui.categoryIconNames.eistee"
+    },
+    {
+      "id": "vapimoji:energydrink",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/energydrink.svg",
+      "labelKey": "ui.categoryIconNames.energydrink"
+    },
+    {
+      "id": "vapimoji:espresso",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/espresso.svg",
+      "labelKey": "ui.categoryIconNames.espresso"
+    },
+    {
+      "id": "vapimoji:gruener-smoothie",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/gruener-smoothie.svg",
+      "labelKey": "ui.categoryIconNames.gruener_smoothie"
+    },
+    {
+      "id": "vapimoji:gruener-tee",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/gruener-tee.svg",
+      "labelKey": "ui.categoryIconNames.gruener_tee"
+    },
+    {
+      "id": "vapimoji:kaffee",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/kaffee.svg",
+      "labelKey": "ui.categoryIconNames.kaffee"
+    },
+    {
+      "id": "vapimoji:kakao",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/kakao.svg",
+      "labelKey": "ui.categoryIconNames.kakao"
+    },
+    {
+      "id": "vapimoji:latte-macchiato",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/latte-macchiato.svg",
+      "labelKey": "ui.categoryIconNames.latte_macchiato"
+    },
+    {
+      "id": "vapimoji:limonade",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/limonade.svg",
+      "labelKey": "ui.categoryIconNames.limonade"
+    },
+    {
+      "id": "vapimoji:matcha",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/matcha.svg",
+      "labelKey": "ui.categoryIconNames.matcha"
+    },
+    {
+      "id": "vapimoji:orangensaft",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/orangensaft.svg",
+      "labelKey": "ui.categoryIconNames.orangensaft"
+    },
+    {
+      "id": "vapimoji:schwarzer-tee",
+      "packId": "vapimoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/vapimoji/getranke/schwarzer-tee.svg",
+      "labelKey": "ui.categoryIconNames.schwarzer_tee"
+    },
+    {
+      "id": "openmoji:essen:E0C6.svg",
+      "packId": "openmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/openmoji/essen/E0C6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_roasted_coffee_bean"
+    },
+    {
+      "id": "twemoji:getranke:1F9C3.svg",
+      "packId": "twemoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/twemoji/getranke/1F9C3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_beverage_box"
+    },
+    {
+      "id": "twemoji:getranke:1F9C9.svg",
+      "packId": "twemoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/twemoji/getranke/1F9C9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_mate"
+    },
+    {
+      "id": "twemoji:getranke:1F9CB.svg",
+      "packId": "twemoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/twemoji/getranke/1F9CB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bubble_tea"
+    },
+    {
+      "id": "twemoji:getranke:1f964.svg",
+      "packId": "twemoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/twemoji/getranke/1f964.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cup_with_straw"
+    },
+    {
+      "id": "twemoji:getranke:1fad6.svg",
+      "packId": "twemoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/twemoji/getranke/1fad6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_teapot"
+    },
+    {
+      "id": "twemoji:getranke:2615.svg",
+      "packId": "twemoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/twemoji/getranke/2615.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hot_beverage"
+    },
+    {
+      "id": "openmoji:getranke:1F9CB.svg",
+      "packId": "openmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/openmoji/getranke/1F9CB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bubble_tea"
+    },
+    {
+      "id": "openmoji:getranke:1FAD6.svg",
+      "packId": "openmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/openmoji/getranke/1FAD6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_teapot"
+    },
+    {
+      "id": "openmoji:getranke:2615.svg",
+      "packId": "openmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/openmoji/getranke/2615.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hot_beverage"
+    },
+    {
+      "id": "openmoji:getranke:E0C5.svg",
+      "packId": "openmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/openmoji/getranke/E0C5.svg",
+      "labelKey": "ui.categoryIconNames.latte_macchiato"
+    },
+    {
+      "id": "openmoji:getranke:E151.svg",
+      "packId": "openmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/openmoji/getranke/E151.svg",
+      "labelKey": "ui.categoryIconNames.emoji_french_press"
+    },
+    {
+      "id": "blobmoji:getranke:bubble tea.svg",
+      "packId": "blobmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/blobmoji/getranke/bubble tea.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bubble_tea"
+    },
+    {
+      "id": "blobmoji:getranke:emoji_u2615.svg",
+      "packId": "blobmoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/blobmoji/getranke/emoji_u2615.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hot_beverage"
+    },
+    {
+      "id": "notomoji:getranke:1F9C3.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/1F9C3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_beverage_box"
+    },
+    {
+      "id": "notomoji:getranke:1F9C9.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/1F9C9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_mate"
+    },
+    {
+      "id": "notomoji:getranke:1F9CB.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/1F9CB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bubble_tea"
+    },
+    {
+      "id": "notomoji:getranke:1F375.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/1F375.svg",
+      "labelKey": "ui.categoryIconNames.emoji_teacup_without_handle"
+    },
+    {
+      "id": "notomoji:getranke:1F964.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/1F964.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cup_with_straw"
+    },
+    {
+      "id": "notomoji:getranke:1FAD6.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/1FAD6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_teapot"
+    },
+    {
+      "id": "notomoji:getranke:2615.svg",
+      "packId": "notomoji",
+      "groupId": "getranke",
+      "assetPath": "category-icons/notomoji/getranke/2615.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hot_beverage"
+    },
+    {
+      "id": "vapimoji:absinth",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/absinth.svg",
+      "labelKey": "ui.categoryIconNames.absinth"
+    },
+    {
+      "id": "vapimoji:bier",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/bier.svg",
+      "labelKey": "ui.categoryIconNames.bier"
+    },
+    {
+      "id": "vapimoji:bourbon",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/bourbon.svg",
+      "labelKey": "ui.categoryIconNames.bourbon"
+    },
+    {
+      "id": "vapimoji:brandy",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/brandy.svg",
+      "labelKey": "ui.categoryIconNames.brandy"
+    },
+    {
+      "id": "vapimoji:champagner",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/champagner.svg",
+      "labelKey": "ui.categoryIconNames.champagner"
+    },
+    {
+      "id": "vapimoji:hopfen",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/hopfen.svg",
+      "labelKey": "ui.categoryIconNames.hopfen"
+    },
+    {
+      "id": "vapimoji:likoer",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/likoer.svg",
+      "labelKey": "ui.categoryIconNames.likoer"
+    },
+    {
+      "id": "vapimoji:mojito",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/mojito.svg",
+      "labelKey": "ui.categoryIconNames.mojito"
+    },
+    {
+      "id": "vapimoji:pina-colada",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/pina-colada.svg",
+      "labelKey": "ui.categoryIconNames.pina_colada"
+    },
+    {
+      "id": "vapimoji:rotwein",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/rotwein.svg",
+      "labelKey": "ui.categoryIconNames.rotwein"
+    },
+    {
+      "id": "vapimoji:rum",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/rum.svg",
+      "labelKey": "ui.categoryIconNames.rum"
+    },
+    {
+      "id": "vapimoji:weisswein",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/weisswein.svg",
+      "labelKey": "ui.categoryIconNames.weisswein"
+    },
+    {
+      "id": "vapimoji:whisky",
+      "packId": "vapimoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/vapimoji/alkohol/whisky.svg",
+      "labelKey": "ui.categoryIconNames.whisky"
+    },
+    {
+      "id": "twemoji:essen:1f37e.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/essen/1f37e.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sparkling_wine_bottle"
+    },
+    {
+      "id": "twemoji:getranke:1f37a.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1f37a.svg",
+      "labelKey": "ui.categoryIconNames.bier"
+    },
+    {
+      "id": "twemoji:getranke:1F37E.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1F37E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sparkling_wine_bottle"
+    },
+    {
+      "id": "twemoji:getranke:1F376.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1F376.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sake"
+    },
+    {
+      "id": "twemoji:getranke:1f377.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1f377.svg",
+      "labelKey": "ui.categoryIconNames.emoji_wine_glass"
+    },
+    {
+      "id": "twemoji:getranke:1F378.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1F378.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cocktail_glass"
+    },
+    {
+      "id": "twemoji:getranke:1f379.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1f379.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tropical_drink"
+    },
+    {
+      "id": "twemoji:getranke:1f942.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1f942.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clinking_glasses"
+    },
+    {
+      "id": "twemoji:getranke:1f943.svg",
+      "packId": "twemoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/twemoji/getranke/1f943.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tumbler_glass"
+    },
+    {
+      "id": "openmoji:getranke:1F37A.svg",
+      "packId": "openmoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/openmoji/getranke/1F37A.svg",
+      "labelKey": "ui.categoryIconNames.bier"
+    },
+    {
+      "id": "openmoji:getranke:1F37E.svg",
+      "packId": "openmoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/openmoji/getranke/1F37E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sparkling_wine_bottle"
+    },
+    {
+      "id": "blobmoji:getranke:emoji_u1f37a.svg",
+      "packId": "blobmoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/blobmoji/getranke/emoji_u1f37a.svg",
+      "labelKey": "ui.categoryIconNames.bier"
+    },
+    {
+      "id": "blobmoji:getranke:emoji_u1f37e.svg",
+      "packId": "blobmoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/blobmoji/getranke/emoji_u1f37e.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sparkling_wine_bottle"
+    },
+    {
+      "id": "blobmoji:getranke:emoji_u1f943.svg",
+      "packId": "blobmoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/blobmoji/getranke/emoji_u1f943.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tumbler_glass"
+    },
+    {
+      "id": "notomoji:getranke:1F37A.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F37A.svg",
+      "labelKey": "ui.categoryIconNames.bier"
+    },
+    {
+      "id": "notomoji:getranke:1F376.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F376.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sake"
+    },
+    {
+      "id": "notomoji:getranke:1F377.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F377.svg",
+      "labelKey": "ui.categoryIconNames.emoji_wine_glass"
+    },
+    {
+      "id": "notomoji:getranke:1F378.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F378.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cocktail_glass"
+    },
+    {
+      "id": "notomoji:getranke:1F379.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F379.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tropical_drink"
+    },
+    {
+      "id": "notomoji:getranke:1F942.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F942.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clinking_glasses"
+    },
+    {
+      "id": "notomoji:getranke:1F943.svg",
+      "packId": "notomoji",
+      "groupId": "alkohol",
+      "assetPath": "category-icons/notomoji/getranke/1F943.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tumbler_glass"
+    },
+    {
+      "id": "vapimoji:chai-gewuerze",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/chai-gewuerze.svg",
+      "labelKey": "ui.categoryIconNames.chai_gewuerze"
+    },
+    {
+      "id": "vapimoji:ingwer",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/ingwer.svg",
+      "labelKey": "ui.categoryIconNames.ingwer"
+    },
+    {
+      "id": "vapimoji:kardamom",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/kardamom.svg",
+      "labelKey": "ui.categoryIconNames.kardamom"
+    },
+    {
+      "id": "vapimoji:muskatnuss",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/muskatnuss.svg",
+      "labelKey": "ui.categoryIconNames.muskatnuss"
+    },
+    {
+      "id": "vapimoji:nelken",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/nelken.svg",
+      "labelKey": "ui.categoryIconNames.nelken"
+    },
+    {
+      "id": "vapimoji:sternanis",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/sternanis.svg",
+      "labelKey": "ui.categoryIconNames.sternanis"
+    },
+    {
+      "id": "vapimoji:suessholzwurzel",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/suessholzwurzel.svg",
+      "labelKey": "ui.categoryIconNames.suessholzwurzel"
+    },
+    {
+      "id": "vapimoji:zimtstangen",
+      "packId": "vapimoji",
+      "groupId": "gewuerze",
+      "assetPath": "category-icons/vapimoji/gewuerze/zimtstangen.svg",
+      "labelKey": "ui.categoryIconNames.zimtstangen"
+    },
+    {
+      "id": "vapimoji:fenchel",
+      "packId": "vapimoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/vapimoji/gemuese/fenchel.svg",
+      "labelKey": "ui.categoryIconNames.fenchel"
+    },
+    {
+      "id": "vapimoji:gurke",
+      "packId": "vapimoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/vapimoji/gemuese/gurke.svg",
+      "labelKey": "ui.categoryIconNames.gurke"
+    },
+    {
+      "id": "vapimoji:kuerbis",
+      "packId": "vapimoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/vapimoji/gemuese/kuerbis.svg",
+      "labelKey": "ui.categoryIconNames.kuerbis"
+    },
+    {
+      "id": "vapimoji:rhabarber",
+      "packId": "vapimoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/vapimoji/gemuese/rhabarber.svg",
+      "labelKey": "ui.categoryIconNames.rhabarber"
+    },
+    {
+      "id": "twemoji:essen:1F33D.svg",
+      "packId": "twemoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/twemoji/essen/1F33D.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ear_of_corn"
+    },
+    {
+      "id": "twemoji:essen:1F96C.svg",
+      "packId": "twemoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/twemoji/essen/1F96C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_leafy_green"
+    },
+    {
+      "id": "twemoji:essen:1F952.svg",
+      "packId": "twemoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/twemoji/essen/1F952.svg",
+      "labelKey": "ui.categoryIconNames.gurke"
+    },
+    {
+      "id": "twemoji:essen:1fad8.svg",
+      "packId": "twemoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/twemoji/essen/1fad8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_beans"
+    },
+    {
+      "id": "twemoji:essen:1fadc.svg",
+      "packId": "twemoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/twemoji/essen/1fadc.svg",
+      "labelKey": "ui.categoryIconNames.emoji_root_vegetable"
+    },
+    {
+      "id": "openmoji:essen:1F345.svg",
+      "packId": "openmoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/openmoji/essen/1F345.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tomato"
+    },
+    {
+      "id": "openmoji:essen:1FAD8.svg",
+      "packId": "openmoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/openmoji/essen/1FAD8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_beans"
+    },
+    {
+      "id": "openmoji:essen:1FADC.svg",
+      "packId": "openmoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/openmoji/essen/1FADC.svg",
+      "labelKey": "ui.categoryIconNames.emoji_root_vegetable"
+    },
+    {
+      "id": "blobmoji:essen:beans.svg",
+      "packId": "blobmoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/blobmoji/essen/beans.svg",
+      "labelKey": "ui.categoryIconNames.emoji_beans"
+    },
+    {
+      "id": "notomoji:essen:1F33D.svg",
+      "packId": "notomoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/notomoji/essen/1F33D.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ear_of_corn"
+    },
+    {
+      "id": "notomoji:essen:1F952.svg",
+      "packId": "notomoji",
+      "groupId": "gemuese",
+      "assetPath": "category-icons/notomoji/essen/1F952.svg",
+      "labelKey": "ui.categoryIconNames.gurke"
+    },
+    {
+      "id": "vapimoji:basilikum",
+      "packId": "vapimoji",
+      "groupId": "kraeuter",
+      "assetPath": "category-icons/vapimoji/kraeuter/basilikum.svg",
+      "labelKey": "ui.categoryIconNames.basilikum"
+    },
+    {
+      "id": "vapimoji:rosmarin",
+      "packId": "vapimoji",
+      "groupId": "kraeuter",
+      "assetPath": "category-icons/vapimoji/kraeuter/rosmarin.svg",
+      "labelKey": "ui.categoryIconNames.rosmarin"
+    },
+    {
+      "id": "vapimoji:waldmeister",
+      "packId": "vapimoji",
+      "groupId": "kraeuter",
+      "assetPath": "category-icons/vapimoji/kraeuter/waldmeister.svg",
+      "labelKey": "ui.categoryIconNames.waldmeister"
+    },
+    {
+      "id": "notomoji:natur:1F33F.svg",
+      "packId": "notomoji",
+      "groupId": "kraeuter",
+      "assetPath": "category-icons/notomoji/natur/1F33F.svg",
+      "labelKey": "ui.categoryIconNames.emoji_herbs"
+    },
+    {
+      "id": "vapimoji:eukalyptus",
+      "packId": "vapimoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/vapimoji/minze/eukalyptus.svg",
+      "labelKey": "ui.categoryIconNames.eukalyptus"
+    },
+    {
+      "id": "vapimoji:minzmix",
+      "packId": "vapimoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/vapimoji/minze/minzmix.svg",
+      "labelKey": "ui.categoryIconNames.minzmix"
+    },
+    {
+      "id": "vapimoji:pfefferminze",
+      "packId": "vapimoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/vapimoji/minze/pfefferminze.svg",
+      "labelKey": "ui.categoryIconNames.pfefferminze"
+    },
+    {
+      "id": "vapimoji:spearmint",
+      "packId": "vapimoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/vapimoji/minze/spearmint.svg",
+      "labelKey": "ui.categoryIconNames.spearmint"
+    },
+    {
+      "id": "twemoji:essen:1f9ca.svg",
+      "packId": "twemoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/twemoji/essen/1f9ca.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ice"
+    },
+    {
+      "id": "openmoji:essen:1F9CA.svg",
+      "packId": "openmoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/openmoji/essen/1F9CA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ice"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f9ca.svg",
+      "packId": "blobmoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f9ca.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ice"
+    },
+    {
+      "id": "notomoji:essen:2744.svg",
+      "packId": "notomoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/notomoji/essen/2744.svg",
+      "labelKey": "ui.categoryIconNames.emoji_snowflake"
+    },
+    {
+      "id": "notomoji:getranke:1F9CA.svg",
+      "packId": "notomoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/notomoji/getranke/1F9CA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ice"
+    },
+    {
+      "id": "twemoji:natur:2744.svg",
+      "packId": "twemoji",
+      "groupId": "minze",
+      "assetPath": "category-icons/twemoji/natur/2744.svg",
+      "labelKey": "ui.categoryIconNames.emoji_snowflake"
+    },
+    {
+      "id": "vapimoji:geissblatt",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/geissblatt.svg",
+      "labelKey": "ui.categoryIconNames.geissblatt"
+    },
+    {
+      "id": "vapimoji:hibiskus",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/hibiskus.svg",
+      "labelKey": "ui.categoryIconNames.hibiskus"
+    },
+    {
+      "id": "vapimoji:holunderbluete",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/holunderbluete.svg",
+      "labelKey": "ui.categoryIconNames.holunderbluete"
+    },
+    {
+      "id": "vapimoji:holz",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/holz.svg",
+      "labelKey": "ui.categoryIconNames.holz"
+    },
+    {
+      "id": "vapimoji:jasmin",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/jasmin.svg",
+      "labelKey": "ui.categoryIconNames.jasmin"
+    },
+    {
+      "id": "vapimoji:kirschbluete",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/kirschbluete.svg",
+      "labelKey": "ui.categoryIconNames.kirschbluete"
+    },
+    {
+      "id": "vapimoji:lavendel",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/lavendel.svg",
+      "labelKey": "ui.categoryIconNames.lavendel"
+    },
+    {
+      "id": "vapimoji:rose",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/rose.svg",
+      "labelKey": "ui.categoryIconNames.rose"
+    },
+    {
+      "id": "vapimoji:sandelholz",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/sandelholz.svg",
+      "labelKey": "ui.categoryIconNames.sandelholz"
+    },
+    {
+      "id": "vapimoji:veilchen",
+      "packId": "vapimoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/vapimoji/florales/veilchen.svg",
+      "labelKey": "ui.categoryIconNames.veilchen"
+    },
+    {
+      "id": "twemoji:natur:1fab7.svg",
+      "packId": "twemoji",
+      "groupId": "florales",
+      "assetPath": "category-icons/twemoji/natur/1fab7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_lotus"
+    },
+    {
+      "id": "vapimoji:pfeifentabak",
+      "packId": "vapimoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/vapimoji/tabak/pfeifentabak.svg",
+      "labelKey": "ui.categoryIconNames.pfeifentabak"
+    },
+    {
+      "id": "vapimoji:tabak-karamell",
+      "packId": "vapimoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/vapimoji/tabak/tabak-karamell.svg",
+      "labelKey": "ui.categoryIconNames.tabak_karamell"
+    },
+    {
+      "id": "vapimoji:tabak-nuss",
+      "packId": "vapimoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/vapimoji/tabak/tabak-nuss.svg",
+      "labelKey": "ui.categoryIconNames.tabak_nuss"
+    },
+    {
+      "id": "vapimoji:tabak-vanille",
+      "packId": "vapimoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/vapimoji/tabak/tabak-vanille.svg",
+      "labelKey": "ui.categoryIconNames.tabak_vanille"
+    },
+    {
+      "id": "vapimoji:tabakblaetter",
+      "packId": "vapimoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/vapimoji/tabak/tabakblaetter.svg",
+      "labelKey": "ui.categoryIconNames.tabakblaetter"
+    },
+    {
+      "id": "vapimoji:zigarre",
+      "packId": "vapimoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/vapimoji/tabak/zigarre.svg",
+      "labelKey": "ui.categoryIconNames.zigarre"
+    },
+    {
+      "id": "twemoji:symbole:1f6ac.svg",
+      "packId": "twemoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/twemoji/symbole/1f6ac.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cigarette"
+    },
+    {
+      "id": "openmoji:symbole:1F6AC.svg",
+      "packId": "openmoji",
+      "groupId": "tabak",
+      "assetPath": "category-icons/openmoji/symbole/1F6AC.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cigarette"
+    },
+    {
+      "id": "vapimoji:cornflakes",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/cornflakes.svg",
+      "labelKey": "ui.categoryIconNames.cornflakes"
+    },
+    {
+      "id": "vapimoji:fruchtringe",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/fruchtringe.svg",
+      "labelKey": "ui.categoryIconNames.fruchtringe"
+    },
+    {
+      "id": "vapimoji:hafer",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/hafer.svg",
+      "labelKey": "ui.categoryIconNames.hafer"
+    },
+    {
+      "id": "vapimoji:haferflocken",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/haferflocken.svg",
+      "labelKey": "ui.categoryIconNames.haferflocken"
+    },
+    {
+      "id": "vapimoji:muesli",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/muesli.svg",
+      "labelKey": "ui.categoryIconNames.muesli"
+    },
+    {
+      "id": "vapimoji:weizen",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/weizen.svg",
+      "labelKey": "ui.categoryIconNames.weizen"
+    },
+    {
+      "id": "vapimoji:zimtflakes",
+      "packId": "vapimoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/vapimoji/zerealien/zimtflakes.svg",
+      "labelKey": "ui.categoryIconNames.zimtflakes"
+    },
+    {
+      "id": "openmoji:essen:1F33E.svg",
+      "packId": "openmoji",
+      "groupId": "zerealien",
+      "assetPath": "category-icons/openmoji/essen/1F33E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_sheaf_of_rice"
+    },
+    {
+      "id": "vapimoji:brot",
+      "packId": "vapimoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/vapimoji/herzhaft/brot.svg",
+      "labelKey": "ui.categoryIconNames.brot"
+    },
+    {
+      "id": "vapimoji:hefe",
+      "packId": "vapimoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/vapimoji/herzhaft/hefe.svg",
+      "labelKey": "ui.categoryIconNames.hefe"
+    },
+    {
+      "id": "vapimoji:reis",
+      "packId": "vapimoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/vapimoji/herzhaft/reis.svg",
+      "labelKey": "ui.categoryIconNames.reis"
+    },
+    {
+      "id": "vapimoji:toast",
+      "packId": "vapimoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/vapimoji/herzhaft/toast.svg",
+      "labelKey": "ui.categoryIconNames.toast"
+    },
+    {
+      "id": "twemoji:essen:1F35E.svg",
+      "packId": "twemoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/twemoji/essen/1F35E.svg",
+      "labelKey": "ui.categoryIconNames.brot"
+    },
+    {
+      "id": "twemoji:essen:1f95a.svg",
+      "packId": "twemoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/twemoji/essen/1f95a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_egg"
+    },
+    {
+      "id": "twemoji:essen:1F95F.svg",
+      "packId": "twemoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/twemoji/essen/1F95F.svg",
+      "labelKey": "ui.categoryIconNames.emoji_dumpling"
+    },
+    {
+      "id": "twemoji:essen:1f359.svg",
+      "packId": "twemoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/twemoji/essen/1f359.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rice_ball"
+    },
+    {
+      "id": "twemoji:essen:1F968.svg",
+      "packId": "twemoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/twemoji/essen/1F968.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pretzel"
+    },
+    {
+      "id": "openmoji:essen:1F95A.svg",
+      "packId": "openmoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/openmoji/essen/1F95A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_egg"
+    },
+    {
+      "id": "openmoji:essen:1F359.svg",
+      "packId": "openmoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/openmoji/essen/1F359.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rice_ball"
+    },
+    {
+      "id": "blobmoji:essen:1F359.svg",
+      "packId": "blobmoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/blobmoji/essen/1F359.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rice_ball"
+    },
+    {
+      "id": "blobmoji:essen:1F968.svg",
+      "packId": "blobmoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/blobmoji/essen/1F968.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pretzel"
+    },
+    {
+      "id": "blobmoji:essen:emoji_u1f95a.svg",
+      "packId": "blobmoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/blobmoji/essen/emoji_u1f95a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_egg"
+    },
+    {
+      "id": "notomoji:essen:1F35A.svg",
+      "packId": "notomoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/notomoji/essen/1F35A.svg",
+      "labelKey": "ui.categoryIconNames.reis"
+    },
+    {
+      "id": "notomoji:essen:1F35E.svg",
+      "packId": "notomoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/notomoji/essen/1F35E.svg",
+      "labelKey": "ui.categoryIconNames.brot"
+    },
+    {
+      "id": "notomoji:essen:1F95A.svg",
+      "packId": "notomoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/notomoji/essen/1F95A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_egg"
+    },
+    {
+      "id": "notomoji:essen:1F96F.svg",
+      "packId": "notomoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/notomoji/essen/1F96F.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bagel"
+    },
+    {
+      "id": "notomoji:essen:1F359.svg",
+      "packId": "notomoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/notomoji/essen/1F359.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rice_ball"
+    },
+    {
+      "id": "notomoji:essen:1F968.svg",
+      "packId": "notomoji",
+      "groupId": "herzhaft",
+      "assetPath": "category-icons/notomoji/essen/1F968.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pretzel"
+    },
+    {
+      "id": "twemoji:essen:1F341.svg",
+      "packId": "twemoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/twemoji/essen/1F341.svg",
+      "labelKey": "ui.categoryIconNames.emoji_maple_leaf"
+    },
+    {
+      "id": "notomoji:essen:1FAA8.svg",
+      "packId": "notomoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/notomoji/essen/1FAA8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rock"
+    },
+    {
+      "id": "openmoji:getranke:1F4A7.svg",
+      "packId": "openmoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/openmoji/getranke/1F4A7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_droplet"
+    },
+    {
+      "id": "twemoji:natur:1f4a7.svg",
+      "packId": "twemoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/twemoji/natur/1f4a7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_droplet"
+    },
+    {
+      "id": "twemoji:natur:1f342.svg",
+      "packId": "twemoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/twemoji/natur/1f342.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fallen_leaf"
+    },
+    {
+      "id": "twemoji:natur:1f343.svg",
+      "packId": "twemoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/twemoji/natur/1f343.svg",
+      "labelKey": "ui.categoryIconNames.emoji_leaf_fluttering_in_wind"
+    },
+    {
+      "id": "twemoji:natur:1fae7.svg",
+      "packId": "twemoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/twemoji/natur/1fae7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bubbles"
+    },
+    {
+      "id": "notomoji:natur:1F4A7.svg",
+      "packId": "notomoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/notomoji/natur/1F4A7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_droplet"
+    },
+    {
+      "id": "notomoji:natur:1F4A7-nikotin.svg",
+      "packId": "notomoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/notomoji/natur/1F4A7-nikotin.svg",
+      "labelKey": "ui.categoryIconNames.emoji_nicotine_drop"
+    },
+    {
+      "id": "notomoji:natur:1F341.svg",
+      "packId": "notomoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/notomoji/natur/1F341.svg",
+      "labelKey": "ui.categoryIconNames.emoji_maple_leaf"
+    },
+    {
+      "id": "notomoji:natur:1F342.svg",
+      "packId": "notomoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/notomoji/natur/1F342.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fallen_leaf"
+    },
+    {
+      "id": "notomoji:natur:1F343.svg",
+      "packId": "notomoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/notomoji/natur/1F343.svg",
+      "labelKey": "ui.categoryIconNames.emoji_leaf_fluttering_in_wind"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f342.svg",
+      "packId": "blobmoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f342.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fallen_leaf"
+    },
+    {
+      "id": "blobmoji:symbole:rock.svg",
+      "packId": "blobmoji",
+      "groupId": "natur",
+      "assetPath": "category-icons/blobmoji/symbole/rock.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rock"
+    },
+    {
+      "id": "notomoji:essen:1FA99.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/essen/1FA99.svg",
+      "labelKey": "ui.categoryIconNames.emoji_coin"
+    },
+    {
+      "id": "notomoji:essen:274C.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/essen/274C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_cross_mark"
+    },
+    {
+      "id": "notomoji:essen:2611.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/essen/2611.svg",
+      "labelKey": "ui.categoryIconNames.emoji_check_box_with_check"
+    },
+    {
+      "id": "notomoji:essen:2620.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/essen/2620.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull_and_crossbones"
+    },
+    {
+      "id": "notomoji:essen:2696.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/essen/2696.svg",
+      "labelKey": "ui.categoryIconNames.emoji_balance_scale"
+    },
+    {
+      "id": "notomoji:essen:2705.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/essen/2705.svg",
+      "labelKey": "ui.categoryIconNames.emoji_check_mark_button"
+    },
+    {
+      "id": "twemoji:symbole:1f3c6.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f3c6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_trophy"
+    },
+    {
+      "id": "twemoji:symbole:1f3f7.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f3f7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_label"
+    },
+    {
+      "id": "twemoji:symbole:1f4e0.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f4e0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fax_machine"
+    },
+    {
+      "id": "twemoji:symbole:1f4e6.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f4e6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_package"
+    },
+    {
+      "id": "twemoji:symbole:1f5ff.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f5ff.svg",
+      "labelKey": "ui.categoryIconNames.emoji_moai"
+    },
+    {
+      "id": "twemoji:symbole:1f6ab.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f6ab.svg",
+      "labelKey": "ui.categoryIconNames.emoji_prohibited"
+    },
+    {
+      "id": "twemoji:symbole:1F6E1.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1F6E1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_shield"
+    },
+    {
+      "id": "twemoji:symbole:1f9e9.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f9e9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_puzzle_piece"
+    },
+    {
+      "id": "twemoji:symbole:1f48a.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f48a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pill"
+    },
+    {
+      "id": "twemoji:symbole:1f48e.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f48e.svg",
+      "labelKey": "ui.categoryIconNames.emoji_gem_stone"
+    },
+    {
+      "id": "twemoji:symbole:1f49f.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f49f.svg",
+      "labelKey": "ui.categoryIconNames.emoji_heart_decoration"
+    },
+    {
+      "id": "twemoji:symbole:1f50d.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f50d.svg",
+      "labelKey": "ui.categoryIconNames.emoji_magnifying_glass_tilted_left"
+    },
+    {
+      "id": "twemoji:symbole:1f50e.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f50e.svg",
+      "labelKey": "ui.categoryIconNames.emoji_magnifying_glass_tilted_right"
+    },
+    {
+      "id": "twemoji:symbole:1f451.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f451.svg",
+      "labelKey": "ui.categoryIconNames.emoji_crown"
+    },
+    {
+      "id": "twemoji:symbole:1f469-1f3fc-200d-1f52c.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f469-1f3fc-200d-1f52c.svg",
+      "labelKey": "ui.categoryIconNames.emoji_scientist_woman_medium_light_skin_tone"
+    },
+    {
+      "id": "twemoji:symbole:1f480.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f480.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull"
+    },
+    {
+      "id": "twemoji:symbole:1f514.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f514.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bell"
+    },
+    {
+      "id": "twemoji:symbole:1f517.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f517.svg",
+      "labelKey": "ui.categoryIconNames.emoji_link"
+    },
+    {
+      "id": "twemoji:symbole:1f680.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f680.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rocket"
+    },
+    {
+      "id": "twemoji:symbole:1f947.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f947.svg",
+      "labelKey": "ui.categoryIconNames.emoji_1st_place_medal"
+    },
+    {
+      "id": "twemoji:symbole:1f948.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f948.svg",
+      "labelKey": "ui.categoryIconNames.emoji_2nd_place_medal"
+    },
+    {
+      "id": "twemoji:symbole:1f949.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1f949.svg",
+      "labelKey": "ui.categoryIconNames.emoji_3rd_place_medal"
+    },
+    {
+      "id": "twemoji:symbole:1fa99.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1fa99.svg",
+      "labelKey": "ui.categoryIconNames.emoji_coin"
+    },
+    {
+      "id": "twemoji:symbole:1faa6.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/1faa6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_headstone"
+    },
+    {
+      "id": "twemoji:symbole:26d4.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/26d4.svg",
+      "labelKey": "ui.categoryIconNames.emoji_no_entry"
+    },
+    {
+      "id": "twemoji:symbole:203c.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/203c.svg",
+      "labelKey": "ui.categoryIconNames.emoji_double_exclamation_mark"
+    },
+    {
+      "id": "twemoji:symbole:267e.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/267e.svg",
+      "labelKey": "ui.categoryIconNames.emoji_infinity"
+    },
+    {
+      "id": "twemoji:symbole:2049.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/2049.svg",
+      "labelKey": "ui.categoryIconNames.emoji_exclamation_question_mark"
+    },
+    {
+      "id": "twemoji:symbole:2620.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/2620.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull_and_crossbones"
+    },
+    {
+      "id": "twemoji:symbole:2699.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/2699.svg",
+      "labelKey": "ui.categoryIconNames.emoji_gear"
+    },
+    {
+      "id": "twemoji:symbole:2705.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/2705.svg",
+      "labelKey": "ui.categoryIconNames.emoji_check_mark_button"
+    },
+    {
+      "id": "twemoji:symbole:2753.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/2753.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_question_mark"
+    },
+    {
+      "id": "twemoji:symbole:2754.svg",
+      "packId": "twemoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/twemoji/symbole/2754.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_question_mark"
+    },
+    {
+      "id": "openmoji:symbole:1F4B0.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F4B0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_money_bag"
+    },
+    {
+      "id": "openmoji:symbole:1F4CA.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F4CA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bar_chart"
+    },
+    {
+      "id": "openmoji:symbole:1F4E6.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F4E6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_package"
+    },
+    {
+      "id": "openmoji:symbole:1F48A.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F48A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pill"
+    },
+    {
+      "id": "openmoji:symbole:1F50D.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F50D.svg",
+      "labelKey": "ui.categoryIconNames.emoji_magnifying_glass_tilted_left"
+    },
+    {
+      "id": "openmoji:symbole:1F445.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F445.svg",
+      "labelKey": "ui.categoryIconNames.emoji_tongue"
+    },
+    {
+      "id": "openmoji:symbole:1F480.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F480.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull"
+    },
+    {
+      "id": "openmoji:symbole:1F504.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F504.svg",
+      "labelKey": "ui.categoryIconNames.emoji_counterclockwise_arrows_button"
+    },
+    {
+      "id": "openmoji:symbole:1F680.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1F680.svg",
+      "labelKey": "ui.categoryIconNames.emoji_rocket"
+    },
+    {
+      "id": "openmoji:symbole:1FAA6.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/1FAA6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_headstone"
+    },
+    {
+      "id": "openmoji:symbole:269C.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/269C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fleur_de_lis"
+    },
+    {
+      "id": "openmoji:symbole:2620.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/2620.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull_and_crossbones"
+    },
+    {
+      "id": "openmoji:symbole:E0A9.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E0A9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_location_pin_red"
+    },
+    {
+      "id": "openmoji:symbole:E1C1.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E1C1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_code_in_browser"
+    },
+    {
+      "id": "openmoji:symbole:E1D8.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E1D8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_qr_code"
+    },
+    {
+      "id": "openmoji:symbole:E044.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E044.svg",
+      "labelKey": "ui.categoryIconNames.emoji_youtube"
+    },
+    {
+      "id": "openmoji:symbole:E045.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E045.svg",
+      "labelKey": "ui.categoryIconNames.emoji_github"
+    },
+    {
+      "id": "openmoji:symbole:E053.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E053.svg",
+      "labelKey": "ui.categoryIconNames.emoji_chromium"
+    },
+    {
+      "id": "openmoji:symbole:E061.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E061.svg",
+      "labelKey": "ui.categoryIconNames.emoji_discord"
+    },
+    {
+      "id": "openmoji:symbole:E242.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E242.svg",
+      "labelKey": "ui.categoryIconNames.emoji_location_pin_outline"
+    },
+    {
+      "id": "openmoji:symbole:E247.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E247.svg",
+      "labelKey": "ui.categoryIconNames.emoji_shield_with_check_mark"
+    },
+    {
+      "id": "openmoji:symbole:E309.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/E309.svg",
+      "labelKey": "ui.categoryIconNames.emoji_first_aid_kit"
+    },
+    {
+      "id": "openmoji:symbole:F000.svg",
+      "packId": "openmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/openmoji/symbole/F000.svg",
+      "labelKey": "ui.categoryIconNames.emoji_windows"
+    },
+    {
+      "id": "blobmoji:symbole:1F525.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/1F525.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fire"
+    },
+    {
+      "id": "blobmoji:symbole:2763.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/2763.svg",
+      "labelKey": "ui.categoryIconNames.emoji_heart_exclamation"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f4ca.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f4ca.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bar_chart"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f6cd.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f6cd.svg",
+      "labelKey": "ui.categoryIconNames.emoji_shopping_bags"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f48a.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f48a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pill"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f480.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f480.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u269b.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u269b.svg",
+      "labelKey": "ui.categoryIconNames.emoji_atom_symbol"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u2620.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u2620.svg",
+      "labelKey": "ui.categoryIconNames.emoji_skull_and_crossbones"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u2699.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u2699.svg",
+      "labelKey": "ui.categoryIconNames.emoji_gear"
+    },
+    {
+      "id": "blobmoji:symbole:headstone.svg",
+      "packId": "blobmoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/blobmoji/symbole/headstone.svg",
+      "labelKey": "ui.categoryIconNames.emoji_headstone"
+    },
+    {
+      "id": "notomoji:symbole:1F6E1.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/symbole/1F6E1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_shield"
+    },
+    {
+      "id": "notomoji:symbole:1F525.svg",
+      "packId": "notomoji",
+      "groupId": "symbole",
+      "assetPath": "category-icons/notomoji/symbole/1F525.svg",
+      "labelKey": "ui.categoryIconNames.emoji_fire"
+    },
+    {
+      "id": "twemoji:zahlen:30-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/30-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_0"
+    },
+    {
+      "id": "twemoji:zahlen:31-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/31-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_1"
+    },
+    {
+      "id": "twemoji:zahlen:32-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/32-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_2"
+    },
+    {
+      "id": "twemoji:zahlen:33-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/33-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_3"
+    },
+    {
+      "id": "twemoji:zahlen:34-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/34-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_4"
+    },
+    {
+      "id": "twemoji:zahlen:35-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/35-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_5"
+    },
+    {
+      "id": "twemoji:zahlen:36-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/36-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_6"
+    },
+    {
+      "id": "twemoji:zahlen:37-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/37-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_7"
+    },
+    {
+      "id": "twemoji:zahlen:38-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/38-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_8"
+    },
+    {
+      "id": "twemoji:zahlen:39-20e3.svg",
+      "packId": "twemoji",
+      "groupId": "zahlen",
+      "assetPath": "category-icons/twemoji/zahlen/39-20e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_number_9"
+    },
+    {
+      "id": "twemoji:farben:1f3fb.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f3fb.svg",
+      "labelKey": "ui.categoryIconNames.emoji_light_skin_tone"
+    },
+    {
+      "id": "twemoji:farben:1f3fc.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f3fc.svg",
+      "labelKey": "ui.categoryIconNames.emoji_medium_light_skin_tone"
+    },
+    {
+      "id": "twemoji:farben:1f3fd.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f3fd.svg",
+      "labelKey": "ui.categoryIconNames.emoji_medium_skin_tone"
+    },
+    {
+      "id": "twemoji:farben:1f7e0.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_circle"
+    },
+    {
+      "id": "twemoji:farben:1f7e1.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_circle"
+    },
+    {
+      "id": "twemoji:farben:1f7e2.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_circle"
+    },
+    {
+      "id": "twemoji:farben:1f7e3.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_circle"
+    },
+    {
+      "id": "twemoji:farben:1f7e4.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e4.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_circle"
+    },
+    {
+      "id": "twemoji:farben:1f7e5.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_square"
+    },
+    {
+      "id": "twemoji:farben:1f7e6.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_square"
+    },
+    {
+      "id": "twemoji:farben:1f7e7.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_square"
+    },
+    {
+      "id": "twemoji:farben:1f7e8.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_square"
+    },
+    {
+      "id": "twemoji:farben:1f7e9.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7e9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_square"
+    },
+    {
+      "id": "twemoji:farben:1f7ea.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7ea.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_square"
+    },
+    {
+      "id": "twemoji:farben:1f7eb.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f7eb.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_square"
+    },
+    {
+      "id": "twemoji:farben:1f9e1.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f9e1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_heart"
+    },
+    {
+      "id": "twemoji:farben:1f49a.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f49a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_heart"
+    },
+    {
+      "id": "twemoji:farben:1f49b.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f49b.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_heart"
+    },
+    {
+      "id": "twemoji:farben:1f49c.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f49c.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_heart"
+    },
+    {
+      "id": "twemoji:farben:1f90d.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f90d.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_heart"
+    },
+    {
+      "id": "twemoji:farben:1f532.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f532.svg",
+      "labelKey": "ui.categoryIconNames.emoji_black_square_with_border"
+    },
+    {
+      "id": "twemoji:farben:1f533.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f533.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_square_with_border"
+    },
+    {
+      "id": "twemoji:farben:1f534.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f534.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_circle"
+    },
+    {
+      "id": "twemoji:farben:1f535.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1f535.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_circle"
+    },
+    {
+      "id": "twemoji:farben:1fa75.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1fa75.svg",
+      "labelKey": "ui.categoryIconNames.emoji_light_blue_heart"
+    },
+    {
+      "id": "twemoji:farben:1fa76.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1fa76.svg",
+      "labelKey": "ui.categoryIconNames.emoji_grey_heart"
+    },
+    {
+      "id": "twemoji:farben:1fa77.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/1fa77.svg",
+      "labelKey": "ui.categoryIconNames.emoji_pink_heart"
+    },
+    {
+      "id": "twemoji:farben:25fb.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/25fb.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_medium_square"
+    },
+    {
+      "id": "twemoji:farben:25fc.svg",
+      "packId": "twemoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/twemoji/farben/25fc.svg",
+      "labelKey": "ui.categoryIconNames.emoji_black_medium_square"
+    },
+    {
+      "id": "openmoji:farben:1F3FB.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F3FB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_light_skin_tone"
+    },
+    {
+      "id": "openmoji:farben:1F3FC.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F3FC.svg",
+      "labelKey": "ui.categoryIconNames.emoji_medium_light_skin_tone"
+    },
+    {
+      "id": "openmoji:farben:1F3FD.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F3FD.svg",
+      "labelKey": "ui.categoryIconNames.emoji_medium_skin_tone"
+    },
+    {
+      "id": "openmoji:farben:1F3FE.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F3FE.svg",
+      "labelKey": "ui.categoryIconNames.emoji_medium_dark_skin_tone"
+    },
+    {
+      "id": "openmoji:farben:1F3FF.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F3FF.svg",
+      "labelKey": "ui.categoryIconNames.emoji_dark_skin_tone"
+    },
+    {
+      "id": "openmoji:farben:1F7E0.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_circle"
+    },
+    {
+      "id": "openmoji:farben:1F7E1.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_circle"
+    },
+    {
+      "id": "openmoji:farben:1F7E2.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_circle"
+    },
+    {
+      "id": "openmoji:farben:1F7E3.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_circle"
+    },
+    {
+      "id": "openmoji:farben:1F7E4.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E4.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_circle"
+    },
+    {
+      "id": "openmoji:farben:1F7E5.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_square"
+    },
+    {
+      "id": "openmoji:farben:1F7E6.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_square"
+    },
+    {
+      "id": "openmoji:farben:1F7E7.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_square"
+    },
+    {
+      "id": "openmoji:farben:1F7E8.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_square"
+    },
+    {
+      "id": "openmoji:farben:1F7E9.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7E9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_square"
+    },
+    {
+      "id": "openmoji:farben:1F7EA.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7EA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_square"
+    },
+    {
+      "id": "openmoji:farben:1F7EB.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F7EB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_square"
+    },
+    {
+      "id": "openmoji:farben:1F534.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F534.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_circle"
+    },
+    {
+      "id": "openmoji:farben:1F535.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/1F535.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_circle"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7E5.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7E5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_red"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7E6.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7E6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_blue"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7E7.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7E7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_orange"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7E8.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7E8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_yellow"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7E9.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7E9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_green"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7EA.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7EA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_purple"
+    },
+    {
+      "id": "openmoji:farben:2B21-FE0F-200D-1F7EB.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/2B21-FE0F-200D-1F7EB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_hexagon_brown"
+    },
+    {
+      "id": "openmoji:farben:25FB.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/25FB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_medium_square"
+    },
+    {
+      "id": "openmoji:farben:26AA.svg",
+      "packId": "openmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/openmoji/farben/26AA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e0.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e1.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e2.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e3.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e4.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e4.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e5.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e6.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e7.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e8.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7e9.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7e9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7ea.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7ea.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f7eb.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f7eb.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_square"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f534.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f534.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_circle"
+    },
+    {
+      "id": "blobmoji:farben:emoji_u1f535.svg",
+      "packId": "blobmoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/blobmoji/farben/emoji_u1f535.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_circle"
+    },
+    {
+      "id": "notomoji:farben:1F7E0.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E0.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_circle"
+    },
+    {
+      "id": "notomoji:farben:1F7E1.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_circle"
+    },
+    {
+      "id": "notomoji:farben:1F7E2.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_circle"
+    },
+    {
+      "id": "notomoji:farben:1F7E3.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_circle"
+    },
+    {
+      "id": "notomoji:farben:1F7E4.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E4.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_circle"
+    },
+    {
+      "id": "notomoji:farben:1F7E5.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_red_square"
+    },
+    {
+      "id": "notomoji:farben:1F7E6.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_square"
+    },
+    {
+      "id": "notomoji:farben:1F7E7.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_square"
+    },
+    {
+      "id": "notomoji:farben:1F7E8.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_square"
+    },
+    {
+      "id": "notomoji:farben:1F7E9.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7E9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_square"
+    },
+    {
+      "id": "notomoji:farben:1F7EA.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7EA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_square"
+    },
+    {
+      "id": "notomoji:farben:1F7EB.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F7EB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_brown_square"
+    },
+    {
+      "id": "notomoji:farben:1F49A.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F49A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_heart"
+    },
+    {
+      "id": "notomoji:farben:1F49B.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F49B.svg",
+      "labelKey": "ui.categoryIconNames.emoji_yellow_heart"
+    },
+    {
+      "id": "notomoji:farben:1F49C.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F49C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_purple_heart"
+    },
+    {
+      "id": "notomoji:farben:1F90D.svg",
+      "packId": "notomoji",
+      "groupId": "farben",
+      "assetPath": "category-icons/notomoji/farben/1F90D.svg",
+      "labelKey": "ui.categoryIconNames.emoji_white_heart"
+    },
+    {
+      "id": "openmoji:symbole:1F4D1.svg",
+      "packId": "openmoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/openmoji/symbole/1F4D1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_page_markers"
+    },
+    {
+      "id": "openmoji:symbole:1F5C2.svg",
+      "packId": "openmoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/openmoji/symbole/1F5C2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_card_index_dividers"
+    },
+    {
+      "id": "openmoji:symbole:1F516.svg",
+      "packId": "openmoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/openmoji/symbole/1F516.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bookmark"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f5c2.svg",
+      "packId": "blobmoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f5c2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_card_index_dividers"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f5c3.svg",
+      "packId": "blobmoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f5c3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_card_file_box"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u1f516.svg",
+      "packId": "blobmoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u1f516.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bookmark"
+    },
+    {
+      "id": "twemoji:bucher:1f4d2.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4d2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_ledger"
+    },
+    {
+      "id": "twemoji:bucher:1f4d4.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4d4.svg",
+      "labelKey": "ui.categoryIconNames.emoji_notebook"
+    },
+    {
+      "id": "twemoji:bucher:1f4d5.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4d5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_closed_book"
+    },
+    {
+      "id": "twemoji:bucher:1f4d7.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4d7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_green_book"
+    },
+    {
+      "id": "twemoji:bucher:1f4d8.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4d8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_blue_book"
+    },
+    {
+      "id": "twemoji:bucher:1f4d9.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4d9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_orange_book"
+    },
+    {
+      "id": "twemoji:bucher:1f4da.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f4da.svg",
+      "labelKey": "ui.categoryIconNames.emoji_books"
+    },
+    {
+      "id": "twemoji:bucher:1f5c2.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f5c2.svg",
+      "labelKey": "ui.categoryIconNames.emoji_card_index_dividers"
+    },
+    {
+      "id": "twemoji:bucher:1f5c3.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f5c3.svg",
+      "labelKey": "ui.categoryIconNames.emoji_card_file_box"
+    },
+    {
+      "id": "twemoji:bucher:1f516.svg",
+      "packId": "twemoji",
+      "groupId": "bucher",
+      "assetPath": "category-icons/twemoji/bucher/1f516.svg",
+      "labelKey": "ui.categoryIconNames.emoji_bookmark"
+    },
+    {
+      "id": "notomoji:essen:2B50.svg",
+      "packId": "notomoji",
+      "groupId": "sterne",
+      "assetPath": "category-icons/notomoji/essen/2B50.svg",
+      "labelKey": "ui.categoryIconNames.emoji_star"
+    },
+    {
+      "id": "twemoji:symbole:2b50.svg",
+      "packId": "twemoji",
+      "groupId": "sterne",
+      "assetPath": "category-icons/twemoji/symbole/2b50.svg",
+      "labelKey": "ui.categoryIconNames.emoji_star"
+    },
+    {
+      "id": "openmoji:sterne:1F31F.svg",
+      "packId": "openmoji",
+      "groupId": "sterne",
+      "assetPath": "category-icons/openmoji/sterne/1F31F.svg",
+      "labelKey": "ui.categoryIconNames.emoji_glowing_star"
+    },
+    {
+      "id": "openmoji:sterne:2B50.svg",
+      "packId": "openmoji",
+      "groupId": "sterne",
+      "assetPath": "category-icons/openmoji/sterne/2B50.svg",
+      "labelKey": "ui.categoryIconNames.emoji_star"
+    },
+    {
+      "id": "openmoji:sterne:2BEA.svg",
+      "packId": "openmoji",
+      "groupId": "sterne",
+      "assetPath": "category-icons/openmoji/sterne/2BEA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_half_star_left"
+    },
+    {
+      "id": "openmoji:sterne:2BEB.svg",
+      "packId": "openmoji",
+      "groupId": "sterne",
+      "assetPath": "category-icons/openmoji/sterne/2BEB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_half_star_right"
+    },
+    {
+      "id": "notomoji:essen:2697.svg",
+      "packId": "notomoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/notomoji/essen/2697.svg",
+      "labelKey": "ui.categoryIconNames.emoji_alembic"
+    },
+    {
+      "id": "openmoji:getranke:1FAD9.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/getranke/1FAD9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar"
+    },
+    {
+      "id": "twemoji:symbole:1fad9.svg",
+      "packId": "twemoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/twemoji/symbole/1fad9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar"
+    },
+    {
+      "id": "twemoji:symbole:2697.svg",
+      "packId": "twemoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/twemoji/symbole/2697.svg",
+      "labelKey": "ui.categoryIconNames.emoji_alembic"
+    },
+    {
+      "id": "blobmoji:symbole:emoji_u2697.svg",
+      "packId": "blobmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/blobmoji/symbole/emoji_u2697.svg",
+      "labelKey": "ui.categoryIconNames.emoji_alembic"
+    },
+    {
+      "id": "blobmoji:symbole:jar.svg",
+      "packId": "blobmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/blobmoji/symbole/jar.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar"
+    },
+    {
+      "id": "openmoji:glaser:1F9EA.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1F9EA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_test_tube"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7E5.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7E5.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_red"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7E6.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7E6.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_blue"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7E7.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7E7.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_orange"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7E8.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7E8.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_yellow"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7E9.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7E9.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_green"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7EA.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7EA.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_purple"
+    },
+    {
+      "id": "openmoji:glaser:1FAD9-200D-1F7EB.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/1FAD9-200D-1F7EB.svg",
+      "labelKey": "ui.categoryIconNames.emoji_jar_brown"
+    },
+    {
+      "id": "openmoji:glaser:E307.svg",
+      "packId": "openmoji",
+      "groupId": "glaser",
+      "assetPath": "category-icons/openmoji/glaser/E307.svg",
+      "labelKey": "ui.categoryIconNames.emoji_medicine_bottle"
+    },
+    {
+      "id": "twemoji:symbole:23f1.svg",
+      "packId": "twemoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/twemoji/symbole/23f1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_stopwatch"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F55A.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F55A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_11_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F55B.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F55B.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_12_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F55C.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F55C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_1_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F55E.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F55E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_3_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F55F.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F55F.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_4_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F550.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F550.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_1_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F551.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F551.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_2_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F552.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F552.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_3_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F553.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F553.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_4_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F554.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F554.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_5_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F556.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F556.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_7_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F557.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F557.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_8_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F558.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F558.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_9_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F559.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F559.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_10_00"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F560.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F560.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_5_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F561.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F561.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_6_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F563.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F563.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_8_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F564.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F564.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_9_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F565.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F565.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_10_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:1F566.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/1F566.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_11_30"
+    },
+    {
+      "id": "openmoji:uhrzeit:23F1.svg",
+      "packId": "openmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/openmoji/uhrzeit/23F1.svg",
+      "labelKey": "ui.categoryIconNames.emoji_stopwatch"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f55a.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f55a.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_11_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f55b.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f55b.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_12_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f55c.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f55c.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_1_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f55d.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f55d.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_2_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f55e.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f55e.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_3_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f55f.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f55f.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_4_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f550.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f550.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_1_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f551.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f551.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_2_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f552.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f552.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_3_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f553.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f553.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_4_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f554.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f554.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_5_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f555.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f555.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_6_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f556.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f556.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_7_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f557.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f557.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_8_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f558.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f558.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_9_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f559.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f559.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_10_00"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f560.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f560.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_5_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f561.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f561.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_6_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f562.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f562.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_7_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f563.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f563.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_8_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f564.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f564.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_9_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f565.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f565.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_10_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f566.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f566.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_11_30"
+    },
+    {
+      "id": "blobmoji:uhrzeit:emoji_u1f567.svg",
+      "packId": "blobmoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/blobmoji/uhrzeit/emoji_u1f567.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_12_30"
+    },
+    {
+      "id": "notomoji:uhrzeit:1F55A.svg",
+      "packId": "notomoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/notomoji/uhrzeit/1F55A.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_11_00"
+    },
+    {
+      "id": "notomoji:uhrzeit:1F55B.svg",
+      "packId": "notomoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/notomoji/uhrzeit/1F55B.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_12_00"
+    },
+    {
+      "id": "notomoji:uhrzeit:1F55C.svg",
+      "packId": "notomoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/notomoji/uhrzeit/1F55C.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_1_30"
+    },
+    {
+      "id": "notomoji:uhrzeit:1F55D.svg",
+      "packId": "notomoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/notomoji/uhrzeit/1F55D.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_2_30"
+    },
+    {
+      "id": "notomoji:uhrzeit:1F55E.svg",
+      "packId": "notomoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/notomoji/uhrzeit/1F55E.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_3_30"
+    },
+    {
+      "id": "notomoji:uhrzeit:1F55F.svg",
+      "packId": "notomoji",
+      "groupId": "uhrzeit",
+      "assetPath": "category-icons/notomoji/uhrzeit/1F55F.svg",
+      "labelKey": "ui.categoryIconNames.emoji_clock_4_30"
+    }
+  ]
+}

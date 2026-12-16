@@ -1,0 +1,27 @@
+.liquid-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.liquid-fields .liquid-wide {
+  grid-column: 1 / -1;
+}
+.liquid-fields .liquid-days-managed {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 10px) / 2);
+}
+.liquid-fields :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.liquid-details h3 {
+  font-size: 1em;
+  margin: 0;
+  text-align: center;
+}
+.liquid-details .table-scroll {
+  flex: none;
+}

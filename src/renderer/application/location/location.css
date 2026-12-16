@@ -1,0 +1,29 @@
+.profile-location {
+  min-width: 0;
+  width: 100%;
+}
+.profile-location-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.profile-location dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+.profile-location dt {
+  font-weight: 600;
+}
+.profile-location dd {
+  min-width: 0;
+  margin: 0 0 0.5rem;
+}
+.profile-location code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font-size: 0.9em;
+}

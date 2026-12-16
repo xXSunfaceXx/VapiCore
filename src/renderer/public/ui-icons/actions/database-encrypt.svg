@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="01-datenbank-verschluesseln-title">
+  <title id="01-datenbank-verschluesseln-title">Datenbank verschlüsseln</title><desc>VapiCore Klarfarben v2. Eigenständiges rundes Datenbank-/TOTP-Icon mit kräftigen Farben, großem Motiv und kurzen Kontaktschatten. Reine Vektoren, außen transparent, ohne Richtungspfeile.</desc><defs>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2e349a" />
+      <stop offset="1" stop-color="#20266f" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5254d8" />
+      <stop offset="1" stop-color="#2e349a" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-3" x1="96.339" y1="118.952" x2="105.704" y2="243.528" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168cdd" />
+      <stop offset="1" stop-color="#084486" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-4" x1="96.339" y1="118.952" x2="395.925" y2="203.898" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40b6ff" />
+      <stop offset="0.5" stop-color="#137dda" />
+      <stop offset="1" stop-color="#0752a9" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-5" x1="96.339" y1="69.737" x2="110.158" y2="182.217" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbf4ff" />
+      <stop offset="0.5" stop-color="#8dd5ff" />
+      <stop offset="1" stop-color="#4aa8ef" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-6" x1="96.339" y1="215.092" x2="105.704" y2="339.668" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168cdd" />
+      <stop offset="1" stop-color="#084486" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-7" x1="96.339" y1="215.092" x2="395.925" y2="300.038" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40b6ff" />
+      <stop offset="0.5" stop-color="#137dda" />
+      <stop offset="1" stop-color="#0752a9" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-8" x1="96.339" y1="165.877" x2="110.158" y2="278.357" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbf4ff" />
+      <stop offset="0.5" stop-color="#8dd5ff" />
+      <stop offset="1" stop-color="#4aa8ef" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-9" x1="96.339" y1="311.232" x2="105.704" y2="435.808" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#168cdd" />
+      <stop offset="1" stop-color="#084486" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-10" x1="96.339" y1="311.232" x2="395.925" y2="396.178" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40b6ff" />
+      <stop offset="0.5" stop-color="#137dda" />
+      <stop offset="1" stop-color="#0752a9" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-11" x1="96.339" y1="262.018" x2="110.158" y2="374.498" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dbf4ff" />
+      <stop offset="0.5" stop-color="#8dd5ff" />
+      <stop offset="1" stop-color="#4aa8ef" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-12" x1="96.339" y1="233.404" x2="113.459" y2="349.261" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff071" />
+      <stop offset="0.5" stop-color="#ffc522" />
+      <stop offset="1" stop-color="#e79b0b" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-13" x1="214.431" y1="173.048" x2="300.217" y2="189.985" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#dbe7f2" />
+      <stop offset="1" stop-color="#8fa7bb" />
+    </linearGradient>
+    <linearGradient id="01-datenbank-verschluesseln-linear-gradient-14" x1="186.756" y1="256.295" x2="229.91" y2="371.858" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff071" />
+      <stop offset="0.5" stop-color="#ffc522" />
+      <stop offset="1" stop-color="#e79b0b" />
+    </linearGradient>
+  </defs>
+  <g id="01-datenbank-verschluesseln-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#01-datenbank-verschluesseln-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#01-datenbank-verschluesseln-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="01-datenbank-verschluesseln-_01-datenbank-verschluesseln-kontaktschatten" data-name="01-datenbank-verschluesseln-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M99.339 124.952 L99.339 198.201 C99.339 261.15 419.806 261.15 419.806 198.201 L419.806 124.952 Z" fill="#132239" />
+          <path d="M99.339 124.952 L99.339 192.479 C99.339 253.139 419.806 253.139 419.806 192.479 L419.806 124.952 Z" fill="#132239" />
+          <ellipse cx="259.572" cy="124.952" rx="160.234" ry="49.215" fill="#132239" />
+          <path d="M105.061 123.807 C106.206 181.034 411.794 181.034 414.083 123.807" fill="none" stroke="#132239" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="117.651" y1="173.022" x2="117.651" y2="193.623" fill="none" stroke="#132239" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <path d="M99.339 221.092 L99.339 294.342 C99.339 357.29 419.806 357.29 419.806 294.342 L419.806 221.092 Z" fill="#132239" />
+          <path d="M99.339 221.092 L99.339 288.619 C99.339 349.279 419.806 349.279 419.806 288.619 L419.806 221.092 Z" fill="#132239" />
+          <ellipse cx="259.572" cy="221.092" rx="160.234" ry="49.215" fill="#132239" />
+          <path d="M105.061 219.947 C106.206 277.174 411.794 277.174 414.083 219.947" fill="none" stroke="#132239" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="117.651" y1="269.162" x2="117.651" y2="289.764" fill="none" stroke="#132239" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="138.253" cy="287.474" r="6.524" fill="#132239" opacity="0.86" />
+          <path d="M99.339 317.232 L99.339 390.482 C99.339 453.431 419.806 453.431 419.806 390.482 L419.806 317.232 Z" fill="#132239" />
+          <path d="M99.339 317.232 L99.339 384.759 C99.339 445.419 419.806 445.419 419.806 384.759 L419.806 317.232 Z" fill="#132239" />
+          <ellipse cx="259.572" cy="317.232" rx="160.234" ry="49.215" fill="#132239" />
+          <path d="M105.061 316.088 C106.206 373.314 411.794 373.314 414.083 316.088" fill="none" stroke="#132239" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="117.651" y1="365.302" x2="117.651" y2="385.904" fill="none" stroke="#132239" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="138.253" cy="383.615" r="6.524" fill="#132239" opacity="0.86" />
+          <ellipse cx="236.682" cy="110.073" rx="94.996" ry="20.601" fill="#132239" opacity="0.29" />
+        </g>
+        <g>
+          <path d="M99.339 243.982 C99.339 304.642 419.806 304.642 419.806 243.982 L419.806 293.197 C419.806 353.857 99.339 353.857 99.339 293.197 Z" fill="#132239" />
+          <path d="M99.339 239.404 C99.339 300.064 419.806 300.064 419.806 239.404 L419.806 288.619 C419.806 349.279 99.339 349.279 99.339 288.619 Z" fill="#132239" />
+        </g>
+        <g>
+          <path d="M108.495 254.283 C142.831 292.053 375.169 293.197 411.794 254.283" fill="none" stroke="#132239" stroke-width="3.434" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+          <path d="M109.639 288.619 C147.409 325.244 372.88 325.244 410.65 288.619" fill="none" stroke="#132239" stroke-width="2.747" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+        </g>
+        <g>
+          <path d="M218.324 268.544 L218.324 223.908 C218.324 167.666 304.026 167.666 304.026 223.908 L304.026 268.544" fill="none" stroke="#132239" stroke-width="20.533" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M217.431 265.866 L217.431 221.229 C217.431 164.987 303.133 164.987 303.133 221.229 L303.133 265.866" fill="none" stroke="#132239" stroke-width="16.962" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M212.967 246.226 L212.967 223.015 C212.967 201.589 223.085 190.281 243.32 189.091" fill="none" stroke="#132239" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M206.718 266.759 L313.846 266.759 C323.213 266.759 330.808 274.353 330.808 283.72 L330.808 355.139 C330.808 364.507 323.213 372.101 313.846 372.101 L206.718 372.101 C197.35 372.101 189.756 364.507 189.756 355.139 L189.756 283.72 C189.756 274.353 197.35 266.759 206.718 266.759 Z" fill="#132239" />
+          <path d="M206.718 262.295 L313.846 262.295 C323.213 262.295 330.808 269.889 330.808 279.257 L330.808 350.675 C330.808 360.043 323.213 367.637 313.846 367.637 L206.718 367.637 C197.35 367.637 189.756 360.043 189.756 350.675 L189.756 279.257 C189.756 269.889 197.35 262.295 206.718 262.295 Z" fill="#132239" />
+          <path d="M202.254 277.471 C202.254 273.9 204.635 272.115 209.396 272.115 L312.06 272.115" fill="none" stroke="#132239" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="202.254" y1="288.184" x2="202.254" y2="346.211" fill="none" stroke="#132239" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="260.282" cy="302.468" r="9.749" fill="#132239" />
+            <path d="M256.22 308.154 L252.158 326.027 C257.574 328.193 262.99 328.193 268.406 326.027 L264.344 308.154 Z" fill="#132239" />
+          </g>
+          <line x1="202.254" y1="358.71" x2="317.417" y2="358.71" fill="none" stroke="#132239" stroke-width="1.964" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M98.339 122.952 L98.339 196.201 C98.339 259.15 418.806 259.15 418.806 196.201 L418.806 122.952 Z" fill="#132239" />
+          <path d="M98.339 122.952 L98.339 190.479 C98.339 251.139 418.806 251.139 418.806 190.479 L418.806 122.952 Z" fill="#132239" />
+          <ellipse cx="258.572" cy="122.952" rx="160.234" ry="49.215" fill="#132239" />
+          <path d="M104.061 121.807 C105.206 179.034 410.794 179.034 413.083 121.807" fill="none" stroke="#132239" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="116.651" y1="171.022" x2="116.651" y2="191.623" fill="none" stroke="#132239" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <path d="M98.339 219.092 L98.339 292.342 C98.339 355.29 418.806 355.29 418.806 292.342 L418.806 219.092 Z" fill="#132239" />
+          <path d="M98.339 219.092 L98.339 286.619 C98.339 347.279 418.806 347.279 418.806 286.619 L418.806 219.092 Z" fill="#132239" />
+          <ellipse cx="258.572" cy="219.092" rx="160.234" ry="49.215" fill="#132239" />
+          <path d="M104.061 217.947 C105.206 275.174 410.794 275.174 413.083 217.947" fill="none" stroke="#132239" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="116.651" y1="267.162" x2="116.651" y2="287.764" fill="none" stroke="#132239" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="137.253" cy="285.474" r="6.524" fill="#132239" opacity="0.86" />
+          <path d="M98.339 315.232 L98.339 388.482 C98.339 451.431 418.806 451.431 418.806 388.482 L418.806 315.232 Z" fill="#132239" />
+          <path d="M98.339 315.232 L98.339 382.759 C98.339 443.419 418.806 443.419 418.806 382.759 L418.806 315.232 Z" fill="#132239" />
+          <ellipse cx="258.572" cy="315.232" rx="160.234" ry="49.215" fill="#132239" />
+          <path d="M104.061 314.088 C105.206 371.314 410.794 371.314 413.083 314.088" fill="none" stroke="#132239" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="116.651" y1="363.302" x2="116.651" y2="383.904" fill="none" stroke="#132239" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+          <circle cx="137.253" cy="381.615" r="6.524" fill="#132239" opacity="0.86" />
+          <ellipse cx="235.682" cy="108.073" rx="94.996" ry="20.601" fill="#132239" opacity="0.29" />
+        </g>
+        <g>
+          <path d="M98.339 241.982 C98.339 302.642 418.806 302.642 418.806 241.982 L418.806 291.197 C418.806 351.857 98.339 351.857 98.339 291.197 Z" fill="#132239" />
+          <path d="M98.339 237.404 C98.339 298.064 418.806 298.064 418.806 237.404 L418.806 286.619 C418.806 347.279 98.339 347.279 98.339 286.619 Z" fill="#132239" />
+        </g>
+        <g>
+          <path d="M107.495 252.283 C141.831 290.053 374.169 291.197 410.794 252.283" fill="none" stroke="#132239" stroke-width="3.434" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+          <path d="M108.639 286.619 C146.409 323.244 371.88 323.244 409.65 286.619" fill="none" stroke="#132239" stroke-width="2.747" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+        </g>
+        <g>
+          <path d="M217.324 266.544 L217.324 221.908 C217.324 165.666 303.026 165.666 303.026 221.908 L303.026 266.544" fill="none" stroke="#132239" stroke-width="20.533" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M216.431 263.866 L216.431 219.229 C216.431 162.987 302.133 162.987 302.133 219.229 L302.133 263.866" fill="none" stroke="#132239" stroke-width="16.962" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M211.967 244.226 L211.967 221.015 C211.967 199.589 222.085 188.281 242.32 187.091" fill="none" stroke="#132239" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M205.718 264.759 L312.846 264.759 C322.213 264.759 329.808 272.353 329.808 281.72 L329.808 353.139 C329.808 362.507 322.213 370.101 312.846 370.101 L205.718 370.101 C196.35 370.101 188.756 362.507 188.756 353.139 L188.756 281.72 C188.756 272.353 196.35 264.759 205.718 264.759 Z" fill="#132239" />
+          <path d="M205.718 260.295 L312.846 260.295 C322.213 260.295 329.808 267.889 329.808 277.257 L329.808 348.675 C329.808 358.043 322.213 365.637 312.846 365.637 L205.718 365.637 C196.35 365.637 188.756 358.043 188.756 348.675 L188.756 277.257 C188.756 267.889 196.35 260.295 205.718 260.295 Z" fill="#132239" />
+          <path d="M201.254 275.471 C201.254 271.9 203.635 270.115 208.396 270.115 L311.06 270.115" fill="none" stroke="#132239" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="201.254" y1="286.184" x2="201.254" y2="344.211" fill="none" stroke="#132239" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="259.282" cy="300.468" r="9.749" fill="#132239" />
+            <path d="M255.22 306.154 L251.158 324.027 C256.574 326.193 261.99 326.193 267.406 324.027 L263.344 306.154 Z" fill="#132239" />
+          </g>
+          <line x1="201.254" y1="356.71" x2="316.417" y2="356.71" fill="none" stroke="#132239" stroke-width="1.964" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+    </g>
+    <g id="01-datenbank-verschluesseln-_01-datenbank-verschluesseln-motiv" data-name="01-datenbank-verschluesseln-motiv">
+      <g id="01-datenbank-verschluesseln-_01-datenbank-verschluesseln-datenbank" data-name="01-datenbank-verschluesseln-datenbank">
+        <path d="M96.339 118.952 L96.339 192.201 C96.339 255.15 416.806 255.15 416.806 192.201 L416.806 118.952 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-3)" />
+        <path d="M96.339 118.952 L96.339 186.479 C96.339 247.139 416.806 247.139 416.806 186.479 L416.806 118.952 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-4)" />
+        <ellipse cx="256.572" cy="118.952" rx="160.234" ry="49.215" fill="url(#01-datenbank-verschluesseln-linear-gradient-5)" />
+        <path d="M102.061 117.807 C103.206 175.034 408.794 175.034 411.083 117.807" fill="none" stroke="#c4eaff" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <line x1="114.651" y1="167.022" x2="114.651" y2="187.623" fill="none" stroke="#c6efff" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+        <path d="M96.339 215.092 L96.339 288.342 C96.339 351.29 416.806 351.29 416.806 288.342 L416.806 215.092 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-6)" />
+        <path d="M96.339 215.092 L96.339 282.619 C96.339 343.279 416.806 343.279 416.806 282.619 L416.806 215.092 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-7)" />
+        <ellipse cx="256.572" cy="215.092" rx="160.234" ry="49.215" fill="url(#01-datenbank-verschluesseln-linear-gradient-8)" />
+        <path d="M102.061 213.947 C103.206 271.174 408.794 271.174 411.083 213.947" fill="none" stroke="#c4eaff" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <line x1="114.651" y1="263.162" x2="114.651" y2="283.764" fill="none" stroke="#c6efff" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+        <circle cx="135.253" cy="281.474" r="6.524" fill="#b9ebff" opacity="0.86" />
+        <path d="M96.339 311.232 L96.339 384.482 C96.339 447.431 416.806 447.431 416.806 384.482 L416.806 311.232 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-9)" />
+        <path d="M96.339 311.232 L96.339 378.759 C96.339 439.419 416.806 439.419 416.806 378.759 L416.806 311.232 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-10)" />
+        <ellipse cx="256.572" cy="311.232" rx="160.234" ry="49.215" fill="url(#01-datenbank-verschluesseln-linear-gradient-11)" />
+        <path d="M102.061 310.088 C103.206 367.314 408.794 367.314 411.083 310.088" fill="none" stroke="#c4eaff" stroke-width="2.861" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <line x1="114.651" y1="359.302" x2="114.651" y2="379.904" fill="none" stroke="#c6efff" stroke-width="5.723" stroke-linecap="round" stroke-linejoin="round" opacity="0.43" />
+        <circle cx="135.253" cy="377.615" r="6.524" fill="#b9ebff" opacity="0.86" />
+        <ellipse cx="233.682" cy="104.073" rx="94.996" ry="20.601" fill="#e7faff" opacity="0.29" />
+      </g>
+      <g id="01-datenbank-verschluesseln-_01-datenbank-verschluesseln-sicherungsband" data-name="01-datenbank-verschluesseln-sicherungsband">
+        <path d="M96.339 237.982 C96.339 298.642 416.806 298.642 416.806 237.982 L416.806 287.197 C416.806 347.857 96.339 347.857 96.339 287.197 Z" fill="#aa700c" />
+        <path d="M96.339 233.404 C96.339 294.064 416.806 294.064 416.806 233.404 L416.806 282.619 C416.806 343.279 96.339 343.279 96.339 282.619 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-12)" />
+      </g>
+      <g id="01-datenbank-verschluesseln-_01-datenbank-verschluesseln-bandkanten" data-name="01-datenbank-verschluesseln-bandkanten">
+        <path d="M105.495 248.283 C139.831 286.053 372.169 287.197 408.794 248.283" fill="none" stroke="#fff5ad" stroke-width="3.434" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <path d="M106.639 282.619 C144.409 319.244 369.88 319.244 407.65 282.619" fill="none" stroke="#c88d0e" stroke-width="2.747" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+      </g>
+      <g id="01-datenbank-verschluesseln-_01-datenbank-verschluesseln-verschluesselungsschloss" data-name="01-datenbank-verschluesseln-verschluesselungsschloss">
+        <g>
+          <path d="M215.324 262.544 L215.324 217.908 C215.324 161.666 301.026 161.666 301.026 217.908 L301.026 262.544" fill="none" stroke="#638099" stroke-width="20.533" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M214.431 259.866 L214.431 215.229 C214.431 158.987 300.133 158.987 300.133 215.229 L300.133 259.866" fill="none" stroke="url(#01-datenbank-verschluesseln-linear-gradient-13)" stroke-width="16.962" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M209.967 240.226 L209.967 217.015 C209.967 195.589 220.085 184.281 240.32 183.091" fill="none" stroke="#ffffff" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M203.718 260.759 L310.846 260.759 C320.213 260.759 327.808 268.353 327.808 277.72 L327.808 349.139 C327.808 358.507 320.213 366.101 310.846 366.101 L203.718 366.101 C194.35 366.101 186.756 358.507 186.756 349.139 L186.756 277.72 C186.756 268.353 194.35 260.759 203.718 260.759 Z" fill="#b8760c" />
+          <path d="M203.718 256.295 L310.846 256.295 C320.213 256.295 327.808 263.889 327.808 273.257 L327.808 344.675 C327.808 354.043 320.213 361.637 310.846 361.637 L203.718 361.637 C194.35 361.637 186.756 354.043 186.756 344.675 L186.756 273.257 C186.756 263.889 194.35 256.295 203.718 256.295 Z" fill="url(#01-datenbank-verschluesseln-linear-gradient-14)" />
+          <path d="M199.254 271.471 C199.254 267.9 201.635 266.115 206.396 266.115 L309.06 266.115" fill="none" stroke="#fff5b0" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="199.254" y1="282.184" x2="199.254" y2="340.211" fill="none" stroke="#ffed7a" stroke-width="3.571" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="257.282" cy="296.468" r="9.749" fill="#85580d" />
+            <path d="M253.22 302.154 L249.158 320.027 C254.574 322.193 259.99 322.193 265.406 320.027 L261.344 302.154 Z" fill="#85580d" />
+          </g>
+          <line x1="199.254" y1="352.71" x2="314.417" y2="352.71" fill="none" stroke="#cb8f0d" stroke-width="1.964" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

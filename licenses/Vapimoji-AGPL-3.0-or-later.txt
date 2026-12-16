@@ -1,0 +1,37 @@
+Vapimoji — Original VapiCore icon artwork
+Copyright © 2026 xXSunfaceXx
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+You may redistribute and modify the Vapimoji artwork under the terms of
+the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. The full license text accompanies this notice in ../LICENSE.
+
+The collection includes the following original artwork and its bundled
+variants (paths relative to the VapiCore source tree):
+
+  src/renderer/public/category-icons/vapimoji/   Aroma category illustrations
+  src/renderer/public/ui-icons/navigation/      Menu tabs and sidebar controls
+  src/renderer/public/ui-icons/actions/         Actions, settings and ratings
+  src/renderer/public/ui-icons/vapicore/        Copy icon
+  src/renderer/application/aroma-map/icons/     Aroma map nodes
+  src/renderer/public/ui-icons/brands/agplv3-plus-*.svg  License badge artwork
+  src/renderer/public/vapicore.svg              VapiCore application logo
+  resources/vapicore.png, resources/tray*.png, resources/tray.svg,
+  resources/qr-logo-mask.png                    Application, tray and QR variants
+
+For icons depicting Discord, GitHub or GitLab, this grant covers the
+author's original artwork. The underlying third-party designs and marks
+remain subject to their respective owners' rights. The All the Flavors
+and Vapicon partner logos are outside this grant.
+
+Noto Emoji (including the recolored nicotine droplet), Blobmoji, Twemoji
+(including the language icons), OpenMoji (including the two table icons)
+and Fluent Emoji retain their respective licenses and attributions. See
+../THIRD_PARTY_NOTICES.md for details.
+
+Author and project
+  xXSunfaceXx
+  https://vapicore.xyz/
+  https://github.com/xXSunfaceXx/VapiCore
+  https://gitlab.com/xXSunfaceXx/VapiCore

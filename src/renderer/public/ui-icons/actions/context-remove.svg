@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="02-loeschen-title">
+<title id="02-loeschen-title">Löschen · Papierkorb</title>
+<desc>VapiCore Klarfarben v2. Freigestelltes Vektoricon mit kräftigen Farben und dezentem Relief. Lokal mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="02-loeschen-linear-gradient-1" x1="105.154" y1="146.985" x2="429.714" y2="446.578" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660"/>
+      <stop offset="0.5" stop-color="#f63638"/>
+      <stop offset="1" stop-color="#c91332"/>
+    </linearGradient>
+    <linearGradient id="02-loeschen-linear-gradient-2" x1="166.077" y1="216.306" x2="211.157" y2="218.983" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+    <linearGradient id="02-loeschen-linear-gradient-3" x1="244.046" y1="215.292" x2="288.829" y2="221.108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+    <linearGradient id="02-loeschen-linear-gradient-4" x1="322.071" y1="214.717" x2="366.339" y2="223.643" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+    <linearGradient id="02-loeschen-linear-gradient-5" x1="189.114" y1="40.896" x2="253.856" y2="136.348" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#56617a"/>
+      <stop offset="0.5" stop-color="#27344c"/>
+      <stop offset="1" stop-color="#141d2d"/>
+    </linearGradient>
+    <linearGradient id="02-loeschen-linear-gradient-6" x1="74.055" y1="110.388" x2="95.464" y2="205.01" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660"/>
+      <stop offset="0.5" stop-color="#f63638"/>
+      <stop offset="1" stop-color="#c91332"/>
+    </linearGradient>
+  </defs>
+  <title>02-loeschen.svg</title>
+  <g id="02-loeschen-_02-loeschen-motiv" data-name="02-loeschen-motiv">
+    <g id="02-loeschen-_02-loeschen-behaelter" data-name="02-loeschen-behaelter">
+      <path d="M106.292 151.538 L406.846 151.538 L381.8 446.4 C380.282 466.892 369.277 477.138 348.785 477.138 L164.354 477.138 C143.862 477.138 132.856 466.892 131.338 446.4 Z" fill="#941a31"/>
+      <path d="M105.154 146.985 L405.708 146.985 L380.662 441.846 C379.144 462.338 368.138 472.585 347.646 472.585 L163.215 472.585 C142.723 472.585 131.718 462.338 130.2 441.846 Z" fill="url(#02-loeschen-linear-gradient-1)"/>
+    </g>
+    <g id="02-loeschen-_02-loeschen-deckelschatten" data-name="02-loeschen-deckelschatten">
+      <polygon points="105.154,146.985 405.708,146.985 401.154,190.246 109.708,190.246" fill="#ac1731" opacity="0.3"/>
+    </g>
+    <g id="02-loeschen-_02-loeschen-lichtkante" data-name="02-loeschen-lichtkante">
+      <path d="M131.338 200.492 L149.554 437.292 C150.313 445.641 155.246 449.815 164.354 449.815" fill="none" stroke="#ffb792" stroke-width="6.831" stroke-linecap="round" stroke-linejoin="round" opacity="0.68"/>
+    </g>
+    <g id="02-loeschen-_02-loeschen-rippe-193" data-name="02-loeschen-rippe-193">
+      <g>
+        <path d="M177.434 215.511 L177.434 215.511 C184.961 214.985 191.489 220.66 192.015 228.187 L202.895 383.776 C203.421 391.303 197.746 397.831 190.22 398.357 L190.22 398.357 C182.693 398.884 176.165 393.209 175.638 385.682 L164.759 230.093 C164.232 222.566 169.907 216.038 177.434 215.511 Z" fill="#9f1433"/>
+        <path d="M177.434 215.511 L177.434 215.511 C183.706 215.073 189.146 219.802 189.585 226.074 L200.227 378.256 C200.665 384.529 195.936 389.969 189.664 390.407 L189.664 390.407 C183.392 390.846 177.951 386.117 177.513 379.845 L166.871 227.662 C166.433 221.39 171.162 215.95 177.434 215.511 Z" fill="url(#02-loeschen-linear-gradient-2)"/>
+      </g>
+    </g>
+    <g id="02-loeschen-_02-loeschen-rippe-256" data-name="02-loeschen-rippe-256">
+      <g>
+        <path d="M255.431 215.292 L255.431 215.292 C262.976 215.292 269.092 221.409 269.092 228.954 L269.092 384.923 C269.092 392.468 262.976 398.585 255.431 398.585 L255.431 398.585 C247.886 398.585 241.769 392.468 241.769 384.923 L241.769 228.954 C241.769 221.409 247.886 215.292 255.431 215.292 Z" fill="#9f1433"/>
+        <path d="M255.431 215.292 L255.431 215.292 C261.718 215.292 266.815 220.389 266.815 226.677 L266.815 379.231 C266.815 385.518 261.718 390.615 255.431 390.615 L255.431 390.615 C249.143 390.615 244.046 385.518 244.046 379.231 L244.046 226.677 C244.046 220.389 249.143 215.292 255.431 215.292 Z" fill="url(#02-loeschen-linear-gradient-3)"/>
+      </g>
+    </g>
+    <g id="02-loeschen-_02-loeschen-rippe-319" data-name="02-loeschen-rippe-319">
+      <g>
+        <path d="M333.428 215.511 L333.428 215.511 C340.954 216.038 346.629 222.566 346.103 230.093 L335.223 385.682 C334.697 393.209 328.168 398.884 320.642 398.357 L320.642 398.357 C313.115 397.831 307.44 391.303 307.967 383.776 L318.846 228.187 C319.373 220.66 325.901 214.985 333.428 215.511 Z" fill="#9f1433"/>
+        <path d="M333.428 215.511 L333.428 215.511 C339.7 215.95 344.429 221.39 343.99 227.662 L333.349 379.845 C332.91 386.117 327.47 390.846 321.198 390.407 L321.198 390.407 C314.925 389.969 310.196 384.529 310.635 378.256 L321.277 226.074 C321.715 219.802 327.155 215.073 333.428 215.511 Z" fill="url(#02-loeschen-linear-gradient-4)"/>
+      </g>
+    </g>
+    <g id="02-loeschen-_02-loeschen-deckel-mit-griff" data-name="02-loeschen-deckel-mit-griff">
+      <g>
+        <path d="M194.868 106.675 L191.098 63.578 C189.775 48.456 196.674 40.234 211.796 38.911 L284.38 32.561 C299.502 31.238 307.724 38.137 309.047 53.259 L312.818 96.356 L285.599 98.737 L282.424 62.445 L218.912 68.002 L222.088 104.294 Z" fill="url(#02-loeschen-linear-gradient-5)"/>
+        <path d="M205.997 77.131 L204.708 62.387 C204.178 56.339 208.45 52.918 217.523 52.124 L276.498 46.964" fill="none" stroke="#8796b2" stroke-width="5.692" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M93.832 114.372 L415.924 86.192 C425.946 85.316 434.781 92.729 435.658 102.751 L436.75 115.226 C437.626 125.248 430.213 134.083 420.191 134.96 L98.098 163.139 C88.077 164.016 79.241 156.603 78.365 146.581 L77.273 134.105 C76.396 124.084 83.81 115.249 93.832 114.372 Z" fill="#aa1932"/>
+        <path d="M92.201 108.8 L414.294 80.621 C424.316 79.744 433.151 87.158 434.028 97.179 L435.119 109.655 C435.996 119.677 428.583 128.512 418.561 129.389 L96.468 157.568 C86.446 158.445 77.611 151.031 76.734 141.009 L75.643 128.534 C74.766 118.512 82.18 109.677 92.201 108.8 Z" fill="url(#02-loeschen-linear-gradient-6)"/>
+        <line x1="94.526" y1="122.311" x2="407.546" y2="94.925" fill="none" stroke="#ffc4a2" stroke-width="6.831" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+      </g>
+    </g>
+  </g>
+</svg>

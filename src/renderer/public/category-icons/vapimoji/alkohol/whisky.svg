@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="whisky-title"
+   version="1.1"
+   id="svg16"
+   sodipodi:docname="whisky.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview16"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="254.2253"
+     inkscape:current-layer="svg16" />
+  <title
+     id="whisky-title">Whisky</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="whisky-glass"
+       cx="40.864963"
+       cy="61.353464"
+       r="71.477617"
+       gradientTransform="matrix(1.1068617,0,0,1.1575454,0.15264552,-31.755585)"
+       fx="40.864963"
+       fy="61.353464"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#ffffff"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#d8edf4"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#8ca9bc"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="whisky-amber"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffe48a"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#e9941c"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#99501c"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#whisky-amber"
+       id="radialGradient16"
+       cx="36.037028"
+       cy="93.451105"
+       r="52.768505"
+       gradientTransform="matrix(1.3177133,0,0,0.97232282,0.15264552,-31.755585)"
+       fx="36.037028"
+       fy="93.451105"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#whisky-amber"
+       id="radialGradient17"
+       cx="18.209191"
+       cy="146.38761"
+       r="26.663459"
+       gradientTransform="matrix(2.6078297,0,0,0.49130612,0.15264552,-31.755585)"
+       fx="18.209191"
+       fy="146.38761"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <path
+     d="m 18.109714,15.763734 q 45.890286,12.843059 91.780576,0 l -4.98808,83.479884 q -40.90221,24.401812 -80.806807,0 z"
+     fill="url(#whisky-glass)"
+     stroke="#a7bec8"
+     stroke-width="1.4715"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path6"
+     style="fill:url(#whisky-glass)" />
+  <path
+     d="m 23.097789,44.018464 q 40.902211,11.558753 81.804421,0 L 100.91175,95.3907 Q 64,113.37098 28.085863,95.3907 Z"
+     fill="url(#whisky-amber)"
+     id="path7"
+     style="fill:url(#radialGradient16);stroke-width:1.13192" />
+  <ellipse
+     cx="64"
+     cy="44.018463"
+     rx="40.90221"
+     ry="7.7058353"
+     fill="url(#whisky-amber)"
+     id="ellipse7"
+     style="fill:url(#radialGradient17);stroke-width:1.13192" />
+  <g
+     transform="matrix(0.97204611,-0.28890597,0.22441453,1.2513892,32.076323,53.008605)"
+     id="g10">
+    <path
+       d="M 0,0 18,-4 23,15 5,19 Z"
+       fill="#f4faf5"
+       opacity="0.72"
+       id="path8" />
+    <path
+       d="M 0,0 6,6 23,15 18,-4 Z"
+       fill="#ffffff"
+       opacity="0.36"
+       id="path9" />
+    <path
+       d="M 0,0 6,6 5,19 M 6,6 18,-4"
+       fill="none"
+       stroke="#c6dde3"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10" />
+  </g>
+  <g
+     transform="matrix(0.97581463,0.26702221,-0.2074158,1.2562407,75.971379,70.988888)"
+     id="g13">
+    <path
+       d="M 0,0 18,-4 23,15 5,19 Z"
+       fill="#f4faf5"
+       opacity="0.72"
+       id="path11" />
+    <path
+       d="M 0,0 6,6 23,15 18,-4 Z"
+       fill="#ffffff"
+       opacity="0.36"
+       id="path12" />
+    <path
+       d="M 0,0 6,6 5,19 M 6,6 18,-4"
+       fill="none"
+       stroke="#c6dde3"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13" />
+  </g>
+  <ellipse
+     cx="64.061546"
+     cy="14.479417"
+     rx="45.890285"
+     ry="7.7058353"
+     fill="none"
+     stroke="#b0c5ca"
+     stroke-width="2.03746"
+     id="ellipse13" />
+  <path
+     d="M 25.537344,29.875404 30.525419,94.0907"
+     fill="none"
+     opacity="0.8"
+     stroke="#ffffff"
+     stroke-width="2.6"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path14" />
+  <path
+     d="M 102.90698,31.175405 98.916522,83.831947"
+     fill="none"
+     opacity="0.65"
+     stroke="#ffffff"
+     stroke-width="1"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path15" />
+  <path
+     d="m 27.088248,95.3907 q 36.911752,15.41167 73.823502,0 l -0.997613,5.13723 Q 64,115.9396 28.085863,100.52793 Z"
+     fill="#f0f8fa"
+     opacity="0.8"
+     id="path16"
+     style="stroke-width:1.13192" />
+  <desc
+     id="desc16">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

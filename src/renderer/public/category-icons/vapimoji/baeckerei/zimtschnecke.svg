@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="zimtschnecke-title"
+   version="1.1"
+   id="svg13"
+   sodipodi:docname="zimtschnecke.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview13"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg13" />
+  <title
+     id="zimtschnecke-title">Zimtschnecke</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="zimtschnecke-bake"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffe7b0"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#e6a248"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#a95318"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="zimtschnecke-toast"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffd286"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#ca7b30"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#854118"
+         id="stop6" />
+    </radialGradient>
+  </defs>
+  <path
+     d="M14 59 C22 34 99 29 113 57 L114 84 C110 105 89 117 60 116 C34 116 13 103 12 86Z"
+     fill="url(#zimtschnecke-toast)"
+     stroke="#a0652d"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path6" />
+  <path
+     d="M14 74 C22 96 94 103 112 75 L112 88 C97 115 32 117 15 95Z"
+     fill="url(#zimtschnecke-bake)"
+     id="path7" />
+  <path
+     d="M15 58 C18 37 43 24 69 26 C96 24 115 43 115 61 C114 83 92 97 62 97 C32 98 10 82 15 58Z"
+     fill="url(#zimtschnecke-bake)"
+     stroke="#c28840"
+     stroke-width="1.1"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path8" />
+  <path
+     d="M64 57 C53 48 44 60 52 67 C64 79 87 65 81 50 C72 29 31 38 29 60 C24 88 73 100 100 76 C119 60 100 37 84 32"
+     fill="none"
+     stroke="#9e602c"
+     stroke-width="5.5"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path9" />
+  <path
+     d="M64 55 C53 46 44 58 52 65 C64 77 87 63 81 48 C72 27 31 36 29 58 C24 86 73 98 100 74 C119 58 100 35 84 30"
+     fill="none"
+     stroke="#f3c579"
+     stroke-width="2.5"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path10" />
+  <path
+     d="M23 50 C33 34 52 30 66 32"
+     fill="none"
+     opacity="0.8"
+     stroke="#ffdea1"
+     stroke-width="2.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path11" />
+  <path
+     d="M31 47 C44 38 43 53 51 48 C61 40 59 57 69 53 C78 48 77 61 89 58 C95 56 98 62 94 65 C86 68 82 61 77 63 C65 69 66 57 59 60 C46 66 48 53 40 56 C32 59 28 52 31 47Z"
+     fill="#fff0cb"
+     opacity=".9"
+     id="path12" />
+  <path
+     d="m 22.67591,88.723657 q 7,14.000003 20,17.000003 m 36,-3 q 14,-4.000003 21,-13.000003"
+     fill="none"
+     stroke="#a4632d"
+     stroke-width="1.2"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     id="path13" />
+  <desc
+     id="desc13">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

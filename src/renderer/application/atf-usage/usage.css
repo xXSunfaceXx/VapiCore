@@ -1,0 +1,180 @@
+.atf-usage {
+  --atf-series-total: #ff3d8e;
+  --atf-series-public: #ffa21a;
+  --atf-series-private: #c4cad2;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+}
+[data-theme="light"] .atf-usage {
+  --atf-series-total: #c71564;
+  --atf-series-public: #b85a00;
+  --atf-series-private: #58606d;
+}
+.atf-usage-heading h3,
+.atf-usage-heading p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.atf-usage-heading p,
+.atf-usage-updated {
+  font-size: 12px;
+  color: var(--muted);
+}
+.atf-usage-summary {
+  margin: 16px 0;
+}
+.atf-usage-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.atf-usage-summary dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.atf-usage-summary dd {
+  margin: 0;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.atf-usage-graph {
+  min-width: 0;
+}
+.atf-usage-graph h3 {
+  margin: 14px 0 10px;
+  font-size: 14px;
+}
+.atf-usage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+}
+.atf-usage-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.atf-usage-legend > span > span {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.atf-usage-legend i {
+  width: 14px;
+  height: 3px;
+  flex-shrink: 0;
+  background: currentColor;
+}
+.atf-usage .atf-series-total {
+  color: var(--atf-series-total);
+}
+.atf-usage .atf-series-public {
+  color: var(--atf-series-public);
+}
+.atf-usage .atf-series-private {
+  color: var(--atf-series-private);
+}
+.atf-usage .atf-series-public .atf-series-path {
+  stroke-dasharray: 5 3;
+}
+.atf-usage .atf-series-private .atf-series-path {
+  stroke-dasharray: 1 4;
+}
+.atf-usage-legend .atf-series-public i {
+  background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 8px);
+}
+.atf-usage-legend .atf-series-private i {
+  background: repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 4px);
+}
+.atf-usage-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.atf-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.atf-grid-minor {
+  stroke-opacity: 0.4;
+}
+.atf-tick {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.atf-axis {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.atf-series-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+}
+.atf-series-dot {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+.atf-usage-axis-label {
+  font-size: 12px;
+  margin-top: 10px;
+}
+.atf-usage-axis-percent {
+  text-align: right;
+  margin: 0;
+}
+.atf-usage-limit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.atf-usage-limit input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.atf-usage-updated {
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
+}
+.atf-usage-empty {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.atf-usage-actions {
+  display: flex;
+  justify-content: center;
+}
+.ingredient-curve-panel {
+  display: grid;
+  gap: 0.6rem;
+}
+.ingredient-curve-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.ingredient-curve-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.ingredient-curve-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}

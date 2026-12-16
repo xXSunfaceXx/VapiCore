@@ -1,0 +1,8 @@
+.shopping-detail-fields .detail-wide {
+  grid-column: 1 / -1;
+}
+.shopping-detail-fields :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}

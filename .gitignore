@@ -1,0 +1,14 @@
+node_modules/
+dist/
+/out/
+*.asc
+*.vckey
+*.access.json
+coverage/
+validation/
+*.log
+.env*
+.directory
+*.db
+*.db-*
+*.sqlite*

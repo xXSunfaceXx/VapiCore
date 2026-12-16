@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="05-aromabestand-title">
+  <title id="05-aromabestand-title">Aromabestand</title><desc>VapiCore Klarfarben v2. Vorratsbox mit drei Liquidfläschchen. Kräftige Kreisfarbe, großes Motiv, kurze Schatten. Echte Vektoren, außen transparent.</desc><defs>
+    <linearGradient id="05-aromabestand-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82731a" />
+      <stop offset="1" stop-color="#5c5117" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b5a025" />
+      <stop offset="1" stop-color="#82731a" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-3" x1="117.782" y1="158.626" x2="188.36" y2="156.595" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#e9f4ff" />
+      <stop offset="1" stop-color="#91b8d8" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-4" x1="130.053" y1="222.562" x2="223.101" y2="260.595" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7660" />
+      <stop offset="0.5" stop-color="#f63638" />
+      <stop offset="1" stop-color="#c91332" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-5" x1="134.35" y1="149.013" x2="165.086" y2="161.056" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#d9e3ed" />
+      <stop offset="1" stop-color="#9eaebf" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-6" x1="116.415" y1="110.413" x2="164.969" y2="163.627" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#f6f7f7" />
+      <stop offset="1" stop-color="#c2cbd7" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-7" x1="221.708" y1="137.167" x2="293.754" y2="142.24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#e9f4ff" />
+      <stop offset="1" stop-color="#91b8d8" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-8" x1="227.353" y1="208.849" x2="320.918" y2="255.331" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff06b" />
+      <stop offset="0.5" stop-color="#ffc51d" />
+      <stop offset="1" stop-color="#ee9400" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-9" x1="239.583" y1="128.515" x2="270.491" y2="143.338" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#d9e3ed" />
+      <stop offset="1" stop-color="#9eaebf" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-10" x1="225.471" y1="84.023" x2="273.65" y2="144.536" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#f6f7f7" />
+      <stop offset="1" stop-color="#c2cbd7" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-11" x1="326.503" y1="152.543" x2="395.961" y2="165.23" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#e9f4ff" />
+      <stop offset="1" stop-color="#91b8d8" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-12" x1="325.213" y1="217.633" x2="408.32" y2="274.18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5edc30" />
+      <stop offset="0.5" stop-color="#19b93c" />
+      <stop offset="1" stop-color="#078334" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-13" x1="344.708" y1="146.584" x2="372.268" y2="164.755" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#d9e3ed" />
+      <stop offset="1" stop-color="#9eaebf" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-14" x1="335.19" y1="105.099" x2="371.62" y2="167.245" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#f6f7f7" />
+      <stop offset="1" stop-color="#c2cbd7" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-15" x1="94.722" y1="264.991" x2="134.311" y2="439.515" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f9c76d" />
+      <stop offset="0.5" stop-color="#e6a342" />
+      <stop offset="1" stop-color="#bd7424" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-16" x1="371.789" y1="267.058" x2="456.007" y2="294.323" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d89333" />
+      <stop offset="1" stop-color="#a8611b" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-17" x1="86.452" y1="255.686" x2="87.993" y2="291.804" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f9c76d" />
+      <stop offset="0.5" stop-color="#e6a342" />
+      <stop offset="1" stop-color="#bd7424" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-18" x1="163.989" y1="305.31" x2="191.634" y2="407.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#fffdf3" />
+      <stop offset="1" stop-color="#e7e8df" />
+    </linearGradient>
+    <linearGradient id="05-aromabestand-linear-gradient-19" x1="182.34" y1="319.07" x2="224.885" y2="348.616" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff" />
+      <stop offset="0.5" stop-color="#0877e6" />
+      <stop offset="1" stop-color="#0752b7" />
+    </linearGradient>
+  </defs>
+  <g id="05-aromabestand-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#05-aromabestand-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#05-aromabestand-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="05-aromabestand-_05-aromabestand-kontaktschatten" data-name="05-aromabestand-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <polygon points="95.655,267.889 135.974,227.57 389.263,227.57 422.345,267.889 408.905,381.61 104.959,381.61" fill="#132239" />
+          <polygon points="109.095,260.652 142.177,236.874 380.992,236.874 409.939,261.686" fill="#132239" />
+        </g>
+        <g>
+          <path d="M140.349 165.943 L173.291 162.481 L174.928 178.053 C186.987 181.284 193.717 189.573 195.12 202.921 L207.045 316.374 C208.603 331.205 203.587 339.229 191.996 340.447 L159.054 343.91 C147.463 345.128 140.888 338.322 139.33 323.491 L127.405 210.038 C126.002 196.69 130.862 187.183 141.986 181.515 Z" fill="#132239" />
+          <path d="M138.168 162.799 L171.111 159.336 L172.747 174.908 C184.806 178.139 191.536 186.429 192.939 199.776 L204.864 313.23 C206.423 328.06 201.406 336.085 189.816 337.303 L156.873 340.765 C145.282 341.984 138.707 335.177 137.149 320.347 L125.224 206.893 C123.821 193.546 128.681 184.038 139.805 178.371 Z" fill="#132239" />
+          <path d="M133.053 228.562 C152.432 231.023 171.343 229.036 189.787 222.599 L199.14 311.582 C200.309 322.705 196.318 328.747 187.167 329.709 L157.885 332.787 C148.734 333.749 143.574 328.668 142.405 317.545 Z" fill="#132239" />
+          <path d="M189.787 222.599 C190.11 225.67 177.671 229.495 162.004 231.142 C146.338 232.789 133.376 231.633 133.053 228.562 C132.73 225.49 145.169 221.666 160.835 220.019 C176.502 218.372 189.464 219.527 189.787 222.599 Z" fill="#132239" />
+          <path d="M134.024 202.595 L145.13 308.262 C146.221 318.644 150.2 324.223 157.067 325.001" fill="none" stroke="#132239" stroke-width="5.072" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="183.789" y1="200.738" x2="194.661" y2="304.181" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M141.01 154.628 L166.632 151.935 C168.653 151.723 170.502 153.542 170.76 156 L172.163 169.347 C172.421 171.804 170.992 173.968 168.97 174.181 L143.348 176.874 C141.327 177.086 139.478 175.267 139.22 172.809 L137.817 159.462 C137.559 157.005 138.988 154.841 141.01 154.628 Z" fill="#132239" />
+          <path d="M128.001 118.884 L173.755 114.075 C177.798 113.65 181.494 117.29 182.011 122.204 L184.816 148.899 C185.333 153.814 182.474 158.142 178.431 158.567 L132.678 163.376 C128.635 163.801 124.938 160.161 124.422 155.247 L121.616 128.552 C121.1 123.638 123.958 119.309 128.001 118.884 Z" fill="#132239" />
+          <path d="M126.736 115.644 L172.489 110.835 C176.532 110.41 180.228 114.049 180.745 118.964 L183.551 145.659 C184.067 150.573 181.208 154.901 177.165 155.326 L131.412 160.135 C127.369 160.56 123.673 156.921 123.156 152.006 L120.35 125.311 C119.834 120.397 122.693 116.069 126.736 115.644 Z" fill="#132239" />
+          <line x1="127.905" y1="126.766" x2="130.126" y2="147.9" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="134.31" y1="126.093" x2="136.531" y2="147.227" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="140.716" y1="125.42" x2="142.937" y2="146.553" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="147.121" y1="124.747" x2="149.342" y2="145.88" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="153.527" y1="124.073" x2="155.748" y2="145.207" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="159.932" y1="123.4" x2="162.153" y2="144.534" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="166.338" y1="122.727" x2="168.559" y2="143.861" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="172.743" y1="122.054" x2="174.964" y2="143.187" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="128.352" y1="122.221" x2="172.275" y2="117.605" fill="none" stroke="#132239" stroke-width="4.058" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M135.306 161.975 L173.739 157.936 C174.75 157.829 175.674 158.739 175.803 159.968 L176.037 162.192 C176.166 163.421 175.451 164.503 174.44 164.609 L136.007 168.649 C134.997 168.755 134.073 167.845 133.943 166.617 L133.71 164.392 C133.58 163.163 134.295 162.081 135.306 161.975 Z" fill="#132239" />
+          <path d="M164.81 257.837 C159.574 269.633 152.507 281.622 153.676 292.744 C154.709 302.573 162.102 309.852 170.188 309.002 C178.274 308.152 183.992 299.496 182.958 289.667 C181.789 278.544 172.385 268.287 164.81 257.837 Z" fill="#132239" opacity="0.9" />
+          <path d="M161.561 288.542 C160.277 293.925 161.581 297.536 165.475 299.376" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M244.464 146.874 L278.333 146.874 L278.333 164.177 C290.249 169.121 296.208 179.008 296.208 193.839 L296.208 319.9 C296.208 336.379 290.249 344.618 278.333 344.618 L244.464 344.618 C232.548 344.618 226.589 336.379 226.589 319.9 L226.589 193.839 C226.589 179.008 232.548 169.121 244.464 164.177 Z" fill="#132239" />
+          <path d="M242.583 143.167 L276.451 143.167 L276.451 160.469 C288.368 165.413 294.326 175.3 294.326 190.131 L294.326 316.192 C294.326 332.671 288.368 340.91 276.451 340.91 L242.583 340.91 C230.666 340.91 224.708 332.671 224.708 316.192 L224.708 190.131 C224.708 175.3 230.666 165.413 242.583 160.469 Z" fill="#132239" />
+          <path d="M230.353 214.849 C249.795 219.792 269.238 219.792 288.681 214.849 L288.681 313.721 C288.681 326.08 283.977 332.259 274.569 332.259 L244.464 332.259 C235.056 332.259 230.353 326.08 230.353 313.721 Z" fill="#132239" />
+          <ellipse cx="259.517" cy="214.849" rx="29.164" ry="6.179" fill="#132239" />
+          <path d="M234.116 186.423 L234.116 303.833 C234.116 315.369 237.565 321.96 244.464 323.608" fill="none" stroke="#132239" stroke-width="5.391" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="284.918" y1="190.131" x2="284.918" y2="305.069" fill="none" stroke="#132239" stroke-width="3.235" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M246.346 134.515 L272.688 134.515 C274.766 134.515 276.451 136.729 276.451 139.459 L276.451 154.29 C276.451 157.02 274.766 159.233 272.688 159.233 L246.346 159.233 C244.268 159.233 242.583 157.02 242.583 154.29 L242.583 139.459 C242.583 136.729 244.268 134.515 246.346 134.515 Z" fill="#132239" />
+          <path d="M236.938 93.731 L283.977 93.731 C288.134 93.731 291.504 98.157 291.504 103.618 L291.504 133.28 C291.504 138.74 288.134 143.167 283.977 143.167 L236.938 143.167 C232.781 143.167 229.412 138.74 229.412 133.28 L229.412 103.618 C229.412 98.157 232.781 93.731 236.938 93.731 Z" fill="#132239" />
+          <path d="M235.997 90.023 L283.037 90.023 C287.193 90.023 290.563 94.45 290.563 99.91 L290.563 129.572 C290.563 135.032 287.193 139.459 283.037 139.459 L235.997 139.459 C231.841 139.459 228.471 135.032 228.471 129.572 L228.471 99.91 C228.471 94.45 231.841 90.023 235.997 90.023 Z" fill="#132239" />
+          <line x1="235.997" y1="102.382" x2="235.997" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="242.583" y1="102.382" x2="242.583" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="249.168" y1="102.382" x2="249.168" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="255.754" y1="102.382" x2="255.754" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="262.339" y1="102.382" x2="262.339" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="268.925" y1="102.382" x2="268.925" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="275.51" y1="102.382" x2="275.51" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="282.096" y1="102.382" x2="282.096" y2="125.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="236.938" y1="97.439" x2="282.096" y2="97.439" fill="none" stroke="#132239" stroke-width="4.313" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M239.76 141.931 L279.273 141.931 C280.313 141.931 281.155 143.038 281.155 144.403 L281.155 146.874 C281.155 148.24 280.313 149.346 279.273 149.346 L239.76 149.346 C238.721 149.346 237.879 148.24 237.879 146.874 L237.879 144.403 C237.879 143.038 238.721 141.931 239.76 141.931 Z" fill="#132239" />
+          <path d="M259.517 250.69 C252.931 263.049 244.464 275.408 244.464 287.767 C244.464 298.688 251.204 307.541 259.517 307.541 C267.83 307.541 274.569 298.688 274.569 287.767 C274.569 275.408 266.102 263.049 259.517 250.69 Z" fill="#132239" opacity="0.9" />
+          <path d="M252.931 284.059 C251.05 289.827 251.991 293.946 255.754 296.418" fill="none" stroke="#132239" stroke-width="3.235" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M348.369 163.899 L381.311 167.362 L379.675 182.934 C390.798 188.601 395.658 198.109 394.255 211.456 L382.331 324.91 C380.772 339.74 374.197 346.547 362.606 345.328 L329.664 341.866 C318.073 340.648 313.057 332.623 314.616 317.793 L326.54 204.339 C327.943 190.992 334.674 182.702 346.732 179.472 Z" fill="#132239" />
+          <path d="M346.889 160.37 L379.832 163.833 L378.195 179.405 C389.318 185.072 394.179 194.58 392.776 207.927 L380.851 321.381 C379.293 336.211 372.718 343.017 361.127 341.799 L328.184 338.337 C316.594 337.118 311.577 329.094 313.136 314.264 L325.061 200.81 C326.464 187.462 333.194 179.173 345.253 175.942 Z" fill="#132239" />
+          <path d="M328.213 223.633 C346.657 230.07 365.568 232.057 384.947 229.596 L375.595 318.579 C374.426 329.702 369.266 334.782 360.115 333.821 L330.833 330.743 C321.682 329.781 317.691 323.739 318.86 312.616 Z" fill="#132239" />
+          <path d="M384.947 229.596 C384.624 232.667 371.662 233.822 355.996 232.176 C340.329 230.529 327.89 226.704 328.213 223.633 C328.536 220.561 341.498 219.406 357.165 221.053 C372.831 222.699 385.27 226.524 384.947 229.596 Z" fill="#132239" />
+          <path d="M334.562 198.435 L323.456 304.102 C322.365 314.484 325.097 320.769 331.651 322.957" fill="none" stroke="#132239" stroke-width="5.072" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="383.625" y1="206.965" x2="372.753" y2="310.408" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M351.368 152.969 L376.99 155.662 C379.012 155.874 380.441 158.039 380.183 160.496 L378.78 173.843 C378.522 176.3 376.673 178.12 374.652 177.908 L349.03 175.215 C347.008 175.002 345.579 172.838 345.837 170.381 L347.24 157.033 C347.498 154.576 349.347 152.756 351.368 152.969 Z" fill="#132239" />
+          <path d="M346.075 115.302 L391.829 120.11 C395.872 120.535 398.731 124.864 398.214 129.778 L395.408 156.473 C394.892 161.388 391.196 165.027 387.152 164.602 L341.399 159.793 C337.356 159.368 334.497 155.04 335.014 150.125 L337.819 123.43 C338.336 118.516 342.032 114.877 346.075 115.302 Z" fill="#132239" />
+          <path d="M345.511 111.869 L391.264 116.677 C395.307 117.102 398.166 121.431 397.65 126.345 L394.844 153.04 C394.327 157.955 390.631 161.594 386.588 161.169 L340.835 156.36 C336.792 155.935 333.933 151.607 334.449 146.692 L337.255 119.997 C337.772 115.083 341.468 111.444 345.511 111.869 Z" fill="#132239" />
+          <line x1="344.342" y1="122.991" x2="342.121" y2="144.125" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="350.747" y1="123.665" x2="348.526" y2="144.798" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="357.153" y1="124.338" x2="354.932" y2="145.471" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="363.558" y1="125.011" x2="361.337" y2="146.145" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="369.964" y1="125.684" x2="367.743" y2="146.818" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="376.369" y1="126.358" x2="374.148" y2="147.491" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="382.775" y1="127.031" x2="380.554" y2="148.164" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="389.18" y1="127.704" x2="386.959" y2="148.838" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="345.725" y1="118.638" x2="389.648" y2="123.255" fill="none" stroke="#132239" stroke-width="4.058" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M344.261 158.969 L382.694 163.009 C383.705 163.115 384.419 164.197 384.29 165.426 L384.057 167.65 C383.927 168.879 383.003 169.789 381.993 169.683 L343.56 165.643 C342.549 165.537 341.834 164.455 341.963 163.226 L342.197 161.002 C342.326 159.773 343.25 158.863 344.261 158.969 Z" fill="#132239" />
+          <path d="M353.19 258.871 C345.615 269.32 336.211 279.578 335.042 290.701 C334.008 300.529 339.726 309.186 347.812 310.036 C355.898 310.886 363.291 303.607 364.324 293.778 C365.493 282.655 358.426 270.667 353.19 258.871 Z" fill="#132239" opacity="0.9" />
+          <path d="M343.628 288.229 C341.252 293.228 341.778 297.031 345.204 299.641" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M99.79 276.16 L423.379 276.16 L408.905 399.186 C407.527 413.659 398.912 421.585 383.06 422.964 L140.109 422.964 C124.257 422.964 115.297 415.727 113.23 401.253 Z" fill="#132239" />
+          <path d="M97.722 270.991 L421.311 270.991 L406.838 394.016 C405.459 408.49 396.844 416.416 380.992 417.795 L138.042 417.795 C122.19 417.795 113.23 410.558 111.162 396.084 Z" fill="#132239" />
+        </g>
+        <path d="M389.263 273.058 L421.311 273.058 L406.838 394.016 C405.459 405.733 398.567 413.315 386.161 416.761 L374.789 416.761 Z" fill="#132239" />
+        <g>
+          <path d="M98.756 265.821 L421.311 265.821 C425.879 265.821 429.582 269.524 429.582 274.092 L429.582 286.498 C429.582 291.066 425.879 294.769 421.311 294.769 L98.756 294.769 C94.188 294.769 90.486 291.066 90.486 286.498 L90.486 274.092 C90.486 269.524 94.188 265.821 98.756 265.821 Z" fill="#132239" />
+          <path d="M97.722 261.686 L420.278 261.686 C424.845 261.686 428.548 265.389 428.548 269.957 L428.548 282.363 C428.548 286.93 424.845 290.633 420.278 290.633 L97.722 290.633 C93.155 290.633 89.452 286.93 89.452 282.363 L89.452 269.957 C89.452 265.389 93.155 261.686 97.722 261.686 Z" fill="#132239" />
+          <line x1="103.925" y1="267.889" x2="414.075" y2="267.889" fill="none" stroke="#132239" stroke-width="4.135" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M180.429 314.411 L334.47 314.411 C341.321 314.411 346.876 319.966 346.876 326.817 L346.876 382.644 C346.876 389.496 341.321 395.05 334.47 395.05 L180.429 395.05 C173.577 395.05 168.023 389.496 168.023 382.644 L168.023 326.817 C168.023 319.966 173.577 314.411 180.429 314.411 Z" fill="#132239" />
+          <path d="M179.395 311.31 L333.436 311.31 C340.287 311.31 345.842 316.864 345.842 323.716 L345.842 379.543 C345.842 386.394 340.287 391.949 333.436 391.949 L179.395 391.949 C172.543 391.949 166.989 386.394 166.989 379.543 L166.989 323.716 C166.989 316.864 172.543 311.31 179.395 311.31 Z" fill="#132239" />
+          <g>
+            <path d="M201.105 325.07 C194.168 335.16 185.34 345.251 185.34 354.71 C185.34 363.417 192.398 370.476 201.105 370.476 C209.813 370.476 216.871 363.417 216.871 354.71 C216.871 345.251 208.042 335.16 201.105 325.07 Z" fill="#132239" />
+            <path d="M192.907 348.404 C189.544 354.71 190.595 358.914 196.06 361.017" fill="none" stroke="#132239" stroke-width="2.523" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          </g>
+          <line x1="236.256" y1="336.122" x2="325.165" y2="336.122" fill="none" stroke="#132239" stroke-width="6.203" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="236.256" y1="356.799" x2="287.947" y2="356.799" fill="none" stroke="#132239" stroke-width="5.169" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="305.522,366.103 314.827,374.374 331.368,355.765" fill="none" stroke="#132239" stroke-width="5.169" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <polygon points="94.655,265.889 134.974,225.57 388.263,225.57 421.345,265.889 407.905,379.61 103.959,379.61" fill="#132239" />
+          <polygon points="108.095,258.652 141.177,234.874 379.992,234.874 408.939,259.686" fill="#132239" />
+        </g>
+        <g>
+          <path d="M139.349 163.943 L172.291 160.481 L173.928 176.053 C185.987 179.284 192.717 187.573 194.12 200.921 L206.045 314.374 C207.603 329.205 202.587 337.229 190.996 338.447 L158.054 341.91 C146.463 343.128 139.888 336.322 138.33 321.491 L126.405 208.038 C125.002 194.69 129.862 185.183 140.986 179.515 Z" fill="#132239" />
+          <path d="M137.168 160.799 L170.111 157.336 L171.747 172.908 C183.806 176.139 190.536 184.429 191.939 197.776 L203.864 311.23 C205.423 326.06 200.406 334.085 188.816 335.303 L155.873 338.765 C144.282 339.984 137.707 333.177 136.149 318.347 L124.224 204.893 C122.821 191.546 127.681 182.038 138.805 176.371 Z" fill="#132239" />
+          <path d="M132.053 226.562 C151.432 229.023 170.343 227.036 188.787 220.599 L198.14 309.582 C199.309 320.705 195.318 326.747 186.167 327.709 L156.885 330.787 C147.734 331.749 142.574 326.668 141.405 315.545 Z" fill="#132239" />
+          <path d="M188.787 220.599 C189.11 223.67 176.671 227.495 161.004 229.142 C145.338 230.789 132.376 229.633 132.053 226.562 C131.73 223.49 144.169 219.666 159.835 218.019 C175.502 216.372 188.464 217.527 188.787 220.599 Z" fill="#132239" />
+          <path d="M133.024 200.595 L144.13 306.262 C145.221 316.644 149.2 322.223 156.067 323.001" fill="none" stroke="#132239" stroke-width="5.072" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="182.789" y1="198.738" x2="193.661" y2="302.181" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M140.01 152.628 L165.632 149.935 C167.653 149.723 169.502 151.542 169.76 154 L171.163 167.347 C171.421 169.804 169.992 171.968 167.97 172.181 L142.348 174.874 C140.327 175.086 138.478 173.267 138.22 170.809 L136.817 157.462 C136.559 155.005 137.988 152.841 140.01 152.628 Z" fill="#132239" />
+          <path d="M127.001 116.884 L172.755 112.075 C176.798 111.65 180.494 115.29 181.011 120.204 L183.816 146.899 C184.333 151.814 181.474 156.142 177.431 156.567 L131.678 161.376 C127.635 161.801 123.938 158.161 123.422 153.247 L120.616 126.552 C120.1 121.638 122.958 117.309 127.001 116.884 Z" fill="#132239" />
+          <path d="M125.736 113.644 L171.489 108.835 C175.532 108.41 179.228 112.049 179.745 116.964 L182.551 143.659 C183.067 148.573 180.208 152.901 176.165 153.326 L130.412 158.135 C126.369 158.56 122.673 154.921 122.156 150.006 L119.35 123.311 C118.834 118.397 121.693 114.069 125.736 113.644 Z" fill="#132239" />
+          <line x1="126.905" y1="124.766" x2="129.126" y2="145.9" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="133.31" y1="124.093" x2="135.531" y2="145.227" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="139.716" y1="123.42" x2="141.937" y2="144.553" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="146.121" y1="122.747" x2="148.342" y2="143.88" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="152.527" y1="122.073" x2="154.748" y2="143.207" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="158.932" y1="121.4" x2="161.153" y2="142.534" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="165.338" y1="120.727" x2="167.559" y2="141.861" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="171.743" y1="120.054" x2="173.964" y2="141.187" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="127.352" y1="120.221" x2="171.275" y2="115.605" fill="none" stroke="#132239" stroke-width="4.058" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M134.306 159.975 L172.739 155.936 C173.75 155.829 174.674 156.739 174.803 157.968 L175.037 160.192 C175.166 161.421 174.451 162.503 173.44 162.609 L135.007 166.649 C133.997 166.755 133.073 165.845 132.943 164.617 L132.71 162.392 C132.58 161.163 133.295 160.081 134.306 159.975 Z" fill="#132239" />
+          <path d="M163.81 255.837 C158.574 267.633 151.507 279.622 152.676 290.744 C153.709 300.573 161.102 307.852 169.188 307.002 C177.274 306.152 182.992 297.496 181.958 287.667 C180.789 276.544 171.385 266.287 163.81 255.837 Z" fill="#132239" opacity="0.9" />
+          <path d="M160.561 286.542 C159.277 291.925 160.581 295.536 164.475 297.376" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M243.464 144.874 L277.333 144.874 L277.333 162.177 C289.249 167.121 295.208 177.008 295.208 191.839 L295.208 317.9 C295.208 334.379 289.249 342.618 277.333 342.618 L243.464 342.618 C231.548 342.618 225.589 334.379 225.589 317.9 L225.589 191.839 C225.589 177.008 231.548 167.121 243.464 162.177 Z" fill="#132239" />
+          <path d="M241.583 141.167 L275.451 141.167 L275.451 158.469 C287.368 163.413 293.326 173.3 293.326 188.131 L293.326 314.192 C293.326 330.671 287.368 338.91 275.451 338.91 L241.583 338.91 C229.666 338.91 223.708 330.671 223.708 314.192 L223.708 188.131 C223.708 173.3 229.666 163.413 241.583 158.469 Z" fill="#132239" />
+          <path d="M229.353 212.849 C248.795 217.792 268.238 217.792 287.681 212.849 L287.681 311.721 C287.681 324.08 282.977 330.259 273.569 330.259 L243.464 330.259 C234.056 330.259 229.353 324.08 229.353 311.721 Z" fill="#132239" />
+          <ellipse cx="258.517" cy="212.849" rx="29.164" ry="6.179" fill="#132239" />
+          <path d="M233.116 184.423 L233.116 301.833 C233.116 313.369 236.565 319.96 243.464 321.608" fill="none" stroke="#132239" stroke-width="5.391" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="283.918" y1="188.131" x2="283.918" y2="303.069" fill="none" stroke="#132239" stroke-width="3.235" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M245.346 132.515 L271.688 132.515 C273.766 132.515 275.451 134.729 275.451 137.459 L275.451 152.29 C275.451 155.02 273.766 157.233 271.688 157.233 L245.346 157.233 C243.268 157.233 241.583 155.02 241.583 152.29 L241.583 137.459 C241.583 134.729 243.268 132.515 245.346 132.515 Z" fill="#132239" />
+          <path d="M235.938 91.731 L282.977 91.731 C287.134 91.731 290.504 96.157 290.504 101.618 L290.504 131.28 C290.504 136.74 287.134 141.167 282.977 141.167 L235.938 141.167 C231.781 141.167 228.412 136.74 228.412 131.28 L228.412 101.618 C228.412 96.157 231.781 91.731 235.938 91.731 Z" fill="#132239" />
+          <path d="M234.997 88.023 L282.037 88.023 C286.193 88.023 289.563 92.45 289.563 97.91 L289.563 127.572 C289.563 133.032 286.193 137.459 282.037 137.459 L234.997 137.459 C230.841 137.459 227.471 133.032 227.471 127.572 L227.471 97.91 C227.471 92.45 230.841 88.023 234.997 88.023 Z" fill="#132239" />
+          <line x1="234.997" y1="100.382" x2="234.997" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="241.583" y1="100.382" x2="241.583" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="248.168" y1="100.382" x2="248.168" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="254.754" y1="100.382" x2="254.754" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="261.339" y1="100.382" x2="261.339" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="267.925" y1="100.382" x2="267.925" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="274.51" y1="100.382" x2="274.51" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="281.096" y1="100.382" x2="281.096" y2="123.864" fill="none" stroke="#132239" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="235.938" y1="95.439" x2="281.096" y2="95.439" fill="none" stroke="#132239" stroke-width="4.313" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M238.76 139.931 L278.273 139.931 C279.313 139.931 280.155 141.038 280.155 142.403 L280.155 144.874 C280.155 146.24 279.313 147.346 278.273 147.346 L238.76 147.346 C237.721 147.346 236.879 146.24 236.879 144.874 L236.879 142.403 C236.879 141.038 237.721 139.931 238.76 139.931 Z" fill="#132239" />
+          <path d="M258.517 248.69 C251.931 261.049 243.464 273.408 243.464 285.767 C243.464 296.688 250.204 305.541 258.517 305.541 C266.83 305.541 273.569 296.688 273.569 285.767 C273.569 273.408 265.102 261.049 258.517 248.69 Z" fill="#132239" opacity="0.9" />
+          <path d="M251.931 282.059 C250.05 287.827 250.991 291.946 254.754 294.418" fill="none" stroke="#132239" stroke-width="3.235" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M347.369 161.899 L380.311 165.362 L378.675 180.934 C389.798 186.601 394.658 196.109 393.255 209.456 L381.331 322.91 C379.772 337.74 373.197 344.547 361.606 343.328 L328.664 339.866 C317.073 338.648 312.057 330.623 313.616 315.793 L325.54 202.339 C326.943 188.992 333.674 180.702 345.732 177.472 Z" fill="#132239" />
+          <path d="M345.889 158.37 L378.832 161.833 L377.195 177.405 C388.318 183.072 393.179 192.58 391.776 205.927 L379.851 319.381 C378.293 334.211 371.718 341.017 360.127 339.799 L327.184 336.337 C315.594 335.118 310.577 327.094 312.136 312.264 L324.061 198.81 C325.464 185.462 332.194 177.173 344.253 173.942 Z" fill="#132239" />
+          <path d="M327.213 221.633 C345.657 228.07 364.568 230.057 383.947 227.596 L374.595 316.579 C373.426 327.702 368.266 332.782 359.115 331.821 L329.833 328.743 C320.682 327.781 316.691 321.739 317.86 310.616 Z" fill="#132239" />
+          <path d="M383.947 227.596 C383.624 230.667 370.662 231.822 354.996 230.176 C339.329 228.529 326.89 224.704 327.213 221.633 C327.536 218.561 340.498 217.406 356.165 219.053 C371.831 220.699 384.27 224.524 383.947 227.596 Z" fill="#132239" />
+          <path d="M333.562 196.435 L322.456 302.102 C321.365 312.484 324.097 318.769 330.651 320.957" fill="none" stroke="#132239" stroke-width="5.072" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="382.625" y1="204.965" x2="371.753" y2="308.408" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M350.368 150.969 L375.99 153.662 C378.012 153.874 379.441 156.039 379.183 158.496 L377.78 171.843 C377.522 174.3 375.673 176.12 373.652 175.908 L348.03 173.215 C346.008 173.002 344.579 170.838 344.837 168.381 L346.24 155.033 C346.498 152.576 348.347 150.756 350.368 150.969 Z" fill="#132239" />
+          <path d="M345.075 113.302 L390.829 118.11 C394.872 118.535 397.731 122.864 397.214 127.778 L394.408 154.473 C393.892 159.388 390.196 163.027 386.152 162.602 L340.399 157.793 C336.356 157.368 333.497 153.04 334.014 148.125 L336.819 121.43 C337.336 116.516 341.032 112.877 345.075 113.302 Z" fill="#132239" />
+          <path d="M344.511 109.869 L390.264 114.677 C394.307 115.102 397.166 119.431 396.65 124.345 L393.844 151.04 C393.327 155.955 389.631 159.594 385.588 159.169 L339.835 154.36 C335.792 153.935 332.933 149.607 333.449 144.692 L336.255 117.997 C336.772 113.083 340.468 109.444 344.511 109.869 Z" fill="#132239" />
+          <line x1="343.342" y1="120.991" x2="341.121" y2="142.125" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="349.747" y1="121.665" x2="347.526" y2="142.798" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="356.153" y1="122.338" x2="353.932" y2="143.471" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="362.558" y1="123.011" x2="360.337" y2="144.145" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="368.964" y1="123.684" x2="366.743" y2="144.818" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="375.369" y1="124.358" x2="373.148" y2="145.491" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="381.775" y1="125.031" x2="379.554" y2="146.164" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="388.18" y1="125.704" x2="385.959" y2="146.838" fill="none" stroke="#132239" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="344.725" y1="116.638" x2="388.648" y2="121.255" fill="none" stroke="#132239" stroke-width="4.058" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M343.261 156.969 L381.694 161.009 C382.705 161.115 383.419 162.197 383.29 163.426 L383.057 165.65 C382.927 166.879 382.003 167.789 380.993 167.683 L342.56 163.643 C341.549 163.537 340.834 162.455 340.963 161.226 L341.197 159.002 C341.326 157.773 342.25 156.863 343.261 156.969 Z" fill="#132239" />
+          <path d="M352.19 256.871 C344.615 267.32 335.211 277.578 334.042 288.701 C333.008 298.529 338.726 307.186 346.812 308.036 C354.898 308.886 362.291 301.607 363.324 291.778 C364.493 280.655 357.426 268.667 352.19 256.871 Z" fill="#132239" opacity="0.9" />
+          <path d="M342.628 286.229 C340.252 291.228 340.778 295.031 344.204 297.641" fill="none" stroke="#132239" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M98.79 274.16 L422.379 274.16 L407.905 397.186 C406.527 411.659 397.912 419.585 382.06 420.964 L139.109 420.964 C123.257 420.964 114.297 413.727 112.23 399.253 Z" fill="#132239" />
+          <path d="M96.722 268.991 L420.311 268.991 L405.838 392.016 C404.459 406.49 395.844 414.416 379.992 415.795 L137.042 415.795 C121.19 415.795 112.23 408.558 110.162 394.084 Z" fill="#132239" />
+        </g>
+        <path d="M388.263 271.058 L420.311 271.058 L405.838 392.016 C404.459 403.733 397.567 411.315 385.161 414.761 L373.789 414.761 Z" fill="#132239" />
+        <g>
+          <path d="M97.756 263.821 L420.311 263.821 C424.879 263.821 428.582 267.524 428.582 272.092 L428.582 284.498 C428.582 289.066 424.879 292.769 420.311 292.769 L97.756 292.769 C93.188 292.769 89.486 289.066 89.486 284.498 L89.486 272.092 C89.486 267.524 93.188 263.821 97.756 263.821 Z" fill="#132239" />
+          <path d="M96.722 259.686 L419.278 259.686 C423.845 259.686 427.548 263.389 427.548 267.957 L427.548 280.363 C427.548 284.93 423.845 288.633 419.278 288.633 L96.722 288.633 C92.155 288.633 88.452 284.93 88.452 280.363 L88.452 267.957 C88.452 263.389 92.155 259.686 96.722 259.686 Z" fill="#132239" />
+          <line x1="102.925" y1="265.889" x2="413.075" y2="265.889" fill="none" stroke="#132239" stroke-width="4.135" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g>
+          <path d="M179.429 312.411 L333.47 312.411 C340.321 312.411 345.876 317.966 345.876 324.817 L345.876 380.644 C345.876 387.496 340.321 393.05 333.47 393.05 L179.429 393.05 C172.577 393.05 167.023 387.496 167.023 380.644 L167.023 324.817 C167.023 317.966 172.577 312.411 179.429 312.411 Z" fill="#132239" />
+          <path d="M178.395 309.31 L332.436 309.31 C339.287 309.31 344.842 314.864 344.842 321.716 L344.842 377.543 C344.842 384.394 339.287 389.949 332.436 389.949 L178.395 389.949 C171.543 389.949 165.989 384.394 165.989 377.543 L165.989 321.716 C165.989 314.864 171.543 309.31 178.395 309.31 Z" fill="#132239" />
+          <g>
+            <path d="M200.105 323.07 C193.168 333.16 184.34 343.251 184.34 352.71 C184.34 361.417 191.398 368.476 200.105 368.476 C208.813 368.476 215.871 361.417 215.871 352.71 C215.871 343.251 207.042 333.16 200.105 323.07 Z" fill="#132239" />
+            <path d="M191.907 346.404 C188.544 352.71 189.595 356.914 195.06 359.017" fill="none" stroke="#132239" stroke-width="2.523" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          </g>
+          <line x1="235.256" y1="334.122" x2="324.165" y2="334.122" fill="none" stroke="#132239" stroke-width="6.203" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="235.256" y1="354.799" x2="286.947" y2="354.799" fill="none" stroke="#132239" stroke-width="5.169" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="304.522,364.103 313.827,372.374 330.368,353.765" fill="none" stroke="#132239" stroke-width="5.169" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+    </g>
+    <g id="05-aromabestand-_05-aromabestand-motiv" data-name="05-aromabestand-motiv">
+      <g id="05-aromabestand-_05-aromabestand-box-innenraum" data-name="05-aromabestand-box-innenraum">
+        <polygon points="92.655,261.889 132.974,221.57 386.263,221.57 419.345,261.889 405.905,375.61 101.959,375.61" fill="#a96b29" />
+        <polygon points="106.095,254.652 139.177,230.874 377.992,230.874 406.939,255.686" fill="#e6ac5a" />
+      </g>
+      <g id="05-aromabestand-_05-aromabestand-aroma-rot" data-name="05-aromabestand-aroma-rot">
+        <g>
+          <path d="M137.349 159.943 L170.291 156.481 L171.928 172.053 C183.987 175.284 190.717 183.573 192.12 196.921 L204.045 310.374 C205.603 325.205 200.587 333.229 188.996 334.447 L156.054 337.91 C144.463 339.128 137.888 332.322 136.33 317.491 L124.405 204.038 C123.002 190.69 127.862 181.183 138.986 175.515 Z" fill="#7592b1" />
+          <path d="M135.168 156.799 L168.111 153.336 L169.747 168.908 C181.806 172.139 188.536 180.429 189.939 193.776 L201.864 307.23 C203.423 322.06 198.406 330.085 186.816 331.303 L153.873 334.765 C142.282 335.984 135.707 329.177 134.149 314.347 L122.224 200.893 C120.821 187.546 125.681 178.038 136.805 172.371 Z" fill="url(#05-aromabestand-linear-gradient-3)" />
+          <path d="M130.053 222.562 C149.432 225.023 168.343 223.036 186.787 216.599 L196.14 305.582 C197.309 316.705 193.318 322.747 184.167 323.709 L154.885 326.787 C145.734 327.749 140.574 322.668 139.405 311.545 Z" fill="url(#05-aromabestand-linear-gradient-4)" />
+          <path d="M186.787 216.599 C187.11 219.67 174.671 223.495 159.004 225.142 C143.338 226.789 130.376 225.633 130.053 222.562 C129.73 219.49 142.169 215.666 157.835 214.019 C173.502 212.372 186.464 213.527 186.787 216.599 Z" fill="#ff8972" />
+          <path d="M131.024 196.595 L142.13 302.262 C143.221 312.644 147.2 318.223 154.067 319.001" fill="none" stroke="#ffffff" stroke-width="5.072" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="180.789" y1="194.738" x2="191.661" y2="298.181" fill="none" stroke="#ffffff" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M138.01 148.628 L163.632 145.935 C165.653 145.723 167.502 147.542 167.76 150 L169.163 163.347 C169.421 165.804 167.992 167.968 165.97 168.181 L140.348 170.874 C138.327 171.086 136.478 169.267 136.22 166.809 L134.817 153.462 C134.559 151.005 135.988 148.841 138.01 148.628 Z" fill="url(#05-aromabestand-linear-gradient-5)" />
+          <path d="M125.001 112.884 L170.755 108.075 C174.798 107.65 178.494 111.29 179.011 116.204 L181.816 142.899 C182.333 147.814 179.474 152.142 175.431 152.567 L129.678 157.376 C125.635 157.801 121.938 154.161 121.422 149.247 L118.616 122.552 C118.1 117.638 120.958 113.309 125.001 112.884 Z" fill="#99aac0" />
+          <path d="M123.736 109.644 L169.489 104.835 C173.532 104.41 177.228 108.049 177.745 112.964 L180.551 139.659 C181.067 144.573 178.208 148.901 174.165 149.326 L128.412 154.135 C124.369 154.56 120.673 150.921 120.156 146.006 L117.35 119.311 C116.834 114.397 119.693 110.069 123.736 109.644 Z" fill="url(#05-aromabestand-linear-gradient-6)" />
+          <line x1="124.905" y1="120.766" x2="127.126" y2="141.9" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="131.31" y1="120.093" x2="133.531" y2="141.227" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="137.716" y1="119.42" x2="139.937" y2="140.553" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="144.121" y1="118.747" x2="146.342" y2="139.88" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="150.527" y1="118.073" x2="152.748" y2="139.207" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="156.932" y1="117.4" x2="159.153" y2="138.534" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="163.338" y1="116.727" x2="165.559" y2="137.861" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="169.743" y1="116.054" x2="171.964" y2="137.187" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="125.352" y1="116.221" x2="169.275" y2="111.605" fill="none" stroke="#ffffff" stroke-width="4.058" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M132.306 155.975 L170.739 151.936 C171.75 151.829 172.674 152.739 172.803 153.968 L173.037 156.192 C173.166 157.421 172.451 158.503 171.44 158.609 L133.007 162.649 C131.997 162.755 131.073 161.845 130.943 160.617 L130.71 158.392 C130.58 157.163 131.295 156.081 132.306 155.975 Z" fill="#d5e0e9" />
+          <path d="M161.81 251.837 C156.574 263.633 149.507 275.622 150.676 286.744 C151.709 296.573 159.102 303.852 167.188 303.002 C175.274 302.152 180.992 293.496 179.958 283.667 C178.789 272.544 169.385 262.287 161.81 251.837 Z" fill="#ffffff" opacity="0.9" />
+          <path d="M158.561 282.542 C157.277 287.925 158.581 291.536 162.475 293.376" fill="none" stroke="#e62734" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="05-aromabestand-_05-aromabestand-aroma-gold" data-name="05-aromabestand-aroma-gold">
+        <g>
+          <path d="M241.464 140.874 L275.333 140.874 L275.333 158.177 C287.249 163.121 293.208 173.008 293.208 187.839 L293.208 313.9 C293.208 330.379 287.249 338.618 275.333 338.618 L241.464 338.618 C229.548 338.618 223.589 330.379 223.589 313.9 L223.589 187.839 C223.589 173.008 229.548 163.121 241.464 158.177 Z" fill="#7592b1" />
+          <path d="M239.583 137.167 L273.451 137.167 L273.451 154.469 C285.368 159.413 291.326 169.3 291.326 184.131 L291.326 310.192 C291.326 326.671 285.368 334.91 273.451 334.91 L239.583 334.91 C227.666 334.91 221.708 326.671 221.708 310.192 L221.708 184.131 C221.708 169.3 227.666 159.413 239.583 154.469 Z" fill="url(#05-aromabestand-linear-gradient-7)" />
+          <path d="M227.353 208.849 C246.795 213.792 266.238 213.792 285.681 208.849 L285.681 307.721 C285.681 320.08 280.977 326.259 271.569 326.259 L241.464 326.259 C232.056 326.259 227.353 320.08 227.353 307.721 Z" fill="url(#05-aromabestand-linear-gradient-8)" />
+          <ellipse cx="256.517" cy="208.849" rx="29.164" ry="6.179" fill="#ffe765" />
+          <path d="M231.116 180.423 L231.116 297.833 C231.116 309.369 234.565 315.96 241.464 317.608" fill="none" stroke="#ffffff" stroke-width="5.391" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="281.918" y1="184.131" x2="281.918" y2="299.069" fill="none" stroke="#ffffff" stroke-width="3.235" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M243.346 128.515 L269.688 128.515 C271.766 128.515 273.451 130.729 273.451 133.459 L273.451 148.29 C273.451 151.02 271.766 153.233 269.688 153.233 L243.346 153.233 C241.268 153.233 239.583 151.02 239.583 148.29 L239.583 133.459 C239.583 130.729 241.268 128.515 243.346 128.515 Z" fill="url(#05-aromabestand-linear-gradient-9)" />
+          <path d="M233.938 87.731 L280.977 87.731 C285.134 87.731 288.504 92.157 288.504 97.618 L288.504 127.28 C288.504 132.74 285.134 137.167 280.977 137.167 L233.938 137.167 C229.781 137.167 226.412 132.74 226.412 127.28 L226.412 97.618 C226.412 92.157 229.781 87.731 233.938 87.731 Z" fill="#99aac0" />
+          <path d="M232.997 84.023 L280.037 84.023 C284.193 84.023 287.563 88.45 287.563 93.91 L287.563 123.572 C287.563 129.032 284.193 133.459 280.037 133.459 L232.997 133.459 C228.841 133.459 225.471 129.032 225.471 123.572 L225.471 93.91 C225.471 88.45 228.841 84.023 232.997 84.023 Z" fill="url(#05-aromabestand-linear-gradient-10)" />
+          <line x1="232.997" y1="96.382" x2="232.997" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="239.583" y1="96.382" x2="239.583" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="246.168" y1="96.382" x2="246.168" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="252.754" y1="96.382" x2="252.754" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="259.339" y1="96.382" x2="259.339" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="265.925" y1="96.382" x2="265.925" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="272.51" y1="96.382" x2="272.51" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="279.096" y1="96.382" x2="279.096" y2="119.864" fill="none" stroke="#8ea0b6" stroke-width="2.157" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="233.938" y1="91.439" x2="279.096" y2="91.439" fill="none" stroke="#ffffff" stroke-width="4.313" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M236.76 135.931 L276.273 135.931 C277.313 135.931 278.155 137.038 278.155 138.403 L278.155 140.874 C278.155 142.24 277.313 143.346 276.273 143.346 L236.76 143.346 C235.721 143.346 234.879 142.24 234.879 140.874 L234.879 138.403 C234.879 137.038 235.721 135.931 236.76 135.931 Z" fill="#d5e0e9" />
+          <path d="M256.517 244.69 C249.931 257.049 241.464 269.408 241.464 281.767 C241.464 292.688 248.204 301.541 256.517 301.541 C264.83 301.541 271.569 292.688 271.569 281.767 C271.569 269.408 263.102 257.049 256.517 244.69 Z" fill="#ffffff" opacity="0.9" />
+          <path d="M249.931 278.059 C248.05 283.827 248.991 287.946 252.754 290.418" fill="none" stroke="#f2ac00" stroke-width="3.235" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="05-aromabestand-_05-aromabestand-aroma-gruen" data-name="05-aromabestand-aroma-gruen">
+        <g>
+          <path d="M345.369 157.899 L378.311 161.362 L376.675 176.934 C387.798 182.601 392.658 192.109 391.255 205.456 L379.331 318.91 C377.772 333.74 371.197 340.547 359.606 339.328 L326.664 335.866 C315.073 334.648 310.057 326.623 311.616 311.793 L323.54 198.339 C324.943 184.992 331.674 176.702 343.732 173.472 Z" fill="#7592b1" />
+          <path d="M343.889 154.37 L376.832 157.833 L375.195 173.405 C386.318 179.072 391.179 188.58 389.776 201.927 L377.851 315.381 C376.293 330.211 369.718 337.017 358.127 335.799 L325.184 332.337 C313.594 331.118 308.577 323.094 310.136 308.264 L322.061 194.81 C323.464 181.462 330.194 173.173 342.253 169.942 Z" fill="url(#05-aromabestand-linear-gradient-11)" />
+          <path d="M325.213 217.633 C343.657 224.07 362.568 226.057 381.947 223.596 L372.595 312.579 C371.426 323.702 366.266 328.782 357.115 327.821 L327.833 324.743 C318.682 323.781 314.691 317.739 315.86 306.616 Z" fill="url(#05-aromabestand-linear-gradient-12)" />
+          <path d="M381.947 223.596 C381.624 226.667 368.662 227.822 352.996 226.176 C337.329 224.529 324.89 220.704 325.213 217.633 C325.536 214.561 338.498 213.406 354.165 215.053 C369.831 216.699 382.27 220.524 381.947 223.596 Z" fill="#6de64d" />
+          <path d="M331.562 192.435 L320.456 298.102 C319.365 308.484 322.097 314.769 328.651 316.957" fill="none" stroke="#ffffff" stroke-width="5.072" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="380.625" y1="200.965" x2="369.753" y2="304.408" fill="none" stroke="#ffffff" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+          <path d="M348.368 146.969 L373.99 149.662 C376.012 149.874 377.441 152.039 377.183 154.496 L375.78 167.843 C375.522 170.3 373.673 172.12 371.652 171.908 L346.03 169.215 C344.008 169.002 342.579 166.838 342.837 164.381 L344.24 151.033 C344.498 148.576 346.347 146.756 348.368 146.969 Z" fill="url(#05-aromabestand-linear-gradient-13)" />
+          <path d="M343.075 109.302 L388.829 114.11 C392.872 114.535 395.731 118.864 395.214 123.778 L392.408 150.473 C391.892 155.388 388.196 159.027 384.152 158.602 L338.399 153.793 C334.356 153.368 331.497 149.04 332.014 144.125 L334.819 117.43 C335.336 112.516 339.032 108.877 343.075 109.302 Z" fill="#99aac0" />
+          <path d="M342.511 105.869 L388.264 110.677 C392.307 111.102 395.166 115.431 394.65 120.345 L391.844 147.04 C391.327 151.955 387.631 155.594 383.588 155.169 L337.835 150.36 C333.792 149.935 330.933 145.607 331.449 140.692 L334.255 113.997 C334.772 109.083 338.468 105.444 342.511 105.869 Z" fill="url(#05-aromabestand-linear-gradient-14)" />
+          <line x1="341.342" y1="116.991" x2="339.121" y2="138.125" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="347.747" y1="117.665" x2="345.526" y2="138.798" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="354.153" y1="118.338" x2="351.932" y2="139.471" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="360.558" y1="119.011" x2="358.337" y2="140.145" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="366.964" y1="119.684" x2="364.743" y2="140.818" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="373.369" y1="120.358" x2="371.148" y2="141.491" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="379.775" y1="121.031" x2="377.554" y2="142.164" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="386.18" y1="121.704" x2="383.959" y2="142.838" fill="none" stroke="#8ea0b6" stroke-width="2.029" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <line x1="342.725" y1="112.638" x2="386.648" y2="117.255" fill="none" stroke="#ffffff" stroke-width="4.058" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M341.261 152.969 L379.694 157.009 C380.705 157.115 381.419 158.197 381.29 159.426 L381.057 161.65 C380.927 162.879 380.003 163.789 378.993 163.683 L340.56 159.643 C339.549 159.537 338.834 158.455 338.963 157.226 L339.197 155.002 C339.326 153.773 340.25 152.863 341.261 152.969 Z" fill="#d5e0e9" />
+          <path d="M350.19 252.871 C342.615 263.32 333.211 273.578 332.042 284.701 C331.008 294.529 336.726 303.186 344.812 304.036 C352.898 304.886 360.291 297.607 361.324 287.778 C362.493 276.655 355.426 264.667 350.19 252.871 Z" fill="#ffffff" opacity="0.9" />
+          <path d="M340.628 282.229 C338.252 287.228 338.778 291.031 342.204 293.641" fill="none" stroke="#0e9b35" stroke-width="3.043" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="05-aromabestand-_05-aromabestand-vorratsbox" data-name="05-aromabestand-vorratsbox">
+        <path d="M96.79 270.16 L420.379 270.16 L405.905 393.186 C404.527 407.659 395.912 415.585 380.06 416.964 L137.109 416.964 C121.257 416.964 112.297 409.727 110.23 395.253 Z" fill="#8d541b" />
+        <path d="M94.722 264.991 L418.311 264.991 L403.838 388.016 C402.459 402.49 393.844 410.416 377.992 411.795 L135.042 411.795 C119.19 411.795 110.23 404.558 108.162 390.084 Z" fill="url(#05-aromabestand-linear-gradient-15)" />
+      </g>
+      <path d="M386.263 267.058 L418.311 267.058 L403.838 388.016 C402.459 399.733 395.567 407.315 383.161 410.761 L371.789 410.761 Z" fill="url(#05-aromabestand-linear-gradient-16)" />
+      <g id="05-aromabestand-_05-aromabestand-box-rand" data-name="05-aromabestand-box-rand">
+        <path d="M95.756 259.821 L418.311 259.821 C422.879 259.821 426.582 263.524 426.582 268.092 L426.582 280.498 C426.582 285.066 422.879 288.769 418.311 288.769 L95.756 288.769 C91.188 288.769 87.486 285.066 87.486 280.498 L87.486 268.092 C87.486 263.524 91.188 259.821 95.756 259.821 Z" fill="#a96720" />
+        <path d="M94.722 255.686 L417.278 255.686 C421.845 255.686 425.548 259.389 425.548 263.957 L425.548 276.363 C425.548 280.93 421.845 284.633 417.278 284.633 L94.722 284.633 C90.155 284.633 86.452 280.93 86.452 276.363 L86.452 263.957 C86.452 259.389 90.155 255.686 94.722 255.686 Z" fill="url(#05-aromabestand-linear-gradient-17)" />
+        <line x1="100.925" y1="261.889" x2="411.075" y2="261.889" fill="none" stroke="#ffe5ad" stroke-width="4.135" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="05-aromabestand-_05-aromabestand-bestandslabel" data-name="05-aromabestand-bestandslabel">
+        <path d="M177.429 308.411 L331.47 308.411 C338.321 308.411 343.876 313.966 343.876 320.817 L343.876 376.644 C343.876 383.496 338.321 389.05 331.47 389.05 L177.429 389.05 C170.577 389.05 165.023 383.496 165.023 376.644 L165.023 320.817 C165.023 313.966 170.577 308.411 177.429 308.411 Z" fill="#ae722a" />
+        <path d="M176.395 305.31 L330.436 305.31 C337.287 305.31 342.842 310.864 342.842 317.716 L342.842 373.543 C342.842 380.394 337.287 385.949 330.436 385.949 L176.395 385.949 C169.543 385.949 163.989 380.394 163.989 373.543 L163.989 317.716 C163.989 310.864 169.543 305.31 176.395 305.31 Z" fill="url(#05-aromabestand-linear-gradient-18)" />
+        <g>
+          <path d="M198.105 319.07 C191.168 329.16 182.34 339.251 182.34 348.71 C182.34 357.417 189.398 364.476 198.105 364.476 C206.813 364.476 213.871 357.417 213.871 348.71 C213.871 339.251 205.042 329.16 198.105 319.07 Z" fill="url(#05-aromabestand-linear-gradient-19)" />
+          <path d="M189.907 342.404 C186.544 348.71 187.595 352.914 193.06 355.017" fill="none" stroke="#ffffff" stroke-width="2.523" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+        </g>
+        <line x1="233.256" y1="330.122" x2="322.165" y2="330.122" fill="none" stroke="#6487a8" stroke-width="6.203" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="233.256" y1="350.799" x2="284.947" y2="350.799" fill="none" stroke="#a3b8c7" stroke-width="5.169" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="302.522,360.103 311.827,368.374 328.368,349.765" fill="none" stroke="#21984b" stroke-width="5.169" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+</svg>

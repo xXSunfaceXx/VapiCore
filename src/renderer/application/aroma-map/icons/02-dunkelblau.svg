@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="02-dunkelblau-title">
+  <title id="02-dunkelblau-title">Aroma Glass · Dunkelblau</title>
+  <desc>VapiCore Aroma Glass. Durchscheinende Kreisfläche und kleiner mittiger Tropfen. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="02-dunkelblau-linear-gradient-1" x1="24" y1="24" x2="116.8" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="0.42" stop-color="#4b78dc" stop-opacity="0.065"/>
+      <stop offset="1" stop-color="#4b78dc" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="02-dunkelblau-linear-gradient-2" x1="24" y1="24" x2="116.8" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.76"/>
+      <stop offset="0.3" stop-color="#acc8ff" stop-opacity="0.38"/>
+      <stop offset="0.65" stop-color="#4b78dc" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2449a1" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="02-dunkelblau-linear-gradient-3" x1="28" y1="28" x2="119.2" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2449a1" stop-opacity="0.2"/>
+      <stop offset="0.45" stop-color="#4b78dc" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.25"/>
+    </linearGradient>
+    <radialGradient id="02-dunkelblau-radial-gradient-1" cx="0" cy="0" r="147" gradientTransform="matrix(1 0 0 0.367 256 400)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#acc8ff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#4b78dc" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#4b78dc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="02-dunkelblau-linear-gradient-4" x1="63" y1="43.742" x2="63" y2="194" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="0.65" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.015"/>
+    </linearGradient>
+    <linearGradient id="02-dunkelblau-linear-gradient-5" x1="211" y1="190" x2="248.078" y2="316.404" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#acc8ff" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#4b78dc" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#2449a1" stop-opacity="0.74"/>
+    </linearGradient>
+    <linearGradient id="02-dunkelblau-linear-gradient-6" x1="211" y1="190" x2="248.078" y2="316.404" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="0.4" stop-color="#acc8ff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#2449a1" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="02-dunkelblau-linear-gradient-7" x1="220" y1="199" x2="282.016" y2="243.297" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.015"/>
+    </linearGradient>
+  </defs>
+  <title>02-dunkelblau.svg</title>
+  <g id="02-dunkelblau-glass-02-dunkelblau-glas">
+    <circle cx="256" cy="259" r="232" fill="none" stroke="#2449a1" stroke-width="3" opacity="0.09"/>
+    <circle cx="256" cy="256" r="232" fill="url(#02-dunkelblau-linear-gradient-1)" stroke="url(#02-dunkelblau-linear-gradient-2)" stroke-width="2.6"/>
+    <circle cx="256" cy="256" r="228" fill="none" stroke="url(#02-dunkelblau-linear-gradient-3)" stroke-width="1.5"/>
+    <ellipse cx="256" cy="400" rx="147" ry="54" fill="url(#02-dunkelblau-radial-gradient-1)"/>
+    <path d="M63 164 C99.135 90.388 173.997 43.742 256 43.742 C338.003 43.742 412.865 90.388 449 164 C378 204 134 204 63 164 Z" fill="url(#02-dunkelblau-linear-gradient-4)"/>
+    <path d="M87 112 C141.994 47.517 228.902 19.971 311 41" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.54"/>
+    <path d="M171 461 C253.753 495.677 349.243 477.131 413 414" fill="none" stroke="#acc8ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+  </g>
+  <g id="02-dunkelblau-glass-02-dunkelblau-tropfen-mitte">
+    <path d="M256 192 C246 213 211 247 211 272 C211 301 231 324 256 324 C281 324 301 301 301 272 C301 247 266 213 256 192 Z" fill="#2449a1" opacity="0.055"/>
+    <path d="M256 190 C246 211 211 245 211 270 C211 299 231 322 256 322 C281 322 301 299 301 270 C301 245 266 211 256 190 Z" fill="url(#02-dunkelblau-linear-gradient-5)" stroke="url(#02-dunkelblau-linear-gradient-6)" stroke-width="1.5"/>
+    <path d="M255 199 C246 218 220 248 220 269 C220 277 222 284 226 287 C231 262 247 244 264 230 C260 217 257 207 255 199 Z" fill="url(#02-dunkelblau-linear-gradient-7)"/>
+    <path d="M232 262 C225 276 229 288 238 293" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.64"/>
+    <path d="M238.96 251.999 C238.108 253.672 236.539 254.581 235.456 254.029 C234.374 253.478 234.187 251.674 235.04 250.001 C235.892 248.328 237.461 247.419 238.544 247.971 C239.626 248.522 239.813 250.326 238.96 251.999 Z" fill="#ffffff" opacity="0.48"/>
+    <path d="M244 312 C262.667 316.667 277 310.667 287 294" fill="none" stroke="#acc8ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+  </g>
+</svg>

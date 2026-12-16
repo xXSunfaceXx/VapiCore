@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="suessholzwurzel-title"
+   version="1.1"
+   id="svg15"
+   sodipodi:docname="suessholzwurzel.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview15"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="svg15" />
+  <title
+     id="suessholzwurzel-title">Süßholzwurzel</title>
+  <defs
+     id="defs3">
+    <radialGradient
+       id="suessholzwurzel-cinnamon"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#dda56b"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#a06434"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#64371e"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#suessholzwurzel-cinnamon"
+       id="radialGradient15"
+       cx="-7.0287084"
+       cy="-10.428474"
+       r="34.690079"
+       gradientTransform="scale(0.44104828,2.2673255)"
+       fx="-7.0287084"
+       fy="-10.428474"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#suessholzwurzel-cinnamon"
+       id="radialGradient16"
+       cx="-7.0287084"
+       cy="-10.428474"
+       r="34.690079"
+       gradientTransform="scale(0.44104828,2.2673255)"
+       fx="-7.0287084"
+       fy="-10.428474"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="rotate(-1.5065619,2528.8234,-2268.9988)"
+     id="g7">
+    <path
+       d="m -7,-45 q 7,-3 14,1 L 9,43 Q 1,48 -8,42 Z"
+       fill="url(#suessholzwurzel-cinnamon)"
+       stroke="#895c31"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path3"
+       style="fill:url(#radialGradient16)" />
+    <path
+       d="m -5,-41 q -3,27 0,49 3,22 0,31"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path4" />
+    <path
+       d="m -1,-41 q -3,27 0,49 3,22 0,31"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path5" />
+    <path
+       d="M 4,-41 Q 1,-14 4,8 7,30 4,39"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6" />
+    <ellipse
+       cx="0"
+       cy="43"
+       rx="8.5"
+       ry="5"
+       fill="#dfc394"
+       stroke="#92643d"
+       stroke-width="0.8"
+       id="ellipse6" />
+    <circle
+       cx="0"
+       cy="43"
+       fill="#b38b57"
+       id="ellipse7"
+       r="2" />
+  </g>
+  <g
+     transform="translate(73 64) rotate(28)"
+     id="g11">
+    <path
+       d="M-7-45 Q0-48 7-44 L9 43 Q1 48-8 42Z"
+       fill="url(#suessholzwurzel-cinnamon)"
+       stroke="#895c31"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7" />
+    <path
+       d="M-5-41 Q-8-14 -5 8 T-5 39"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path8" />
+    <path
+       d="M-1-41 Q-4-14 -1 8 T-1 39"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9" />
+    <path
+       d="M4-41 Q1-14 4 8 T4 39"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10" />
+    <ellipse
+       cx="0"
+       cy="43"
+       rx="8.5"
+       ry="5"
+       fill="#dfc394"
+       stroke="#92643d"
+       stroke-width="0.8"
+       id="ellipse10" />
+    <ellipse
+       cx="0"
+       cy="43"
+       rx="2"
+       ry="2"
+       fill="#b38b57"
+       id="ellipse11" />
+  </g>
+  <g
+     transform="rotate(41.032146,-60.1387,156.49787)"
+     id="g15">
+    <path
+       d="m -7,-45 q 7,-3 14,1 L 9,43 Q 1,48 -8,42 Z"
+       fill="url(#suessholzwurzel-cinnamon)"
+       stroke="#895c31"
+       stroke-width="1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11"
+       style="fill:url(#radialGradient15)" />
+    <path
+       d="m -5,-41 q -3,27 0,49 3,22 0,31"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12" />
+    <path
+       d="m -1,-41 q -3,27 0,49 3,22 0,31"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13" />
+    <path
+       d="M 4,-41 Q 1,-14 4,8 7,30 4,39"
+       fill="none"
+       stroke="#e0b67b"
+       stroke-width="0.9"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path14" />
+    <ellipse
+       cx="0"
+       cy="43"
+       rx="8.5"
+       ry="5"
+       fill="#dfc394"
+       stroke="#92643d"
+       stroke-width="0.8"
+       id="ellipse14" />
+    <circle
+       cx="0"
+       cy="43"
+       fill="#b38b57"
+       id="ellipse15"
+       r="2" />
+  </g>
+  <desc
+     id="desc15">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

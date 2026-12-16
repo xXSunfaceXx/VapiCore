@@ -1,0 +1,20 @@
+Twemoji Graphics Notice
+=======================
+
+This project redistributes selected Twemoji SVG graphics.
+
+Upstream project:
+- https://github.com/twitter/twemoji
+
+Copyright notice (upstream):
+- Copyright 2019 Twitter, Inc and other contributors
+
+License for Twemoji graphics:
+- Creative Commons Attribution 4.0 International (CC BY 4.0)
+- https://creativecommons.org/licenses/by/4.0/
+
+Upstream graphics license text:
+- https://github.com/twitter/twemoji/blob/master/LICENSE-GRAPHICS
+
+This repository uses a curated subset and may regroup files into
+project-specific folders.

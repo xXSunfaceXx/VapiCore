@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   role="img"
+   aria-labelledby="03-datenbank-sperren-title"
+   version="1.1"
+   id="svg87"
+   sodipodi:docname="03-datenbank-sperren-close.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="namedview87"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.5937524"
+     inkscape:cx="149.01938"
+     inkscape:cy="287.99957"
+     inkscape:current-layer="g87" />
+  <title
+     id="03-datenbank-sperren-title">Datenbank sperren</title>
+  <desc
+     id="desc1">VapiCore Klarfarben v2. Eigenständiges rundes Datenbank-/TOTP-Icon mit kräftigen Farben, großem Motiv und kurzen Kontaktschatten. Reine Vektoren, außen transparent, ohne Richtungspfeile.</desc>
+  <defs
+     id="defs34">
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-1"
+       x1="24"
+       y1="23"
+       x2="488"
+       y2="487"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#b9263c"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#891b32"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-2"
+       x1="24"
+       y1="18"
+       x2="163.2"
+       y2="482"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#e65257"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#b9263c"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-3"
+       x1="92.166"
+       y1="135.889"
+       x2="98.42"
+       y2="219.071"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#168cdd"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#084486"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-4"
+       x1="92.166"
+       y1="135.889"
+       x2="292.206"
+       y2="192.609"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#40b6ff"
+         id="stop7" />
+      <stop
+         offset="0.5"
+         stop-color="#137dda"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#0752a9"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-5"
+       x1="92.166"
+       y1="103.027"
+       x2="101.393"
+       y2="178.133"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#dbf4ff"
+         id="stop10" />
+      <stop
+         offset="0.5"
+         stop-color="#8dd5ff"
+         id="stop11" />
+      <stop
+         offset="1"
+         stop-color="#4aa8ef"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-6"
+       x1="92.166"
+       y1="200.084"
+       x2="98.42"
+       y2="283.265"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#168cdd"
+         id="stop13" />
+      <stop
+         offset="1"
+         stop-color="#084486"
+         id="stop14" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-7"
+       x1="92.166"
+       y1="200.084"
+       x2="292.206"
+       y2="256.804"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#40b6ff"
+         id="stop15" />
+      <stop
+         offset="0.5"
+         stop-color="#137dda"
+         id="stop16" />
+      <stop
+         offset="1"
+         stop-color="#0752a9"
+         id="stop17" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-8"
+       x1="92.166"
+       y1="167.222"
+       x2="101.393"
+       y2="242.327"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#dbf4ff"
+         id="stop18" />
+      <stop
+         offset="0.5"
+         stop-color="#8dd5ff"
+         id="stop19" />
+      <stop
+         offset="1"
+         stop-color="#4aa8ef"
+         id="stop20" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-9"
+       x1="92.166"
+       y1="264.278"
+       x2="98.42"
+       y2="347.46"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#168cdd"
+         id="stop21" />
+      <stop
+         offset="1"
+         stop-color="#084486"
+         id="stop22" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-10"
+       x1="92.166"
+       y1="264.278"
+       x2="292.206"
+       y2="320.998"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#40b6ff"
+         id="stop23" />
+      <stop
+         offset="0.5"
+         stop-color="#137dda"
+         id="stop24" />
+      <stop
+         offset="1"
+         stop-color="#0752a9"
+         id="stop25" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-11"
+       x1="92.166"
+       y1="231.417"
+       x2="101.393"
+       y2="306.522"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#dbf4ff"
+         id="stop26" />
+      <stop
+         offset="0.5"
+         stop-color="#8dd5ff"
+         id="stop27" />
+      <stop
+         offset="1"
+         stop-color="#4aa8ef"
+         id="stop28" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-12"
+       x1="298.564"
+       y1="188.33"
+       x2="391.523"
+       y2="206.683"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop29" />
+      <stop
+         offset="0.5"
+         stop-color="#dbe7f2"
+         id="stop30" />
+      <stop
+         offset="1"
+         stop-color="#8fa7bb"
+         id="stop31" />
+    </linearGradient>
+    <linearGradient
+       id="03-datenbank-sperren-linear-gradient-13"
+       x1="268.576"
+       y1="278.537"
+       x2="315.337"
+       y2="403.763"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#fff071"
+         id="stop32" />
+      <stop
+         offset="0.5"
+         stop-color="#ffc522"
+         id="stop33" />
+      <stop
+         offset="1"
+         stop-color="#e79b0b"
+         id="stop34" />
+    </linearGradient>
+  </defs>
+  <g
+     id="03-datenbank-sperren-Layer_1"
+     data-name="Layer 1">
+    <g
+       id="03-datenbank-sperren-_03-datenbank-sperren-motiv"
+       data-name="03-datenbank-sperren-motiv"
+       transform="matrix(2.3444941,0,0,2.3444941,-553.94012,-419.99267)">
+      <g
+         id="03-datenbank-sperren-_03-datenbank-sperren-geschlossenes-schloss"
+         data-name="03-datenbank-sperren-geschlossenes-schloss">
+        <g
+           id="g87">
+          <path
+             d="M 299.532,285.309 V 236.94 c 0,-60.944 92.867,-60.944 92.867,0 v 48.369"
+             fill="none"
+             stroke="#638099"
+             stroke-width="22.25"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path80" />
+          <path
+             d="m 298.564,282.407 v -48.369 c 0,-60.944 92.868,-60.944 92.868,0 v 48.369"
+             fill="none"
+             stroke="url(#03-datenbank-sperren-linear-gradient-12)"
+             stroke-width="18.38"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path81"
+             style="stroke:url(#03-datenbank-sperren-linear-gradient-12)" />
+          <path
+             d="m 293.727,261.125 v -25.152 c 0,-23.217 10.964,-35.47 32.891,-36.76"
+             fill="none"
+             stroke="#ffffff"
+             stroke-width="3.869"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.75"
+             id="path82" />
+          <path
+             d="M 286.956,283.374 H 403.04 c 10.151,0 18.38,8.229 18.38,18.38 v 77.39 c 0,10.151 -8.229,18.38 -18.38,18.38 H 286.956 c -10.151,0 -18.38,-8.229 -18.38,-18.38 v -77.39 c 0,-10.151 8.229,-18.38 18.38,-18.38 z"
+             fill="#b8760c"
+             id="path83" />
+          <path
+             d="M 286.956,278.537 H 403.04 c 10.151,0 18.38,8.229 18.38,18.38 v 77.39 c 0,10.151 -8.229,18.38 -18.38,18.38 H 286.956 c -10.151,0 -18.38,-8.229 -18.38,-18.38 v -77.39 c 0,-10.151 8.229,-18.38 18.38,-18.38 z"
+             fill="url(#03-datenbank-sperren-linear-gradient-13)"
+             id="path84"
+             style="fill:url(#03-datenbank-sperren-linear-gradient-13)" />
+          <path
+             d="m 282.119,294.983 c 0,-3.87 2.58,-5.805 7.739,-5.805 h 111.247"
+             fill="none"
+             stroke="#fff5b0"
+             stroke-width="3.869"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.75"
+             id="path85" />
+          <line
+             x1="282.11899"
+             y1="306.591"
+             x2="282.11899"
+             y2="369.47"
+             fill="none"
+             stroke="#ffed7a"
+             stroke-width="3.869"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.5"
+             id="line85" />
+          <g
+             id="g86"
+             transform="matrix(2.0589397,0,0,2.0589397,-364.85049,-344.45251)">
+            <circle
+               cx="344.99799"
+               cy="322.069"
+               r="10.564"
+               fill="#85580d"
+               id="circle85" />
+            <path
+               d="m 340.596,328.231 -4.401,19.367 c 5.869,2.347 11.737,2.347 17.606,0 L 349.4,328.231 Z"
+               fill="#85580d"
+               id="path86" />
+          </g>
+          <line
+             x1="282.11899"
+             y1="383.013"
+             x2="406.91"
+             y2="383.013"
+             fill="none"
+             stroke="#cb8f0d"
+             stroke-width="2.128"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.6"
+             id="line86" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <metadata
+     id="metadata87">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Datenbank sperren</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

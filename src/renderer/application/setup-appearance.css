@@ -1,0 +1,19 @@
+.access-content.setup-content {
+  width: min(100%, 48rem);
+  font-size: 1.15rem;
+}
+.access-shell:has(.setup-content) .access-toolbar {
+  font-size: 1.1rem;
+}
+.access-content.setup-content p,
+.access-content.setup-content .setup-selected-directory {
+  font-size: 1.06rem;
+}
+.access-content.setup-content :is(.setup-password-heading, .setup-totp-heading) {
+  font-size: 1.15rem;
+}
+.setup-content input[type="checkbox"] {
+  width: 34px;
+  height: 20px;
+  --switch-thumb: 14px;
+}

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="hefe-title"
+   version="1.1"
+   id="svg21"
+   sodipodi:docname="hefe.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview21"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.1269531"
+     inkscape:cx="389.10225"
+     inkscape:cy="131.32756"
+     inkscape:current-layer="svg21" />
+  <title
+     id="hefe-title">Hefe</title>
+  <defs
+     id="defs7">
+    <radialGradient
+       id="hefe-yeastface"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#fff0cd"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#ead2a2"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#c5a577"
+         id="stop3" />
+    </radialGradient>
+    <linearGradient
+       id="hefe-yeastedge"
+       x1="0"
+       y1="0"
+       x2="0.8"
+       y2="1">
+      <stop
+         stop-color="#d9c196"
+         id="stop4" />
+      <stop
+         offset="1"
+         stop-color="#ad9065"
+         id="stop5" />
+    </linearGradient>
+    <linearGradient
+       id="hefe-yeasttop"
+       x1="0"
+       y1="0"
+       x2="0.8"
+       y2="1">
+      <stop
+         stop-color="#fff8de"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-color="#e6cfa4"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#hefe-yeasttop"
+       id="linearGradient22"
+       x1="-9.6039208"
+       y1="-26.239284"
+       x2="9.0551256"
+       y2="-2.9154759"
+       gradientTransform="scale(1.457738,0.68599434)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#hefe-yeastface"
+       id="radialGradient22"
+       cx="-11.95115"
+       cy="-2.5018512"
+       r="17.666919"
+       gradientTransform="scale(0.76980036,1.2990381)"
+       fx="-11.95115"
+       fy="-2.5018512"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#hefe-yeastedge"
+       id="linearGradient23"
+       x1="2.4944383"
+       y1="-8.819621"
+       x2="20.454394"
+       y2="13.630323"
+       gradientTransform="scale(0.80178373,1.2472191)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="matrix(1.6,0,0,1.6,55.9,77.2)"
+     id="g10">
+    <path
+       d="m -14,-10 18,-8 16,7 -18,9 z"
+       fill="url(#hefe-yeasttop)"
+       id="path7"
+       style="fill:url(#linearGradient22)" />
+    <path
+       d="M -14,-10 2,-2 V 17 L -14,9 Z"
+       fill="url(#hefe-yeastface)"
+       id="path8"
+       style="fill:url(#radialGradient22)" />
+    <path
+       d="m 2,-2 18,-9 V 8 L 2,17 Z"
+       fill="url(#hefe-yeastedge)"
+       id="path9"
+       style="fill:url(#linearGradient23)" />
+    <path
+       d="m -12,-9 14,6 16,-7"
+       fill="none"
+       opacity="0.55"
+       stroke="#fffaf1"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10" />
+  </g>
+  <g
+     transform="translate(84 91) scale(1.6)"
+     id="g14">
+    <path
+       d="M-14-10 L4-18 L20-11 L2-2Z"
+       fill="url(#hefe-yeasttop)"
+       id="path11" />
+    <path
+       d="M-14-10 L2-2 L2 17 L-14 9Z"
+       fill="url(#hefe-yeastface)"
+       id="path12" />
+    <path
+       d="M2-2 L20-11 L20 8 L2 17Z"
+       fill="url(#hefe-yeastedge)"
+       id="path13" />
+    <path
+       d="M-12-9 L2-3 L18-10"
+       fill="none"
+       opacity=".55"
+       stroke="#fffaf1"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path14" />
+  </g>
+  <ellipse
+     cx="44.900002"
+     cy="80.199997"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity="0.55"
+     id="ellipse14" />
+  <ellipse
+     cx="56.900002"
+     cy="84.199997"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity="0.55"
+     id="ellipse15" />
+  <ellipse
+     cx="54.900002"
+     cy="96.199997"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity="0.55"
+     id="ellipse16" />
+  <ellipse
+     cx="79"
+     cy="96"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity=".55"
+     id="ellipse17" />
+  <ellipse
+     cx="89"
+     cy="106"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity=".55"
+     id="ellipse18" />
+  <ellipse
+     cx="93"
+     cy="91"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity=".55"
+     id="ellipse19" />
+  <ellipse
+     cx="65.099998"
+     cy="64"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity="0.55"
+     id="ellipse20" />
+  <ellipse
+     cx="89"
+     cy="79"
+     rx="1.1"
+     ry="1.6"
+     fill="#ba9d70"
+     opacity=".55"
+     id="ellipse21" />
+  <desc
+     id="desc21">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="351.45001"
+   height="361.62299"
+   viewBox="0 0 351.45001 361.62299"
+   role="img"
+   aria-labelledby="06-kaufliste-title"
+   version="1.1"
+   id="svg126"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="06-kaufliste-title">Kaufliste</title>
+  <desc
+     id="desc1">VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs
+     id="defs15">
+    <linearGradient
+       id="06-kaufliste-linear-gradient-3"
+       x1="163.649"
+       y1="88.723999"
+       x2="368.392"
+       y2="239.69099"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#fff7de"
+         id="stop6" />
+    </linearGradient>
+    <linearGradient
+       id="06-kaufliste-linear-gradient-4"
+       x1="96.766998"
+       y1="245.347"
+       x2="244.98199"
+       y2="515.62097"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#319eff"
+         id="stop7" />
+      <stop
+         offset="0.5"
+         stop-color="#0877e6"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#0752b7"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="06-kaufliste-linear-gradient-5"
+       x1="82.292"
+       y1="229.83701"
+       x2="89.75"
+       y2="301.439"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#319eff"
+         id="stop10" />
+      <stop
+         offset="0.5"
+         stop-color="#0877e6"
+         id="stop11" />
+      <stop
+         offset="1"
+         stop-color="#0752b7"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="06-kaufliste-linear-gradient-6"
+       x1="231.185"
+       y1="275.332"
+       x2="382.14499"
+       y2="328.16901"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop13" />
+      <stop
+         offset="0.5"
+         stop-color="#d9e3ed"
+         id="stop14" />
+      <stop
+         offset="1"
+         stop-color="#9eaebf"
+         id="stop15" />
+    </linearGradient>
+  </defs>
+  <title
+     id="title15">06-kaufliste.svg</title>
+  <g
+     id="06-kaufliste-Layer_1"
+     data-name="Layer 1"
+     transform="translate(-82.292001,-74.805983)">
+    <g
+       id="06-kaufliste-_06-kaufliste-kontaktschatten"
+       data-name="06-kaufliste-kontaktschatten">
+      <g
+         opacity="0.035"
+         id="g55">
+        <path
+           d="m 118.379,244.109 31.019,-97.194 c 3.447,-7.582 10.685,-11.373 21.714,-11.373 h 181.98 c 11.029,0 18.267,5.859 21.714,17.577 l 25.849,90.99"
+           fill="none"
+           stroke="#132239"
+           stroke-width="16.544"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path19" />
+        <path
+           d="m 123.549,237.905 29.985,-86.854 c 2.758,-6.204 9.306,-9.306 19.646,-9.306 h 179.912 c 6.893,0 11.718,4.136 14.476,12.408 l 24.815,83.752"
+           fill="none"
+           stroke="#132239"
+           stroke-width="5.17"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path20" />
+        <g
+           id="g31">
+          <path
+             d="M 180.4,97.672 328.726,84.696 c 5.689,-0.498 10.704,3.71 11.202,9.399 l 14.959,170.987 c 0.498,5.689 -3.71,10.704 -9.399,11.202 L 197.162,289.26 c -5.689,0.498 -10.704,-3.71 -11.202,-9.399 L 171.001,108.874 c -0.498,-5.689 3.71,-10.704 9.399,-11.202 z"
+             fill="#132239"
+             id="path21" />
+          <path
+             d="M 176.949,93.823 325.276,80.846 c 5.688,-0.498 10.703,3.71 11.201,9.399 l 14.96,170.987 c 0.497,5.689 -3.711,10.704 -9.4,11.202 l -148.326,12.977 c -5.689,0.497 -10.704,-3.711 -11.202,-9.4 L 167.55,105.024 c -0.498,-5.689 3.71,-10.704 9.399,-11.201 z"
+             fill="#132239"
+             id="path22" />
+          <path
+             d="m 186.103,127.273 7.842,6.58 11.008,-16.532"
+             fill="none"
+             stroke="#132239"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path23" />
+          <path
+             d="m 219.824,121.209 95.795,-8.381"
+             fill="none"
+             stroke="#132239"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path24" />
+          <path
+             d="m 220.996,134.6 70.043,-6.128"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path25" />
+          <path
+             d="m 189.798,169.505 7.841,6.58 11.009,-16.533"
+             fill="none"
+             stroke="#132239"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path26" />
+          <path
+             d="m 223.519,163.441 95.794,-8.381"
+             fill="none"
+             stroke="#132239"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path27" />
+          <path
+             d="m 224.691,176.832 70.043,-6.128"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path28" />
+          <path
+             d="m 193.493,211.737 7.841,6.579 11.009,-16.532"
+             fill="none"
+             stroke="#132239"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path29" />
+          <path
+             d="m 227.214,205.673 95.794,-8.381"
+             fill="none"
+             stroke="#132239"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path30" />
+          <path
+             d="m 228.386,219.063 70.043,-6.128"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path31" />
+        </g>
+        <g
+           id="g33">
+          <path
+             d="m 101.835,255.483 h 320.534 l -25.85,154.063 c -2.068,14.475 -9.995,21.713 -23.781,21.713 H 151.466 c -13.097,0 -20.679,-6.893 -22.747,-20.679 z"
+             fill="#132239"
+             id="path32" />
+          <path
+             d="m 99.767,251.347 h 320.534 l -25.85,154.063 c -2.068,14.476 -9.995,21.713 -23.781,21.713 H 149.398 c -13.097,0 -20.679,-6.893 -22.747,-20.679 z"
+             fill="#132239"
+             id="path33" />
+        </g>
+        <path
+           d="m 159.738,295.808 h 1.034 c 4.568,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.704,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 304.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path34" />
+        <path
+           d="m 154.568,304.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path35" />
+        <path
+           d="m 204.199,295.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 304.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path36" />
+        <path
+           d="m 199.029,304.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path37" />
+        <path
+           d="m 248.66,295.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 304.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path38" />
+        <path
+           d="m 243.49,304.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path39" />
+        <path
+           d="m 293.121,295.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 304.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path40" />
+        <path
+           d="m 287.951,304.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path41" />
+        <path
+           d="m 337.582,295.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 304.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path42" />
+        <path
+           d="m 332.412,304.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path43" />
+        <path
+           d="m 382.043,295.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.271,-3.703 -8.271,-8.271 V 304.08 c 0,-4.568 3.703,-8.272 8.271,-8.272 z"
+           fill="#132239"
+           id="path44" />
+        <path
+           d="m 376.873,304.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path45" />
+        <g
+           id="g48">
+          <path
+             d="m 97.699,239.973 h 324.67 c 6.281,0 11.373,5.093 11.373,11.374 v 13.442 c 0,6.281 -5.092,11.374 -11.373,11.374 H 97.699 c -6.281,0 -11.373,-5.093 -11.373,-11.374 v -13.442 c 0,-6.281 5.092,-11.374 11.373,-11.374 z"
+             fill="#132239"
+             id="path46" />
+          <path
+             d="m 96.665,235.837 h 324.67 c 6.281,0 11.373,5.093 11.373,11.374 v 13.442 c 0,6.281 -5.092,11.374 -11.373,11.374 H 96.665 c -6.281,0 -11.373,-5.093 -11.373,-11.374 v -13.442 c 0,-6.281 5.092,-11.374 11.373,-11.374 z"
+             fill="#132239"
+             id="path47" />
+          <path
+             d="M 100.801,243.075 H 418.233"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.8"
+             id="path48" />
+        </g>
+        <g
+           id="g52">
+          <path
+             d="m 387.213,360.949 c 0,41.686 -33.793,75.48 -75.48,75.48 -41.687,0 -75.481,-33.794 -75.481,-75.48 0,-41.687 33.794,-75.481 75.481,-75.481 41.687,0 75.48,33.794 75.48,75.481 z"
+             fill="#132239"
+             opacity="0.5"
+             id="path49" />
+          <path
+             d="m 385.145,356.813 c 0,41.687 -33.793,75.48 -75.48,75.48 -41.687,0 -75.48,-33.793 -75.48,-75.48 0,-41.687 33.793,-75.481 75.48,-75.481 41.687,0 75.48,33.794 75.48,75.481 z"
+             fill="#132239"
+             id="path50" />
+          <path
+             d="m 373.772,356.813 c 0,35.405 -28.702,64.106 -64.107,64.106 -35.405,0 -64.107,-28.701 -64.107,-64.106 0,-35.405 28.702,-64.107 64.107,-64.107 35.405,0 64.107,28.702 64.107,64.107 z"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.102"
+             id="path51" />
+          <path
+             d="m 368.602,356.813 c 0,32.55 -26.387,58.937 -58.937,58.937 -32.55,0 -58.937,-26.387 -58.937,-58.937 0,-32.55 26.387,-58.937 58.937,-58.937 32.55,0 58.937,26.387 58.937,58.937 z"
+             fill="none"
+             stroke="#132239"
+             stroke-width="2.068"
+             id="path52" />
+        </g>
+        <g
+           id="g54">
+          <path
+             d="m 336.548,328.895 c -31.019,-22.747 -55.834,0 -55.834,28.952 0,31.019 26.883,49.631 54.8,24.815 M 269.34,345.439 h 47.563 m -47.563,17.578 h 42.393"
+             fill="none"
+             stroke="#132239"
+             stroke-width="10.34"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path53" />
+          <path
+             d="m 336.548,326.827 c -31.019,-22.747 -55.834,0 -55.834,28.952 0,31.019 26.883,49.631 54.8,24.815 M 269.34,343.371 h 47.563 m -47.563,17.578 h 42.393"
+             fill="none"
+             stroke="#132239"
+             stroke-width="9.306"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path54" />
+        </g>
+      </g>
+      <g
+         opacity="0.12"
+         id="g91">
+        <path
+           d="m 117.379,242.109 31.019,-97.194 c 3.447,-7.582 10.685,-11.373 21.714,-11.373 h 181.98 c 11.029,0 18.267,5.859 21.714,17.577 l 25.849,90.99"
+           fill="none"
+           stroke="#132239"
+           stroke-width="16.544"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path55" />
+        <path
+           d="m 122.549,235.905 29.985,-86.854 c 2.758,-6.204 9.306,-9.306 19.646,-9.306 h 179.912 c 6.893,0 11.718,4.136 14.476,12.408 l 24.815,83.752"
+           fill="none"
+           stroke="#132239"
+           stroke-width="5.17"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path56" />
+        <g
+           id="g67">
+          <path
+             d="M 179.4,95.672 327.726,82.696 c 5.689,-0.498 10.704,3.71 11.202,9.399 l 14.959,170.987 c 0.498,5.689 -3.71,10.704 -9.399,11.202 L 196.162,287.26 c -5.689,0.498 -10.704,-3.71 -11.202,-9.399 L 170.001,106.874 c -0.498,-5.689 3.71,-10.704 9.399,-11.202 z"
+             fill="#132239"
+             id="path57" />
+          <path
+             d="M 175.949,91.823 324.276,78.846 c 5.688,-0.498 10.703,3.71 11.201,9.399 l 14.96,170.987 c 0.497,5.689 -3.711,10.704 -9.4,11.202 l -148.326,12.977 c -5.689,0.497 -10.704,-3.711 -11.202,-9.4 L 166.55,103.024 c -0.498,-5.689 3.71,-10.704 9.399,-11.201 z"
+             fill="#132239"
+             id="path58" />
+          <path
+             d="m 185.103,125.273 7.842,6.58 11.008,-16.532"
+             fill="none"
+             stroke="#132239"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path59" />
+          <path
+             d="m 218.824,119.209 95.795,-8.381"
+             fill="none"
+             stroke="#132239"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path60" />
+          <path
+             d="m 219.996,132.6 70.043,-6.128"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path61" />
+          <path
+             d="m 188.798,167.505 7.841,6.58 11.009,-16.533"
+             fill="none"
+             stroke="#132239"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path62" />
+          <path
+             d="m 222.519,161.441 95.794,-8.381"
+             fill="none"
+             stroke="#132239"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path63" />
+          <path
+             d="m 223.691,174.832 70.043,-6.128"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path64" />
+          <path
+             d="m 192.493,209.737 7.841,6.579 11.009,-16.532"
+             fill="none"
+             stroke="#132239"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path65" />
+          <path
+             d="m 226.214,203.673 95.794,-8.381"
+             fill="none"
+             stroke="#132239"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path66" />
+          <path
+             d="m 227.386,217.063 70.043,-6.128"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path67" />
+        </g>
+        <g
+           id="g69">
+          <path
+             d="m 100.835,253.483 h 320.534 l -25.85,154.063 c -2.068,14.475 -9.995,21.713 -23.781,21.713 H 150.466 c -13.097,0 -20.679,-6.893 -22.747,-20.679 z"
+             fill="#132239"
+             id="path68" />
+          <path
+             d="m 98.767,249.347 h 320.534 l -25.85,154.063 c -2.068,14.476 -9.995,21.713 -23.781,21.713 H 148.398 c -13.097,0 -20.679,-6.893 -22.747,-20.679 z"
+             fill="#132239"
+             id="path69" />
+        </g>
+        <path
+           d="m 158.738,293.808 h 1.034 c 4.568,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.704,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 302.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path70" />
+        <path
+           d="m 153.568,302.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path71" />
+        <path
+           d="m 203.199,293.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 302.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path72" />
+        <path
+           d="m 198.029,302.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path73" />
+        <path
+           d="m 247.66,293.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 302.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path74" />
+        <path
+           d="m 242.49,302.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path75" />
+        <path
+           d="m 292.121,293.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 302.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path76" />
+        <path
+           d="m 286.951,302.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path77" />
+        <path
+           d="m 336.582,293.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 302.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+           fill="#132239"
+           id="path78" />
+        <path
+           d="m 331.412,302.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path79" />
+        <path
+           d="m 381.043,293.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.271,-3.703 -8.271,-8.271 V 302.08 c 0,-4.568 3.703,-8.272 8.271,-8.272 z"
+           fill="#132239"
+           id="path80" />
+        <path
+           d="m 375.873,302.08 v 66.175"
+           fill="none"
+           stroke="#132239"
+           stroke-width="3.102"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path81" />
+        <g
+           id="g84">
+          <path
+             d="m 96.699,237.973 h 324.67 c 6.281,0 11.373,5.093 11.373,11.374 v 13.442 c 0,6.281 -5.092,11.374 -11.373,11.374 H 96.699 c -6.281,0 -11.373,-5.093 -11.373,-11.374 v -13.442 c 0,-6.281 5.092,-11.374 11.373,-11.374 z"
+             fill="#132239"
+             id="path82" />
+          <path
+             d="m 95.665,233.837 h 324.67 c 6.281,0 11.373,5.093 11.373,11.374 v 13.442 c 0,6.281 -5.092,11.374 -11.373,11.374 H 95.665 c -6.281,0 -11.373,-5.093 -11.373,-11.374 v -13.442 c 0,-6.281 5.092,-11.374 11.373,-11.374 z"
+             fill="#132239"
+             id="path83" />
+          <path
+             d="M 99.801,241.075 H 417.233"
+             fill="none"
+             stroke="#132239"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             opacity="0.8"
+             id="path84" />
+        </g>
+        <g
+           id="g88">
+          <path
+             d="m 386.213,358.949 c 0,41.686 -33.793,75.48 -75.48,75.48 -41.687,0 -75.481,-33.794 -75.481,-75.48 0,-41.687 33.794,-75.481 75.481,-75.481 41.687,0 75.48,33.794 75.48,75.481 z"
+             fill="#132239"
+             opacity="0.5"
+             id="path85" />
+          <path
+             d="m 384.145,354.813 c 0,41.687 -33.793,75.48 -75.48,75.48 -41.687,0 -75.48,-33.793 -75.48,-75.48 0,-41.687 33.793,-75.481 75.48,-75.481 41.687,0 75.48,33.794 75.48,75.481 z"
+             fill="#132239"
+             id="path86" />
+          <path
+             d="m 372.772,354.813 c 0,35.405 -28.702,64.106 -64.107,64.106 -35.405,0 -64.107,-28.701 -64.107,-64.106 0,-35.405 28.702,-64.107 64.107,-64.107 35.405,0 64.107,28.702 64.107,64.107 z"
+             fill="none"
+             stroke="#132239"
+             stroke-width="3.102"
+             id="path87" />
+          <path
+             d="m 367.602,354.813 c 0,32.55 -26.387,58.937 -58.937,58.937 -32.55,0 -58.937,-26.387 -58.937,-58.937 0,-32.55 26.387,-58.937 58.937,-58.937 32.55,0 58.937,26.387 58.937,58.937 z"
+             fill="none"
+             stroke="#132239"
+             stroke-width="2.068"
+             id="path88" />
+        </g>
+        <g
+           id="g90">
+          <path
+             d="m 335.548,326.895 c -31.019,-22.747 -55.834,0 -55.834,28.952 0,31.019 26.883,49.631 54.8,24.815 M 268.34,343.439 h 47.563 m -47.563,17.578 h 42.393"
+             fill="none"
+             stroke="#132239"
+             stroke-width="10.34"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path89" />
+          <path
+             d="m 335.548,324.827 c -31.019,-22.747 -55.834,0 -55.834,28.952 0,31.019 26.883,49.631 54.8,24.815 M 268.34,341.371 h 47.563 m -47.563,17.578 h 42.393"
+             fill="none"
+             stroke="#132239"
+             stroke-width="9.306"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path90" />
+        </g>
+      </g>
+    </g>
+    <g
+       id="06-kaufliste-_06-kaufliste-motiv"
+       data-name="06-kaufliste-motiv">
+      <g
+         id="06-kaufliste-_06-kaufliste-korbgriff"
+         data-name="06-kaufliste-korbgriff">
+        <path
+           d="m 115.379,238.109 31.019,-97.194 c 3.447,-7.582 10.685,-11.373 21.714,-11.373 h 181.98 c 11.029,0 18.267,5.859 21.714,17.577 l 25.849,90.99"
+           fill="none"
+           stroke="#0745a1"
+           stroke-width="16.544"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path91" />
+      </g>
+      <path
+         d="m 120.549,231.905 29.985,-86.854 c 2.758,-6.204 9.306,-9.306 19.646,-9.306 h 179.912 c 6.893,0 11.718,4.136 14.476,12.408 l 24.815,83.752"
+         fill="none"
+         stroke="#329eff"
+         stroke-width="5.17"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path92" />
+      <g
+         id="06-kaufliste-_06-kaufliste-einkaufsliste"
+         data-name="06-kaufliste-einkaufsliste">
+        <g
+           id="g103">
+          <path
+             d="M 177.4,91.672 325.726,78.696 c 5.689,-0.498 10.704,3.71 11.202,9.399 l 14.959,170.987 c 0.498,5.689 -3.71,10.704 -9.399,11.202 L 194.162,283.26 c -5.689,0.498 -10.704,-3.71 -11.202,-9.399 L 168.001,102.874 c -0.498,-5.689 3.71,-10.704 9.399,-11.202 z"
+             fill="#ccc4a1"
+             id="path93" />
+          <path
+             d="M 173.949,87.823 322.276,74.846 c 5.688,-0.498 10.703,3.71 11.201,9.399 l 14.96,170.987 c 0.497,5.689 -3.711,10.704 -9.4,11.202 l -148.326,12.977 c -5.689,0.497 -10.704,-3.711 -11.202,-9.4 L 164.55,99.024 c -0.498,-5.689 3.71,-10.704 9.399,-11.201 z"
+             fill="url(#06-kaufliste-linear-gradient-3)"
+             id="path94"
+             style="fill:url(#06-kaufliste-linear-gradient-3)" />
+          <path
+             d="m 183.103,121.273 7.842,6.58 11.008,-16.532"
+             fill="none"
+             stroke="#1a9d47"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path95" />
+          <path
+             d="m 216.824,115.209 95.795,-8.381"
+             fill="none"
+             stroke="#b4bbc2"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path96" />
+          <path
+             d="m 217.996,128.6 70.043,-6.128"
+             fill="none"
+             stroke="#d9dde1"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path97" />
+          <path
+             d="m 186.798,163.505 7.841,6.58 11.009,-16.533"
+             fill="none"
+             stroke="#1a9d47"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path98" />
+          <path
+             d="m 220.519,157.441 95.794,-8.381"
+             fill="none"
+             stroke="#b4bbc2"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path99" />
+          <path
+             d="m 221.691,170.832 70.043,-6.128"
+             fill="none"
+             stroke="#d9dde1"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path100" />
+          <path
+             d="m 190.493,205.737 7.841,6.579 11.009,-16.532"
+             fill="none"
+             stroke="#1a9d47"
+             stroke-width="5.17"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path101" />
+          <path
+             d="m 224.214,199.673 95.794,-8.381"
+             fill="none"
+             stroke="#b4bbc2"
+             stroke-width="6.204"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path102" />
+          <path
+             d="m 225.386,213.063 70.043,-6.128"
+             fill="none"
+             stroke="#d9dde1"
+             stroke-width="4.136"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             id="path103" />
+        </g>
+      </g>
+      <g
+         id="06-kaufliste-_06-kaufliste-einkaufskorb"
+         data-name="06-kaufliste-einkaufskorb">
+        <path
+           d="m 98.835,249.483 h 320.534 l -25.85,154.063 c -2.068,14.475 -9.995,21.713 -23.781,21.713 H 148.466 c -13.097,0 -20.679,-6.893 -22.747,-20.679 z"
+           fill="#063e9a"
+           id="path104" />
+        <path
+           d="m 96.767,245.347 h 320.534 l -25.85,154.063 c -2.068,14.476 -9.995,21.713 -23.781,21.713 H 146.398 c -13.097,0 -20.679,-6.893 -22.747,-20.679 z"
+           fill="url(#06-kaufliste-linear-gradient-4)"
+           id="path105"
+           style="fill:url(#06-kaufliste-linear-gradient-4)" />
+      </g>
+      <path
+         d="m 156.738,289.808 h 1.034 c 4.568,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.704,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 298.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+         fill="#004b9d"
+         id="path106" />
+      <path
+         d="m 151.568,298.08 v 66.175"
+         fill="none"
+         stroke="#0b65c2"
+         stroke-width="3.102"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path107" />
+      <path
+         d="m 201.199,289.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 298.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+         fill="#004b9d"
+         id="path108" />
+      <path
+         d="m 196.029,298.08 v 66.175"
+         fill="none"
+         stroke="#0b65c2"
+         stroke-width="3.102"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path109" />
+      <path
+         d="m 245.66,289.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 298.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+         fill="#004b9d"
+         id="path110" />
+      <path
+         d="m 240.49,298.08 v 66.175"
+         fill="none"
+         stroke="#0b65c2"
+         stroke-width="3.102"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path111" />
+      <path
+         d="m 290.121,289.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 298.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+         fill="#004b9d"
+         id="path112" />
+      <path
+         d="m 284.951,298.08 v 66.175"
+         fill="none"
+         stroke="#0b65c2"
+         stroke-width="3.102"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path113" />
+      <path
+         d="m 334.582,289.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.272,-3.703 -8.272,-8.271 V 298.08 c 0,-4.568 3.704,-8.272 8.272,-8.272 z"
+         fill="#004b9d"
+         id="path114" />
+      <path
+         d="m 329.412,298.08 v 66.175"
+         fill="none"
+         stroke="#0b65c2"
+         stroke-width="3.102"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path115" />
+      <path
+         d="m 379.043,289.808 h 1.034 c 4.569,0 8.272,3.704 8.272,8.272 v 68.243 c 0,4.568 -3.703,8.271 -8.272,8.271 h -1.034 c -4.568,0 -8.271,-3.703 -8.271,-8.271 V 298.08 c 0,-4.568 3.703,-8.272 8.271,-8.272 z"
+         fill="#004b9d"
+         id="path116" />
+      <path
+         d="m 373.873,298.08 v 66.175"
+         fill="none"
+         stroke="#0b65c2"
+         stroke-width="3.102"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path117" />
+      <g
+         id="06-kaufliste-_06-kaufliste-korb-rand"
+         data-name="06-kaufliste-korb-rand">
+        <path
+           d="m 94.699,233.973 h 324.67 c 6.281,0 11.373,5.093 11.373,11.374 v 13.442 c 0,6.281 -5.092,11.374 -11.373,11.374 H 94.699 c -6.281,0 -11.373,-5.093 -11.373,-11.374 v -13.442 c 0,-6.281 5.092,-11.374 11.373,-11.374 z"
+           fill="#074baf"
+           id="path118" />
+        <path
+           d="m 93.665,229.837 h 324.67 c 6.281,0 11.373,5.093 11.373,11.374 v 13.442 c 0,6.281 -5.092,11.374 -11.373,11.374 H 93.665 c -6.281,0 -11.373,-5.093 -11.373,-11.374 v -13.442 c 0,-6.281 5.092,-11.374 11.373,-11.374 z"
+           fill="url(#06-kaufliste-linear-gradient-5)"
+           id="path119"
+           style="fill:url(#06-kaufliste-linear-gradient-5)" />
+        <path
+           d="M 97.801,237.075 H 415.233"
+           fill="none"
+           stroke="#69c1ff"
+           stroke-width="4.136"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           opacity="0.8"
+           id="path120" />
+      </g>
+      <g
+         id="06-kaufliste-_06-kaufliste-euro-muenze"
+         data-name="06-kaufliste-euro-muenze">
+        <path
+           d="m 384.213,354.949 c 0,41.686 -33.793,75.48 -75.48,75.48 -41.687,0 -75.481,-33.794 -75.481,-75.48 0,-41.687 33.794,-75.481 75.481,-75.481 41.687,0 75.48,33.794 75.48,75.481 z"
+           fill="#053979"
+           opacity="0.5"
+           id="path121" />
+        <path
+           d="m 382.145,350.813 c 0,41.687 -33.793,75.48 -75.48,75.48 -41.687,0 -75.48,-33.793 -75.48,-75.48 0,-41.687 33.793,-75.481 75.48,-75.481 41.687,0 75.48,33.794 75.48,75.481 z"
+           fill="url(#06-kaufliste-linear-gradient-6)"
+           id="path122"
+           style="fill:url(#06-kaufliste-linear-gradient-6)" />
+        <path
+           d="m 370.772,350.813 c 0,35.405 -28.702,64.106 -64.107,64.106 -35.405,0 -64.107,-28.701 -64.107,-64.106 0,-35.405 28.702,-64.107 64.107,-64.107 35.405,0 64.107,28.702 64.107,64.107 z"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="3.102"
+           id="path123" />
+        <path
+           d="m 365.602,350.813 c 0,32.55 -26.387,58.937 -58.937,58.937 -32.55,0 -58.937,-26.387 -58.937,-58.937 0,-32.55 26.387,-58.937 58.937,-58.937 32.55,0 58.937,26.387 58.937,58.937 z"
+           fill="none"
+           stroke="#94a3b7"
+           stroke-width="2.068"
+           id="path124" />
+      </g>
+      <g
+         id="06-kaufliste-_06-kaufliste-euro-symbol"
+         data-name="06-kaufliste-euro-symbol">
+        <path
+           d="m 333.548,322.895 c -31.019,-22.747 -55.834,0 -55.834,28.952 0,31.019 26.883,49.631 54.8,24.815 M 266.34,339.439 h 47.563 m -47.563,17.578 h 42.393"
+           fill="none"
+           stroke="#ffffff"
+           stroke-width="10.34"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path125" />
+        <path
+           d="m 333.548,320.827 c -31.019,-22.747 -55.834,0 -55.834,28.952 0,31.019 26.883,49.631 54.8,24.815 M 266.34,337.371 h 47.563 m -47.563,17.578 h 42.393"
+           fill="none"
+           stroke="#3b5277"
+           stroke-width="9.306"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="path126" />
+      </g>
+    </g>
+  </g>
+</svg>

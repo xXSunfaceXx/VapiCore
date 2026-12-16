@@ -1,0 +1,190 @@
+.exchange-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+.exchange-panel > label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.exchange-panel > label.exchange-toggle {
+  flex-direction: row;
+  align-items: center;
+}
+.exchange-toggle span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.exchange-panel input:not([type="checkbox"]),
+.exchange-panel select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.exchange-panel select:disabled {
+  color: var(--muted);
+  opacity: 0.75;
+  cursor: default;
+}
+.exchange-panel :is([data-qr-recipe-name], [data-qr-ingredient-name]) {
+  font-weight: 600;
+}
+.exchange-panel > button {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.exchange-panel p,
+.exchange-panel h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.exchange-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  margin: 0;
+}
+.exchange-summary dd {
+  margin: 0;
+  text-align: right;
+}
+.exchange-recipe-name small {
+  display: block;
+  white-space: normal;
+  color: var(--status-warning);
+}
+.exchange-table-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+.recipe-source-input {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.recipe-source-input label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.recipe-source-input textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 130px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.atf-link-input {
+  --link-padding-y: 4px;
+  display: grid;
+  grid-template-columns: calc(max(2ch, var(--link-number-width)) + 1em) minmax(0, 1fr);
+  font-family: ui-monospace, monospace;
+  line-height: var(--link-line-height);
+  direction: ltr;
+}
+.atf-link-numbers {
+  position: relative;
+  overflow: hidden;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: var(--multiline-radius) 0 0 var(--multiline-radius);
+  user-select: none;
+  pointer-events: none;
+}
+.atf-link-numbers > span {
+  position: absolute;
+  top: var(--link-padding-y);
+  right: 0.5em;
+  white-space: pre;
+  text-align: right;
+}
+.recipe-source-input .atf-link-input > textarea[wrap="off"] {
+  text-align: left;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow: auto;
+  padding-block: var(--link-padding-y);
+  border-radius: 0 var(--multiline-radius) var(--multiline-radius) 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 var(--link-line-height),
+    color-mix(in srgb, var(--text) 6%, transparent) var(--link-line-height) calc(2 * var(--link-line-height))
+  );
+  background-attachment: local;
+  background-position: 0 var(--link-padding-y);
+}
+.recipe-source-input button {
+  align-self: center;
+  max-width: 100%;
+}
+
+.recipe-qr-image {
+  display: block;
+  width: min(100%, 1024px);
+  padding: 0;
+  margin: 0 auto;
+  background: white;
+  border: 0;
+}
+.ingredient-qr-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.ingredient-qr-options .check-field {
+  margin: 0;
+  white-space: nowrap;
+}
+.recipe-qr-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.exchange-flavors {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.exchange-flavors .table-scroll {
+  max-height: 40vh;
+}
+.exchange-flavors-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+.exchange-flavors-options .check-field {
+  width: auto;
+}
+
+.recipe-folder-import {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.recipe-folder-import > button {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.recipe-folder-import > label {
+  display: grid;
+  gap: 5px;
+}

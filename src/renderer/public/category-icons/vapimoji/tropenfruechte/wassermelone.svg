@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="wassermelone-title">
+  <title id="wassermelone-title">Wassermelone</title>
+  <desc>Eigenständiger Wassermelonenkeil für VapiCore: saftige rote Schnittflächen, natürliche Kerne und eine helle Schalenschicht nur entlang der grünen Rundung. Freigestellte reine Vektorgrafik.</desc>
+  <defs>
+    <radialGradient id="wassermelone-flesh" gradientUnits="userSpaceOnUse" cx="40" cy="43" r="71" fx="38" fy="37">
+      <stop stop-color="#ff8b73" /><stop offset=".4" stop-color="#fb5a58" />
+      <stop offset=".77" stop-color="#ee3b4b" /><stop offset="1" stop-color="#cd243e" />
+    </radialGradient>
+    <linearGradient id="wassermelone-side" gradientUnits="userSpaceOnUse" x1="58" y1="19" x2="110" y2="77">
+      <stop stop-color="#f66059" /><stop offset=".45" stop-color="#e44146" />
+      <stop offset="1" stop-color="#be203c" />
+    </linearGradient>
+    <linearGradient id="wassermelone-pith" gradientUnits="userSpaceOnUse" x1="28" y1="83" x2="86" y2="109">
+      <stop stop-color="#fff3c8" /><stop offset=".46" stop-color="#f5f2bf" />
+      <stop offset="1" stop-color="#d9eaa0" />
+    </linearGradient>
+    <linearGradient id="wassermelone-pith-side" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e8edb3" /><stop offset="1" stop-color="#a9cb79" />
+    </linearGradient>
+    <linearGradient id="wassermelone-rind" gradientUnits="userSpaceOnUse" x1="30" y1="88" x2="83" y2="114">
+      <stop stop-color="#71b64c" /><stop offset=".39" stop-color="#4b9c42" />
+      <stop offset="1" stop-color="#247d3d" />
+    </linearGradient>
+    <linearGradient id="wassermelone-rind-side" gradientUnits="userSpaceOnUse" x1="31" y1="103" x2="114" y2="91">
+      <stop stop-color="#3f8b36" /><stop offset=".5" stop-color="#236a35" />
+      <stop offset="1" stop-color="#164e30" />
+    </linearGradient>
+    <linearGradient id="wassermelone-seed" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#744739" /><stop offset=".4" stop-color="#45251f" />
+      <stop offset="1" stop-color="#241719" />
+    </linearGradient>
+    <linearGradient id="wassermelone-seed-glint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d7a47d" stop-opacity=".48" />
+      <stop offset="1" stop-color="#b27355" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="wassermelone-juicy" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe0bb" stop-opacity=".44" />
+      <stop offset=".55" stop-color="#ffb59d" stop-opacity=".08" />
+      <stop offset="1" stop-color="#ffb59d" stop-opacity="0" />
+    </linearGradient>
+    </defs>
+  <g transform="translate(-2 3)">
+    
+    <path d="M13 90C36 112 82 112 107 82L119 76C114 92 101 102 85 106C59 116 32 111 17 96Z" fill="url(#wassermelone-rind-side)" stroke="url(#wassermelone-rind-side)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M18 96C40 112 65 116 88 105C67 112 39 109 18 96Z" fill="#81ad43" opacity=".38" />
+    <path d="M88 104C98 99 108 90 114 82C109 93 100 101 89 106Z" fill="#153f28" opacity=".25" />
+    
+    <path d="M54 16L66 10L111.6 66.7L99.6 72.7Z" fill="url(#wassermelone-side)" stroke="url(#wassermelone-side)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M99.6 72.7L111.6 66.7L115.3 71.3L103.3 77.3Z" fill="url(#wassermelone-pith-side)" stroke="url(#wassermelone-pith-side)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M103.3 77.3L115.3 71.3L119 76L107 82Z" fill="url(#wassermelone-rind-side)" stroke="url(#wassermelone-rind-side)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M57 17L65.5 12.8L108.5 66.2L105.6 67.5C90 49 76 31 57 17Z" fill="url(#wassermelone-juicy)" opacity=".5" />
+    
+    <path d="M13 90C36 112 82 112 107 82L103.3 77.3C79 108 37 109 16 84.6Z" fill="url(#wassermelone-rind)" stroke="url(#wassermelone-rind)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M16 84.6C37 109 79 108 103.3 77.3L99.6 72.7C78 105 38 105 18.7 79.7Z" fill="url(#wassermelone-pith)" stroke="url(#wassermelone-pith)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M54 16L99.6 72.7C78 105 38 105 18.7 79.7Z" fill="url(#wassermelone-flesh)" stroke="url(#wassermelone-flesh)" stroke-width=".24" stroke-linejoin="round" />
+    <path d="M22 82C42 105 77 102 97 77C80 104 45 110 22 82Z" fill="#b5233e" opacity=".14" />
+    <path d="M18.9 79.8C38.2 105 78 105 99.5 72.8" fill="none" stroke="#ffb5a1" stroke-opacity=".52" stroke-width=".7" />
+    <path d="M16.4 85C37.8 109 78.5 107.6 102.9 77.8" fill="none" stroke="#faffd7" stroke-opacity=".7" stroke-width=".85" />
+    <path d="M14.6 91C36.6 111.4 79.8 110.8 105.6 83.8" fill="none" stroke="#b4d96a" stroke-opacity=".63" stroke-width=".65" />
+    
+    <path d="M47 34C43 40 41 44 40 48M34 61C30 67 28 73 29 77M58 32C60 38 65 41 68 45M76 67C77 75 73 81 70 85M45 84C49 87 54 88 57 88M87 77C84 82 81 85 78 87" fill="none" stroke="#ffd1ad" stroke-opacity=".1" stroke-width=".65" stroke-linecap="round" />
+    <path d="M42 48C44 46 46 46 48 47M32 73L33 71M57 70C59 69 61 70 62 71M74 52L75 54M61 93L64 92M85 72L87 70" fill="none" stroke="#ffd8bd" stroke-opacity=".18" stroke-width=".55" stroke-linecap="round" />
+    <ellipse cx="50.5" cy="36.4" rx=".55" ry=".25" fill="#ffe5cb" opacity=".39" transform="rotate(-48 50.5 36.4)" />
+    <ellipse cx="62.4" cy="61.3" rx=".72" ry=".32" fill="#ffd6bd" opacity=".27" transform="rotate(-24 62.4 61.3)" />
+    <ellipse cx="43.8" cy="78.6" rx=".52" ry=".3" fill="#ffd6bd" opacity=".3" />
+    <ellipse cx="55.4" cy="90.4" rx=".68" ry=".28" fill="#ffd6bd" opacity=".3" />
+    <ellipse cx="81.5" cy="82.5" rx=".45" ry=".24" fill="#ffd6bd" opacity=".36" transform="rotate(-30 81.5 82.5)" />
+    
+    <g transform="translate(54 42) rotate(-4) scale(.8)">
+      <path d="M0 -4.5C-1.5 -2.5 -3.1 1 -2.7 3C-2.1 5.3 1.8 5.4 2.8 2.8C3.5 .7 1.4 -2.9 0 -4.5Z" fill="#b92a39" opacity=".3" />
+      <path d="M0 -3.8C-1.2 -1.8 -2.6 .7 -2.1 2.5C-1.5 4.3 1.4 4.4 2 2.3C2.5 .6 .8 -2.2 0 -3.8Z" fill="url(#wassermelone-seed)" />
+      <path d="M-.4 -1.8C-1.6 .3 -1.5 2.1 -.6 2.8C-1 1.2 -.3 .2 -.4 -1.8Z" fill="url(#wassermelone-seed-glint)" />
+    </g>
+    <g transform="translate(40 61) rotate(-24) scale(.95)">
+      <path d="M0 -4.5C-1.5 -2.5 -3.1 1 -2.7 3C-2.1 5.3 1.8 5.4 2.8 2.8C3.5 .7 1.4 -2.9 0 -4.5Z" fill="#b92a39" opacity=".31" />
+      <path d="M0 -3.8C-1.2 -1.8 -2.6 .7 -2.1 2.5C-1.5 4.3 1.4 4.4 2 2.3C2.5 .6 .8 -2.2 0 -3.8Z" fill="url(#wassermelone-seed)" />
+      <path d="M-.4 -1.8C-1.6 .3 -1.5 2.1 -.6 2.8C-1 1.2 -.3 .2 -.4 -1.8Z" fill="url(#wassermelone-seed-glint)" />
+    </g>
+    <g transform="translate(72 59) rotate(23) scale(.94)">
+      <path d="M0 -4.5C-1.5 -2.5 -3.1 1 -2.7 3C-2.1 5.3 1.8 5.4 2.8 2.8C3.5 .7 1.4 -2.9 0 -4.5Z" fill="#b92a39" opacity=".3" />
+      <path d="M0 -3.8C-1.2 -1.8 -2.6 .7 -2.1 2.5C-1.5 4.3 1.4 4.4 2 2.3C2.5 .6 .8 -2.2 0 -3.8Z" fill="url(#wassermelone-seed)" />
+      <path d="M-.4 -1.8C-1.6 .3 -1.5 2.1 -.6 2.8C-1 1.2 -.3 .2 -.4 -1.8Z" fill="url(#wassermelone-seed-glint)" />
+    </g>
+    <g transform="translate(32.5 80) rotate(-43) scale(.8)">
+      <path d="M0 -4.5C-1.5 -2.5 -3.1 1 -2.7 3C-2.1 5.3 1.8 5.4 2.8 2.8C3.5 .7 1.4 -2.9 0 -4.5Z" fill="#b92a39" opacity=".31" />
+      <path d="M0 -3.8C-1.2 -1.8 -2.6 .7 -2.1 2.5C-1.5 4.3 1.4 4.4 2 2.3C2.5 .6 .8 -2.2 0 -3.8Z" fill="url(#wassermelone-seed)" />
+      <path d="M-.4 -1.8C-1.6 .3 -1.5 2.1 -.6 2.8C-1 1.2 -.3 .2 -.4 -1.8Z" fill="url(#wassermelone-seed-glint)" />
+    </g>
+    <g transform="translate(57 80) rotate(-7) scale(1.05)">
+      <path d="M0 -4.5C-1.5 -2.5 -3.1 1 -2.7 3C-2.1 5.3 1.8 5.4 2.8 2.8C3.5 .7 1.4 -2.9 0 -4.5Z" fill="#b92a39" opacity=".32" />
+      <path d="M0 -3.8C-1.2 -1.8 -2.6 .7 -2.1 2.5C-1.5 4.3 1.4 4.4 2 2.3C2.5 .6 .8 -2.2 0 -3.8Z" fill="url(#wassermelone-seed)" />
+      <path d="M-.4 -1.8C-1.6 .3 -1.5 2.1 -.6 2.8C-1 1.2 -.3 .2 -.4 -1.8Z" fill="url(#wassermelone-seed-glint)" />
+    </g>
+    <g transform="translate(83 79) rotate(35) scale(.89)">
+      <path d="M0 -4.5C-1.5 -2.5 -3.1 1 -2.7 3C-2.1 5.3 1.8 5.4 2.8 2.8C3.5 .7 1.4 -2.9 0 -4.5Z" fill="#b92a39" opacity=".3" />
+      <path d="M0 -3.8C-1.2 -1.8 -2.6 .7 -2.1 2.5C-1.5 4.3 1.4 4.4 2 2.3C2.5 .6 .8 -2.2 0 -3.8Z" fill="url(#wassermelone-seed)" />
+      <path d="M-.4 -1.8C-1.6 .3 -1.5 2.1 -.6 2.8C-1 1.2 -.3 .2 -.4 -1.8Z" fill="url(#wassermelone-seed-glint)" />
+    </g>
+    
+    <path d="M48 70C45.9 70.6 45 73.1 46.4 73.7C48 74.3 48.6 72.2 48 70Z" fill="#ffd5a5" opacity=".86" />
+    <path d="M71 88C69.4 88.4 68.4 90.3 69.7 90.9C71 91.5 71.6 89.8 71 88Z" fill="#ffcf9f" opacity=".85" />
+    <path d="M83 37C82.8 39 83.6 40.9 84.6 40.5C85.8 40.1 84.7 38.4 83 37Z" fill="#a91e35" opacity=".62" />
+  </g>
+</svg>

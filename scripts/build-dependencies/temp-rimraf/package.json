@@ -1,0 +1,8 @@
+{
+  "name": "@vapicore/temp-rimraf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Literal-path cleanup for the temp 0.9.4 build dependency",
+  "license": "AGPL-3.0-or-later",
+  "main": "index.cjs"
+}

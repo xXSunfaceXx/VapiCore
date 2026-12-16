@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="01-lupe-title">
+  <title id="01-lupe-title">Lupe – Suche</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="01-lupe-linear-gradient-1" x1="296.374" y1="350.524" x2="457.218" y2="304.375" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+    <linearGradient id="01-lupe-linear-gradient-2" x1="287.615" y1="346.168" x2="378.193" y2="335.453" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="01-lupe-linear-gradient-3" x1="31.573" y1="25" x2="420.886" y2="414.313" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+  </defs>
+  <title>01-lupe.svg</title>
+  <g id="01-lupe-_01-lupe-motiv" data-name="01-lupe-motiv">
+    <g id="01-lupe-_01-lupe-griff" data-name="01-lupe-griff">
+      <g>
+        <path d="M325.345 332.903 L345.444 314.161 C358.856 301.653 379.868 302.387 392.376 315.799 L472.81 402.055 C485.317 415.467 484.583 436.479 471.171 448.986 L451.073 467.728 C437.66 480.236 416.648 479.502 404.141 466.09 L323.706 379.834 C311.199 366.422 311.933 345.41 325.345 332.903 Z" fill="#123963"/>
+        <path d="M320.66 327.878 L340.758 309.136 C354.171 296.629 375.183 297.362 387.69 310.775 L468.124 397.03 C480.632 410.442 479.898 431.455 466.485 443.962 L446.387 462.704 C432.975 475.211 411.962 474.477 399.455 461.065 L319.021 374.81 C306.514 361.397 307.247 340.385 320.66 327.878 Z" fill="url(#01-lupe-linear-gradient-1)"/>
+        <path d="M336.324 366.502 L405.826 441.033" fill="none" stroke="#8fd3ff" stroke-width="11.45" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+        <path d="M295.989 338.359 L352.934 285.256 C357.559 280.944 364.805 281.197 369.118 285.822 L386.298 304.245 C390.611 308.87 390.358 316.116 385.733 320.428 L328.788 373.531 C324.163 377.844 316.917 377.59 312.604 372.965 L295.424 354.542 C291.111 349.917 291.364 342.672 295.989 338.359 Z" fill="url(#01-lupe-linear-gradient-2)"/>
+        <path d="M303.017 345.896 L354.1 298.26" fill="none" stroke="#ffffff" stroke-width="5.725" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="01-lupe-_01-lupe-fassung" data-name="01-lupe-fassung">
+      <path d="M424.321 225.382 C424.321 117.876 337.17 30.725 229.664 30.725 C122.158 30.725 35.008 117.876 35.008 225.382 C35.008 332.887 122.158 420.038 229.664 420.038 C337.17 420.038 424.321 332.887 424.321 225.382 Z M383.099 225.382 C383.099 310.122 314.404 378.817 229.664 378.817 C144.924 378.817 76.229 310.122 76.229 225.382 C76.229 140.642 144.924 71.947 229.664 71.947 C314.404 71.947 383.099 140.642 383.099 225.382 Z" fill="#123d70" fill-rule="evenodd"/>
+      <path d="M420.886 219.656 C420.886 112.151 333.735 25 226.229 25 C118.723 25 31.573 112.151 31.573 219.656 C31.573 327.162 118.723 414.313 226.229 414.313 C333.735 414.313 420.886 327.162 420.886 219.656 Z M379.664 219.656 C379.664 304.396 310.969 373.092 226.229 373.092 C141.489 373.092 72.794 304.396 72.794 219.656 C72.794 134.917 141.489 66.221 226.229 66.221 C310.969 66.221 379.664 134.917 379.664 219.656 Z" fill="url(#01-lupe-linear-gradient-3)" fill-rule="evenodd"/>
+    </g>
+    <g id="01-lupe-_01-lupe-innenring" data-name="01-lupe-innenring">
+      <path d="M383.099 219.656 C383.099 306.294 312.866 376.527 226.229 376.527 C139.592 376.527 69.359 306.294 69.359 219.656 C69.359 133.019 139.592 62.786 226.229 62.786 C312.866 62.786 383.099 133.019 383.099 219.656 Z" fill="none" stroke="#cadced" stroke-width="11.45"/>
+      <path d="M377.374 219.656 C377.374 303.132 309.704 370.802 226.229 370.802 C142.754 370.802 75.084 303.132 75.084 219.656 C75.084 136.181 142.754 68.511 226.229 68.511 C309.704 68.511 377.374 136.181 377.374 219.656 Z" fill="none" stroke="#224a79" stroke-width="4.58"/>
+    </g>
+    <g id="01-lupe-_01-lupe-durchsichtiges-glas" data-name="01-lupe-durchsichtiges-glas">
+      <path d="M372.794 219.656 C372.794 300.602 307.175 366.221 226.229 366.221 C145.283 366.221 79.664 300.602 79.664 219.656 C79.664 138.711 145.283 73.092 226.229 73.092 C307.175 73.092 372.794 138.711 372.794 219.656 Z" fill="#5ab5ff" opacity="0.18"/>
+    </g>
+    <g id="01-lupe-_01-lupe-lichtkante" data-name="01-lupe-lichtkante">
+      <path d="M55.618 189.886 C71.313 100.364 152.862 37.711 243.405 45.611" fill="none" stroke="#b0e6ff" stroke-width="9.16" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+      <path d="M115.16 192.176 C125.205 148.077 159.363 113.475 203.328 102.863" fill="none" stroke="#ffffff" stroke-width="14.885" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    </g>
+  </g>
+</svg>

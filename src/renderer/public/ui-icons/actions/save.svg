@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="07-speichern-title">
+  <title id="07-speichern-title">Speichern – Diskette</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="07-speichern-linear-gradient-1" x1="24" y1="26" x2="488" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#096ad3"/>
+      <stop offset="1" stop-color="#064996"/>
+    </linearGradient>
+    <linearGradient id="07-speichern-linear-gradient-2" x1="24" y1="20" x2="163.2" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2698ff"/>
+      <stop offset="1" stop-color="#096ad3"/>
+    </linearGradient>
+    <linearGradient id="07-speichern-linear-gradient-3" x1="95.242" y1="72" x2="445.544" y2="389.998" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+    <linearGradient id="07-speichern-linear-gradient-4" x1="156.097" y1="72" x2="318.201" y2="145.929" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="07-speichern-linear-gradient-5" x1="269.692" y1="90.256" x2="335.112" y2="117.878" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34476c"/>
+      <stop offset="0.5" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#101a30"/>
+    </linearGradient>
+    <linearGradient id="07-speichern-linear-gradient-6" x1="145.954" y1="251.521" x2="303.69" y2="461.835" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+  </defs>
+  <title>07-speichern.svg</title>
+  <g id="07-speichern-Layer_1" data-name="Layer 1">
+    <path d="M76 26 L436 26 C464.719 26 488 49.281 488 78 L488 438 C488 466.719 464.719 490 436 490 L76 490 C47.281 490 24 466.719 24 438 L24 78 C24 49.281 47.281 26 76 26 Z" fill="url(#07-speichern-linear-gradient-1)"/>
+    <path d="M76 20 L436 20 C464.719 20 488 43.281 488 72 L488 432 C488 460.719 464.719 484 436 484 L76 484 C47.281 484 24 460.719 24 432 L24 72 C24 43.281 47.281 20 76 20 Z" fill="url(#07-speichern-linear-gradient-2)"/>
+    <path d="M76 22 L436 22 C463.614 22 486 44.386 486 72 L486 432 C486 459.614 463.614 482 436 482 L76 482 C48.386 482 26 459.614 26 432 L26 72 C26 44.386 48.386 22 76 22 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.16"/>
+    <path d="M48 91 L48 74 C48 54 58 44 78 44 L411 44" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
+    <g id="07-speichern-_07-speichern-kontaktschatten" data-name="07-speichern-kontaktschatten" opacity="0.14">
+      <g>
+        <g>
+          <path d="M124.627 81.071 L342.689 81.071 L419.772 158.154 L419.772 409.687 C419.772 425.238 411.658 433.014 395.43 433.014 L124.627 433.014 C108.399 433.014 100.285 425.238 100.285 409.687 L100.285 106.427 C100.285 89.523 108.399 81.071 124.627 81.071 Z" fill="#132239"/>
+          <path d="M121.584 76 L339.647 76 L416.729 153.083 L416.729 404.615 C416.729 420.167 408.615 427.943 392.387 427.943 L121.584 427.943 C105.356 427.943 97.242 420.167 97.242 404.615 L97.242 101.356 C97.242 84.452 105.356 76 121.584 76 Z" fill="#132239"/>
+        </g>
+        <path d="M158.097 76 L332.547 76 L332.547 196.695 C332.547 205.485 328.152 209.88 319.362 209.88 L171.282 209.88 C162.492 209.88 158.097 205.485 158.097 196.695 Z" fill="#132239"/>
+        <g>
+          <path d="M276.764 94.256 L305.162 94.256 C307.963 94.256 310.234 96.527 310.234 99.328 L310.234 180.467 C310.234 183.268 307.963 185.538 305.162 185.538 L276.764 185.538 C273.963 185.538 271.692 183.268 271.692 180.467 L271.692 99.328 C271.692 96.527 273.963 94.256 276.764 94.256 Z" fill="#132239"/>
+          <path d="M171.282 91.214 L171.282 186.553" fill="none" stroke="#132239" stroke-width="6.085" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g>
+          <path d="M156.068 253.493 L358.917 253.493 C366.199 253.493 372.103 259.396 372.103 266.678 L372.103 414.758 C372.103 422.04 366.199 427.943 358.917 427.943 L156.068 427.943 C148.786 427.943 142.883 422.04 142.883 414.758 L142.883 266.678 C142.883 259.396 148.786 253.493 156.068 253.493 Z" fill="#132239"/>
+          <path d="M158.097 255.521 L356.889 255.521 C362.49 255.521 367.031 260.062 367.031 265.664 L367.031 409.687 C367.031 415.288 362.49 419.829 356.889 419.829 L158.097 419.829 C152.495 419.829 147.954 415.288 147.954 409.687 L147.954 265.664 C147.954 260.062 152.495 255.521 158.097 255.521 Z" fill="#132239"/>
+        </g>
+        <g>
+          <path d="M180.41 294.063 L335.59 294.063" fill="none" stroke="#132239" stroke-width="16.228" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M180.41 330.576 L289.949 330.576" fill="none" stroke="#132239" stroke-width="13.185" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        </g>
+        <g>
+          <path d="M125.641 399.544 C125.641 403.465 122.462 406.644 118.541 406.644 C114.62 406.644 111.442 403.465 111.442 399.544 C111.442 395.623 114.62 392.444 118.541 392.444 C122.462 392.444 125.641 395.623 125.641 399.544 Z" fill="#132239"/>
+          <path d="M402.53 399.544 C402.53 403.465 399.351 406.644 395.43 406.644 C391.509 406.644 388.33 403.465 388.33 399.544 C388.33 395.623 391.509 392.444 395.43 392.444 C399.351 392.444 402.53 395.623 402.53 399.544 Z" fill="#132239"/>
+        </g>
+      </g>
+    </g>
+    <g id="07-speichern-_07-speichern-motiv" data-name="07-speichern-motiv">
+      <g id="07-speichern-_07-speichern-diskettengehaeuse" data-name="07-speichern-diskettengehaeuse">
+        <path d="M122.627 77.071 L340.689 77.071 L417.772 154.154 L417.772 405.687 C417.772 421.238 409.658 429.014 393.43 429.014 L122.627 429.014 C106.399 429.014 98.285 421.238 98.285 405.687 L98.285 102.427 C98.285 85.523 106.399 77.071 122.627 77.071 Z" fill="#164774"/>
+        <path d="M119.584 72 L337.647 72 L414.729 149.083 L414.729 400.615 C414.729 416.167 406.615 423.943 390.387 423.943 L119.584 423.943 C103.356 423.943 95.242 416.167 95.242 400.615 L95.242 97.356 C95.242 80.452 103.356 72 119.584 72 Z" fill="url(#07-speichern-linear-gradient-3)"/>
+      </g>
+      <g id="07-speichern-_07-speichern-metallschieber" data-name="07-speichern-metallschieber">
+        <path d="M156.097 72 L330.547 72 L330.547 192.695 C330.547 201.485 326.152 205.88 317.362 205.88 L169.282 205.88 C160.492 205.88 156.097 201.485 156.097 192.695 Z" fill="url(#07-speichern-linear-gradient-4)"/>
+      </g>
+      <g id="07-speichern-_07-speichern-speicherfenster" data-name="07-speichern-speicherfenster">
+        <path d="M274.764 90.256 L303.162 90.256 C305.963 90.256 308.234 92.527 308.234 95.328 L308.234 176.467 C308.234 179.268 305.963 181.538 303.162 181.538 L274.764 181.538 C271.963 181.538 269.692 179.268 269.692 176.467 L269.692 95.328 C269.692 92.527 271.963 90.256 274.764 90.256 Z" fill="url(#07-speichern-linear-gradient-5)"/>
+        <path d="M169.282 87.214 L169.282 182.553" fill="none" stroke="#ffffff" stroke-width="6.085" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="07-speichern-_07-speichern-beschriftungsfeld" data-name="07-speichern-beschriftungsfeld">
+        <path d="M154.068 249.493 L356.917 249.493 C364.199 249.493 370.103 255.396 370.103 262.678 L370.103 410.758 C370.103 418.04 364.199 423.943 356.917 423.943 L154.068 423.943 C146.786 423.943 140.883 418.04 140.883 410.758 L140.883 262.678 C140.883 255.396 146.786 249.493 154.068 249.493 Z" fill="#8eacc7"/>
+        <path d="M156.097 251.521 L354.889 251.521 C360.49 251.521 365.031 256.062 365.031 261.664 L365.031 405.687 C365.031 411.288 360.49 415.829 354.889 415.829 L156.097 415.829 C150.495 415.829 145.954 411.288 145.954 405.687 L145.954 261.664 C145.954 256.062 150.495 251.521 156.097 251.521 Z" fill="url(#07-speichern-linear-gradient-6)"/>
+      </g>
+      <g id="07-speichern-_07-speichern-etikettenzeilen" data-name="07-speichern-etikettenzeilen">
+        <path d="M178.41 290.063 L333.59 290.063" fill="none" stroke="#eef8ff" stroke-width="16.228" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M178.41 326.576 L287.949 326.576" fill="none" stroke="#eef8ff" stroke-width="13.185" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+      </g>
+      <g id="07-speichern-_07-speichern-ecken" data-name="07-speichern-ecken">
+        <path d="M123.641 395.544 C123.641 399.465 120.462 402.644 116.541 402.644 C112.62 402.644 109.442 399.465 109.442 395.544 C109.442 391.623 112.62 388.444 116.541 388.444 C120.462 388.444 123.641 391.623 123.641 395.544 Z" fill="#56748e"/>
+        <path d="M400.53 395.544 C400.53 399.465 397.351 402.644 393.43 402.644 C389.509 402.644 386.33 399.465 386.33 395.544 C386.33 391.623 389.509 388.444 393.43 388.444 C397.351 388.444 400.53 391.623 400.53 395.544 Z" fill="#56748e"/>
+      </g>
+    </g>
+  </g>
+</svg>

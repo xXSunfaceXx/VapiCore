@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="lychee-title"
+   version="1.1"
+   id="svg76"
+   sodipodi:docname="lychee.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview76"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="248.2357"
+     inkscape:cy="256"
+     inkscape:current-layer="g76" />
+  <title
+     id="lychee-title">Lychee</title>
+  <defs
+     id="defs12">
+    <radialGradient
+       id="lychee-leaf"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#c5dc76"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#72a343"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#38632b"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="lychee-lycheeskin"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffcdab"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#dc8b7b"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#9f4b53"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       id="lychee-lycheemeat"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#fffef0"
+         id="stop7" />
+      <stop
+         offset=".48"
+         stop-color="#eee8d7"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#c7bdb3"
+         id="stop9" />
+    </radialGradient>
+    <radialGradient
+       id="lychee-seed"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ae8153"
+         id="stop10" />
+      <stop
+         offset=".48"
+         stop-color="#805436"
+         id="stop11" />
+      <stop
+         offset="1"
+         stop-color="#4f3324"
+         id="stop12" />
+    </radialGradient>
+  </defs>
+  <g
+     transform="translate(1.92 1.92) scale(.97)"
+     id="g76">
+    <path
+       d="M43 40 Q43 26 58 19"
+       fill="none"
+       stroke="#79613c"
+       stroke-width="2.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12" />
+    <path
+       d="M43 40 Q43 26 58 19"
+       fill="none"
+       stroke="#b9a075"
+       stroke-width="0.75"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path13" />
+    <g
+       transform="translate(51 29) rotate(54) scale(0.6)"
+       id="g16">
+      <path
+         d="M0 0 C-2 -14 3 -27 21 -32 C24 -20 19 -3 0 0Z"
+         fill="url(#lychee-leaf)"
+         stroke="#527332"
+         stroke-width="0.55"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path14" />
+      <path
+         d="M1 -2 Q10 -17 20 -30"
+         fill="none"
+         stroke="#537835"
+         stroke-width="1.25"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path15" />
+      <path
+         d="M7 -12 L5 -20 M11 -17 L17 -16 M14 -22 L13 -27"
+         fill="none"
+         opacity=".6"
+         stroke="#d2df92"
+         stroke-width="0.65"
+         stroke-linejoin="round"
+         stroke-linecap="round"
+         id="path16" />
+    </g>
+    <path
+       d="M46 34 C24 33 11 53 13 76 C14 98 32 117 53 116 C75 113 88 94 84 73 C81 48 68 33 46 34Z"
+       fill="url(#lychee-lycheeskin)"
+       stroke="#ac6264"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path17" />
+    <path
+       d="M87 48 C68 48 58 68 60 88 C61 111 80 124 99 118 C118 112 124 88 116 68 C110 53 99 46 87 48Z"
+       fill="#d49b8d"
+       id="path74" />
+    <path
+       d="M86 51 C72 49 61 68 63 88 C63 107 80 120 97 115 C115 109 121 89 112 70 C106 56 97 49 86 51Z"
+       fill="url(#lychee-lycheemeat)"
+       stroke="#d4cabc"
+       stroke-width="0.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path75" />
+    <ellipse
+       cx="91"
+       cy="86"
+       rx="12"
+       ry="20"
+       fill="url(#lychee-seed)"
+       transform="rotate(14 91 86)"
+       id="ellipse75" />
+    <ellipse
+       cx="87"
+       cy="80"
+       rx="3"
+       ry="9"
+       fill="#b79976"
+       opacity=".65"
+       transform="rotate(14 87 80)"
+       id="ellipse76" />
+  </g>
+  <desc
+     id="desc76">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

@@ -1,0 +1,13 @@
+Twemoji Graphics Attribution
+===========================
+
+This directory contains selected Twemoji SVG graphics.
+
+Upstream: https://github.com/twitter/twemoji
+Copyright: Twitter, Inc and other contributors
+License: CC BY 4.0
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+See these files at the root of the VapiCore source tree or app archive.
+- licenses/Twemoji-Graphics-CC-BY-4.0.txt
+- THIRD_PARTY_NOTICES.md

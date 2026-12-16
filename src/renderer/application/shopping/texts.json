@@ -1,0 +1,42 @@
+{
+  "de": {
+    "ui.shopping.shopUrl": "Shop-URL",
+    "ui.actions.edit": "Bearbeiten",
+    "ui.shopping.scanMissingFromRecipes": "Rezepte auf fehlende Aromen prüfen",
+    "status.shoppingMissingDialogTitle": "Fehlende Aromen suchen",
+    "status.shoppingMissingNone": "Keine fehlenden Aromen gefunden.",
+    "status.shoppingMissingAdded": "{{count}} fehlende Aromen zur Kaufliste hinzugefügt.",
+    "status.shoppingMissingScanning": "Rezepte werden geprüft.",
+    "status.shoppingMissingProgress": "Rezepte werden geprüft: {{completed}} / {{total}}"
+  },
+  "en": {
+    "ui.shopping.shopUrl": "Shop URL",
+    "ui.actions.edit": "Edit",
+    "ui.shopping.scanMissingFromRecipes": "Scan recipes for missing flavors",
+    "status.shoppingMissingDialogTitle": "Find missing flavors",
+    "status.shoppingMissingNone": "No missing flavors found.",
+    "status.shoppingMissingAdded": "{{count}} missing flavors added to shopping list.",
+    "status.shoppingMissingScanning": "Checking recipes.",
+    "status.shoppingMissingProgress": "Checking recipes: {{completed}} / {{total}}"
+  },
+  "fr": {
+    "ui.shopping.shopUrl": "URL de la boutique",
+    "ui.actions.edit": "Modifier",
+    "ui.shopping.scanMissingFromRecipes": "Rechercher les arômes manquants des recettes",
+    "status.shoppingMissingDialogTitle": "Rechercher les arômes manquants",
+    "status.shoppingMissingNone": "Aucun arôme manquant trouvé.",
+    "status.shoppingMissingAdded": "Arômes manquants ajoutés à la liste d’achats : {{count}}.",
+    "status.shoppingMissingScanning": "Vérification des recettes.",
+    "status.shoppingMissingProgress": "Recettes vérifiées : {{completed}} / {{total}}"
+  },
+  "es": {
+    "ui.shopping.shopUrl": "URL de la tienda",
+    "ui.actions.edit": "Editar",
+    "ui.shopping.scanMissingFromRecipes": "Buscar aromas que faltan en las recetas",
+    "status.shoppingMissingDialogTitle": "Buscar aromas que faltan",
+    "status.shoppingMissingNone": "No faltan aromas.",
+    "status.shoppingMissingAdded": "Se han añadido {{count}} aromas que faltaban a la lista de compra.",
+    "status.shoppingMissingScanning": "Comprobando recetas.",
+    "status.shoppingMissingProgress": "Recetas comprobadas: {{completed}} / {{total}}"
+  }
+}

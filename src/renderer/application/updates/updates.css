@@ -1,0 +1,89 @@
+.update-settings {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+.update-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.update-settings p {
+  margin: 0;
+}
+.update-actions {
+  flex-wrap: wrap;
+}
+.update-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.status-controls .update-bell {
+  width: calc(26 * var(--status-unit, 1px));
+  height: calc(24 * var(--status-unit, 1px));
+  padding: calc(3 * var(--status-unit, 1px));
+  color: var(--text);
+}
+.update-bell .ui-icon {
+  width: calc(16 * var(--status-unit, 1px));
+  height: calc(16 * var(--status-unit, 1px));
+}
+.update-popover {
+  position: fixed;
+  bottom: calc(var(--status-height, 32px) + 8px);
+  right: calc(8 * var(--status-unit, 1px));
+  width: 270px;
+  max-width: calc(100vw - 24px);
+  max-height: min(360px, 70vh);
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--sidebar);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+  z-index: 60;
+}
+.update-popover p {
+  margin: 0;
+}
+.update-meter {
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--status-unit, 1px));
+  min-width: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.update-meter > span:last-child {
+  min-width: 4ch;
+  text-align: right;
+}
+.update-meter-track {
+  width: calc(96 * var(--status-unit, 1px));
+  max-width: 15vw;
+  height: calc(9 * var(--status-unit, 1px));
+  background: var(--line);
+  mask-image: repeating-linear-gradient(to right, black 0 5px, transparent 5px 8px);
+}
+.update-meter-track > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+.status-bar[data-compact="true"] .update-meter-track {
+  width: calc(72 * var(--status-unit, 1px));
+}

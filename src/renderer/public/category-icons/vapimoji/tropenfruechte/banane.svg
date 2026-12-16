@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="banane-title"
+   version="1.1"
+   id="svg15"
+   sodipodi:docname="banane.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview15"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.79687618"
+     inkscape:cx="354.50928"
+     inkscape:cy="154.35271"
+     inkscape:current-layer="g15" />
+  <title
+     id="banane-title">Banane</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="banane-banana"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#fff5ad"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#ffd64e"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#e6a62f"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="banane-bananashadow"
+       cx="43.715463"
+       cy="45.370287"
+       r="75.408193"
+       gradientTransform="matrix(1.1506632,0,0,1.0027917,-3.5401149,-2.2433705)"
+       fx="43.715463"
+       fy="45.370287"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#ffdf7b"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#edbc43"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#cb8d27"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#banane-banana"
+       id="radialGradient19"
+       cx="41.375837"
+       cy="46.052352"
+       r="91.219852"
+       gradientTransform="matrix(0.96951259,0.14389587,-0.13472023,0.90769082,5.9638954,4.8140799)"
+       fx="41.375837"
+       fy="46.052352"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#banane-bananashadow"
+       id="radialGradient20"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.0794286,0.16020969,-0.13962118,0.94071146,2.9552898,2.2166929)"
+       cx="43.715463"
+       cy="45.370287"
+       fx="43.715463"
+       fy="45.370287"
+       r="75.408193" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#banane-banana"
+       id="radialGradient29"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.81847624,-0.04250042,0.03979035,0.76628542,14.635452,-3.8161391)"
+       cx="41.375837"
+       cy="46.052352"
+       fx="41.375837"
+       fy="46.052352"
+       r="91.219852" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#banane-bananashadow"
+       id="radialGradient30"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.91126888,-0.0473188,0.04123787,0.79416191,11.739599,-5.4471971)"
+       cx="43.715463"
+       cy="45.370287"
+       fx="43.715463"
+       fy="45.370287"
+       r="75.408193" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#banane-bananashadow"
+       id="radialGradient31"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.1506632,0,0,1.0027917,1.7157267,-11.327796)"
+       cx="43.715463"
+       cy="45.370287"
+       fx="43.715463"
+       fy="45.370287"
+       r="75.408193" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#banane-banana"
+       id="radialGradient32"
+       cx="41.375837"
+       cy="46.052352"
+       r="91.219852"
+       gradientTransform="matrix(1.0334935,0,0,0.96759194,5.2558416,-9.0844261)"
+       fx="41.375837"
+       fy="46.052352"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="translate(1.92 1.92) scale(.97)"
+     id="g15">
+    <path
+       d="m 39.083208,11.898872 q -4.143793,35.188027 22.172416,49.17546 C 77.993237,71.294174 98.819077,61.682791 111.09371,51.662455 107.0055,71.493663 89.670805,82.629741 68.182368,79.480581 36.529673,77.712204 22.985403,46.854631 33.260811,14.760198 Z"
+       fill="url(#banane-bananashadow)"
+       stroke="#c39232"
+       stroke-width="0.596294"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path20"
+       style="fill:url(#radialGradient30)" />
+    <path
+       d="M 38.424492,10.830313 C 30.319264,38.250124 36.469154,64.929722 64.804287,75.369681 87.472394,83.721646 104.03174,66.185967 112.87719,53.021273 113.19555,74.44507 95.720892,89.64602 72.713184,90.046642 45.78685,91.444834 24.836628,70.298273 25.063469,44.081643 25.115204,29.785401 30.124262,19.202177 33.631664,10.2851 Z"
+       fill="url(#banane-banana)"
+       stroke="#d0a237"
+       stroke-width="0.634414"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path21"
+       style="fill:url(#radialGradient29)" />
+    <path
+       d="M 34.917091,19.747389 C 28.149027,42.333248 33.177982,62.718364 50.466922,74.525994 67.838108,87.917521 90.681327,84.349102 105.69789,67.687623 92.851564,80.265974 72.384199,83.711034 55.177505,73.487303 36.304664,61.761924 32.900732,42.086509 37.375191,21.207922 Z"
+       fill="#fff4b5"
+       opacity="0.65"
+       id="path22"
+       style="stroke-width:0.793018" />
+    <path
+       d="M 36.788855,25.2088 C 31.635203,63.592561 68.125971,93.461184 101.94375,71.852992"
+       fill="none"
+       stroke="#dcb13e"
+       stroke-width="1.18952"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path23" />
+    <path
+       d="m 33.672787,11.077051 0.38072,-7.9606331 6.253362,-1.912887 2.622591,4.628337 -4.258228,9.7501511 z"
+       fill="#9b8943"
+       stroke="#776c33"
+       stroke-width="0.475811"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path24" />
+    <path
+       d="m 34.886581,3.8672459 4.710584,-1.038685 1.748394,3.085557 -5.420288,2.663715 z"
+       fill="#d3bd6b"
+       id="path25"
+       style="stroke-width:0.793018" />
+    <path
+       d="m 108.18698,52.796959 4.47216,-3.975076 0.43609,8.398776 -3.58741,2.99342 z"
+       fill="#796735"
+       id="path26"
+       style="stroke-width:0.934461" />
+    <circle
+       cx="30.674009"
+       cy="51.666172"
+       fill="#987734"
+       opacity="0.6"
+       id="circle26"
+       r="0.5551126"
+       transform="rotate(-2.9724871)"
+       style="stroke-width:0.793018" />
+    <circle
+       cx="37.018154"
+       cy="69.112564"
+       fill="#987734"
+       opacity="0.6"
+       id="circle27"
+       r="0.5551126"
+       transform="rotate(-2.9724871)"
+       style="stroke-width:0.793018" />
+    <circle
+       cx="49.70644"
+       cy="84.179916"
+       fill="#987734"
+       opacity="0.6"
+       id="circle28"
+       r="0.5551126"
+       transform="rotate(-2.9724871)"
+       style="stroke-width:0.793018" />
+    <circle
+       cx="76.66906"
+       cy="88.144997"
+       fill="#987734"
+       opacity="0.6"
+       id="circle29"
+       r="0.5551126"
+       transform="rotate(-2.9724871)"
+       style="stroke-width:0.793018" />
+    <path
+       d="M 35.015493,12.304295 Q 27.496191,56.345921 59.721771,75.681269 C 80.131305,89.645695 106.98597,78.903827 123.09876,67.087781 116.65364,91.794064 94.095723,104.68429 67.241073,99.313362 27.496191,95.016624 12.457587,55.271735 27.496191,15.526853 Z"
+       fill="url(#banane-bananashadow)"
+       stroke="#c39232"
+       stroke-width="0.75193"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6"
+       style="fill:url(#radialGradient31)" />
+    <path
+       d="m 34.255842,10.915574 c -12,34 -6,68 29,83 28,11.999996 50.000008,-9 62.000008,-25 -1,27 -24,44.999996 -53.000008,43.999996 -34,0 -59,-27.999996 -57,-60.999996 1,-18 8,-31 13,-42.0000001 z"
+       fill="url(#banane-banana)"
+       stroke="#d0a237"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7"
+       style="fill:url(#radialGradient32)" />
+    <path
+       d="m 29.255842,21.915574 c -10,28 -5,54 16,70 21,17.999996 50,14.999996 70.000008,-5 -17.000003,14.999996 -43.000008,17.999996 -64.000008,4 -23,-16 -26,-41 -19,-67 z"
+       fill="#fff4b5"
+       opacity="0.65"
+       id="path8" />
+    <path
+       d="m 31.255842,28.915574 c -9,48 35,87.999996 79.000008,63"
+       fill="none"
+       stroke="#dcb13e"
+       stroke-width="1.5"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9" />
+    <path
+       d="m 28.255842,10.915574 1,-10.00000008 8,-2.00000002 3,6 -6,12.0000001 z"
+       fill="#9b8943"
+       stroke="#776c33"
+       stroke-width="0.6"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path10" />
+    <path
+       d="m 30.255842,1.9155739 6,-0.99999998 2,3.99999998 -7,3 z"
+       fill="#d3bd6b"
+       id="path11" />
+    <path
+       d="m 119.36403,69.504092 4.84238,-5.786217 2.09887,10.395398 -3.92057,4.39797 z"
+       fill="#796735"
+       id="path12"
+       style="stroke-width:1.17836" />
+    <circle
+       cx="0.36844751"
+       cy="107.50278"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse12"
+       r="0.69999999"
+       transform="rotate(-11.414743)" />
+    <circle
+       cx="19.022484"
+       cy="125.76135"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse13"
+       r="0.69999999"
+       transform="rotate(-11.414743)" />
+    <circle
+       cx="49.25584"
+       cy="100.91557"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse14"
+       r="0.69999999" />
+    <circle
+       cx="83.255844"
+       cy="105.91557"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse15"
+       r="0.69999999" />
+    <path
+       d="M 30.903199,29.022191 Q 17.717373,69.290382 45.255842,91.915574 c 17.201731,15.941596 43.889502,9.603766 60.649978,0.76265 C 96.419773,114.95763 73.463628,123.90906 49.019288,115.1316 12.333154,105.56708 3.7593312,66.188835 23.400714,30.998318 Z"
+       fill="url(#banane-bananashadow)"
+       stroke="#c39232"
+       stroke-width="0.713107"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path1"
+       style="fill:url(#radialGradient20)" />
+    <path
+       d="M 30.383931,27.613674 C 14.392916,57.838032 15.287566,90.568577 46.03232,109.5131 70.628123,124.66872 94.190041,108.03189 107.67488,94.693204 102.97751,119.88246 78.895188,133.56578 51.829736,128.58995 19.934588,123.85605 0.38078264,94.108644 6.8516401,63.430053 10.295918,46.683619 18.672588,35.463043 24.894609,25.840187 Z"
+       fill="url(#banane-banana)"
+       stroke="#d0a237"
+       stroke-width="0.758695"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path2"
+       style="fill:url(#radialGradient19)" />
+    <path
+       d="m 24.161911,37.23653 c -13.279435,24.874268 -12.209017,49.960843 5.263207,67.8942 17.19376,19.80954 44.816143,21.03301 66.362644,5.05581 C 77.751701,121.89097 52.943596,121.08521 35.192907,105.02803 15.844497,86.816214 16.511031,62.946192 26.697724,39.530413 Z"
+       fill="#fff4b5"
+       opacity="0.65"
+       id="path3"
+       style="stroke-width:0.948369" />
+    <path
+       d="M 25.063469,44.081643 C 9.9374755,87.857001 45.64425,131.50693 90.401136,114.18084"
+       fill="none"
+       stroke="#dcb13e"
+       stroke-width="1.42255"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path4" />
+    <path
+       d="m 24.755376,26.778279 2.330417,-9.241693 7.783206,-0.762325 1.978883,6.046252 -7.299345,10.421717 z"
+       fill="#9b8943"
+       stroke="#776c33"
+       stroke-width="0.569021"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path5" />
+    <path
+       d="m 27.884653,18.613911 5.767789,-0.102697 1.319255,4.030834 -6.984346,1.839651 z"
+       fill="#d3bd6b"
+       id="path13"
+       style="stroke-width:0.948369" />
+    <path
+       d="m 102.2299,93.320174 6.18328,-3.601288 -1.4766,9.948626 -4.91381,2.659948 z"
+       fill="#796735"
+       id="path14"
+       style="stroke-width:1.11752" />
+    <circle
+       cx="25.573416"
+       cy="69.323784"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse16"
+       r="0.66385818"
+       transform="rotate(8.4422563)"
+       style="stroke-width:0.948369" />
+    <circle
+       cx="33.160366"
+       cy="90.187897"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse17"
+       r="0.66385818"
+       transform="rotate(8.4422563)"
+       style="stroke-width:0.948369" />
+    <circle
+       cx="48.334267"
+       cy="108.20692"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse18"
+       r="0.66385818"
+       transform="rotate(8.4422563)"
+       style="stroke-width:0.948369" />
+    <circle
+       cx="80.578812"
+       cy="112.94875"
+       fill="#987734"
+       opacity="0.6"
+       id="ellipse19"
+       r="0.66385818"
+       transform="rotate(8.4422563)"
+       style="stroke-width:0.948369" />
+  </g>
+  <desc
+     id="desc15">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

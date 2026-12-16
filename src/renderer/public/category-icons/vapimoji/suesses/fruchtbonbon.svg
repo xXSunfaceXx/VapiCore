@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 128 128"
+   role="img"
+   aria-labelledby="fruchtbonbon-title"
+   version="1.1"
+   id="svg12"
+   sodipodi:docname="fruchtbonbon.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview12"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="2.2539062"
+     inkscape:cx="255.77816"
+     inkscape:cy="256"
+     inkscape:current-layer="g12" />
+  <title
+     id="fruchtbonbon-title">Fruchtbonbon</title>
+  <defs
+     id="defs6">
+    <radialGradient
+       id="fruchtbonbon-red"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffb29a"
+         id="stop1" />
+      <stop
+         offset=".48"
+         stop-color="#ef5342"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#aa232c"
+         id="stop3" />
+    </radialGradient>
+    <radialGradient
+       id="fruchtbonbon-glass"
+       cx=".3"
+       cy=".25"
+       r=".85">
+      <stop
+         stop-color="#ffffff"
+         id="stop4" />
+      <stop
+         offset=".48"
+         stop-color="#d8edf4"
+         id="stop5" />
+      <stop
+         offset="1"
+         stop-color="#8ca9bc"
+         id="stop6" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#fruchtbonbon-glass"
+       id="radialGradient12"
+       cx="108.87216"
+       cy="43.499774"
+       r="30.940798"
+       gradientTransform="matrix(0.84194869,0.35757856,-0.42734724,1.0062249,35.579691,-36.618534)"
+       fx="108.87216"
+       fy="43.499774"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#fruchtbonbon-glass"
+       id="radialGradient13"
+       cx="17.965357"
+       cy="38.988104"
+       r="29.353999"
+       gradientTransform="matrix(0.93499556,0,0,1.0695238,-6,0.5)"
+       fx="17.965357"
+       fy="38.988104"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     transform="rotate(-12 64 64)"
+     id="g12">
+    <path
+       d="M 33,48.5 9,33.5 q -4,-1 -4,5 l 7,14 -10,12 q -2,4 4,5 l 27,-4 z"
+       fill="url(#fruchtbonbon-glass)"
+       stroke="#a5bcc6"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6"
+       style="fill:url(#radialGradient13)" />
+    <path
+       d="M 94.963744,53.789067 121.58143,42.278245 q 4.85444,-1.19765 4.34984,5.106744 l -7.31359,12.104189 3.45434,12.331567 q -0.11369,5.383964 -5.63626,3.038508 L 92,71 Z"
+       fill="url(#fruchtbonbon-glass)"
+       stroke="#a5bcc6"
+       stroke-width="0.8"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path7"
+       style="fill:url(#radialGradient12)" />
+    <path
+       d="M 14,46 36,60 12,66 M 112,50 92,71 115,70"
+       fill="none"
+       stroke="#f6fcff"
+       stroke-width="1.2"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path8" />
+    <path
+       d="M38 43 C53 35 80 37 91 49 C105 61 95 80 82 86 C65 95 39 88 31 74 C23 61 27 50 38 43Z"
+       fill="url(#fruchtbonbon-red)"
+       stroke="#ac3c38"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path9" />
+    <path
+       d="M33 57 C39 43 68 42 82 49 C66 45 44 52 40 67 C35 74 28 67 33 57Z"
+       fill="#fff5d6"
+       opacity=".38"
+       id="path10" />
+    <path
+       d="M40 49 Q59 41 75 46"
+       fill="none"
+       opacity="0.7"
+       stroke="#ffc3ac"
+       stroke-width="2"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path11" />
+    <path
+       d="M31 66 Q30 74 39 79 M90 52 Q97 61 92 71"
+       fill="none"
+       opacity=".4"
+       stroke="#ac3c38"
+       stroke-width="1.1"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path12" />
+  </g>
+  <desc
+     id="desc12">Eigenständige Neuzeichnung für VapiCore. Noto Emoji dient ausschließlich als visuelle Stilreferenz. Transparenter Hintergrund, reine Vektorformen.</desc>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "de": {
+    "ui.bulkEdit.clearSelection": "Auswahl aufheben"
+  },
+  "en": {
+    "ui.bulkEdit.clearSelection": "Clear selection"
+  },
+  "fr": {
+    "ui.bulkEdit.clearSelection": "Effacer la sélection"
+  },
+  "es": {
+    "ui.bulkEdit.clearSelection": "Quitar selección"
+  }
+}

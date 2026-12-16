@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="02-stern-leer-title">
+  <title id="02-stern-leer-title">Leerer Stern</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <title>02-stern-leer.svg</title>
+  <g id="02-stern-leer-_02-stern-leer-motiv" data-name="02-stern-leer-motiv">
+    <g id="02-stern-leer-_02-stern-leer-schwarze-kontur" data-name="02-stern-leer-schwarze-kontur">
+  <style>@media (prefers-color-scheme: light) { .star-unfilled { fill: none; } }</style>
+  <path class="star-unfilled" d="M256 40 L316.542 174.671 L463.33 190.634 L353.959 289.829 L384.137 434.366 L256 361 L127.863 434.366 L158.041 289.829 L48.67 190.634 L195.458 174.671 Z" fill="#737373" stroke="#08090b" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

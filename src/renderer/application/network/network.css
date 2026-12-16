@@ -1,0 +1,66 @@
+.network-settings {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.network-settings p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.network-catalog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  width: 100%;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.network-catalog h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.network-atf-logo {
+  display: block;
+  width: 168px;
+  max-width: 100%;
+  height: auto;
+}
+.network-atf-logo-dark,
+[data-theme="dark"] .network-atf-logo-light {
+  display: none;
+}
+[data-theme="dark"] .network-atf-logo-dark {
+  display: block;
+}
+.network-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.network-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+  width: max-content;
+  max-width: 100%;
+}
+.network-selection .network-permission {
+  justify-content: flex-start;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.network-settings > .network-permission-emblem {
+  width: 48px;
+  height: 48px;
+  margin-bottom: -0.5rem;
+}

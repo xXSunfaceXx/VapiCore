@@ -1,0 +1,199 @@
+.maintenance-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.maintenance-settings p {
+  margin: 0;
+}
+.maintenance-settings section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+}
+.maintenance-settings h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.reset-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.reset-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-block: 0.375rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.maintenance-settings > .button-row {
+  justify-content: center;
+}
+.application-info {
+  --about-link-gap: clamp(0.5rem, 2vw, 1.5rem);
+  --about-logo-size: calc((min(100%, 26rem) - 3 * var(--about-link-gap)) / 4);
+  --about-logo-padding: 0.35rem;
+  justify-items: center;
+  gap: 1.5rem;
+}
+.application-info .about-project-links {
+  grid-template-columns: repeat(3, var(--about-logo-size));
+  justify-content: center;
+  align-items: center;
+  gap: var(--about-link-gap);
+  width: 100%;
+  padding-block: 0.25rem;
+}
+.about-logo-link {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--about-logo-padding);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    filter 160ms ease;
+}
+.about-logo-link img,
+.about-logo-link .ui-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.about-website-link {
+  justify-self: center;
+  width: calc(0.7 * var(--about-logo-size));
+  padding: calc(0.7 * var(--about-logo-padding));
+}
+.about-website-link img {
+  transform: scale(0.88);
+  border: 1px solid #263341;
+  border-radius: 50%;
+}
+.about-logo-link[data-application-link="discord"] .ui-icon {
+  transform: scale(1.025);
+}
+.about-logo-link[data-application-link="gitlab"] .ui-icon {
+  transform: scale(1.05);
+}
+.about-logo-link[data-application-link="github"] .ui-icon {
+  transform: scale(1.035);
+}
+[data-theme="light"] :is(.about-project-links, .about-website-link) img {
+  filter: drop-shadow(1.25px 0 0 #000) drop-shadow(-1.25px 0 0 #000) drop-shadow(0 1.25px 0 #000)
+    drop-shadow(0 -1.25px 0 #000);
+}
+.application-info .about-logo-link:hover:not(:disabled),
+.application-info .about-logo-link:focus-visible {
+  background: transparent;
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.1) drop-shadow(0 2px 3px color-mix(in srgb, var(--field-focus) 35%, transparent));
+}
+.about-logo-link:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 3px;
+}
+.application-info .about-logo-link:active:not(:disabled) {
+  transform: translateY(1px) scale(0.96);
+  filter: brightness(0.9);
+}
+.about-release {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+.about-logo-link.about-license-link {
+  width: 6.75rem;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 512 / 144;
+  padding: 0;
+}
+.about-logo-link .about-license-dark,
+[data-theme="dark"] .about-logo-link .about-license-light {
+  display: none;
+}
+[data-theme="dark"] .about-logo-link .about-license-dark {
+  display: block;
+}
+.about-version {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.65rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--field-radius);
+  background: var(--input);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+}
+.about-version strong {
+  font-size: 1.15em;
+}
+.application-info .about-description,
+.application-info .about-acknowledgements {
+  width: 100%;
+  line-height: 1.55;
+}
+.about-craft {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+.about-supporter-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  width: min(100%, 23rem);
+  margin-inline: auto;
+}
+.about-logo-link.about-supporter-link {
+  aspect-ratio: auto;
+  height: 3.5rem;
+  padding: 0.5rem;
+}
+.about-logo-link .about-atf-logo-dark,
+[data-theme="dark"] .about-logo-link .about-atf-logo-light {
+  display: none;
+}
+[data-theme="dark"] .about-logo-link .about-atf-logo-dark {
+  display: block;
+}
+[data-theme="dark"] .about-supporter-link[data-application-link="vapicon"] img {
+  filter: brightness(0) invert(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-logo-link {
+    transition: none;
+  }
+  .application-info .about-logo-link:hover:not(:disabled),
+  .application-info .about-logo-link:focus-visible,
+  .application-info .about-logo-link:active:not(:disabled) {
+    transform: none;
+  }
+}

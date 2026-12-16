@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="04-liquid-rezeptname-title">
+  <title id="04-liquid-rezeptname-title">Liquidflasche mit Namensschild</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="04-liquid-rezeptname-linear-gradient-1" x1="148.02" y1="149.554" x2="367.669" y2="178.84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e9f4ff"/>
+      <stop offset="1" stop-color="#91b8d8"/>
+    </linearGradient>
+    <linearGradient id="04-liquid-rezeptname-linear-gradient-2" x1="162.083" y1="244.978" x2="372.35" y2="430.332" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb536"/>
+      <stop offset="0.5" stop-color="#ff8b00"/>
+      <stop offset="1" stop-color="#e65600"/>
+    </linearGradient>
+    <linearGradient id="04-liquid-rezeptname-linear-gradient-3" x1="173.132" y1="72.21" x2="240.312" y2="204.951" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+    <linearGradient id="04-liquid-rezeptname-linear-gradient-4" x1="227.373" y1="25" x2="277.275" y2="80.891" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff"/>
+      <stop offset="0.5" stop-color="#0877e6"/>
+      <stop offset="1" stop-color="#0752b7"/>
+    </linearGradient>
+    <linearGradient id="04-liquid-rezeptname-linear-gradient-5" x1="179.158" y1="153.571" x2="195.037" y2="203.262" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9e3ed"/>
+      <stop offset="1" stop-color="#9eaebf"/>
+    </linearGradient>
+    <linearGradient id="04-liquid-rezeptname-linear-gradient-6" x1="137.975" y1="262.054" x2="283.901" y2="479.548" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffef5"/>
+      <stop offset="0.5" stop-color="#fff7df"/>
+      <stop offset="1" stop-color="#f1e2bc"/>
+    </linearGradient>
+  </defs>
+  <title>04-liquid-rezeptname.svg</title>
+  <g id="04-liquid-rezeptname-_04-liquid-rezeptname-motiv" data-name="04-liquid-rezeptname-motiv">
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-flasche" data-name="04-liquid-rezeptname-flasche">
+      <path d="M188.199 153.571 L328.824 153.571 L328.824 181.696 C328.824 196.763 365.989 197.768 365.989 231.92 L365.989 440.848 C365.989 462.946 354.27 474.665 330.833 476.004 L186.19 476.004 C162.752 474.665 151.033 462.946 151.033 440.848 L151.033 231.92 C151.033 198.772 188.199 196.763 188.199 181.696 Z" fill="#5c83aa"/>
+      <path d="M185.185 149.554 L325.81 149.554 L325.81 177.679 C325.81 192.746 362.975 193.75 362.975 227.902 L362.975 436.83 C362.975 458.929 351.257 470.647 327.819 471.987 L183.176 471.987 C159.739 470.647 148.02 458.929 148.02 436.83 L148.02 227.902 C148.02 194.754 185.185 192.746 185.185 177.679 Z" fill="url(#04-liquid-rezeptname-linear-gradient-1)"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-liquid" data-name="04-liquid-rezeptname-liquid">
+      <path d="M162.083 244.978 C224.359 252.344 286.636 252.344 348.913 244.978 L348.913 432.812 C348.913 447.545 341.212 455.58 325.81 456.92 L185.185 456.92 C169.783 455.58 162.083 447.545 162.083 432.812 Z" fill="url(#04-liquid-rezeptname-linear-gradient-2)"/>
+      <path d="M348.913 244.978 C348.913 250.525 307.09 255.022 255.498 255.022 C203.906 255.022 162.083 250.525 162.083 244.978 C162.083 239.43 203.906 234.933 255.498 234.933 C307.09 234.933 348.913 239.43 348.913 244.978 Z" fill="#ffce63"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-glasreflexe" data-name="04-liquid-rezeptname-glasreflexe">
+      <path d="M170.118 222.879 L170.118 428.795 C170.118 436.83 174.136 441.183 182.172 441.853" fill="none" stroke="#ffffff" stroke-width="10.045" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+      <path d="M336.859 224.888 L336.859 432.812" fill="none" stroke="#f9fbff" stroke-width="5.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.47"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-verschluss" data-name="04-liquid-rezeptname-verschluss">
+      <path d="M191.212 79.241 L319.783 79.241 C329.769 79.241 337.864 87.336 337.864 97.321 L337.864 144.531 C337.864 154.517 329.769 162.612 319.783 162.612 L191.212 162.612 C181.227 162.612 173.132 154.517 173.132 144.531 L173.132 97.321 C173.132 87.336 181.227 79.241 191.212 79.241 Z" fill="#0b3b74"/>
+      <path d="M191.212 72.21 L319.783 72.21 C329.769 72.21 337.864 80.305 337.864 90.29 L337.864 137.5 C337.864 147.486 329.769 155.58 319.783 155.58 L191.212 155.58 C181.227 155.58 173.132 147.486 173.132 137.5 L173.132 90.29 C173.132 80.305 181.227 72.21 191.212 72.21 Z" fill="url(#04-liquid-rezeptname-linear-gradient-3)"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-tropferspitze" data-name="04-liquid-rezeptname-tropferspitze">
+      <path d="M227.373 75.223 L231.391 40.067 C231.391 30.022 236.413 25 246.458 25 L264.538 25 C274.583 25 279.605 30.022 279.605 40.067 L283.623 75.223 Z" fill="url(#04-liquid-rezeptname-linear-gradient-4)"/>
+      <path d="M242.44 41.071 L241.435 62.165" fill="none" stroke="#b0e5ff" stroke-width="6.027" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M195.23 91.295 L195.23 134.487" fill="none" stroke="#c4edff" stroke-width="5.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <path d="M225.364 91.295 L225.364 134.487" fill="none" stroke="#c4edff" stroke-width="5.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <path d="M255.498 91.295 L255.498 134.487" fill="none" stroke="#c4edff" stroke-width="5.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <path d="M285.632 91.295 L285.632 134.487" fill="none" stroke="#c4edff" stroke-width="5.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <path d="M315.766 91.295 L315.766 134.487" fill="none" stroke="#c4edff" stroke-width="5.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-sicherungsring" data-name="04-liquid-rezeptname-sicherungsring">
+      <path d="M185.185 153.571 L325.81 153.571 C329.139 153.571 331.837 156.27 331.837 159.598 L331.837 164.621 C331.837 167.949 329.139 170.647 325.81 170.647 L185.185 170.647 C181.857 170.647 179.158 167.949 179.158 164.621 L179.158 159.598 C179.158 156.27 181.857 153.571 185.185 153.571 Z" fill="url(#04-liquid-rezeptname-linear-gradient-5)"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-grosses-namensschild" data-name="04-liquid-rezeptname-grosses-namensschild">
+      <path d="M160.074 266.071 L354.94 266.071 C366.035 266.071 375.029 275.066 375.029 286.161 L375.029 403.683 C375.029 414.778 366.035 423.772 354.94 423.772 L160.074 423.772 C148.979 423.772 139.984 414.778 139.984 403.683 L139.984 286.161 C139.984 275.066 148.979 266.071 160.074 266.071 Z" fill="#b07115"/>
+      <path d="M158.065 262.054 L352.931 262.054 C364.026 262.054 373.02 271.048 373.02 282.143 L373.02 399.665 C373.02 410.76 364.026 419.754 352.931 419.754 L158.065 419.754 C146.97 419.754 137.975 410.76 137.975 399.665 L137.975 282.143 C137.975 271.048 146.97 262.054 158.065 262.054 Z" fill="url(#04-liquid-rezeptname-linear-gradient-6)"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-etikettenkante" data-name="04-liquid-rezeptname-etikettenkante">
+      <path d="M334.85 262.054 L352.931 262.054 C366.324 262.054 373.02 268.75 373.02 282.143 L373.02 300.223 L349.917 293.192 C339.873 291.183 334.85 285.826 334.85 277.121 Z" fill="#ebd8a4"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-namenssymbol" data-name="04-liquid-rezeptname-namenssymbol">
+      <path d="M235.864 345.871 L210.177 345.871 L206.123 357.478 L189.61 357.478 L213.207 293.771 L232.792 293.771 L256.389 357.478 L239.875 357.478 Z M214.273 334.052 L231.725 334.052 L223.021 308.706 Z" fill="#274b79"/>
+      <path d="M285.575 335.972 C282.389 335.972 279.992 336.512 278.385 337.593 C276.778 338.674 275.974 340.267 275.974 342.372 C275.974 344.307 276.621 345.822 277.916 346.917 C279.21 348.012 281.009 348.56 283.314 348.56 C286.187 348.56 288.605 347.528 290.567 345.466 C292.53 343.404 293.512 340.822 293.512 337.721 L293.512 335.972 Z M308.916 330.211 L308.916 357.478 L293.512 357.478 L293.512 350.394 C291.464 353.296 289.159 355.408 286.599 356.731 C284.039 358.054 280.924 358.715 277.254 358.715 C272.305 358.715 268.287 357.271 265.2 354.384 C262.114 351.497 260.57 347.749 260.57 343.141 C260.57 337.537 262.498 333.426 266.352 330.809 C270.207 328.192 276.259 326.883 284.508 326.883 L293.512 326.883 L293.512 325.688 C293.512 323.27 292.559 321.5 290.653 320.376 C288.747 319.252 285.774 318.691 281.735 318.691 C278.463 318.691 275.42 319.018 272.603 319.672 C269.787 320.326 267.17 321.308 264.752 322.616 L264.752 310.967 C268.023 310.171 271.309 309.566 274.609 309.154 C277.909 308.741 281.208 308.535 284.508 308.535 C293.128 308.535 299.35 310.235 303.176 313.634 C307.003 317.034 308.916 322.559 308.916 330.211 Z" fill="#274b79"/>
+    </g>
+    <g id="04-liquid-rezeptname-_04-liquid-rezeptname-namenszeile" data-name="04-liquid-rezeptname-namenszeile">
+      <path d="M185.185 386.607 L323.801 386.607" fill="none" stroke="#92a6b7" stroke-width="9.04" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

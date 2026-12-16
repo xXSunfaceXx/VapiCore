@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="03-datenbankordner-title">
+  <title id="03-datenbankordner-title">Datenbankordner</title><desc>VapiCore Klarfarben v2. Einfacher goldgelber geöffneter Ordner. Kräftige Kreisfarbe, großes Motiv, kurze Schatten. Echte Vektoren, außen transparent.</desc><defs>
+    <linearGradient id="03-datenbankordner-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a33c30" />
+      <stop offset="1" stop-color="#742b25" />
+    </linearGradient>
+    <linearGradient id="03-datenbankordner-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d46a4b" />
+      <stop offset="1" stop-color="#a33c30" />
+    </linearGradient>
+    <linearGradient id="03-datenbankordner-linear-gradient-3" x1="93.121" y1="102.329" x2="174.908" y2="396.137" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd257" />
+      <stop offset="0.5" stop-color="#edaa24" />
+      <stop offset="1" stop-color="#c17d16" />
+    </linearGradient>
+    <linearGradient id="03-datenbankordner-linear-gradient-4" x1="79.213" y1="197.506" x2="127.445" y2="414.42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe269" />
+      <stop offset="0.5" stop-color="#ffc22a" />
+      <stop offset="1" stop-color="#e9950d" />
+    </linearGradient>
+  </defs>
+  <g id="03-datenbankordner-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#03-datenbankordner-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#03-datenbankordner-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="03-datenbankordner-_03-datenbankordner-kontaktschatten" data-name="03-datenbankordner-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M98.083 384.047 L98.083 133.841 C98.083 120.104 105.279 113.235 119.67 113.235 L205.034 113.235 C214.192 113.235 222.369 119.123 229.564 130.897 L241.338 149.54 L388.518 149.54 C403.563 149.54 411.086 156.735 411.086 171.126 L411.086 382.084 C411.086 396.475 403.563 403.671 388.518 403.671 L119.67 403.671 C105.279 403.671 98.083 397.129 98.083 384.047 Z" fill="#132239" />
+          <path d="M96.121 379.141 L96.121 128.935 C96.121 115.198 103.316 108.329 117.707 108.329 L203.072 108.329 C212.229 108.329 220.406 114.217 227.602 125.991 L239.376 144.634 L386.556 144.634 C401.601 144.634 409.124 151.829 409.124 166.22 L409.124 377.178 C409.124 391.569 401.601 398.765 386.556 398.765 L117.707 398.765 C103.316 398.765 96.121 392.223 96.121 379.141 Z" fill="#132239" />
+        </g>
+        <path d="M108.876 157.389 L108.876 132.859 C108.876 124.356 113.128 120.104 121.632 120.104 L198.166 120.104 C204.053 120.104 210.267 124.683 216.808 133.841 L229.564 155.427 L387.537 155.427" fill="none" stroke="#132239" stroke-width="4.906" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <rect x="111.82" y="194.675" width="282.586" height="168.766" fill="#132239" />
+        <rect x="117.707" y="187.807" width="270.811" height="167.785" fill="#132239" />
+        <g>
+          <path d="M84.346 229.017 C83.038 215.28 89.252 208.412 102.989 208.412 L207.978 208.412 C217.135 208.412 224.985 213.645 231.526 224.111 L241.338 237.848 L418.936 237.848 C433.327 237.848 439.214 245.043 436.597 259.434 L413.048 383.065 C410.432 397.456 401.601 404.652 386.556 404.652 L129.482 404.652 C115.091 404.652 106.914 397.783 104.952 384.047 Z" fill="#132239" />
+          <path d="M82.384 224.111 C81.076 210.374 87.29 203.506 101.027 203.506 L206.015 203.506 C215.173 203.506 223.023 208.739 229.564 219.205 L239.376 232.942 L416.973 232.942 C431.364 232.942 437.251 240.137 434.635 254.528 L411.086 378.159 C408.469 392.55 399.639 399.746 384.594 399.746 L127.519 399.746 C113.128 399.746 104.952 392.877 102.989 379.141 Z" fill="#132239" />
+        </g>
+        <path d="M97.102 220.186 C97.102 215.607 100.046 213.318 105.933 213.318 L201.109 213.318 C206.996 213.318 212.884 217.57 218.771 226.073 L230.545 243.735 L417.954 243.735" fill="none" stroke="#132239" stroke-width="4.906" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        <path d="M112.801 259.434 L127.519 374.235 C128.173 380.122 132.425 383.065 140.275 383.065" fill="none" stroke="#132239" stroke-width="3.925" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
+        <line x1="144.2" y1="386.99" x2="379.688" y2="386.99" fill="none" stroke="#132239" stroke-width="2.944" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M97.083 382.047 L97.083 131.841 C97.083 118.104 104.279 111.235 118.67 111.235 L204.034 111.235 C213.192 111.235 221.369 117.123 228.564 128.897 L240.338 147.54 L387.518 147.54 C402.563 147.54 410.086 154.735 410.086 169.126 L410.086 380.084 C410.086 394.475 402.563 401.671 387.518 401.671 L118.67 401.671 C104.279 401.671 97.083 395.129 97.083 382.047 Z" fill="#132239" />
+          <path d="M95.121 377.141 L95.121 126.935 C95.121 113.198 102.316 106.329 116.707 106.329 L202.072 106.329 C211.229 106.329 219.406 112.217 226.602 123.991 L238.376 142.634 L385.556 142.634 C400.601 142.634 408.124 149.829 408.124 164.22 L408.124 375.178 C408.124 389.569 400.601 396.765 385.556 396.765 L116.707 396.765 C102.316 396.765 95.121 390.223 95.121 377.141 Z" fill="#132239" />
+        </g>
+        <path d="M107.876 155.389 L107.876 130.859 C107.876 122.356 112.128 118.104 120.632 118.104 L197.166 118.104 C203.053 118.104 209.267 122.683 215.808 131.841 L228.564 153.427 L386.537 153.427" fill="none" stroke="#132239" stroke-width="4.906" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <rect x="110.82" y="192.675" width="282.586" height="168.766" fill="#132239" />
+        <rect x="116.707" y="185.807" width="270.811" height="167.785" fill="#132239" />
+        <g>
+          <path d="M83.346 227.017 C82.038 213.28 88.252 206.412 101.989 206.412 L206.978 206.412 C216.135 206.412 223.985 211.645 230.526 222.111 L240.338 235.848 L417.936 235.848 C432.327 235.848 438.214 243.043 435.597 257.434 L412.048 381.065 C409.432 395.456 400.601 402.652 385.556 402.652 L128.482 402.652 C114.091 402.652 105.914 395.783 103.952 382.047 Z" fill="#132239" />
+          <path d="M81.384 222.111 C80.076 208.374 86.29 201.506 100.027 201.506 L205.015 201.506 C214.173 201.506 222.023 206.739 228.564 217.205 L238.376 230.942 L415.973 230.942 C430.364 230.942 436.251 238.137 433.635 252.528 L410.086 376.159 C407.469 390.55 398.639 397.746 383.594 397.746 L126.519 397.746 C112.128 397.746 103.952 390.877 101.989 377.141 Z" fill="#132239" />
+        </g>
+        <path d="M96.102 218.186 C96.102 213.607 99.046 211.318 104.933 211.318 L200.109 211.318 C205.996 211.318 211.884 215.57 217.771 224.073 L229.545 241.735 L416.954 241.735" fill="none" stroke="#132239" stroke-width="4.906" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        <path d="M111.801 257.434 L126.519 372.235 C127.173 378.122 131.425 381.065 139.275 381.065" fill="none" stroke="#132239" stroke-width="3.925" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
+        <line x1="143.2" y1="384.99" x2="378.688" y2="384.99" fill="none" stroke="#132239" stroke-width="2.944" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+      </g>
+    </g>
+    <g id="03-datenbankordner-_03-datenbankordner-motiv" data-name="03-datenbankordner-motiv">
+      <g id="03-datenbankordner-_03-datenbankordner-ordnerruecken" data-name="03-datenbankordner-ordnerruecken">
+        <path d="M95.083 378.047 L95.083 127.841 C95.083 114.104 102.279 107.235 116.67 107.235 L202.034 107.235 C211.192 107.235 219.369 113.123 226.564 124.897 L238.338 143.54 L385.518 143.54 C400.563 143.54 408.086 150.735 408.086 165.126 L408.086 376.084 C408.086 390.475 400.563 397.671 385.518 397.671 L116.67 397.671 C102.279 397.671 95.083 391.129 95.083 378.047 Z" fill="#9d5c17" />
+        <path d="M93.121 373.141 L93.121 122.935 C93.121 109.198 100.316 102.329 114.707 102.329 L200.072 102.329 C209.229 102.329 217.406 108.217 224.602 119.991 L236.376 138.634 L383.556 138.634 C398.601 138.634 406.124 145.829 406.124 160.22 L406.124 371.178 C406.124 385.569 398.601 392.765 383.556 392.765 L114.707 392.765 C100.316 392.765 93.121 386.223 93.121 373.141 Z" fill="url(#03-datenbankordner-linear-gradient-3)" />
+      </g>
+      <path d="M105.876 151.389 L105.876 126.859 C105.876 118.356 110.128 114.104 118.632 114.104 L195.166 114.104 C201.053 114.104 207.267 118.683 213.808 127.841 L226.564 149.427 L384.537 149.427" fill="none" stroke="#fff0a7" stroke-width="4.906" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+      <g id="03-datenbankordner-_03-datenbankordner-ordner-innenkante" data-name="03-datenbankordner-ordner-innenkante">
+        <rect x="108.82" y="188.675" width="282.586" height="168.766" fill="#b87519" />
+      </g>
+      <g id="03-datenbankordner-_03-datenbankordner-heller-innenraum" data-name="03-datenbankordner-heller-innenraum">
+        <rect x="114.707" y="181.807" width="270.811" height="167.785" fill="#fff0b7" />
+      </g>
+      <g id="03-datenbankordner-_03-datenbankordner-ordnervorderseite" data-name="03-datenbankordner-ordnervorderseite">
+        <path d="M81.346 223.017 C80.038 209.28 86.252 202.412 99.989 202.412 L204.978 202.412 C214.135 202.412 221.985 207.645 228.526 218.111 L238.338 231.848 L415.936 231.848 C430.327 231.848 436.214 239.043 433.597 253.434 L410.048 377.065 C407.432 391.456 398.601 398.652 383.556 398.652 L126.482 398.652 C112.091 398.652 103.914 391.783 101.952 378.047 Z" fill="#ab6516" />
+        <path d="M79.384 218.111 C78.076 204.374 84.29 197.506 98.027 197.506 L203.015 197.506 C212.173 197.506 220.023 202.739 226.564 213.205 L236.376 226.942 L413.973 226.942 C428.364 226.942 434.251 234.137 431.635 248.528 L408.086 372.159 C405.469 386.55 396.639 393.746 381.594 393.746 L124.519 393.746 C110.128 393.746 101.952 386.877 99.989 373.141 Z" fill="url(#03-datenbankordner-linear-gradient-4)" />
+      </g>
+      <path d="M94.102 214.186 C94.102 209.607 97.046 207.318 102.933 207.318 L198.109 207.318 C203.996 207.318 209.884 211.57 215.771 220.073 L227.545 237.735 L414.954 237.735" fill="none" stroke="#fff5bd" stroke-width="4.906" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+      <path d="M109.801 253.434 L124.519 368.235 C125.173 374.122 129.425 377.065 137.275 377.065" fill="none" stroke="#fff6c3" stroke-width="3.925" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
+      <line x1="141.2" y1="380.99" x2="376.688" y2="380.99" fill="none" stroke="#c78413" stroke-width="2.944" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+    </g>
+  </g>
+</svg>

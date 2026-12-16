@@ -1,0 +1,16 @@
+.settings-heading-content {
+  display: inline-grid;
+  grid-template-columns: 30px minmax(0, auto) 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.settings-heading-content > .ui-icon {
+  width: 30px;
+  height: 30px;
+}
+.settings-heading-content > span {
+  min-width: 0;
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="11-pfeil-runter-title">
+  <title id="11-pfeil-runter-title">Pfeil nach unten</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="11-pfeil-runter-linear-gradient-1" x1="24" y1="26" x2="488" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#da2267"/>
+      <stop offset="1" stop-color="#a6124a"/>
+    </linearGradient>
+    <linearGradient id="11-pfeil-runter-linear-gradient-2" x1="24" y1="20" x2="163.2" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fa598d"/>
+      <stop offset="1" stop-color="#da2267"/>
+    </linearGradient>
+    <linearGradient id="11-pfeil-runter-linear-gradient-3" x1="95.144" y1="80.068" x2="430.708" y2="402.532" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+  </defs>
+  <title>11-pfeil-runter.svg</title>
+  <g id="11-pfeil-runter-Layer_1" data-name="Layer 1">
+    <path d="M76 26 L436 26 C464.719 26 488 49.281 488 78 L488 438 C488 466.719 464.719 490 436 490 L76 490 C47.281 490 24 466.719 24 438 L24 78 C24 49.281 47.281 26 76 26 Z" fill="url(#11-pfeil-runter-linear-gradient-1)"/>
+    <path d="M76 20 L436 20 C464.719 20 488 43.281 488 72 L488 432 C488 460.719 464.719 484 436 484 L76 484 C47.281 484 24 460.719 24 432 L24 72 C24 43.281 47.281 20 76 20 Z" fill="url(#11-pfeil-runter-linear-gradient-2)"/>
+    <path d="M76 22 L436 22 C463.614 22 486 44.386 486 72 L486 432 C486 459.614 463.614 482 436 482 L76 482 C48.386 482 26 459.614 26 432 L26 72 C26 44.386 48.386 22 76 22 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.16"/>
+    <path d="M48 91 L48 74 C48 54 58 44 78 44 L411 44" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
+    <g id="11-pfeil-runter-_11-pfeil-runter-kontaktschatten" data-name="11-pfeil-runter-kontaktschatten" opacity="0.14">
+      <g>
+        <path d="M258.504 424.94 L97.144 264.589 L186.901 264.589 L186.901 89.11 L330.108 89.11 L330.108 264.589 L419.864 264.589 Z" fill="#132239" stroke="#132239" stroke-width="15.127" stroke-linejoin="round"/>
+        <path d="M258.504 419.898 L97.144 259.547 L186.901 259.547 L186.901 84.068 L330.108 84.068 L330.108 259.547 L419.864 259.547 Z" fill="#132239" stroke="#132239" stroke-width="15.127" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="11-pfeil-runter-_11-pfeil-runter-motiv" data-name="11-pfeil-runter-motiv">
+      <g id="11-pfeil-runter-_11-pfeil-runter-pfeil" data-name="11-pfeil-runter-pfeil">
+        <path d="M256.504 420.94 L95.144 260.589 L184.901 260.589 L184.901 85.11 L328.108 85.11 L328.108 260.589 L417.864 260.589 Z" fill="#a9b1c6" stroke="#a9b1c6" stroke-width="15.127" stroke-linejoin="round"/>
+        <path d="M256.504 415.898 L95.144 255.547 L184.901 255.547 L184.901 80.068 L328.108 80.068 L328.108 255.547 L417.864 255.547 Z" fill="url(#11-pfeil-runter-linear-gradient-3)" stroke="url(#11-pfeil-runter-linear-gradient-3)" stroke-width="15.127" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

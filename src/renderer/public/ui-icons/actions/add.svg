@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="08-hinzufuegen-title">
+  <title id="08-hinzufuegen-title">Hinzufügen – Plus</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="08-hinzufuegen-linear-gradient-1" x1="24" y1="26" x2="488" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#13aa36"/>
+      <stop offset="1" stop-color="#087526"/>
+    </linearGradient>
+    <linearGradient id="08-hinzufuegen-linear-gradient-2" x1="24" y1="20" x2="163.2" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40d238"/>
+      <stop offset="1" stop-color="#13aa36"/>
+    </linearGradient>
+    <linearGradient id="08-hinzufuegen-linear-gradient-3" x1="80.587" y1="72" x2="432.448" y2="423.86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f7f7"/>
+      <stop offset="1" stop-color="#c2cbd7"/>
+    </linearGradient>
+  </defs>
+  <title>08-hinzufuegen.svg</title>
+  <g id="08-hinzufuegen-Layer_1" data-name="Layer 1">
+    <path d="M76 26 L436 26 C464.719 26 488 49.281 488 78 L488 438 C488 466.719 464.719 490 436 490 L76 490 C47.281 490 24 466.719 24 438 L24 78 C24 49.281 47.281 26 76 26 Z" fill="url(#08-hinzufuegen-linear-gradient-1)"/>
+    <path d="M76 20 L436 20 C464.719 20 488 43.281 488 72 L488 432 C488 460.719 464.719 484 436 484 L76 484 C47.281 484 24 460.719 24 432 L24 72 C24 43.281 47.281 20 76 20 Z" fill="url(#08-hinzufuegen-linear-gradient-2)"/>
+    <path d="M76 22 L436 22 C463.614 22 486 44.386 486 72 L486 432 C486 459.614 463.614 482 436 482 L76 482 C48.386 482 26 459.614 26 432 L26 72 C26 44.386 48.386 22 76 22 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.16"/>
+    <path d="M48 91 L48 74 C48 54 58 44 78 44 L411 44" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/>
+    <g id="08-hinzufuegen-_08-hinzufuegen-kontaktschatten" data-name="08-hinzufuegen-kontaktschatten" opacity="0.14">
+      <g>
+        <g>
+          <path d="M223.331 81.174 L293.703 81.174 C303.362 81.174 308.192 86.004 308.192 95.663 L308.192 207.43 L419.959 207.43 C429.618 207.43 434.448 212.26 434.448 221.919 L434.448 292.291 C434.448 301.95 429.618 306.779 419.959 306.779 L308.192 306.779 L308.192 418.547 C308.192 428.205 303.362 433.035 293.703 433.035 L223.331 433.035 C213.672 433.035 208.843 428.205 208.843 418.547 L208.843 306.779 L97.076 306.779 C87.417 306.779 82.587 301.95 82.587 292.291 L82.587 221.919 C82.587 212.26 87.417 207.43 97.076 207.43 L208.843 207.43 L208.843 95.663 C208.843 86.004 213.672 81.174 223.331 81.174 Z" fill="#132239"/>
+          <path d="M223.331 76 L293.703 76 C303.362 76 308.192 80.829 308.192 90.488 L308.192 202.256 L419.959 202.256 C429.618 202.256 434.448 207.085 434.448 216.744 L434.448 287.116 C434.448 296.775 429.618 301.605 419.959 301.605 L308.192 301.605 L308.192 413.372 C308.192 423.031 303.362 427.86 293.703 427.86 L223.331 427.86 C213.672 427.86 208.843 423.031 208.843 413.372 L208.843 301.605 L97.076 301.605 C87.417 301.605 82.587 296.775 82.587 287.116 L82.587 216.744 C82.587 207.085 87.417 202.256 97.076 202.256 L208.843 202.256 L208.843 90.488 C208.843 80.829 213.672 76 223.331 76 Z" fill="#132239"/>
+        </g>
+        <path d="M223.331 179.488 L223.331 99.802 C223.331 93.593 226.436 90.488 232.645 90.488 L287.494 90.488" fill="none" stroke="#132239" stroke-width="6.209" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+      </g>
+    </g>
+    <g id="08-hinzufuegen-_08-hinzufuegen-motiv" data-name="08-hinzufuegen-motiv">
+      <g id="08-hinzufuegen-_08-hinzufuegen-plus" data-name="08-hinzufuegen-plus">
+        <path d="M221.331 77.174 L291.703 77.174 C301.362 77.174 306.192 82.004 306.192 91.663 L306.192 203.43 L417.959 203.43 C427.618 203.43 432.448 208.26 432.448 217.919 L432.448 288.291 C432.448 297.95 427.618 302.779 417.959 302.779 L306.192 302.779 L306.192 414.547 C306.192 424.205 301.362 429.035 291.703 429.035 L221.331 429.035 C211.672 429.035 206.843 424.205 206.843 414.547 L206.843 302.779 L95.076 302.779 C85.417 302.779 80.587 297.95 80.587 288.291 L80.587 217.919 C80.587 208.26 85.417 203.43 95.076 203.43 L206.843 203.43 L206.843 91.663 C206.843 82.004 211.672 77.174 221.331 77.174 Z" fill="#b3c7b0"/>
+        <path d="M221.331 72 L291.703 72 C301.362 72 306.192 76.829 306.192 86.488 L306.192 198.256 L417.959 198.256 C427.618 198.256 432.448 203.085 432.448 212.744 L432.448 283.116 C432.448 292.775 427.618 297.605 417.959 297.605 L306.192 297.605 L306.192 409.372 C306.192 419.031 301.362 423.86 291.703 423.86 L221.331 423.86 C211.672 423.86 206.843 419.031 206.843 409.372 L206.843 297.605 L95.076 297.605 C85.417 297.605 80.587 292.775 80.587 283.116 L80.587 212.744 C80.587 203.085 85.417 198.256 95.076 198.256 L206.843 198.256 L206.843 86.488 C206.843 76.829 211.672 72 221.331 72 Z" fill="url(#08-hinzufuegen-linear-gradient-3)"/>
+      </g>
+      <g id="08-hinzufuegen-_08-hinzufuegen-lichtkante" data-name="08-hinzufuegen-lichtkante">
+        <path d="M221.331 175.488 L221.331 95.802 C221.331 89.593 224.436 86.488 230.645 86.488 L285.494 86.488" fill="none" stroke="#ffffff" stroke-width="6.209" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+      </g>
+    </g>
+  </g>
+</svg>

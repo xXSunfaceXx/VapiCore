@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="06-aromakategorie-title">
+  <title id="06-aromakategorie-title">Aromakategorie – Aromatropfen mit Blättern</title>
+  <desc>VapiCore Klarfarben. Originales skalierbares Appicon; transparente Umgebung, editierbare Vektorformen und Verläufe. Mit VectorCraft exportiert.</desc>
+  <defs>
+    <linearGradient id="06-aromakategorie-linear-gradient-1" x1="83.057" y1="25.812" x2="507.59" y2="338.442" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff06b"/>
+      <stop offset="0.5" stop-color="#ffc51d"/>
+      <stop offset="1" stop-color="#ee9400"/>
+    </linearGradient>
+    <linearGradient id="06-aromakategorie-linear-gradient-2" x1="250.794" y1="31.094" x2="364.085" y2="206.247" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5edc30"/>
+      <stop offset="0.5" stop-color="#19b93c"/>
+      <stop offset="1" stop-color="#078334"/>
+    </linearGradient>
+    <linearGradient id="06-aromakategorie-linear-gradient-3" x1="68.018" y1="65.027" x2="148.978" y2="211.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5edc30"/>
+      <stop offset="0.5" stop-color="#19b93c"/>
+      <stop offset="1" stop-color="#078334"/>
+    </linearGradient>
+  </defs>
+  <title>06-aromakategorie.svg</title>
+  <g id="06-aromakategorie-_06-aromakategorie-motiv" data-name="06-aromakategorie-motiv">
+    <g id="06-aromakategorie-_06-aromakategorie-aromatropfen" data-name="06-aromakategorie-aromatropfen">
+      <path d="M228.815 43.509 C191.797 105.977 86.527 208.933 86.527 310.733 C86.527 405.591 155.936 476.157 248.481 476.157 C344.496 476.157 413.905 405.591 413.905 310.733 C413.905 214.717 292.44 117.545 261.206 46.979 C251.951 27.699 241.154 26.542 228.815 43.509 Z" fill="#af6604"/>
+      <path d="M225.344 37.725 C188.326 100.193 83.057 203.149 83.057 304.949 C83.057 399.807 152.465 470.373 245.01 470.373 C341.026 470.373 410.434 399.807 410.434 304.949 C410.434 208.933 288.969 111.761 257.735 41.195 C248.481 21.915 237.684 20.758 225.344 37.725 Z" fill="url(#06-aromakategorie-linear-gradient-1)"/>
+    </g>
+    <g id="06-aromakategorie-_06-aromakategorie-grosses-blatt" data-name="06-aromakategorie-grosses-blatt">
+      <path d="M253.108 144.152 C256.578 70.116 337.555 20.373 445.139 40.039 C446.296 124.486 363.005 175.386 276.244 155.72 Z" fill="#14752e"/>
+      <path d="M250.794 139.524 C254.265 65.488 335.242 15.746 442.825 35.411 C443.982 119.859 360.692 170.758 273.931 151.093 Z" fill="url(#06-aromakategorie-linear-gradient-2)"/>
+    </g>
+    <g id="06-aromakategorie-_06-aromakategorie-kleines-blatt" data-name="06-aromakategorie-kleines-blatt">
+      <path d="M241.54 140.681 C202.208 79.37 138.584 51.607 68.018 71.273 C73.802 137.211 137.427 173.072 223.031 156.877 Z" fill="url(#06-aromakategorie-linear-gradient-3)"/>
+    </g>
+    <g id="06-aromakategorie-_06-aromakategorie-blattadern" data-name="06-aromakategorie-blattadern">
+      <path d="M257.735 142.995 C297.067 111.375 344.111 84.383 398.866 62.018" fill="none" stroke="#a2f169" stroke-width="9.254" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+      <path d="M220.717 145.308 C191.411 127.571 152.465 108.676 103.879 88.625" fill="none" stroke="#a2f169" stroke-width="8.098" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    </g>
+    <g id="06-aromakategorie-_06-aromakategorie-tropfenreflex" data-name="06-aromakategorie-tropfenreflex">
+      <path d="M165.19 208.933 C131.643 251.735 120.075 277.185 122.388 310.733" fill="none" stroke="#fff9ce" stroke-width="15.039" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    </g>
+    <g id="06-aromakategorie-_06-aromakategorie-aromawirbel" data-name="06-aromakategorie-aromawirbel">
+      <path d="M197.581 377.828 C240.383 419.473 329.458 392.866 334.085 336.183 C339.869 282.969 279.715 252.892 243.853 282.969 C220.717 302.635 231.129 332.712 255.422 336.183" fill="none" stroke="#b97804" stroke-width="26.607" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M196.424 374.357 C239.226 416.003 328.301 389.396 332.928 332.712 C338.712 279.499 278.558 249.422 242.697 279.499 C219.56 299.165 229.972 329.242 254.265 332.712" fill="none" stroke="#fffdf0" stroke-width="25.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

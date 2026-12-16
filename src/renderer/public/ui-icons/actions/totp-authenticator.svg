@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="05-totp-authenticator-title">
+  <title id="05-totp-authenticator-title">TOTP · Authenticator</title><desc>VapiCore Klarfarben v2. Eigenständiges rundes Datenbank-/TOTP-Icon mit kräftigen Farben, großem Motiv und kurzen Kontaktschatten. Reine Vektoren, außen transparent, ohne Richtungspfeile.</desc><defs>
+    <linearGradient id="05-totp-authenticator-linear-gradient-1" x1="24" y1="23" x2="488" y2="487" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#702c8a" />
+      <stop offset="1" stop-color="#4e2169" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-2" x1="24" y1="18" x2="163.2" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a847bc" />
+      <stop offset="1" stop-color="#702c8a" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-3" x1="117.047" y1="72.956" x2="330.511" y2="98.362" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#dbe7f2" />
+      <stop offset="1" stop-color="#8fa7bb" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-4" x1="132.069" y1="101.927" x2="249.112" y2="351.017" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#294b70" />
+      <stop offset="1" stop-color="#142c4a" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-5" x1="167.478" y1="130.898" x2="293.256" y2="236.594" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#319eff" />
+      <stop offset="0.5" stop-color="#0877e6" />
+      <stop offset="1" stop-color="#0752b7" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-6" x1="203.466" y1="150.528" x2="238.523" y2="157.449" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#dbe7f2" />
+      <stop offset="1" stop-color="#8fa7bb" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-7" x1="192.157" y1="184.547" x2="233.434" y2="239.817" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#f6f7f7" />
+      <stop offset="1" stop-color="#c2cbd7" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-8" x1="252.245" y1="276.825" x2="396.026" y2="305.581" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#dbe7f2" />
+      <stop offset="1" stop-color="#8fa7bb" />
+    </linearGradient>
+    <linearGradient id="05-totp-authenticator-linear-gradient-9" x1="260.828" y1="284.336" x2="324.135" y2="410.949" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff071" />
+      <stop offset="0.5" stop-color="#ffc522" />
+      <stop offset="1" stop-color="#e79b0b" />
+    </linearGradient>
+  </defs>
+  <g id="05-totp-authenticator-Layer_1" data-name="Layer 1">
+    <circle cx="256" cy="255" r="232" fill="url(#05-totp-authenticator-linear-gradient-1)" />
+    <circle cx="256" cy="250" r="232" fill="url(#05-totp-authenticator-linear-gradient-2)" />
+    <circle cx="256" cy="250" r="230" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.14" />
+    <path d="M102 81 C174.57 14.961 281.147 2.494 367 50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25" />
+    <g id="05-totp-authenticator-_05-totp-authenticator-kontaktschatten" data-name="05-totp-authenticator-kontaktschatten">
+      <g opacity="0.035">
+        <g>
+          <path d="M153.31 84.321 L299.237 84.321 C316.423 84.321 330.354 98.253 330.354 115.438 L330.354 403 C330.354 420.185 316.423 434.117 299.237 434.117 L153.31 434.117 C136.125 434.117 122.193 420.185 122.193 403 L122.193 115.438 C122.193 98.253 136.125 84.321 153.31 84.321 Z" fill="#132239" />
+          <path d="M151.164 78.956 L297.091 78.956 C314.277 78.956 328.208 92.888 328.208 110.073 L328.208 397.635 C328.208 414.82 314.277 428.752 297.091 428.752 L151.164 428.752 C133.979 428.752 120.047 414.82 120.047 397.635 L120.047 110.073 C120.047 92.888 133.979 78.956 151.164 78.956 Z" fill="#132239" />
+          <path d="M149.018 107.927 L299.237 107.927 C306.941 107.927 313.186 114.172 313.186 121.876 L313.186 372.956 C313.186 380.66 306.941 386.905 299.237 386.905 L149.018 386.905 C141.314 386.905 135.069 380.66 135.069 372.956 L135.069 121.876 C135.069 114.172 141.314 107.927 149.018 107.927 Z" fill="#132239" />
+          <line x1="201.595" y1="95.051" x2="245.588" y2="95.051" fill="none" stroke="#132239" stroke-width="5.365" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="224.128" cy="408.365" r="9.657" fill="#132239" />
+          <circle cx="224.128" cy="407.292" r="6.438" fill="#132239" />
+        </g>
+        <g>
+          <path d="M225.201 140.117 C209.106 154.066 189.792 159.431 171.551 160.504 L174.77 208.788 C176.916 235.613 198.376 253.854 225.201 267.803 C252.026 253.854 273.485 235.613 275.631 208.788 L278.85 160.504 C259.537 159.431 241.296 154.066 225.201 140.117 Z" fill="#132239" />
+          <path d="M224.128 136.898 C208.033 150.847 188.719 156.212 170.478 157.285 L173.697 205.569 C175.843 232.394 197.303 250.635 224.128 264.584 C250.953 250.635 272.412 232.394 274.558 205.569 L277.777 157.285 C258.464 156.212 240.223 150.847 224.128 136.898 Z" fill="#132239" />
+          <path d="M184.427 166.942 C198.018 164.08 210.894 158.715 223.055 150.847" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+        </g>
+        <g>
+          <path d="M206.831 193.101 L206.831 174.86 C206.831 151.877 241.854 151.877 241.854 174.86 L241.854 193.101" fill="none" stroke="#132239" stroke-width="8.391" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M206.466 192.007 L206.466 173.766 C206.466 150.782 241.489 150.782 241.489 173.766 L241.489 192.007" fill="none" stroke="#132239" stroke-width="6.932" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M204.642 183.981 L204.642 174.495 C204.642 165.74 208.777 161.119 217.046 160.632" fill="none" stroke="#132239" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M202.088 192.372 L245.867 192.372 C249.695 192.372 252.798 195.475 252.798 199.303 L252.798 228.488 C252.798 232.317 249.695 235.42 245.867 235.42 L202.088 235.42 C198.26 235.42 195.157 232.317 195.157 228.488 L195.157 199.303 C195.157 195.475 198.26 192.372 202.088 192.372 Z" fill="#132239" />
+          <path d="M202.088 190.547 L245.867 190.547 C249.695 190.547 252.798 193.651 252.798 197.479 L252.798 226.664 C252.798 230.493 249.695 233.596 245.867 233.596 L202.088 233.596 C198.26 233.596 195.157 230.493 195.157 226.664 L195.157 197.479 C195.157 193.651 198.26 190.547 202.088 190.547 Z" fill="#132239" />
+          <path d="M200.264 196.749 C200.264 195.29 201.237 194.56 203.183 194.56 L245.137 194.56" fill="none" stroke="#132239" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="200.264" y1="201.127" x2="200.264" y2="224.84" fill="none" stroke="#132239" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="223.978" cy="206.964" r="3.984" fill="#132239" />
+            <path d="M222.318 209.288 L220.658 216.592 C222.871 217.477 225.084 217.477 227.297 216.592 L225.637 209.288 Z" fill="#132239" />
+          </g>
+          <line x1="200.264" y1="229.948" x2="247.326" y2="229.948" fill="none" stroke="#132239" stroke-width="0.803" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+        <g>
+          <path d="M156.529 272.095 L291.726 272.095 C296.467 272.095 300.31 275.938 300.31 280.679 L300.31 305.358 C300.31 310.098 296.467 313.942 291.726 313.942 L156.529 313.942 C151.788 313.942 147.945 310.098 147.945 305.358 L147.945 280.679 C147.945 275.938 151.788 272.095 156.529 272.095 Z" fill="#132239" />
+          <line x1="159.748" y1="347.204" x2="239.15" y2="347.204" fill="none" stroke="#132239" stroke-width="4.292" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="159.748" y1="359.007" x2="213.398" y2="359.007" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <circle cx="162.967" cy="293.555" r="6.223" fill="#132239" />
+        <circle cx="183.354" cy="293.555" r="6.223" fill="#132239" />
+        <circle cx="203.741" cy="293.555" r="6.223" fill="#132239" />
+        <circle cx="238.077" cy="293.555" r="6.223" fill="#132239" />
+        <circle cx="258.464" cy="293.555" r="6.223" fill="#132239" />
+        <circle cx="278.85" cy="293.555" r="6.223" fill="#132239" />
+        <g>
+          <circle cx="328.208" cy="359.007" r="71.891" fill="#132239" opacity="0.3" />
+          <circle cx="327.135" cy="354.715" r="71.891" fill="#132239" />
+          <circle cx="327.135" cy="354.715" r="66.526" fill="#132239" />
+          <circle cx="327.135" cy="353.642" r="63.307" fill="#132239" />
+          <line x1="327.135" y1="301.066" x2="327.135" y2="306.431" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="380.785" y1="354.715" x2="375.42" y2="354.715" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="327.135" y1="408.365" x2="327.135" y2="403" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="273.485" y1="354.715" x2="278.85" y2="354.715" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <polyline points="327.135,324.521 327.135,354.715 350.14,365.499" fill="none" stroke="#132239" stroke-width="6.438" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="327.135" cy="354.715" r="4.614" fill="#132239" />
+          <path d="M281.125 349.35 C286.876 321.774 299.709 307.028 319.624 305.111" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+        </g>
+      </g>
+      <g opacity="0.12">
+        <g>
+          <path d="M152.31 82.321 L298.237 82.321 C315.423 82.321 329.354 96.253 329.354 113.438 L329.354 401 C329.354 418.185 315.423 432.117 298.237 432.117 L152.31 432.117 C135.125 432.117 121.193 418.185 121.193 401 L121.193 113.438 C121.193 96.253 135.125 82.321 152.31 82.321 Z" fill="#132239" />
+          <path d="M150.164 76.956 L296.091 76.956 C313.277 76.956 327.208 90.888 327.208 108.073 L327.208 395.635 C327.208 412.82 313.277 426.752 296.091 426.752 L150.164 426.752 C132.979 426.752 119.047 412.82 119.047 395.635 L119.047 108.073 C119.047 90.888 132.979 76.956 150.164 76.956 Z" fill="#132239" />
+          <path d="M148.018 105.927 L298.237 105.927 C305.941 105.927 312.186 112.172 312.186 119.876 L312.186 370.956 C312.186 378.66 305.941 384.905 298.237 384.905 L148.018 384.905 C140.314 384.905 134.069 378.66 134.069 370.956 L134.069 119.876 C134.069 112.172 140.314 105.927 148.018 105.927 Z" fill="#132239" />
+          <line x1="200.595" y1="93.051" x2="244.588" y2="93.051" fill="none" stroke="#132239" stroke-width="5.365" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="223.128" cy="406.365" r="9.657" fill="#132239" />
+          <circle cx="223.128" cy="405.292" r="6.438" fill="#132239" />
+        </g>
+        <g>
+          <path d="M224.201 138.117 C208.106 152.066 188.792 157.431 170.551 158.504 L173.77 206.788 C175.916 233.613 197.376 251.854 224.201 265.803 C251.026 251.854 272.485 233.613 274.631 206.788 L277.85 158.504 C258.537 157.431 240.296 152.066 224.201 138.117 Z" fill="#132239" />
+          <path d="M223.128 134.898 C207.033 148.847 187.719 154.212 169.478 155.285 L172.697 203.569 C174.843 230.394 196.303 248.635 223.128 262.584 C249.953 248.635 271.412 230.394 273.558 203.569 L276.777 155.285 C257.464 154.212 239.223 148.847 223.128 134.898 Z" fill="#132239" />
+          <path d="M183.427 164.942 C197.018 162.08 209.894 156.715 222.055 148.847" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+        </g>
+        <g>
+          <path d="M205.831 191.101 L205.831 172.86 C205.831 149.877 240.854 149.877 240.854 172.86 L240.854 191.101" fill="none" stroke="#132239" stroke-width="8.391" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M205.466 190.007 L205.466 171.766 C205.466 148.782 240.489 148.782 240.489 171.766 L240.489 190.007" fill="none" stroke="#132239" stroke-width="6.932" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M203.642 181.981 L203.642 172.495 C203.642 163.74 207.777 159.119 216.046 158.632" fill="none" stroke="#132239" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M201.088 190.372 L244.867 190.372 C248.695 190.372 251.798 193.475 251.798 197.303 L251.798 226.488 C251.798 230.317 248.695 233.42 244.867 233.42 L201.088 233.42 C197.26 233.42 194.157 230.317 194.157 226.488 L194.157 197.303 C194.157 193.475 197.26 190.372 201.088 190.372 Z" fill="#132239" />
+          <path d="M201.088 188.547 L244.867 188.547 C248.695 188.547 251.798 191.651 251.798 195.479 L251.798 224.664 C251.798 228.493 248.695 231.596 244.867 231.596 L201.088 231.596 C197.26 231.596 194.157 228.493 194.157 224.664 L194.157 195.479 C194.157 191.651 197.26 188.547 201.088 188.547 Z" fill="#132239" />
+          <path d="M199.264 194.749 C199.264 193.29 200.237 192.56 202.183 192.56 L244.137 192.56" fill="none" stroke="#132239" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="199.264" y1="199.127" x2="199.264" y2="222.84" fill="none" stroke="#132239" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="222.978" cy="204.964" r="3.984" fill="#132239" />
+            <path d="M221.318 207.288 L219.658 214.592 C221.871 215.477 224.084 215.477 226.297 214.592 L224.637 207.288 Z" fill="#132239" />
+          </g>
+          <line x1="199.264" y1="227.948" x2="246.326" y2="227.948" fill="none" stroke="#132239" stroke-width="0.803" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+        <g>
+          <path d="M155.529 270.095 L290.726 270.095 C295.467 270.095 299.31 273.938 299.31 278.679 L299.31 303.358 C299.31 308.098 295.467 311.942 290.726 311.942 L155.529 311.942 C150.788 311.942 146.945 308.098 146.945 303.358 L146.945 278.679 C146.945 273.938 150.788 270.095 155.529 270.095 Z" fill="#132239" />
+          <line x1="158.748" y1="345.204" x2="238.15" y2="345.204" fill="none" stroke="#132239" stroke-width="4.292" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="158.748" y1="357.007" x2="212.398" y2="357.007" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <circle cx="161.967" cy="291.555" r="6.223" fill="#132239" />
+        <circle cx="182.354" cy="291.555" r="6.223" fill="#132239" />
+        <circle cx="202.741" cy="291.555" r="6.223" fill="#132239" />
+        <circle cx="237.077" cy="291.555" r="6.223" fill="#132239" />
+        <circle cx="257.464" cy="291.555" r="6.223" fill="#132239" />
+        <circle cx="277.85" cy="291.555" r="6.223" fill="#132239" />
+        <g>
+          <circle cx="327.208" cy="357.007" r="71.891" fill="#132239" opacity="0.3" />
+          <circle cx="326.135" cy="352.715" r="71.891" fill="#132239" />
+          <circle cx="326.135" cy="352.715" r="66.526" fill="#132239" />
+          <circle cx="326.135" cy="351.642" r="63.307" fill="#132239" />
+          <line x1="326.135" y1="299.066" x2="326.135" y2="304.431" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="379.785" y1="352.715" x2="374.42" y2="352.715" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="326.135" y1="406.365" x2="326.135" y2="401" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <line x1="272.485" y1="352.715" x2="277.85" y2="352.715" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+          <polyline points="326.135,322.521 326.135,352.715 349.14,363.499" fill="none" stroke="#132239" stroke-width="6.438" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="326.135" cy="352.715" r="4.614" fill="#132239" />
+          <path d="M280.125 347.35 C285.876 319.774 298.709 305.028 318.624 303.111" fill="none" stroke="#132239" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+        </g>
+      </g>
+    </g>
+    <g id="05-totp-authenticator-_05-totp-authenticator-motiv" data-name="05-totp-authenticator-motiv">
+      <g id="05-totp-authenticator-_05-totp-authenticator-authenticator-geraet" data-name="05-totp-authenticator-authenticator-geraet">
+        <path d="M150.31 78.321 L296.237 78.321 C313.423 78.321 327.354 92.253 327.354 109.438 L327.354 397 C327.354 414.185 313.423 428.117 296.237 428.117 L150.31 428.117 C133.125 428.117 119.193 414.185 119.193 397 L119.193 109.438 C119.193 92.253 133.125 78.321 150.31 78.321 Z" fill="#8b9bb1" />
+        <path d="M148.164 72.956 L294.091 72.956 C311.277 72.956 325.208 86.888 325.208 104.073 L325.208 391.635 C325.208 408.82 311.277 422.752 294.091 422.752 L148.164 422.752 C130.979 422.752 117.047 408.82 117.047 391.635 L117.047 104.073 C117.047 86.888 130.979 72.956 148.164 72.956 Z" fill="url(#05-totp-authenticator-linear-gradient-3)" />
+        <path d="M146.018 101.927 L296.237 101.927 C303.941 101.927 310.186 108.172 310.186 115.876 L310.186 366.956 C310.186 374.66 303.941 380.905 296.237 380.905 L146.018 380.905 C138.314 380.905 132.069 374.66 132.069 366.956 L132.069 115.876 C132.069 108.172 138.314 101.927 146.018 101.927 Z" fill="url(#05-totp-authenticator-linear-gradient-4)" />
+        <line x1="198.595" y1="89.051" x2="242.588" y2="89.051" fill="none" stroke="#7b92a9" stroke-width="5.365" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="221.128" cy="402.365" r="9.657" fill="#97aabe" />
+        <circle cx="221.128" cy="401.292" r="6.438" fill="#dfeaf3" />
+      </g>
+      <g id="05-totp-authenticator-_05-totp-authenticator-totp-schutz" data-name="05-totp-authenticator-totp-schutz">
+        <path d="M222.201 134.117 C206.106 148.066 186.792 153.431 168.551 154.504 L171.77 202.788 C173.916 229.613 195.376 247.854 222.201 261.803 C249.026 247.854 270.485 229.613 272.631 202.788 L275.85 154.504 C256.537 153.431 238.296 148.066 222.201 134.117 Z" fill="#075697" />
+        <path d="M221.128 130.898 C205.033 144.847 185.719 150.212 167.478 151.285 L170.697 199.569 C172.843 226.394 194.303 244.635 221.128 258.584 C247.953 244.635 269.412 226.394 271.558 199.569 L274.777 151.285 C255.464 150.212 237.223 144.847 221.128 130.898 Z" fill="url(#05-totp-authenticator-linear-gradient-5)" />
+        <path d="M181.427 160.942 C195.018 158.08 207.894 152.715 220.055 144.847" fill="none" stroke="#7dc9ff" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+      </g>
+      <g id="05-totp-authenticator-_05-totp-authenticator-schutzschloss" data-name="05-totp-authenticator-schutzschloss">
+        <g>
+          <path d="M203.831 187.101 L203.831 168.86 C203.831 145.877 238.854 145.877 238.854 168.86 L238.854 187.101" fill="none" stroke="#638099" stroke-width="8.391" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M203.466 186.007 L203.466 167.766 C203.466 144.782 238.489 144.782 238.489 167.766 L238.489 186.007" fill="none" stroke="url(#05-totp-authenticator-linear-gradient-6)" stroke-width="6.932" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M201.642 177.981 L201.642 168.495 C201.642 159.74 205.777 155.119 214.046 154.632" fill="none" stroke="#ffffff" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <path d="M199.088 186.372 L242.867 186.372 C246.695 186.372 249.798 189.475 249.798 193.303 L249.798 222.488 C249.798 226.317 246.695 229.42 242.867 229.42 L199.088 229.42 C195.26 229.42 192.157 226.317 192.157 222.488 L192.157 193.303 C192.157 189.475 195.26 186.372 199.088 186.372 Z" fill="#879eb4" />
+          <path d="M199.088 184.547 L242.867 184.547 C246.695 184.547 249.798 187.651 249.798 191.479 L249.798 220.664 C249.798 224.493 246.695 227.596 242.867 227.596 L199.088 227.596 C195.26 227.596 192.157 224.493 192.157 220.664 L192.157 191.479 C192.157 187.651 195.26 184.547 199.088 184.547 Z" fill="url(#05-totp-authenticator-linear-gradient-7)" />
+          <path d="M197.264 190.749 C197.264 189.29 198.237 188.56 200.183 188.56 L242.137 188.56" fill="none" stroke="#ffffff" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+          <line x1="197.264" y1="195.127" x2="197.264" y2="218.84" fill="none" stroke="#ffffff" stroke-width="1.459" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+          <g>
+            <circle cx="220.978" cy="200.964" r="3.984" fill="#355676" />
+            <path d="M219.318 203.288 L217.658 210.592 C219.871 211.477 222.084 211.477 224.297 210.592 L222.637 203.288 Z" fill="#355676" />
+          </g>
+          <line x1="197.264" y1="223.948" x2="244.326" y2="223.948" fill="none" stroke="#b9c9d7" stroke-width="0.803" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+        </g>
+      </g>
+      <g id="05-totp-authenticator-_05-totp-authenticator-codeanzeige" data-name="05-totp-authenticator-codeanzeige">
+        <path d="M153.529 266.095 L288.726 266.095 C293.467 266.095 297.31 269.938 297.31 274.679 L297.31 299.358 C297.31 304.098 293.467 307.942 288.726 307.942 L153.529 307.942 C148.788 307.942 144.945 304.098 144.945 299.358 L144.945 274.679 C144.945 269.938 148.788 266.095 153.529 266.095 Z" fill="#0d2035" />
+        <line x1="156.748" y1="341.204" x2="236.15" y2="341.204" fill="none" stroke="#477797" stroke-width="4.292" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="156.748" y1="353.007" x2="210.398" y2="353.007" fill="none" stroke="#395c79" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <circle cx="159.967" cy="287.555" r="6.223" fill="#ffffff" />
+      <circle cx="180.354" cy="287.555" r="6.223" fill="#ffffff" />
+      <circle cx="200.741" cy="287.555" r="6.223" fill="#ffffff" />
+      <circle cx="235.077" cy="287.555" r="6.223" fill="#ffffff" />
+      <circle cx="255.464" cy="287.555" r="6.223" fill="#ffffff" />
+      <circle cx="275.85" cy="287.555" r="6.223" fill="#ffffff" />
+      <g id="05-totp-authenticator-_05-totp-authenticator-zeitcode-uhr" data-name="05-totp-authenticator-zeitcode-uhr">
+        <circle cx="325.208" cy="353.007" r="71.891" fill="#17304d" opacity="0.3" />
+        <circle cx="324.135" cy="348.715" r="71.891" fill="url(#05-totp-authenticator-linear-gradient-8)" />
+        <circle cx="324.135" cy="348.715" r="66.526" fill="#bd8010" />
+        <circle cx="324.135" cy="347.642" r="63.307" fill="url(#05-totp-authenticator-linear-gradient-9)" />
+        <line x1="324.135" y1="295.066" x2="324.135" y2="300.431" fill="none" stroke="#79530f" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <line x1="377.785" y1="348.715" x2="372.42" y2="348.715" fill="none" stroke="#79530f" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <line x1="324.135" y1="402.365" x2="324.135" y2="397" fill="none" stroke="#79530f" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <line x1="270.485" y1="348.715" x2="275.85" y2="348.715" fill="none" stroke="#79530f" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <polyline points="324.135,318.521 324.135,348.715 347.14,359.499" fill="none" stroke="#79530f" stroke-width="6.438" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="324.135" cy="348.715" r="4.614" fill="#79530f" />
+        <path d="M278.125 343.35 C283.876 315.774 296.709 301.028 316.624 299.111" fill="none" stroke="#ffffff" stroke-width="3.219" stroke-linecap="round" stroke-linejoin="round" opacity="0.57" />
+      </g>
+    </g>
+  </g>
+</svg>

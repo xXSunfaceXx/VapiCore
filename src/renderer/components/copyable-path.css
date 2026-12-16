@@ -1,0 +1,29 @@
+.copyable-path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: max-content;
+  max-width: min(100%, 76ch);
+  margin-inline: auto;
+  padding: 2px 5px;
+  background: var(--input);
+  border: 1px solid var(--line);
+  border-radius: var(--field-radius);
+}
+.copyable-path code {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  user-select: text;
+  font-size: 0.9em;
+}
+.copyable-path .icon-button {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 3px;
+}

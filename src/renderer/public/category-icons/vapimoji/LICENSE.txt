@@ -1,0 +1,11 @@
+Vapimoji category artwork
+Copyright (c) xXSunfaceXx
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+The artwork in this directory is licensed under the GNU Affero General Public
+License, version 3 or (at your option) any later version. The complete license
+is in LICENSE at the root of VapiCore, and is also available at
+https://www.gnu.org/licenses/agpl-3.0.html.
+
+The collection notice and author contact are in
+licenses/Vapimoji-AGPL-3.0-or-later.txt at the root of VapiCore.
