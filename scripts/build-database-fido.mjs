@@ -132,12 +132,13 @@ export function buildDatabaseFido(root = fileURLToPath(new URL("../", import.met
     }
     bundleFidoRuntime(executable, directories);
   }
-  if (!stageNativePinentry(directory))
+  const dialog = stageNativePinentry(directory);
+  if (!dialog)
     console.log(
       "Using system Pinentry for development. To prepare the VapiCore dialog, run node scripts/native-pinentry.mjs."
     );
   fs.rmSync(path.join(directory, "database-pin-texts.h"));
   probeFidoRuntime(directory);
-  writeFidoCapability(directory, process);
+  writeFidoCapability(directory, process, dialog);
   return true;
 }

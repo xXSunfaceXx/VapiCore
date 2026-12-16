@@ -1,7 +1,7 @@
 import { type BundledLanguage } from "../../shared/language";
 import { StatusForm } from "../status/StatusForm";
 import { StatusMessage } from "../status/Status";
-import { untrack, For, Show, batch, createEffect, createSignal, onCleanup } from "solid-js";
+import { untrack, For, Show, batch, createEffect, createSignal, onCleanup, type Signal } from "solid-js";
 import type { ProfileBridge } from "../../shared/application/profile-bridge";
 import type { ProfileStatus } from "../../shared/application/profile-contract";
 import type { TotpEnrollment } from "../../shared/totp-contract";
@@ -19,7 +19,7 @@ import { databaseFactorLabelKey } from "./DatabaseFactorInput";
 import { databaseFactorKinds } from "../../shared/application/database-factor-contract";
 
 export function SecurityPanel(props: {
-  certificateUnknown?: import("solid-js").Signal<boolean>;
+  certificateUnknown?: Signal<boolean>;
   bridge: ProfileBridge;
   status: Extract<ProfileStatus, { phase: "ready" }>;
   text: WorkflowText;

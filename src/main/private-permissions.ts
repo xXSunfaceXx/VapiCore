@@ -24,39 +24,55 @@ const checkIdentity = (previous: fs.Stats, current: fs.Stats, mode: number) => {
 const requiredAccess = (mode: number) =>
   fs.constants.R_OK | fs.constants.W_OK | (mode === 0o700 ? fs.constants.X_OK : 0);
 
-export const setPrivateModeSync = (filename: string, mode: number) => {
+const openFlags = fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0);
+
+function applyModeSync(filename: string, mode: number, sqliteOpen: boolean) {
   if (process.platform === "win32") return;
   const original = fs.lstatSync(filename);
   checkTarget(original, mode);
+  // A second open/close of an active SQLite file could release its POSIX locks.
+  const fd = sqliteOpen ? undefined : fs.openSync(filename, openFlags);
   try {
-    fs.chmodSync(filename, mode);
-  } catch (error) {
-    const unsupported = unsupportedCodes.has(permissionCode(error) ?? "");
-    if (!unsupported && !(needsFilesystemCheck(error) && linuxFatTypes.has(fs.statfsSync(filename).type)))
-      throw error;
-    fs.accessSync(filename, requiredAccess(mode));
+    if (fd !== undefined) checkIdentity(original, fs.fstatSync(fd), mode);
+    try {
+      if (fd !== undefined) fs.fchmodSync(fd, mode);
+      else fs.chmodSync(filename, mode);
+    } catch (error) {
+      const unsupported = unsupportedCodes.has(permissionCode(error) ?? "");
+      if (!unsupported && !(needsFilesystemCheck(error) && linuxFatTypes.has(fs.statfsSync(filename).type)))
+        throw error;
+      fs.accessSync(filename, requiredAccess(mode));
+    }
     checkIdentity(original, fs.lstatSync(filename), mode);
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
   }
-};
+}
 
-const applyPrivateMode = async (filename: string, mode: number, handle?: FileHandle) => {
+export const setPrivateModeSync = (filename: string, mode: number) => applyModeSync(filename, mode, false);
+export const setOpenSqliteModeSync = (filename: string) => applyModeSync(filename, 0o600, true);
+
+const applyPrivateMode = async (filename: string, mode: number, existing?: FileHandle) => {
   if (process.platform === "win32") return;
-  const original = handle ? await handle.stat() : await fs.promises.lstat(filename);
+  const original = await fs.promises.lstat(filename);
   checkTarget(original, mode);
-  if (handle) checkIdentity(original, await fs.promises.lstat(filename), mode);
+  const handle = existing ?? (await fs.promises.open(filename, openFlags));
   try {
-    if (handle) await handle.chmod(mode);
-    else await fs.promises.chmod(filename, mode);
-  } catch (error) {
-    const unsupported = unsupportedCodes.has(permissionCode(error) ?? "");
-    if (
-      !unsupported &&
-      !(needsFilesystemCheck(error) && linuxFatTypes.has((await fs.promises.statfs(filename)).type))
-    )
-      throw error;
-    await fs.promises.access(filename, requiredAccess(mode));
+    checkIdentity(original, await handle.stat(), mode);
+    try {
+      await handle.chmod(mode);
+    } catch (error) {
+      const unsupported = unsupportedCodes.has(permissionCode(error) ?? "");
+      if (
+        !unsupported &&
+        !(needsFilesystemCheck(error) && linuxFatTypes.has((await fs.promises.statfs(filename)).type))
+      )
+        throw error;
+      await fs.promises.access(filename, requiredAccess(mode));
+    }
     checkIdentity(original, await fs.promises.lstat(filename), mode);
-    if (handle) checkIdentity(original, await handle.stat(), mode);
+  } finally {
+    if (!existing) await handle.close();
   }
 };
 

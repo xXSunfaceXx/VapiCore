@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="RELEASE_NOTES.md"><img alt="Beta 0.2.1" src="https://img.shields.io/badge/Beta-0.2.1-2563eb?style=flat"></a>
+  <a href="RELEASE_NOTES.md"><img alt="Beta 0.2.2" src="https://img.shields.io/badge/Beta-0.2.2-2563eb?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore-Wiki/wiki/Home#languages"><img alt="Wiki in German, English, French and Spanish" src="https://img.shields.io/badge/Wiki-DE%20EN%20FR%20ES-087e77?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore/issues"><img alt="Feedback on GitHub" src="https://img.shields.io/badge/Feedback-Issues-7c3aed?style=flat"></a>
   <a href="LICENSE"><img alt="AGPL v3 or later" src="https://img.shields.io/badge/License-AGPL%20v3%2B-b45309?style=flat"></a>
@@ -24,7 +24,7 @@
   <a href="docs/screenshots/statistics.png?raw=true" title="Open the chart at full size"><img src="docs/screenshots/statistics.png" width="48%" alt="Chart showing ingredient usage over time"></a>
 </p>
 
-## 📥 Downloads · v0.2.1 Beta
+## 📥 Downloads · v0.2.2 Beta
 
 | System     | Architecture          | Download                                      |
 | ---------- | --------------------- | --------------------------------------------- |
@@ -37,14 +37,14 @@
 | 🍎 macOS   | Apple Silicon (ARM64) | [DMG][mac-arm] · **experimental**             |
 | 🍎 macOS   | Intel (x64)           | [DMG][mac-intel] · **experimental**           |
 
-[flatpak]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-linux-x64.flatpak
-[appimage]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-linux-x64.AppImage
-[tar]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-linux-x64.tar.gz
-[linux-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-linux-x64-portable.zip
-[windows-exe]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-win32-x64.exe
-[windows-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-win32-x64-portable.zip
-[mac-arm]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-darwin-arm64.dmg
-[mac-intel]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.1-beta/VapiCore-0.2.1-beta-darwin-x64.dmg
+[flatpak]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64.flatpak
+[appimage]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64.AppImage
+[tar]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64.tar.gz
+[linux-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64-portable.zip
+[windows-exe]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-win32-x64.exe
+[windows-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-win32-x64-portable.zip
+[mac-arm]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-darwin-arm64.dmg
+[mac-intel]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-darwin-x64.dmg
 
 [All releases](https://github.com/xXSunfaceXx/VapiCore/releases) · [Release notes (German)](RELEASE_NOTES.md) · [Build from source (German)](BUILDING.md)
 
@@ -66,7 +66,7 @@ Run each command in the folder containing the file.
 **Flatpak** · Open the bundle in Discover or another software center and click **Install**. The same terminal command works for both installation and updates.
 
 ```sh
-flatpak install --user --or-update --bundle ./VapiCore-0.2.1-beta-linux-x64.flatpak
+flatpak install --user --or-update --bundle ./VapiCore-0.2.2-beta-linux-x64.flatpak
 ```
 
 🧰 The [VapiCore Flatpak Helper](https://github.com/xXSunfaceXx/VapiCore-Flatpak-Helper) is coming after the beta launch. It will let you install, update and remove VapiCore from a terminal menu.
@@ -76,14 +76,14 @@ flatpak install --user --or-update --bundle ./VapiCore-0.2.1-beta-linux-x64.flat
 In a terminal, the first command makes the file executable. The second starts VapiCore.
 
 ```sh
-chmod u+x ./VapiCore-0.2.1-beta-linux-x64.AppImage
-./VapiCore-0.2.1-beta-linux-x64.AppImage
+chmod u+x ./VapiCore-0.2.2-beta-linux-x64.AppImage
+./VapiCore-0.2.2-beta-linux-x64.AppImage
 ```
 
 **TAR.GZ** · Extract the archive and run `VapiCore` in the extracted folder.
 
 ```sh
-tar -xzf VapiCore-0.2.1-beta-linux-x64.tar.gz
+tar -xzf VapiCore-0.2.2-beta-linux-x64.tar.gz
 ```
 
 **Portable ZIP** · Extract the archive to a writable drive. Open a terminal in the extracted `VapiCore/Linux-x64` folder.

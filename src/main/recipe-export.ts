@@ -1,4 +1,5 @@
-import fs from "fs";
+import { readBoundedFile } from "./bounded-file";
+import { importFileLimitBytes } from "./import-limits";
 import path from "path";
 import type { RecipeFileImportResult } from "../shared/contracts/recipe-exchange";
 import { parseRecipeImportText } from "./recipe-import-parsers";
@@ -26,6 +27,7 @@ export { importElrRecipeFromText } from "./recipe-import-parsers";
 export { importAtfRecipeFromUrl } from "./atf-recipe-import";
 
 export async function parseRecipeImportFile(filePath: string): Promise<RecipeFileImportResult> {
-  const raw = await fs.promises.readFile(filePath, "utf8");
-  return parseRecipeImportText(raw, path.extname(filePath));
+  const ext = path.extname(filePath);
+  const raw = readBoundedFile(filePath, importFileLimitBytes("recipe", ext)).toString("utf8");
+  return parseRecipeImportText(raw, ext);
 }

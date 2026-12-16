@@ -1,5 +1,5 @@
 import { inspectImportTemplate } from "../../shared/application/import-template";
-import fs from "node:fs";
+import { readBoundedFile } from "../bounded-file";
 import path from "node:path";
 import { z } from "zod";
 import { parseCsvTable, normalizeCsvHeaderKey } from "../../shared/utils/csv";
@@ -141,23 +141,7 @@ export function detectImportFile(input: unknown) {
   const filename = detectionPathSchema.parse(input);
   const extension = path.extname(filename).toLowerCase();
   const limit = importFileLimitBytes("recipe", extension);
-  if (!limit || fs.lstatSync(filename).isSymbolicLink()) throw new Error("Invalid import file");
-  const descriptor = fs.openSync(filename, "r");
-  try {
-    const stat = fs.fstatSync(descriptor);
-    if (!stat.isFile() || stat.size <= 0 || stat.size > limit) throw new Error("Invalid import file");
-    const buffer = Buffer.alloc(stat.size + 1);
-    let read = 0;
-    while (read < buffer.length) {
-      const count = fs.readSync(descriptor, buffer, read, buffer.length - read, null);
-      if (!count) break;
-      read += count;
-    }
-    if (read !== stat.size) throw new Error("Import file changed");
-    return detectedKindsSchema.parse(
-      detectImportContent(buffer.subarray(0, read).toString("utf8"), extension)
-    );
-  } finally {
-    fs.closeSync(descriptor);
-  }
+  if (!limit) throw new Error("Invalid import file");
+  const content = readBoundedFile(filename, limit).toString("utf8");
+  return detectedKindsSchema.parse(detectImportContent(content, extension));
 }

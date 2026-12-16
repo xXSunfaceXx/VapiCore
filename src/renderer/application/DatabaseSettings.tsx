@@ -7,7 +7,7 @@ import { BackupSettings } from "./backups/BackupSettings";
 import type { BackupStore } from "./backups/store";
 import type { BackupText } from "./backups/text";
 import type { Language } from "../labels";
-import { Show } from "solid-js";
+import { Show, type Signal } from "solid-js";
 import type { ProfileBridge } from "../../shared/application/profile-bridge";
 import type { ProfileStatus } from "../../shared/application/profile-contract";
 import { SettingsLayout } from "../components/SettingsPage";
@@ -16,7 +16,7 @@ import type { workflowText } from "./text";
 import { SecurityAction } from "./SecurityAction";
 
 export function DatabaseSettings(props: {
-  certificateUnknown?: import("solid-js").Signal<boolean>;
+  certificateUnknown?: Signal<boolean>;
   files: DatabaseFileStore;
   backups: BackupStore;
   location: LocationStore;

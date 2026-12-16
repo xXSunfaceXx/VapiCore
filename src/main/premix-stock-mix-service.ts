@@ -1,6 +1,6 @@
 import { ingredientCostPerMl as effectiveIngredientCostPerMl } from "../shared/domain/money/ingredient-cost";
 import { currencyOrEuro } from "../shared/currency";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type {
   IngredientRow,
   IngredientStockUpdate,
@@ -73,11 +73,7 @@ const parseStoredPayload = (payloadJson: string | null | undefined): StoredRecip
   }
 };
 
-const createBatchId = () => {
-  const randomId =
-    globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
-  return `premix-use:${randomId}`;
-};
+const createBatchId = () => "premix-use:" + randomUUID();
 
 export type MixSourceRow = Pick<
   IngredientRow,

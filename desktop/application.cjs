@@ -26,6 +26,7 @@ const { pathToFileURL } = require("node:url");
 const { createExchangePorts } = require("./exchange.cjs");
 const { createAtfTransport } = require("./network.cjs");
 const { applyRendererSecurity } = require("./security.cjs");
+const { configureProfileRuntime, windowsUpdateArguments } = require("./profile-runtime.cjs");
 const { version: applicationVersion } = require("../package.json");
 const inFlatpak = process.platform === "linux" && fs.existsSync("/.flatpak-info");
 const supervisedFlatpak = inFlatpak && app.isPackaged && process.env.VAPICORE_FLATPAK_LAUNCHER === "1";
@@ -46,7 +47,7 @@ let location = null;
 let startupError = null;
 try {
   core = require("../dist/core/index.cjs");
-  location = require("./profile-runtime.cjs").configureProfileRuntime(app, core);
+  location = configureProfileRuntime(app, core);
 } catch (error) {
   startupError = error;
 }
@@ -392,7 +393,10 @@ else {
           (process.platform === "win32" &&
             ["nsis", "portable-zip"].includes(updateRuntime.configuration?.target.format)) ||
           (process.platform === "darwin" && updateRuntime.configuration?.target.format === "dmg"),
-        restartArgs: process.argv.slice(1),
+        restartArgs:
+          process.platform === "win32"
+            ? windowsUpdateArguments(location.info, process.argv.slice(1))
+            : process.argv.slice(1),
         downloads: updateRuntime.configuration
           ? {
               directory: updateRuntime.configuration.stagingDirectory,

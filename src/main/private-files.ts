@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { setPrivateModeSync } from "./private-permissions";
+import { setPrivateModeSync, setOpenSqliteModeSync } from "./private-permissions";
 
 export const PRIVATE_DIRECTORY_MODE = 0o700;
 export const PRIVATE_FILE_MODE = 0o600;
@@ -48,6 +48,6 @@ export const hardenPrivateFileSync = (filePath: string) => {
 export const hardenSqliteFilesSync = (databasePath: string) => {
   ensurePrivateDirectorySync(path.dirname(databasePath));
   for (const filePath of [databasePath, `${databasePath}-wal`, `${databasePath}-shm`]) {
-    hardenPrivateFileSync(filePath);
+    if (fs.lstatSync(filePath, { throwIfNoEntry: false })) setOpenSqliteModeSync(filePath);
   }
 };

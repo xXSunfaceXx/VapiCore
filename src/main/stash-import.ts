@@ -1,4 +1,4 @@
-import fs from "fs";
+import { readBoundedFile } from "./bounded-file";
 import path from "path";
 import type { IngredientRow } from "./db";
 import { PG_DENSITY_G_PER_ML, VG_DENSITY_G_PER_ML } from "../shared/constants";
@@ -15,7 +15,7 @@ import { densityFromCarrier, roundTo } from "../shared/utils/math";
 import { normalizeIdentityText, normalizeTextSlug } from "../shared/utils/text-normalize";
 import { canonicalFlavorKey } from "../shared/flavor-identity";
 import { inferCarrierFromNameAndUrl, inferKindFromName, parseNicStrengthFromName } from "./import-inference";
-import { assertImportRowLimit } from "./import-limits";
+import { assertImportRowLimit, importFileLimitBytes } from "./import-limits";
 import { normalizeManufacturerIdentityKey, normalizeManufacturerIdentityLabel } from "../shared/manufacturer";
 import { createImportKindMismatchError } from "../shared/import-kind-mismatch";
 import { classifyCsvImportDocument, classifyJsonImportDocument } from "./import-document-kind";
@@ -279,7 +279,7 @@ export function parseAtfFlavorStashJson(filePath: string): {
   total: number;
   skipped: number;
 } {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = readBoundedFile(filePath, importFileLimitBytes("stash", ".json")).toString("utf8");
   const parsed = JSON.parse(raw) as unknown;
   if (classifyJsonImportDocument(parsed) === "recipe") {
     throw createImportKindMismatchError("ingredients", "recipe");
@@ -309,7 +309,7 @@ export function parseAtfFlavorStashCsv(filePath: string): {
   total: number;
   skipped: number;
 } {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = readBoundedFile(filePath, importFileLimitBytes("stash", ".csv")).toString("utf8");
   if (classifyCsvImportDocument(raw) === "recipe") {
     throw createImportKindMismatchError("ingredients", "recipe");
   }
@@ -382,7 +382,7 @@ export function parseElrFlavorStashJson(filePath: string): {
   total: number;
   skipped: number;
 } {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = readBoundedFile(filePath, importFileLimitBytes("stash", ".json")).toString("utf8");
   const parsed = JSON.parse(raw) as unknown;
   if (classifyJsonImportDocument(parsed) === "recipe") {
     throw createImportKindMismatchError("ingredients", "recipe");
@@ -461,7 +461,7 @@ export function parseElrFlavorStashCsv(filePath: string): {
   total: number;
   skipped: number;
 } {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = readBoundedFile(filePath, importFileLimitBytes("stash", ".csv")).toString("utf8");
   if (classifyCsvImportDocument(raw) === "recipe") {
     throw createImportKindMismatchError("ingredients", "recipe");
   }
@@ -572,7 +572,7 @@ export function parseVccFlavorStashCsv(filePath: string): {
   total: number;
   skipped: number;
 } {
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = readBoundedFile(filePath, importFileLimitBytes("stash", ".csv")).toString("utf8");
   if (classifyCsvImportDocument(raw) === "recipe") {
     throw createImportKindMismatchError("ingredients", "recipe");
   }

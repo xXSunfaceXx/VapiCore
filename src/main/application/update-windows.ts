@@ -12,6 +12,7 @@ import {
 } from "./update-verification";
 import {
   UpdateInstallationError,
+  type OwnedUpdateDownload,
   type UpdateInstallSource,
   type UpdateInstallerPort
 } from "./update-installation";
@@ -292,9 +293,7 @@ export function createWindowsMaintenance(options: {
       return {
         verify,
         discard,
-        activate: async (
-          download: Parameters<import("./update-installation").PreparedUpdateInstaller["activate"]>[0]
-        ) => {
+        activate: async (download: OwnedUpdateDownload) => {
           if (
             download.filename !== source.filename ||
             download.version !== source.version ||

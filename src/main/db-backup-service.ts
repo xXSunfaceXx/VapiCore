@@ -146,7 +146,7 @@ const publishBackupFile = async (
     return;
   }
 
-  const displacedPath = `${targetPath}.invalid-${process.pid}-${Date.now()}`;
+  const displacedPath = targetPath + ".invalid-" + randomUUID();
   const previousManifest = readFactorManifest(targetPath);
   await writeFactorManifest(displacedPath, previousManifest);
   await fileOps.rename(targetPath, displacedPath);
@@ -203,9 +203,9 @@ export const createMigrationBackup = async (args: {
         return targetPath;
       }
     }
-    const uniqueSuffix = `${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    const stagingPath = `${targetPath}.tmp-${uniqueSuffix}`;
-    const plainSnapshotPath = `${baseTarget}.tmp-${uniqueSuffix}`;
+    const workspace = await fs.promises.mkdtemp(path.join(path.dirname(args.dbPath), ".vapicore-migration-"));
+    const stagingPath = path.join(workspace, "snapshot.db" + (args.password ? ".enc" : ""));
+    const plainSnapshotPath = path.join(workspace, "plain.db");
     try {
       if (args.atRestEncrypted) {
         copySqliteFileSnapshot(source, stagingPath);
@@ -226,6 +226,7 @@ export const createMigrationBackup = async (args: {
     } finally {
       fileOps.removeFileIfExists(stagingPath);
       fileOps.removeFileIfExists(plainSnapshotPath);
+      await fs.promises.rmdir(workspace);
     }
   } finally {
     source.close();

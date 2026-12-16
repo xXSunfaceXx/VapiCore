@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { currentRecipeSource } from "../shared/ingredient-composition";
 import { ingredientCostPerMl as effectiveIngredientCostPerMl } from "../shared/domain/money/ingredient-cost";
 import { currencyOrEuro } from "../shared/currency";
@@ -106,11 +107,7 @@ const toNonNegative = (value: unknown, decimals = 6) => {
   return roundTo(number, decimals);
 };
 
-const createBatchId = () => {
-  const randomId =
-    globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
-  return `mix:${randomId}`;
-};
+const createBatchId = () => "mix:" + randomUUID();
 
 const parseStoredPayload = (payloadJson: string | null | undefined): StoredRecipePayload => {
   const raw = String(payloadJson ?? "").trim();

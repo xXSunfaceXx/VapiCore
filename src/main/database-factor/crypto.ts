@@ -7,6 +7,7 @@ import {
   timingSafeEqual
 } from "node:crypto";
 import fs from "node:fs";
+import { BoundedFileError, readBoundedFile } from "../bounded-file";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import type {
@@ -332,32 +333,12 @@ export async function retainedAccessMaterial(
 }
 
 export function readBoundedPrivateInput(filename: string, maximum: number): Buffer {
-  const before = fs.lstatSync(filename);
-  if (!before.isFile() || before.nlink !== 1 || before.size < 1 || before.size > maximum)
-    return factorError("DB_FACTOR_INVALID");
-  const fd = fs.openSync(filename, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
   try {
-    const opened = fs.fstatSync(fd);
-    if (
-      !opened.isFile() ||
-      opened.dev !== before.dev ||
-      opened.ino !== before.ino ||
-      opened.size !== before.size
-    )
-      return factorError("DB_FACTOR_CHANGED");
-    const bytes = Buffer.alloc(opened.size);
-    let offset = 0;
-    while (offset < bytes.length) {
-      const count = fs.readSync(fd, bytes, offset, bytes.length - offset, offset);
-      if (!count) return factorError("DB_FACTOR_CHANGED");
-      offset += count;
-    }
-    const after = fs.fstatSync(fd);
-    if (after.size !== opened.size || after.mtimeMs !== opened.mtimeMs || after.ctimeMs !== opened.ctimeMs)
-      return factorError("DB_FACTOR_CHANGED");
-    return bytes;
-  } finally {
-    fs.closeSync(fd);
+    return readBoundedFile(filename, maximum, { singleLink: true });
+  } catch (error) {
+    if (error instanceof BoundedFileError)
+      return factorError(error.changed ? "DB_FACTOR_CHANGED" : "DB_FACTOR_INVALID");
+    throw error;
   }
 }
 

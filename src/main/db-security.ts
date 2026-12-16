@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import { readBoundedFile } from "./bounded-file";
 import path from "path";
 import { z } from "zod";
 import { hardenPrivateFileSync, writePrivateFileAtomic } from "./private-files";
@@ -109,16 +110,13 @@ export const isPlainSqliteFile = (filePath: string) => {
 };
 
 export const readDbSecurityMeta = (metaPath: string): DbSecurityMeta | null => {
-  if (!fs.existsSync(metaPath)) return null;
+  if (!fs.lstatSync(metaPath, { throwIfNoEntry: false })) return null;
   try {
     hardenPrivateFileSync(metaPath);
-    const raw = fs.readFileSync(metaPath, "utf8");
-    const parsed = JSON.parse(raw) as unknown;
-    const result = dbSecurityMetaSchema.safeParse(parsed);
-    if (!result.success) return null;
-    return result.data;
+    const raw = readBoundedFile(metaPath, 64 * 1024, { singleLink: true });
+    return dbSecurityMetaSchema.parse(JSON.parse(raw.toString("utf8")));
   } catch {
-    return null;
+    throw new Error("Invalid database security metadata.");
   }
 };
 

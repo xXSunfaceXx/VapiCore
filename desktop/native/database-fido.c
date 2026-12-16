@@ -57,6 +57,18 @@ static size_t decode(const char *s, unsigned char *out, size_t maximum) {
   return n/2;
 }
 static void hex(const unsigned char *p, size_t n) { for (size_t i=0; i<n; i++) printf("%02x", p[i]); }
+static int set_assertion_challenge(fido_assert_t *a, fido_dev_t *dev, const unsigned char challenge[32]) {
+#ifdef _WIN32
+  if (fido_dev_is_winhello(dev)) {
+    char json[192];
+    size_t len = windows_client_data(json, sizeof(json), "get", challenge);
+    return len && fido_assert_set_clientdata(a, (unsigned char *)json, len) == FIDO_OK;
+  }
+#else
+  (void)dev;
+#endif
+  return fido_assert_set_clientdata_hash(a, challenge, 32) == FIDO_OK;
+}
 static int assertion(fido_dev_t *dev, const char *pin, const unsigned char *id, size_t id_len,
                      const unsigned char *pub, const unsigned char *salt, unsigned char *secret) {
   unsigned char challenge[32];
@@ -64,14 +76,7 @@ static int assertion(fido_dev_t *dev, const char *pin, const unsigned char *id, 
   es256_pk_t *pk=es256_pk_new();
   int result=FIDO_ERR_INTERNAL;
   if (!a || !pk || RAND_bytes(challenge, sizeof(challenge)) != 1) goto done;
-#ifdef _WIN32
-  if (fido_dev_is_winhello(dev)) {
-    char json[192];
-    size_t len = windows_client_data(json, sizeof(json), "get", challenge);
-    if (!len || fido_assert_set_clientdata(a, (unsigned char *)json, len) != FIDO_OK) goto done;
-  } else
-#endif
-  if (fido_assert_set_clientdata_hash(a, challenge, sizeof(challenge)) != FIDO_OK) goto done;
+  if (!set_assertion_challenge(a, dev, challenge)) goto done;
   if (es256_pk_from_ptr(pk, pub, 64) != FIDO_OK ||
       fido_assert_set_rp(a, rp) != FIDO_OK ||
       fido_assert_allow_cred(a, id, id_len) != FIDO_OK ||
@@ -148,16 +153,18 @@ int main(int argc, char **argv) {
     if (usable) { supported++; if (!dev) { dev=candidate; continue; } }
     fido_dev_close(candidate); fido_dev_free(&candidate);
   }
+  int use_broker = 0;
 #ifdef _WIN32
-  if (!supported && broker_available) {
+  use_broker = !supported && broker_available;
+  if (use_broker) {
     dev = fido_dev_new();
     if (!dev || fido_dev_open(dev, "windows://hello") != FIDO_OK || !fido_dev_is_winhello(dev)) {
       rc = fail("DB_FACTOR_UNSUPPORTED");
       goto done;
     }
-  } else
+  }
 #endif
-  {
+  if (!use_broker) {
     if (supported != 1) { rc=fail(supported ? "DB_FACTOR_MULTIPLE_DEVICES" : "DB_FACTOR_DEVICE"); goto done; }
     if (!fido_dev_has_pin(dev)) { rc=fail("DB_FACTOR_PIN_NOT_SET"); goto done; }
     int retries=0;
@@ -188,11 +195,9 @@ int main(int argc, char **argv) {
         fido_cred_set_rk(cred,FIDO_OPT_FALSE) != FIDO_OK ||
         fido_cred_set_uv(cred,FIDO_OPT_TRUE) != FIDO_OK) { rc=fail("DB_FACTOR_FAILED"); goto done; }
 #ifdef _WIN32
-    if (fido_dev_is_winhello(dev))
-      status=windows_make_credential(&api,cred,user,challenge);
-    else
+    if (use_broker) status=windows_make_credential(&api,cred,user,challenge);
 #endif
-    {
+    if (!use_broker) {
       status=fido_cred_set_clientdata_hash(cred,challenge,sizeof(challenge));
       if (status == FIDO_OK) status=fido_dev_make_cred(dev,cred,pin);
     }

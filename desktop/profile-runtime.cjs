@@ -113,4 +113,10 @@ const configureProfileRuntime = (app, core, options = {}) => {
     throw error;
   }
 };
-module.exports = { configureProfileRuntime };
+// Only forward an explicit profile choice to the Windows update helper.
+const windowsUpdateArguments = (profile, argv) => {
+  if (profile.source === "argument") return ["--data-dir", profile.directory];
+  if (profile.portable && argv.includes("--portable")) return ["--portable"];
+  return [];
+};
+module.exports = { configureProfileRuntime, windowsUpdateArguments };

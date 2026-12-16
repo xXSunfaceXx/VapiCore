@@ -3,7 +3,7 @@ import { type BundledLanguage } from "../../shared/language";
 import workflowTexts from "../../shared/application/workflow-additions.json";
 import { createCertificateImport, type CertificateDialogs } from "./openpgp-certificate";
 import type { UiThemePaletteDefinition } from "../../shared/ui-theme";
-import fs from "node:fs";
+import { fidoRuntimeCheck, systemGpg } from "./hardware-runtime";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { randomBytes, timingSafeEqual } from "node:crypto";
@@ -80,24 +80,20 @@ export function createHardwarePort(
   pinPalette?: () => UiThemePaletteDefinition
 ): HardwarePort {
   const helper = path.join(directory, process.platform === "win32" ? "vapicore-fido.exe" : "vapicore-fido");
-  const gpg =
-    gpgPath ??
-    [
-      path.join(directory, process.platform === "win32" ? "gpg.exe" : "gpg"),
-      ...(process.platform === "linux"
-        ? ["/usr/bin/gpg"]
-        : process.platform === "darwin"
-          ? ["/opt/homebrew/bin/gpg", "/usr/local/bin/gpg"]
-          : [
-              path.join(process.env.ProgramFiles ?? "C:\\Program Files", "GnuPG", "bin", "gpg.exe"),
-              path.join(
-                process.env["ProgramFiles(x86)"] ?? "C:\\Program Files (x86)",
-                "GnuPG",
-                "bin",
-                "gpg.exe"
-              )
-            ])
-    ].find((candidate) => fs.existsSync(candidate));
+  const checkRuntime = fidoRuntimeCheck(directory);
+  const candidates =
+    process.platform === "linux"
+      ? ["/usr/bin/gpg"]
+      : process.platform === "darwin"
+        ? ["/opt/homebrew/bin/gpg", "/usr/local/bin/gpg"]
+        : [
+            process.env.ProgramFiles ?? "C:\\Program Files",
+            process.env["ProgramFiles(x86)"] ?? "C:\\Program Files (x86)"
+          ]
+            .filter((root) => path.isAbsolute(root))
+            .map((root) => path.join(root, "GnuPG", "bin", "gpg.exe"));
+  const installed = systemGpg(gpgPath ? [gpgPath] : candidates);
+  const gpg = processPort && gpgPath ? gpgPath : installed?.filename;
   const active = new Set<ReturnType<typeof spawn>>();
   const cancelled = new Set<ReturnType<typeof spawn>>();
   const killTimers = new Map<ReturnType<typeof spawn>, ReturnType<typeof setTimeout>>();
@@ -135,6 +131,16 @@ export function createHardwarePort(
     new Promise<{ output: Buffer; status: string; code: number | null }>((resolve, reject) => {
       if (closed) {
         reject(new DatabaseFactorError("DB_FACTOR_CANCELLED"));
+        return;
+      }
+      if (
+        executable === helper ? !checkRuntime() : executable !== installed?.filename || !installed.unchanged()
+      ) {
+        reject(
+          new DatabaseFactorError(
+            executable === helper ? "DB_FACTOR_UNSUPPORTED" : "DB_FACTOR_PGP_UNAVAILABLE"
+          )
+        );
         return;
       }
       const palette = executable === helper && pinPalette ? pinPalette().tokens : null;

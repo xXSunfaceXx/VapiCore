@@ -17,3 +17,9 @@
   height: 20px;
   --switch-thumb: 14px;
 }
+@media (max-height: 800px) {
+  .access-content.setup-content:has(.setup-new-database)
+    :is(h1, h2, h3, .setup-introduction, .setup-selected-directory, label:not(.check-field)) {
+    line-height: 1.2;
+  }
+}

@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { readArgValue } from "./cli-args";
 import type { VapiDB } from "./db";
 import { DB_VERSION, VapiDB as VapiDbCtor } from "./db";
 import { createMigrationBackup } from "./db-backup-service";
@@ -22,8 +21,6 @@ import { VapiDatabaseMigrationRequiredError } from "./db-profile";
 import { DB_PROTECTION_WARNING_KEY } from "./db-protection-result";
 import { createLocalTotpGate } from "./local-totp-gate";
 import { encodeUserError, parseUserError } from "../shared/user-error";
-
-const DB_PASSWORD_FILE_MAX_BYTES = 8 * 1024;
 
 type EnsureMkdirSync = (dirPath: string, label: string, options?: { throwOnError?: boolean }) => boolean;
 
@@ -97,7 +94,11 @@ export const createDbLifecycle = (deps: DbLifecycleDeps) => {
     const meta = refreshDbSecurityMeta();
     const hasPlainFile = fs.existsSync(paths.plainPath);
     const hasEncryptedFile = fs.existsSync(paths.encryptedPath);
-    const hasPageEncryptedFile = hasPlainFile && !isPlainSqliteFile(paths.plainPath);
+    const hasPageEncryptedFile =
+      hasPlainFile &&
+      (deps.getDb()
+        ? Boolean(appRuntimeState.dbSessionPassword?.length)
+        : !isPlainSqliteFile(paths.plainPath));
     const mode: "plain" | "encrypted" =
       meta || hasEncryptedFile || hasPageEncryptedFile ? "encrypted" : "plain";
     const locked =
@@ -350,38 +351,6 @@ export const createDbLifecycle = (deps: DbLifecycleDeps) => {
     return dbSecurityStatus();
   };
 
-  const readDbPasswordFromFile = (rawPath: string) => {
-    const trimmedPath = String(rawPath ?? "").trim();
-    if (!trimmedPath) {
-      throw new Error("DB password file path is missing.");
-    }
-
-    const resolvedPath = path.resolve(trimmedPath);
-    const stat = fs.statSync(resolvedPath);
-    if (!stat.isFile()) {
-      throw new Error("DB password file path must point to a file.");
-    }
-    if (stat.size <= 0) {
-      throw new Error("DB password file is empty.");
-    }
-    if (stat.size > DB_PASSWORD_FILE_MAX_BYTES) {
-      throw new Error("DB password file exceeds allowed size.");
-    }
-
-    if (process.platform !== "win32" && (stat.mode & 0o077) !== 0) {
-      deps.logWarn("db:password-file:insecure-permissions", {
-        path: resolvedPath,
-        mode: stat.mode & 0o777
-      });
-    }
-
-    const value = fs.readFileSync(resolvedPath, "utf8").replace(/[\r\n]+$/g, "");
-    if (!value) {
-      throw new Error("DB password file is empty.");
-    }
-    return value;
-  };
-
   const initializeDatabase = async (requireExisting = false) => {
     const appRuntimeState = deps.getAppRuntimeState();
     const paths = dbPaths();
@@ -406,26 +375,12 @@ export const createDbLifecycle = (deps: DbLifecycleDeps) => {
       return;
     }
 
-    const cliPasswordFile = readArgValue(process.argv.slice(1), "--db-password-file");
-    const envPasswordFile = String(process.env.VAPICORE_DB_PASSWORD_FILE ?? "").trim();
-    const passwordFilePath = cliPasswordFile || envPasswordFile;
-    if (passwordFilePath) {
-      const filePassword = readDbPasswordFromFile(passwordFilePath);
-      await unlockDbWithPassword(filePassword);
-      return;
-    }
-
     const sessionPassword = getSessionPassword();
     if (sessionPassword) {
       await unlockDbWithPassword(sessionPassword);
       return;
     }
 
-    if (process.env.VAPICORE_DB_PASSWORD) {
-      deps.logWarn("db:password-env-deprecated", {
-        hint: "Use --db-password-file or VAPICORE_DB_PASSWORD_FILE."
-      });
-    }
     if (appRuntimeState.dbSecurityMeta && hasPlainFile && !hasEncryptedFile && !hasPageEncryptedFile) {
       appRuntimeState.dbRecoveryPending = true;
     }

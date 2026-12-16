@@ -1,4 +1,9 @@
-# VapiCore v0.2.1 Beta
+# VapiCore v0.2.2 Beta
+
+## Korrekturen
+
+- Verschlüsselte Datenbanken lassen sich auch dann wieder öffnen, wenn eine früher verwendete Passwortdatei fehlt.
+- Gleichzeitige ATF-Exporte erhalten getrennte Dateinamen. Vorhandene JSON- und CSV-Dateien bleiben erhalten.
 
 ## macOS
 
@@ -8,8 +13,8 @@ Unter **Apple-Menü → Über diesen Mac** findest du die passende Ausgabe.
 
 | Angabe auf deinem Mac       | Datei                                                  |
 | --------------------------- | ------------------------------------------------------ |
-| Apple-Chip, etwa M1 oder M2 | `VapiCore-0.2.1-beta-darwin-arm64.dmg` (experimentell) |
-| Intel-Prozessor             | `VapiCore-0.2.1-beta-darwin-x64.dmg` (experimentell)   |
+| Apple-Chip, etwa M1 oder M2 | `VapiCore-0.2.2-beta-darwin-arm64.dmg` (experimentell) |
+| Intel-Prozessor             | `VapiCore-0.2.2-beta-darwin-x64.dmg` (experimentell)   |
 
 Wenn etwas nicht funktioniert, erstelle bitte einen [Fehlerbericht auf GitHub](https://github.com/xXSunfaceXx/VapiCore/issues). Nenne die macOS-Version, den Chip, die VapiCore-Version und die Schritte bis zum Fehler. Prüfe Diagnoseberichte vor dem Teilen. Passwörter, PINs, Schlüsseldateien und Datenbanken gehören nicht in einen Fehlerbericht.
 
@@ -20,7 +25,7 @@ Wer VapiCore als TAR.GZ verwendet, kann ein geprüftes Update über **Archiv spe
 Bei Flatpak öffnest du die neue `.flatpak`-Datei mit der Softwareverwaltung. Die bisherige Installation kann bestehen bleiben. Für eine Installation im eigenen Benutzerkonto kannst du auch im Downloadordner diesen Befehl ausführen.
 
 ```sh
-flatpak install --user --or-update --bundle ./VapiCore-0.2.1-beta-linux-x64.flatpak
+flatpak install --user --or-update --bundle ./VapiCore-0.2.2-beta-linux-x64.flatpak
 ```
 
 Nach dem Neustart findest du die Versionsnummer unter **Einstellungen → Info**.

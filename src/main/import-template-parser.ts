@@ -1,4 +1,4 @@
-import fs from "node:fs";
+import { readBoundedFile } from "./bounded-file";
 import path from "node:path";
 import {
   inspectImportTemplate,
@@ -73,7 +73,9 @@ function numeric(
     if (options.required) throw invalid(row, key);
     return null;
   }
-  if (options.unit) raw = raw.replace(new RegExp(`\\s*${options.unit}$`, "i"), "").trim();
+  if (raw.length > 128) throw invalid(row, key);
+  if (options.unit && raw.toLowerCase().endsWith(options.unit))
+    raw = raw.slice(0, -options.unit.length).trimEnd();
   if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw)) throw invalid(row, key);
   const number = Number(raw.replace(",", "."));
   if (
@@ -315,29 +317,12 @@ export function parseTemplateRecipes(text: string): TemplateRecipeImport {
 
 function readTemplateFile(filename: string, kind: ImportTemplateKind) {
   const limit = importFileLimitBytes(kind === "ingredients" ? "stash" : "recipe", ".csv");
-  if (
-    !path.isAbsolute(filename) ||
-    path.extname(filename).toLowerCase() !== ".csv" ||
-    fs.lstatSync(filename).isSymbolicLink()
-  ) {
+  if (!path.isAbsolute(filename) || path.extname(filename).toLowerCase() !== ".csv")
     throw csvImportError(1, "Invalid template file.");
-  }
-  const descriptor = fs.openSync(filename, "r");
   try {
-    const stat = fs.fstatSync(descriptor);
-    if (!stat.isFile() || stat.size <= 0 || stat.size > limit)
-      throw csvImportError(1, "Invalid template file size.");
-    const buffer = Buffer.alloc(stat.size + 1);
-    let read = 0;
-    while (read < buffer.length) {
-      const count = fs.readSync(descriptor, buffer, read, buffer.length - read, null);
-      if (!count) break;
-      read += count;
-    }
-    if (read !== stat.size) throw csvImportError(1, "Template file changed.");
-    return buffer.subarray(0, read).toString("utf8");
-  } finally {
-    fs.closeSync(descriptor);
+    return readBoundedFile(filename, limit).toString("utf8");
+  } catch {
+    throw csvImportError(1, "Invalid template file.");
   }
 }
 export const parseTemplateIngredientsFile = (filename: string) =>

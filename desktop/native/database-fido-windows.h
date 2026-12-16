@@ -7,10 +7,13 @@
 /* libfido2 can evaluate the raw CTAP hmac-secret salt through Windows WebAuthn.
  * MakeCredential also needs to restrict registration to an external authenticator,
  * which libfido2's windows://hello registration API cannot request. */
+typedef __typeof__(WebAuthNAuthenticatorMakeCredential) vp_make_fn;
+typedef __typeof__(WebAuthNFreeCredentialAttestation) vp_release_fn;
+typedef __typeof__(WebAuthNGetApiVersionNumber) vp_version_fn;
 typedef struct {
-  __typeof__(&WebAuthNAuthenticatorMakeCredential) make;
-  __typeof__(&WebAuthNFreeCredentialAttestation) release;
-  __typeof__(&WebAuthNGetApiVersionNumber) version;
+  vp_make_fn *make;
+  vp_release_fn *release;
+  vp_version_fn *version;
 } vp_webauthn;
 
 static int load_webauthn(vp_webauthn *api) {
@@ -19,6 +22,8 @@ static int load_webauthn(vp_webauthn *api) {
   FARPROC make = GetProcAddress(dll, "WebAuthNAuthenticatorMakeCredential");
   FARPROC release = GetProcAddress(dll, "WebAuthNFreeCredentialAttestation");
   FARPROC version = GetProcAddress(dll, "WebAuthNGetApiVersionNumber");
+  _Static_assert(sizeof(api->make) == sizeof(make) && sizeof(api->release) == sizeof(release) &&
+                 sizeof(api->version) == sizeof(version), "WebAuthn pointer size mismatch");
   memcpy(&api->make, &make, sizeof(make));
   memcpy(&api->release, &release, sizeof(release));
   memcpy(&api->version, &version, sizeof(version));

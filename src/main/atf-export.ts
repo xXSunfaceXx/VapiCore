@@ -1,5 +1,6 @@
 import { recipeExportSnapshots, recipeFlavorIdentity } from "./recipe-flavor-identity";
 import fs from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import type {
   AtfCatalogRow,
@@ -365,16 +366,45 @@ const timestampForFileName = (date: Date): string => {
   ].join("");
 };
 
-const resolveAvailableExportBase = (directoryPath: string, prefix: string, exportedAt: Date): string => {
-  const initial = `${prefix}-${timestampForFileName(exportedAt)}`;
-  for (let suffix = 1; suffix <= 999; suffix += 1) {
-    const baseName = suffix === 1 ? initial : `${initial}-${suffix}`;
-    const jsonPath = path.join(directoryPath, `${baseName}.json`);
-    const csvPath = path.join(directoryPath, `${baseName}.csv`);
-    if (!fs.existsSync(jsonPath) && !fs.existsSync(csvPath)) return baseName;
+type ExportFile = { name: string; identity: fs.Stats };
+
+function removeOwnedFiles(files: ExportFile[]) {
+  for (const { name, identity } of files) {
+    const current = fs.lstatSync(name, { throwIfNoEntry: false });
+    if (current?.isFile() && current.dev === identity.dev && current.ino === identity.ino)
+      fs.unlinkSync(name);
   }
-  throw new Error("ATF export: no free target file name could be allocated.");
-};
+}
+
+async function writeNewFile(name: string, data: string, owned: ExportFile[]) {
+  const handle = await fs.promises.open(name, "wx", 0o600);
+  try {
+    const file = { name, identity: await handle.stat() };
+    owned.push(file);
+    await handle.writeFile(data, "utf8");
+    await handle.sync();
+    return file;
+  } finally {
+    await handle.close();
+  }
+}
+
+async function publishNewFile(source: ExportFile, name: string, data: string, owned: ExportFile[]) {
+  try {
+    // Unlike rename, creating a link never replaces an existing destination.
+    await fs.promises.link(source.name, name);
+    const linked = fs.lstatSync(name);
+    if (!linked.isFile() || linked.dev !== source.identity.dev || linked.ino !== source.identity.ino)
+      throw new Error("ATF export: target changed during publication.");
+    owned.push({ name, identity: source.identity });
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (!code || !["EPERM", "EACCES", "ENOSYS", "ENOTSUP", "EOPNOTSUPP", "EXDEV", "EINVAL"].includes(code))
+      throw error;
+    // FAT and some network shares cannot create hard links.
+    await writeNewFile(name, data, owned);
+  }
+}
 
 export const writeAtfExportPair = async (input: {
   directoryPath: string;
@@ -383,37 +413,35 @@ export const writeAtfExportPair = async (input: {
   csv: string;
   exportedAt?: Date;
 }): Promise<{ jsonPath: string; csvPath: string }> => {
-  const directoryPath = path.resolve(input.directoryPath);
-  fs.mkdirSync(directoryPath, { recursive: true });
-  const baseName = resolveAvailableExportBase(
-    directoryPath,
-    input.fileNamePrefix,
-    input.exportedAt ?? new Date()
+  const directory = path.resolve(input.directoryPath);
+  if (!["ATF-recipes", "ATF-flavorStash"].includes(input.fileNamePrefix))
+    throw new Error("Invalid ATF export prefix.");
+  await fs.promises.mkdir(directory, { recursive: true });
+  const base = path.join(
+    directory,
+    input.fileNamePrefix + "-" + timestampForFileName(input.exportedAt ?? new Date())
   );
-  const jsonPath = path.join(directoryPath, `${baseName}.json`);
-  const csvPath = path.join(directoryPath, `${baseName}.csv`);
-  const nonce = `${process.pid}-${Date.now()}`;
-  const tempJsonPath = `${jsonPath}.${nonce}.tmp`;
-  const tempCsvPath = `${csvPath}.${nonce}.tmp`;
-  let jsonCommitted = false;
-  let csvCommitted = false;
+  const temporary = path.join(directory, ".vapicore-" + randomUUID());
+  const staged: ExportFile[] = [];
   try {
-    await Promise.all([
-      fs.promises.writeFile(tempJsonPath, input.json, { encoding: "utf8", mode: 0o600 }),
-      fs.promises.writeFile(tempCsvPath, input.csv, { encoding: "utf8", mode: 0o600 })
-    ]);
-    await fs.promises.rename(tempJsonPath, jsonPath);
-    jsonCommitted = true;
-    await fs.promises.rename(tempCsvPath, csvPath);
-    csvCommitted = true;
-    return { jsonPath, csvPath };
-  } catch (error) {
-    await Promise.allSettled([
-      fs.promises.rm(tempJsonPath, { force: true }),
-      fs.promises.rm(tempCsvPath, { force: true }),
-      ...(jsonCommitted ? [fs.promises.rm(jsonPath, { force: true })] : []),
-      ...(csvCommitted ? [fs.promises.rm(csvPath, { force: true })] : [])
-    ]);
-    throw error;
+    const json = await writeNewFile(temporary + ".json.tmp", input.json, staged);
+    const csv = await writeNewFile(temporary + ".csv.tmp", input.csv, staged);
+    for (let suffix = 1; suffix <= 999; suffix++) {
+      const prefix = suffix === 1 ? base : base + "-" + suffix;
+      const jsonPath = prefix + ".json",
+        csvPath = prefix + ".csv";
+      const published: ExportFile[] = [];
+      try {
+        await publishNewFile(json, jsonPath, input.json, published);
+        await publishNewFile(csv, csvPath, input.csv, published);
+        return { jsonPath, csvPath };
+      } catch (error) {
+        removeOwnedFiles(published);
+        if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      }
+    }
+    throw new Error("ATF export: no free target file name could be allocated.");
+  } finally {
+    removeOwnedFiles(staged);
   }
 };

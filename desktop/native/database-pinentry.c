@@ -17,7 +17,7 @@ static int available(const char *file) {
   wchar_t wide[4096];
   if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, file, -1, wide, 4096)) return 0;
   DWORD flags=GetFileAttributesW(wide);
-  return flags!=INVALID_FILE_ATTRIBUTES && !(flags&FILE_ATTRIBUTE_DIRECTORY);
+  return flags!=INVALID_FILE_ATTRIBUTES && !(flags&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT));
 }
 #else
 #include <unistd.h>
@@ -85,15 +85,18 @@ int vp_pinentry_find(const char *helper, char *out, size_t capacity) {
     }
   }
 #else
-  const char *paths[]={
 #ifdef __APPLE__
+  const char *paths[]={
     "/opt/homebrew/bin/pinentry-mac", "/usr/local/bin/pinentry-mac",
     "/opt/homebrew/bin/pinentry", "/usr/local/bin/pinentry",
-#else
-    "/usr/bin/pinentry-qt", "/usr/bin/pinentry-gnome3", "/usr/bin/pinentry-gtk-2",
-#endif
     NULL
   };
+#else
+  const char *paths[]={
+    "/usr/bin/pinentry-qt", "/usr/bin/pinentry-gnome3", "/usr/bin/pinentry-gtk-2",
+    NULL
+  };
+#endif
   for (size_t i=0;paths[i];i++) if (strlen(paths[i])<capacity && available(paths[i])) {
     memcpy(out,paths[i],strlen(paths[i])+1); return 1;
   }
@@ -122,7 +125,7 @@ static int start(channel *c, const char *executable) {
   HANDLE child_input=NULL, child_output=NULL, errors=NULL;
   STARTUPINFOW si; PROCESS_INFORMATION pi; wchar_t file[4096],command[4200];
   memset(c,0,sizeof(*c)); memset(&si,0,sizeof(si)); memset(&pi,0,sizeof(pi));
-  if (!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,executable,-1,file,4096)) return 0;
+  if (!available(executable) || !MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,executable,-1,file,4096)) return 0;
   if (swprintf(command,4200,L"\"%ls\" --timeout 60",file)<0) return 0;
   c->job=CreateJobObjectW(NULL,NULL);
   JOBOBJECT_EXTENDED_LIMIT_INFORMATION limit; memset(&limit,0,sizeof(limit));
@@ -149,6 +152,8 @@ failed:
   stop(c);return 0;
 #else
   int input[2],output[2]; c->input=-1;c->output=-1;c->process=0;
+  struct stat expected;
+  if (stat(executable,&expected)!=0 || !S_ISREG(expected.st_mode)) return 0;
   if (pipe(input)!=0) return 0;
   if (pipe(output)!=0) { close(input[0]);close(input[1]);return 0; }
   for (size_t i=0;i<2;i++) { (void)fcntl(input[i],F_SETFD,FD_CLOEXEC); (void)fcntl(output[i],F_SETFD,FD_CLOEXEC); }
@@ -162,7 +167,24 @@ failed:
     int errors=open("/dev/null",O_WRONLY);
     if (errors<0 || dup2(input[0],STDIN_FILENO)<0 || dup2(output[1],STDOUT_FILENO)<0 || dup2(errors,STDERR_FILENO)<0) _exit(127);
     close(errors);close(input[0]);close(input[1]);close(output[0]);close(output[1]);
-    execl(executable,executable,"--timeout","60",(char *)NULL);_exit(127);
+    struct stat actual;
+#ifdef __linux__
+    int program=open(executable,O_RDONLY|O_NONBLOCK|O_CLOEXEC);
+    if (program<0 || fstat(program,&actual)!=0 || actual.st_dev!=expected.st_dev ||
+        actual.st_ino!=expected.st_ino || !S_ISREG(actual.st_mode)) _exit(127);
+    // A script interpreter must still be able to read its open script.
+    char magic[2];
+    if (pread(program,magic,2,0)!=2) _exit(127);
+    if (magic[0]=='#' && magic[1]=='!' && fcntl(program,F_SETFD,0)<0) _exit(127);
+    char *args[]={(char *)executable,"--timeout","60",NULL};
+    extern char **environ;
+    fexecve(program,args,environ);
+#else
+    if (stat(executable,&actual)!=0 || actual.st_dev!=expected.st_dev ||
+        actual.st_ino!=expected.st_ino) _exit(127);
+    execl(executable,executable,"--timeout","60",(char *)NULL);
+#endif
+    _exit(127);
   }
   close(input[0]);close(output[1]);
   if (pid<0) { close(input[1]);close(output[0]);return 0; }
