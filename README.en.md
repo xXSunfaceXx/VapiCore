@@ -77,7 +77,11 @@ Run each command in the folder containing the file.
 flatpak install --user --or-update --bundle ./VapiCore-0.2.2-beta-linux-x64.flatpak
 ```
 
-🧰 The [VapiCore Flatpak Helper](https://github.com/xXSunfaceXx/VapiCore-Flatpak-Helper) is coming after the beta launch. It will let you install, update and remove VapiCore from a terminal menu.
+🧰 **VapiCore Flatpak Helper** · [GitHub][flatpak-helper] · [GitLab][flatpak-helper-gitlab]<br>
+Use the terminal menu to install, update, repair or remove VapiCore for your user account.
+
+[flatpak-helper]: https://github.com/xXSunfaceXx/VapiCore-Flatpak-Helper
+[flatpak-helper-gitlab]: https://gitlab.com/xXSunfaceXx/vapicore-flatpak-helper
 
 **AppImage** · Right-click the file and open **Properties → Permissions**. Allow the file to run as a program, then double-click it to start VapiCore.
 
