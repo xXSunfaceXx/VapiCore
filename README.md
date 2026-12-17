@@ -26,27 +26,35 @@
 
 ## 📥 Downloads · v0.2.2 Beta
 
-| System     | Architektur           | Download                                     |
-| ---------- | --------------------- | -------------------------------------------- |
-| 🐧 Linux   | x64                   | [Flatpak-Installation][flatpak]              |
-| 🐧 Linux   | x64                   | [AppImage][appimage] · ohne Installation     |
-| 🐧 Linux   | x64                   | [TAR.GZ][tar] · zum Entpacken                |
-| 🐧 Linux   | x64                   | [Portable ZIP][linux-zip] · für USB-Sticks   |
-| 🪟 Windows | x64                   | [Installer (EXE)][windows-exe]               |
-| 🪟 Windows | x64                   | [Portable ZIP][windows-zip] · für USB-Sticks |
-| 🍎 macOS   | Apple Silicon (ARM64) | [DMG][mac-arm] · **experimentell**           |
-| 🍎 macOS   | Intel (x64)           | [DMG][mac-intel] · **experimentell**         |
+| System     | Architektur           | Paket                         | Download                                             |
+| ---------- | --------------------- | ----------------------------- | ---------------------------------------------------- |
+| 🐧 Linux   | x64                   | Flatpak-Installation          | [GitHub][flatpak] · [GitLab][flatpak-gitlab]         |
+| 🐧 Linux   | x64                   | AppImage · ohne Installation  | [GitHub][appimage] · [GitLab][appimage-gitlab]       |
+| 🐧 Linux   | x64                   | TAR.GZ · zum Entpacken        | [GitHub][tar] · [GitLab][tar-gitlab]                 |
+| 🐧 Linux   | x64                   | Portable ZIP · für USB-Sticks | [GitHub][linux-zip] · [GitLab][linux-zip-gitlab]     |
+| 🪟 Windows | x64                   | Installer (EXE)               | [GitHub][windows-exe] · [GitLab][windows-exe-gitlab] |
+| 🪟 Windows | x64                   | Portable ZIP · für USB-Sticks | [GitHub][windows-zip] · [GitLab][windows-zip-gitlab] |
+| 🍎 macOS   | Apple Silicon (ARM64) | DMG · **experimentell**       | [GitHub][mac-arm] · [GitLab][mac-arm-gitlab]         |
+| 🍎 macOS   | Intel (x64)           | DMG · **experimentell**       | [GitHub][mac-intel] · [GitLab][mac-intel-gitlab]     |
 
 [flatpak]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64.flatpak
+[flatpak-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-linux-x64.flatpak
 [appimage]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64.AppImage
+[appimage-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-linux-x64.AppImage
 [tar]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64.tar.gz
+[tar-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-linux-x64.tar.gz
 [linux-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-linux-x64-portable.zip
+[linux-zip-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-linux-x64-portable.zip
 [windows-exe]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-win32-x64.exe
+[windows-exe-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-win32-x64.exe
 [windows-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-win32-x64-portable.zip
+[windows-zip-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-win32-x64-portable.zip
 [mac-arm]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-darwin-arm64.dmg
+[mac-arm-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-darwin-arm64.dmg
 [mac-intel]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.2-beta/VapiCore-0.2.2-beta-darwin-x64.dmg
+[mac-intel-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.2-beta/downloads/VapiCore-0.2.2-beta-darwin-x64.dmg
 
-[Alle Versionen](https://github.com/xXSunfaceXx/VapiCore/releases) · [Versionshinweise](RELEASE_NOTES.md) · [Selbst bauen](BUILDING.md)
+[GitHub-Releases](https://github.com/xXSunfaceXx/VapiCore/releases) · [GitLab-Releases](https://gitlab.com/xXSunfaceXx/VapiCore/-/releases) · [Versionshinweise](RELEASE_NOTES.md) · [Selbst bauen](BUILDING.md)
 
 > **macOS** · Auf Intel und Apple Silicon konnten wir das Einrichten und Entsperren mit FIDO2 und OpenPGP bisher nur eingeschränkt testen. Wir freuen uns über [Rückmeldungen](https://github.com/xXSunfaceXx/VapiCore/issues) mit Mac-Chip, macOS-Version und Schlüsselmodell. Bitte teile keine PINs, Schlüsseldateien oder persönlichen Daten.
 
