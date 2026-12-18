@@ -1,7 +1,11 @@
 <p align="center"><strong>Deutsch</strong> · <a href="README.en.md" lang="en">English</a></p>
 
+<p align="center">
+  <img src="docs/brand/laboratory-banner-git-wiki.svg" alt="" width="720">
+</p>
+
 <h1 align="center">
-  <img src="docs/brand/vapicore-pixel.png" alt="VapiCore" width="100%">
+  <img src="docs/brand/vapicore-wordmark.svg" alt="VapiCore" width="40%">
 </h1>
 
 <p align="center">
