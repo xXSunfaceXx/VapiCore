@@ -1,31 +1,35 @@
-<p align="center"><strong>Deutsch</strong> · <a href="README.en.md" lang="en">English</a></p>
+<div align="center">
 
-<p align="center">
+<p><strong>Deutsch</strong> · <a href="README.en.md" lang="en">English</a></p>
+
+<p>
   <img src="docs/brand/laboratory-banner-git-wiki.svg" alt="" width="720">
 </p>
 
-<h1 align="center">
+<h1>
   <img src="docs/brand/vapicore-wordmark.svg" alt="VapiCore" width="40%">
 </h1>
 
-<p align="center">
+<p>
   <strong>DIY Mixing Suite für Linux, Windows und macOS</strong><br>
   Entwickle Liquidrezepte, vergleiche Aromakombinationen und behalte Bestand und Kosten im Blick.
 </p>
 
-<p align="center">
+<p>
   <a href="RELEASE_NOTES.md"><img alt="Beta 0.2.2" src="https://img.shields.io/badge/Beta-0.2.2-2563eb?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore-Wiki/wiki/Home#languages"><img alt="Wiki auf Deutsch, Englisch, Französisch und Spanisch" src="https://img.shields.io/badge/Wiki-DE%20EN%20FR%20ES-087e77?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore/issues"><img alt="Feedback auf GitHub" src="https://img.shields.io/badge/Feedback-Issues-7c3aed?style=flat"></a>
   <a href="LICENSE"><img alt="Lizenz AGPL v3 oder neuer" src="https://img.shields.io/badge/Lizenz-AGPL%20v3%2B-b45309?style=flat"></a>
 </p>
 
-<p align="center">
+<p>
   <a href="docs/screenshots/calculator.png?raw=true" title="Rechner in Originalgröße öffnen"><img src="docs/screenshots/calculator.png" width="48%" alt="Rechner mit Zielmix und Mengenangaben in Millilitern und Gramm"></a>&nbsp;
   <a href="docs/screenshots/ingredients.png?raw=true" title="Zutaten in Originalgröße öffnen"><img src="docs/screenshots/ingredients.png" width="48%" alt="Zutaten mit Bewertungen, Beständen und farbigen Lagerplätzen"></a><br>
   <a href="docs/screenshots/liquids.png?raw=true" title="Liquids in Originalgröße öffnen"><img src="docs/screenshots/liquids.png" width="48%" alt="Liquids mit farbig markierter Reifezeit, Preisen und Lagerplätzen"></a>&nbsp;
   <a href="docs/screenshots/statistics.png?raw=true" title="Statistik in Originalgröße öffnen"><img src="docs/screenshots/statistics.png" width="48%" alt="Statistik zum Verbrauch der Zutaten im Zeitverlauf"></a>
 </p>
+
+</div>
 
 ## 📥 Downloads · v0.2.2 Beta
 

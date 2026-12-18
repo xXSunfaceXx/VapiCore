@@ -1,31 +1,35 @@
-<p align="center"><a href="README.md" lang="de">Deutsch</a> · <strong>English</strong></p>
+<div align="center">
 
-<p align="center">
+<p><a href="README.md" lang="de">Deutsch</a> · <strong>English</strong></p>
+
+<p>
   <img src="docs/brand/laboratory-banner-git-wiki.svg" alt="" width="720">
 </p>
 
-<h1 align="center">
+<h1>
   <img src="docs/brand/vapicore-wordmark.svg" alt="VapiCore" width="40%">
 </h1>
 
-<p align="center">
+<p>
   <strong>DIY Mixing Suite for Linux, Windows and macOS</strong><br>
   Create e-liquid recipes, explore flavor pairings and track your stock and costs.
 </p>
 
-<p align="center">
+<p>
   <a href="RELEASE_NOTES.md"><img alt="Beta 0.2.2" src="https://img.shields.io/badge/Beta-0.2.2-2563eb?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore-Wiki/wiki/Home#languages"><img alt="Wiki in German, English, French and Spanish" src="https://img.shields.io/badge/Wiki-DE%20EN%20FR%20ES-087e77?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore/issues"><img alt="Feedback on GitHub" src="https://img.shields.io/badge/Feedback-Issues-7c3aed?style=flat"></a>
   <a href="LICENSE"><img alt="AGPL v3 or later" src="https://img.shields.io/badge/License-AGPL%20v3%2B-b45309?style=flat"></a>
 </p>
 
-<p align="center">
+<p>
   <a href="docs/screenshots/calculator.png?raw=true" title="Open the calculator at full size"><img src="docs/screenshots/calculator.png" width="48%" alt="Calculator showing the target mix and ingredient amounts in milliliters and grams"></a>&nbsp;
   <a href="docs/screenshots/ingredients.png?raw=true" title="Open the ingredients list at full size"><img src="docs/screenshots/ingredients.png" width="48%" alt="Ingredients with ratings, stock levels and color-coded storage locations"></a><br>
   <a href="docs/screenshots/liquids.png?raw=true" title="Open the e-liquid list at full size"><img src="docs/screenshots/liquids.png" width="48%" alt="E-liquids with color-coded steeping times, prices and storage locations"></a>&nbsp;
   <a href="docs/screenshots/statistics.png?raw=true" title="Open the chart at full size"><img src="docs/screenshots/statistics.png" width="48%" alt="Chart showing ingredient usage over time"></a>
 </p>
+
+</div>
 
 ## 📥 Downloads · v0.2.2 Beta
 
