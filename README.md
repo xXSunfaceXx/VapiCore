@@ -1,8 +1,7 @@
 <p align="center"><strong>Deutsch</strong> · <a href="README.en.md" lang="en">English</a></p>
 
 <h1 align="center">
-  <img src="resources/vapicore.png" alt="" width="68" height="68"><br>
-  VapiCore
+  <img src="docs/brand/vapicore-pixel.png" alt="VapiCore" width="100%">
 </h1>
 
 <p align="center">
