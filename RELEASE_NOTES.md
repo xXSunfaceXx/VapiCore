@@ -1,6 +1,6 @@
 # VapiCore
 
-## v0.2.3 Beta (in Entwicklung)
+## v0.2.3 Beta
 
 ### Neuerungen
 
