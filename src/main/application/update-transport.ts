@@ -15,6 +15,7 @@ import {
   updateListingUrl,
   updateRedirectUrl,
   UPDATE_MANIFEST_ASSET,
+  UPDATE_RELEASE_PAGE_SIZE,
   type UpdateSource
 } from "./update-source";
 export {
@@ -49,18 +50,67 @@ export class UpdateTransportError extends Error {
   }
 }
 
+export class UpdateRateLimitError extends UpdateTransportError {
+  constructor(
+    readonly provider: UpdateSource["provider"],
+    readonly retryAt: number
+  ) {
+    super("UPDATE_HTTP_FAILED", 429);
+  }
+}
+
+function retryDeadline(header: string | null) {
+  const now = Date.now();
+  const value = header?.trim() ?? "";
+  let delay = 0;
+  if (/^\d+$/.test(value)) delay = Number(value) * 1000;
+  else if (value.length === 29) {
+    const time = new Date(value);
+    if (time.toUTCString() === value) delay = time.getTime() - now;
+  }
+  // Keep a malformed or excessive server hint from disabling a source indefinitely.
+  return now + (delay > 0 ? Math.min(delay, 86_400_000) : 60_000);
+}
+
 const cancelBody = (response: Response) => {
   void response.body?.cancel().catch(() => undefined);
 };
+
+function gitlabSinglePageTotal(headers: Headers) {
+  const total = headers.get("x-total");
+  if (
+    !total ||
+    !/^[1-9]\d?$/.test(total) ||
+    Number(total) > UPDATE_RELEASE_PAGE_SIZE ||
+    headers.get("x-page") !== "1" ||
+    headers.get("x-total-pages") !== "1" ||
+    headers.get("x-per-page") !== String(UPDATE_RELEASE_PAGE_SIZE) ||
+    headers.get("x-next-page") !== "" ||
+    headers.get("x-prev-page")
+  )
+    return null;
+  // Only recognize first/last links to page 1. Never request a URL from a response header.
+  const links = headers.get("link");
+  if (links !== null) {
+    for (const entry of links.split(",")) {
+      const match = /^<(https:\/\/gitlab\.com\/[^<>\s]+)>;\s*rel="(?:first|last)"$/i.exec(entry.trim());
+      const pages = match && URL.parse(match[1]!)?.searchParams.getAll("page");
+      if (pages?.length !== 1 || pages[0] !== "1") return null;
+    }
+  }
+  return Number(total);
+}
 
 export function createUpdateTransport(options: {
   source: UpdateSource;
   fetchImpl: typeof fetch;
   ensureAllowed: () => void;
+  retryAtByProvider?: Map<UpdateSource["provider"], number>;
 }) {
   const parsed = updateSourceSchema.safeParse(options.source);
   if (!parsed.success) throw new UpdateTransportError("UPDATE_SOURCE_INVALID");
   const source = parsed.data;
+  const retryAtByProvider = options.retryAtByProvider ?? new Map<UpdateSource["provider"], number>();
   const assertAllowed = (signal: AbortSignal) => {
     if (signal.aborted) throw new UpdateTransportError("UPDATE_CANCELLED");
     try {
@@ -89,6 +139,8 @@ export function createUpdateTransport(options: {
     listing = false
   ) => {
     assertAllowed(signal);
+    const retryAt = retryAtByProvider.get(source.provider);
+    if (retryAt && retryAt > Date.now()) throw new UpdateRateLimitError(source.provider, retryAt);
     const controller = new AbortController();
     let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -165,6 +217,11 @@ export function createUpdateTransport(options: {
         cancelBody(response);
         url = redirect(response.headers.get("location"), url);
       }
+      if (response.status === 429) {
+        const nextAttempt = retryDeadline(response.headers.get("retry-after"));
+        retryAtByProvider.set(source.provider, nextAttempt);
+        throw new UpdateRateLimitError(source.provider, nextAttempt);
+      }
       if (response.status !== 200) throw new UpdateTransportError("UPDATE_HTTP_FAILED", response.status);
       const encoding = response.headers.get("content-encoding");
       if (
@@ -196,7 +253,7 @@ export function createUpdateTransport(options: {
       }
       if ((declared !== undefined && receivedBytes !== declared) || (exactSize && receivedBytes !== limit))
         throw new UpdateTransportError("UPDATE_SIZE_INVALID");
-      return receivedBytes;
+      return response.headers;
     } finally {
       clearTimeout(deadline);
       clearTimeout(idleTimer);
@@ -233,7 +290,7 @@ export function createUpdateTransport(options: {
       const url = updateListingUrl(source, page);
       if (!url) throw new UpdateTransportError("UPDATE_SOURCE_INVALID");
       const chunks: Buffer[] = [];
-      await receive(
+      const headers = await receive(
         url,
         UPDATE_RELEASE_PAGE_MAX_BYTES,
         false,
@@ -243,7 +300,10 @@ export function createUpdateTransport(options: {
         },
         true
       );
-      return Buffer.concat(chunks);
+      return {
+        bytes: Buffer.concat(chunks),
+        singlePageTotal: source.provider === "gitlab" && page === 1 ? gitlabSinglePageTotal(headers) : null
+      };
     },
     async checkRelease(
       version: string,

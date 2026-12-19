@@ -1,11 +1,25 @@
-# VapiCore v0.2.2 Beta
+# VapiCore
 
-## Korrekturen
+## v0.2.3 Beta (in Entwicklung)
+
+### Neuerungen
+
+- Im Quellcodepaket kannst du Berechnungen, Importe und Datenbankfunktionen selbst testen.
+
+### Fixes
+
+- Bei zu vielen Anfragen zeigt die Updatesuche an, wann du die betroffene Quelle wieder nutzen kannst.
+- Fehlt bei einem eingetragenen Anteil eine Zutat, zeigt der Rechner die betroffene Zeile und blendet unvollständige Ergebnisse aus.
+- Du kannst Einstellungen ändern und Sicherungen erstellen, während im Rechner oder Basenrechner Entwürfe offen sind. Das gilt auch für abgedockte Fenster. Neue Entwürfe bleiben bis zum Speichern im Arbeitsspeicher.
+
+## v0.2.2 Beta
+
+### Korrekturen
 
 - Verschlüsselte Datenbanken lassen sich auch dann wieder öffnen, wenn eine früher verwendete Passwortdatei fehlt.
 - Gleichzeitige ATF-Exporte erhalten getrennte Dateinamen. Vorhandene JSON- und CSV-Dateien bleiben erhalten.
 
-## macOS
+### macOS
 
 **Beide macOS-Ausgaben sind experimentell.** Das Einrichten und Entsperren mit echten FIDO2- und OpenPGP-Schlüsseln konnten wir auf Intel und Apple Silicon bisher nur eingeschränkt testen. Wir freuen uns über Erfahrungen mit deinem Mac, besonders zum ersten Start, zu Updates und zur Nutzung von Hardware-Schlüsseln.
 
@@ -18,7 +32,7 @@ Unter **Apple-Menü → Über diesen Mac** findest du die passende Ausgabe.
 
 Wenn etwas nicht funktioniert, erstelle bitte einen [Fehlerbericht auf GitHub](https://github.com/xXSunfaceXx/VapiCore/issues). Nenne die macOS-Version, den Chip, die VapiCore-Version und die Schritte bis zum Fehler. Prüfe Diagnoseberichte vor dem Teilen. Passwörter, PINs, Schlüsseldateien und Datenbanken gehören nicht in einen Fehlerbericht.
 
-## Linux
+### Linux
 
 Wer VapiCore als TAR.GZ verwendet, kann ein geprüftes Update über **Archiv speichern unter …** ablegen. Beende die App, entpacke das neue Archiv in einen eigenen Ordner und starte VapiCore von dort.
 

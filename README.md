@@ -33,6 +33,8 @@
 
 ## 📥 Downloads · v0.2.2 Beta
 
+Auf `main` findest du bereits die [Änderungen für 0.2.3 Beta](RELEASE_NOTES.md).
+
 | System     | Architektur           | Paket                         | Download                                             |
 | ---------- | --------------------- | ----------------------------- | ---------------------------------------------------- |
 | 🐧 Linux   | x64                   | Flatpak-Installation          | [GitHub][flatpak] · [GitLab][flatpak-gitlab]         |

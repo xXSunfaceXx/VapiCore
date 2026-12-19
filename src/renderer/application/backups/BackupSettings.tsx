@@ -133,7 +133,7 @@ export function BackupSettings(props: {
         <button
           name="backup-restore"
           type="button"
-          disabled={blocked() || !current()}
+          disabled={blocked() || props.store.restoreBlocked() || !current()}
           onClick={() => {
             if (current()) props.store.restore(current()!);
           }}

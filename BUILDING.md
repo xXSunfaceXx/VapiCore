@@ -68,6 +68,23 @@ Starte auf einem Apple-Chip ein natives Terminal. Auf Intel wird die x64-Ausgabe
 
 Empfohlen ist Node.js 24 LTS mit npm. Unterstützt sind Node.js 22 ab 22.13 sowie Versionen ab 24 in der Architektur des Rechners. Fehlt eine passende Installation, bietet der Einrichtungsmodus [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/) für diesen Lauf an. Das Skript prüft das Archiv mit den [hinterlegten Prüfsummen](scripts/build-node.sha256), entpackt es vorübergehend und stellt die bisherige Umgebung wieder her. Auf Linux und macOS müssen dazu curl, tar, gzip und sha256sum oder shasum bereits vorhanden sein.
 
+## Tests im Quellarchiv
+
+Mit Node.js 24 und npm kannst du die Berechnungen, die Erkennung fehlender Zutaten, Preise, Bestandsprüfungen und den Rezeptimport ohne App-Fenster prüfen. Öffne ein Terminal im entpackten Quellarchiv. Der erste Befehl lädt die Abhängigkeiten und ersetzt einen vorhandenen Ordner `node_modules`. Nach der Einrichtung reicht `npm test`.
+
+```sh
+npm ci --include=dev --include=optional --ignore-scripts --no-audit --no-fund
+npm test
+```
+
+Für die Datenbanktests brauchst du zusätzlich eine von Electron unterstützte Umgebung. Beim ersten Lauf kann Electron seine Laufzeit herunterladen.
+
+```sh
+npm run test:native
+```
+
+Die Datenbanktests legen temporäre Profile mit Beispieldaten an. Sie prüfen unter anderem Bestandsabzüge, wiederholte Buchungsaufträge und die Wiederherstellung aus einer Sicherung. Deine eigenen Daten brauchst du dafür nicht. Unter Windows kannst du in PowerShell `npm.cmd` statt `npm` verwenden.
+
 ## Direkt mit npm
 
 Bei vorhandenem Node.js und eingerichteten Systemwerkzeugen kannst du nach einmaliger Einrichtung mehrere Formate bauen. Hier ist ein Beispiel für Linux.

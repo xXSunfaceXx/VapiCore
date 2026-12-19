@@ -1,8 +1,11 @@
-import { currencyOrEuro } from "../../shared/currency";
+import { parseInput, owner, ProfileServiceError } from "./profile-command-context";
+import { createMixingCommands } from "./profile-mixing-commands";
+import { createCatalogCommands } from "./profile-catalog-commands";
+import { createNetworkCommands } from "./profile-network-commands";
+import { createProfilePreferences, PROFILE_PREFERENCES_KEY } from "./profile-preferences";
 import { createAromaMapService } from "./aroma-map-service";
 import { recoverDatabaseRestore } from "../database-restore";
 import { type BundledLanguage, APP_BUNDLED_LANGUAGE_OPTIONS } from "../../shared/language";
-import type { WorkspacePage } from "../../shared/application/workspace-window-contract";
 import { createDatabaseFactorService, type FactorFilePort } from "../database-factor/service";
 import type { HardwarePort } from "../database-factor/hardware";
 import { factorError } from "../database-factor/crypto";
@@ -14,11 +17,7 @@ import {
   databaseFactorChangeSchema,
   type DatabaseFactorKind
 } from "../../shared/application/database-factor-contract";
-import { mergePreferenceChanges } from "../../shared/application/preference-patch";
-import { canChooseProfile, locationCopySchema } from "../../shared/application/location-contract";
-import { DEFAULT_UI_THEME, UI_THEME_PREFERENCES, type UiThemePreference } from "../../shared/ui-theme";
-import { catalogQuerySchema } from "../../shared/application/catalog-contract";
-import { assertRecipeNameAvailable } from "./recipe-name";
+import { UI_THEME_PREFERENCES, type UiThemePreference } from "../../shared/ui-theme";
 import { createDatabaseImport, DatabaseImportError } from "./database-import";
 import { createResetService, SettingsError } from "./reset-service";
 import type { createAppImageMenuEntry } from "./appimage-menu-entry";
@@ -26,19 +25,12 @@ import { openApplicationLink } from "./application-info";
 import { version as applicationVersion } from "../../../package.json";
 import { createDiagnosticsService, type DiagnosticsPorts } from "./diagnostics-service";
 import { createUpdateService, UpdateServiceError, type UpdateConfiguration } from "./update-service";
-import { updateDownloadRequestSchema, updateRunning } from "../../shared/application/update-state-contract";
-import { updateSettingsChangeSchema } from "../../shared/application/update-settings-contract";
+import { updateDownloadRequestSchema } from "../../shared/application/update-state-contract";
 import {
   handoffUpdateInstallation,
   UpdateInstallationError,
   type UpdateInstallerPort
 } from "./update-installation";
-import {
-  readUpdatePreferences,
-  changeUpdatePreferences,
-  recordUpdateAttempt,
-  automaticUpdateDue
-} from "./update-preferences";
 import {
   databaseImportPickSchema,
   databaseImportTokenSchema,
@@ -52,6 +44,8 @@ import {
 import { ProfileLocationError } from "./profile-location";
 import type { ProfileSelection } from "./profile-selection";
 import {
+  canChooseProfile,
+  locationCopySchema,
   locationPickSchema,
   locationTokenSchema,
   locationCommitSchema,
@@ -65,88 +59,31 @@ import {
   type BackupRestart,
   type BackupRestore
 } from "../../shared/application/backup-contract";
-import { createTranslationService, TranslationError, type TranslationPorts } from "./translation-service";
-import type { TranslationScope } from "../../shared/application/translation-catalog";
+import type { TranslationPorts } from "./translation-service";
 import { createStatisticsService } from "./statistics-service";
 import { createStatisticsExport } from "./statistics-export";
 import { getFeatureState, changeFeature } from "./features-service";
-import { getBaseMixContext, commitBaseMix } from "./base-mix-service";
 import { readRecipeClipboard } from "./recipe-clipboard";
 import { ExchangeError } from "./exchange-error";
 import { exportPath } from "./exchange-files";
 import { createExchangeService, type ExchangePorts } from "./exchange-service";
-import {
-  getManufacturerContext,
-  changeManufacturer,
-  getCategoryAdministration,
-  changeCategoryAdministration,
-  readCategoryIcons
-} from "./administration-service";
-import { readWorkspacePreferences } from "../../shared/application/workspace-contract";
-import { getShoppingDetails, saveShoppingDetails } from "./shopping-details-service";
-import { saveLiquidDetails } from "./liquid-details-service";
 import { createNetworkService, readNetworkPermission, NetworkError } from "./network-service";
-import { atfUsageSource } from "./atf-usage-service";
-import {
-  ingredientCurveSettingSchema,
-  readAtfUsageCache,
-  atfUsageRequestSchema,
-  atfUsageCancelSchema
-} from "../../shared/application/atf-usage-contract";
-import {
-  networkPermissionSchema,
-  catalogUpdateRequestSchema,
-  catalogCancelRequestSchema
-} from "../../shared/application/network-contract";
-import { getShoppingIntakeContext, commitShoppingIntake } from "./shopping-intake-service";
-import { searchCatalog, addCatalogToShopping } from "./catalog-service";
-import { hydrateCatalogSeed } from "./catalog-seed";
-import { withCatalogIngredientSummaries } from "./catalog-statistics";
-import { createInventoryCommands } from "./inventory-commands";
-import { applyListAction, listShopping } from "./list-actions-service";
-import { addMissingShoppingFlavors } from "./shopping-missing-service";
 import { createShoppingMissingJobs } from "./shopping-missing-jobs";
-import { getMetadataContext, applyMetadata } from "./metadata-service";
-import {
-  readCalculatorDefaults,
-  writeCalculatorDefaults,
-  readCalculatorDraft,
-  writeCalculatorDraft
-} from "./calculator-state-service";
-import { getOutputPackageContext } from "./output-package-service";
-import { getRecipeRemixContext, previewRecipeRemix, commitRecipeRemix } from "./recipe-remix-service";
+import { createCalculatorDraftSession } from "./calculator-state-service";
 import fs from "node:fs";
 import path from "node:path";
 import { timingSafeEqual, randomUUID, randomBytes, createHmac } from "node:crypto";
 import { z } from "zod";
-import {
-  recordIdSchema,
-  recipeRenameSchema,
-  recipeRatingSchema
-} from "../../shared/application/calculator-contract";
-import { liquidEditSchema } from "../../shared/liquid-inventory";
-import { saveCalculation } from "./calculator-service";
-import { createPremixStockMixService } from "../premix-stock-mix-service";
-import { premixCommandSchema, premixContextSchema } from "../../shared/application/premix-contract";
-import { commitPremixMix, previewPremixMix, premixStockIssue } from "./premix-service";
 import { DB_VERSION, VapiDB } from "../db";
 import { createDbLifecycle } from "../db-lifecycle";
 import { createDbBackupService } from "../db-backup-service";
 import { completeDbProtectionChange, DB_PROTECTION_WARNING_KEY } from "../db-protection-result";
 import { inspectVapiDatabaseFile, VapiDatabaseCompatibilityError } from "../db-profile";
 import { createAppRuntimeState } from "../main-runtime-state";
-import { FIRST_RUN_PREFS_FILE_NAME } from "../first-run-profile-preferences";
 import { createProfileBackupContent } from "./profile-backup-content";
-import { buildFirstRunProfilePreferences } from "../first-run-profile-preferences";
+import { FIRST_RUN_PREFS_FILE_NAME, buildFirstRunProfilePreferences } from "../first-run-profile-preferences";
 import { ensurePrivateDirectorySync, PRIVATE_DIRECTORY_MODE, writePrivateFileAtomic } from "../private-files";
-import { ingredientRowSchema, ingredientWriteRowSchema } from "../../shared/contracts/database-records";
-import { storedRecipeJsonSchema } from "../../shared/contracts/stored-recipe-payload";
 import { encodeUserError, parseUserError } from "../../shared/user-error";
-import {
-  defaultWorkspacePreferences,
-  workspacePreferencesSchema,
-  ingredientContextSchema
-} from "../../shared/application/workspace-contract";
 import {
   totpActivateSchema,
   totpBeginSchema,
@@ -154,34 +91,23 @@ import {
   totpConfirmSchema,
   totpDisableSchema,
   totpPasswordSchema,
-  TOTP_SETUP_PENDING_KEY
+  TOTP_SETUP_PENDING_KEY,
+  TOTP_CONFIGURATION_KEY
 } from "../../shared/totp-contract";
 import {
   changePasswordSchema,
   newPasswordSchema,
   profileSetupSchema,
   profileUnlockSchema,
-  type ProfileFault,
   type ProfileStatus
 } from "../../shared/application/profile-contract";
 import { createSetupTotp } from "./setup-totp";
-import { TOTP_CONFIGURATION_KEY } from "../../shared/totp-contract";
+import { getRuntimeSettings, changeRuntimeSettings } from "./runtime-settings-service";
+import type { DesktopConfiguration, DesktopPort } from "../../shared/application/runtime-settings-contract";
+import { writeScalePreferences } from "../../shared/application/scale-contract";
 
 export const PROFILE_DATABASE_FILENAME = DEFAULT_DATABASE_FILENAME;
-export const PROFILE_PREFERENCES_KEY = "app_preferences_v1";
-
-export class ProfileServiceError extends Error {
-  constructor(readonly code: ProfileFault) {
-    super(code);
-    this.name = "ProfileServiceError";
-  }
-}
-
-const parseInput = <Output>(schema: z.ZodType<Output>, input: unknown): Output => {
-  const result = schema.safeParse(input);
-  if (!result.success) throw new ProfileServiceError("INVALID_INPUT");
-  return result.data;
-};
+export { PROFILE_PREFERENCES_KEY, ProfileServiceError };
 
 const setupMarkerSchema = z
   .object({
@@ -268,6 +194,7 @@ export const createProfileService = (options: {
   const aromaMap = createAromaMapService();
   const statistics = createStatisticsService();
   const shoppingMissing = createShoppingMissingJobs();
+  const calculatorDrafts = createCalculatorDraftSession();
   const resetSelection = () => {
     selectionEpoch += 1;
     aromaMap.reset();
@@ -460,33 +387,22 @@ export const createProfileService = (options: {
     return lifecycle.requireDb();
   };
 
-  const readPreferences = (): Record<string, string> => {
-    const raw = requireDatabase().getAppState(PROFILE_PREFERENCES_KEY);
-    return z.record(z.string(), z.string()).parse(JSON.parse(raw ?? "{}"));
-  };
-
-  const workspacePreferences = () => {
-    const saved = requireDatabase().getAppState("flat_workspace_v1");
-    const preferences = readPreferences();
-    const uiScale = readScalePreferences(preferences);
-    if (saved) return { ...readWorkspacePreferences(JSON.parse(saved)), uiScale };
-    return workspacePreferencesSchema.parse({
-      ...defaultWorkspacePreferences(),
-      uiScale,
-      language: preferences["vapi-lang"] ?? "de",
-      theme: preferences["vapi-theme"] ?? DEFAULT_UI_THEME
-    });
-  };
-
-  const translations = createTranslationService({
+  const context = { run, requireDatabase };
+  const {
+    commands: preferenceCommands,
+    translations,
+    readPreferences,
+    workspacePreferences,
+    clearTotpSetupPending,
+    rememberStartupTheme,
+    inventoryAutomationEnabled,
+    preferredCurrency
+  } = createProfilePreferences({
+    ...context,
     directory,
-    ports: options.translationPorts,
-    access: (operation) =>
-      run(() => {
-        requireDatabase();
-        return operation();
-      }),
-    language: () => workspacePreferences().language
+    options,
+    hasDatabase: () => Boolean(database),
+    onStartupThemeFailure: () => diagnostics.record("WARN", "theme:startup-cache-failed")
   });
   const network = createNetworkService({
     onChanged: options.onAtfChanged,
@@ -521,54 +437,6 @@ export const createProfileService = (options: {
       return { allowed: permission.enabled, revision: `${generation}:${permission.revision}` };
     }
   });
-  let automaticCheck = false;
-  const updateSettings = () => {
-    const preferences = readUpdatePreferences(requireDatabase());
-    return {
-      configured: updates.getState().phase !== "unconfigured",
-      automaticChecks: preferences.automaticChecks,
-      interval: preferences.interval,
-      source: preferences.source,
-      availableSources:
-        updates.getState().phase === "unconfigured"
-          ? []
-          : [options.updates?.primary, options.updates?.mirror].flatMap((source) =>
-              source ? [source.provider] : []
-            ),
-      revision: preferences.revision
-    };
-  };
-  const startUpdates = (automatic: boolean) =>
-    run(() => {
-      const active = requireDatabase();
-      const previous = updates.getState();
-      if (
-        automatic &&
-        (!readNetworkPermission(active).enabled ||
-          previous.phase === "unconfigured" ||
-          updateRunning(previous) ||
-          previous.phase === "downloaded" ||
-          !automaticUpdateDue(active))
-      )
-        return previous;
-      const next = updates.startCheck(readUpdatePreferences(active).source);
-      automaticCheck = automatic;
-      if (next.phase === "checking" && previous.phase !== "checking") {
-        try {
-          recordUpdateAttempt(active);
-        } catch (error) {
-          updates.cancel();
-          throw error;
-        }
-      }
-      return next;
-    });
-  const stopNetworkServices = () => {
-    network.stop();
-    automaticCheck = false;
-    updates.reset();
-  };
-
   const diagnostics = createDiagnosticsService({
     directory: options.diagnostics?.directory ?? path.join(directory, "logs"),
     applicationDirectory: options.diagnostics?.applicationDirectory,
@@ -582,39 +450,6 @@ export const createProfileService = (options: {
     verifyLocation: options.location?.verify,
     ports: options.diagnostics?.ports
   });
-  const rememberStartupTheme = async () => {
-    if (!database || !options.saveStartupTheme) return;
-    try {
-      await options.saveStartupTheme(workspacePreferences().theme);
-    } catch {
-      // A cosmetic cache failure must not turn a committed database action into an uncertain failure.
-      diagnostics.record("WARN", "theme:startup-cache-failed");
-    }
-  };
-
-  const persistWorkspacePreferences = async (preferences: z.infer<typeof workspacePreferencesSchema>) => {
-    requireDatabase();
-    if (!(await translations.available(preferences.language)))
-      throw new TranslationError("TRANSLATION_CONFLICT");
-    const active = requireDatabase();
-    active.updatePrivateAppState("flat_workspace_v1", () => {
-      const { uiScale, ...workspace } = preferences;
-      if (uiScale)
-        active.setAppState(
-          PROFILE_PREFERENCES_KEY,
-          JSON.stringify(writeScalePreferences(readPreferences(), uiScale))
-        );
-      return { value: JSON.stringify(workspace), result: preferences };
-    });
-    await rememberStartupTheme();
-    return preferences;
-  };
-
-  const clearTotpSetupPending = () => {
-    const preferences = readPreferences();
-    delete preferences[TOTP_SETUP_PENDING_KEY];
-    requireDatabase().setAppState(PROFILE_PREFERENCES_KEY, JSON.stringify(preferences));
-  };
 
   const status = (): ProfileStatus => {
     if (restored) return restored.status;
@@ -697,20 +532,16 @@ export const createProfileService = (options: {
     profileDirectory: directory
   });
 
-  const owner = (ownerId: number) => parseInput(z.number().int().positive(), ownerId);
+  const { commands: networkCommands, stopNetworkServices } = createNetworkCommands({
+    ...context,
+    network,
+    updates,
+    exchange,
+    options
+  });
   const resets = createResetService((action) => {
     if (["flavors", "nicotine", "bases"].includes(action)) network.stopUsage();
   });
-
-  const inventoryAutomationEnabled = () => {
-    const settings = JSON.parse(readPreferences()["vapi-settings-v2"] ?? "{}");
-    return settings.inventoryAutomationEnabled === true;
-  };
-
-  const preferredCurrency = () => {
-    const currency = JSON.parse(readPreferences()["vapi-settings-v2"] ?? "{}").currency;
-    return currencyOrEuro(currency);
-  };
 
   const readDesktopConfiguration = (): DesktopConfiguration => {
     const values = getRuntimeSettings(requireDatabase()).values;
@@ -765,6 +596,7 @@ export const createProfileService = (options: {
     closePromise = pending
       .catch(() => undefined)
       .then(async () => {
+        calculatorDrafts.clear();
         setupTotp.dispose();
         databaseImport.clear();
         try {
@@ -802,6 +634,7 @@ export const createProfileService = (options: {
       translations.reset();
       resetSelection();
       await lifecycle.finalizeDatabaseForShutdown();
+      calculatorDrafts.clear();
       factors.reset();
       runtime = createAppRuntimeState();
       lifecycle = makeLifecycle();
@@ -828,7 +661,6 @@ export const createProfileService = (options: {
       lifecycle.totp.releaseOwner(ownerId);
       factors.releaseOwner(ownerId);
     },
-    releaseAtfUsageOwner: (ownerId: number) => network.stopUsage(owner(ownerId)),
     releaseAromaMapOwner: (ownerId: number) => aromaMap.release(ownerId, true),
     releaseShoppingMissingOwner: (ownerId: number) => shoppingMissing.release(owner(ownerId)),
     beginSetupTotp: (ownerId: number, input?: unknown) =>
@@ -987,6 +819,7 @@ export const createProfileService = (options: {
           (manifest) => factors.importPassword(ownerId, command.password ?? "", command.factorToken, manifest)
         );
         if (published) {
+          calculatorDrafts.clear();
           resetSelection();
           files.reload();
           initialized = false;
@@ -1153,20 +986,7 @@ export const createProfileService = (options: {
     exportStatistics,
     getFeatureState: () => run(() => getFeatureState(requireDatabase())),
     changeFeature: (input: unknown) => run(() => changeFeature(requireDatabase(), input)),
-    getBaseMixContext: () =>
-      run(() =>
-        getBaseMixContext(requireDatabase(), {
-          inventoryAutomationEnabled: inventoryAutomationEnabled(),
-          currency: preferredCurrency()
-        })
-      ),
-    commitBaseMix: (input: unknown) =>
-      run(() =>
-        commitBaseMix(requireDatabase(), input, {
-          inventoryAutomationEnabled: inventoryAutomationEnabled(),
-          currency: preferredCurrency()
-        })
-      ),
+    ...createMixingCommands({ ...context, calculatorDrafts, inventoryAutomationEnabled, preferredCurrency }),
     readRecipeClipboard: () =>
       run(() => {
         requireDatabase();
@@ -1194,245 +1014,14 @@ export const createProfileService = (options: {
     openShoppingLink: exchange.openShop,
     openIngredientLink: exchange.openIngredient,
     stopExchangeOperations: exchange.reset,
-    getManufacturerContext: () =>
-      run(() => {
-        const active = requireDatabase();
-        hydrateCatalogSeed(active, options.catalogSeedPath);
-        return getManufacturerContext(active);
-      }),
-    changeManufacturer: (input: unknown) => run(() => changeManufacturer(requireDatabase(), input)),
-    getCategoryAdministration: () => run(() => getCategoryAdministration(requireDatabase())),
-    changeCategoryAdministration: (input: unknown) =>
-      run(() => changeCategoryAdministration(requireDatabase(), input)),
-    getOutputPackageContext: (input: unknown) => run(() => getOutputPackageContext(requireDatabase(), input)),
-    getRecipeRemixContext: (input: unknown) =>
-      run(() =>
-        getRecipeRemixContext(
-          requireDatabase(),
-          parseInput(recordIdSchema, input).id,
-          inventoryAutomationEnabled()
-        )
-      ),
-    previewRecipeRemix: (input: unknown) =>
-      run(() =>
-        previewRecipeRemix(requireDatabase(), input, inventoryAutomationEnabled(), preferredCurrency())
-      ),
-    commitRecipeRemix: (input: unknown) =>
-      run(() => {
-        return commitRecipeRemix(requireDatabase(), input, inventoryAutomationEnabled(), preferredCurrency());
-      }),
-    getPremixContext: (input: unknown) =>
-      run(() => {
-        const active = requireDatabase();
-        const { id } = parseInput(recordIdSchema, input);
-        const enabled = active.getRecipePackageManagementStatus().enabled;
-        return premixContextSchema.parse({
-          setup: createPremixStockMixService({ db: active }).getSetup(id),
-          stockIssue: premixStockIssue(active, id),
-          inventoryAutomationEnabled: inventoryAutomationEnabled(),
-          packageManagementEnabled: enabled,
-          currency: preferredCurrency(),
-          containers: enabled ? active.listStorageContainers() : []
-        });
-      }),
-    previewPremixMix: (input: unknown) =>
-      run(() =>
-        previewPremixMix(
-          requireDatabase(),
-          parseInput(premixCommandSchema, input),
-          inventoryAutomationEnabled()
-        )
-      ),
-    commitPremixMix: (input: unknown) =>
-      run(() => commitPremixMix(requireDatabase(), input, inventoryAutomationEnabled())),
-    applyListAction: (input: unknown) => run(() => applyListAction(requireDatabase(), input)),
-    getShoppingIntakeContext: (input: unknown) =>
-      run(() => getShoppingIntakeContext(requireDatabase(), input, preferredCurrency())),
-    commitShoppingIntake: (input: unknown) =>
-      run(() => commitShoppingIntake(requireDatabase(), input, preferredCurrency())),
-    stopNetworkRequests: () => {
-      exchange.stopInput();
-      stopNetworkServices();
-    },
-    getUpdateState: () =>
-      run(() => {
-        requireDatabase();
-        return updates.getState();
-      }),
-    getUpdateSettings: () => run(updateSettings),
-    changeUpdateSettings: (input: unknown) =>
-      run(() => {
-        const command = parseInput(updateSettingsChangeSchema, input);
-        if (command.automaticChecks && !updateSettings().configured)
-          throw new UpdateServiceError("UPDATE_NOT_CONFIGURED");
-        const current = updateSettings();
-        const sourceChanged = command.source !== undefined && command.source !== current.source;
-        if (command.source && command.source !== "auto" && !current.availableSources.includes(command.source))
-          throw new UpdateServiceError("UPDATE_NOT_CONFIGURED");
-        if (sourceChanged) {
-          const state = updates.getState();
-          if (updateRunning(state) || state.phase === "downloaded")
-            throw new UpdateServiceError("UPDATE_BUSY");
-        }
-        changeUpdatePreferences(requireDatabase(), command);
-        if (sourceChanged) updates.reset();
-        if (!command.automaticChecks && automaticCheck && updates.getState().phase === "checking")
-          updates.cancel();
-        if (!command.automaticChecks) automaticCheck = false;
-        return updateSettings();
-      }),
-    startUpdateCheck: () => startUpdates(false),
-    checkUpdatesAutomatically: () => startUpdates(true),
-    startUpdateDownload: (input: unknown) =>
-      run(() => {
-        requireDatabase();
-        automaticCheck = false;
-        return updates.startDownload(parseInput(updateDownloadRequestSchema, input).offerId);
-      }),
-    cancelUpdate: () =>
-      run(() => {
-        requireDatabase();
-        return updates.cancel();
-      }),
-    getIngredientCurve: (input: unknown) =>
-      run(async () => {
-        const db = requireDatabase();
-        const row = db.getIngredient(parseInput(recordIdSchema, input).id);
-        if (!row) throw new ProfileServiceError("INVALID_INPUT");
-        const enabled = db.ingredientRecipeCurveEnabled(row.id);
-        return {
-          name: row.name,
-          manufacturer: row.manufacturer,
-          enabled,
-          hasAtf: row.kind === "Flavor" && Boolean(readAtfUsageCache(row) || atfUsageSource(db, row)),
-          distribution: enabled ? await db.ingredientRecipeDistribution(row) : null
-        };
-      }),
-    setIngredientCurve: (input: unknown) =>
-      run(() => {
-        const { id, enabled } = parseInput(ingredientCurveSettingSchema, input);
-        const db = requireDatabase();
-        if (!db.getIngredient(id)) throw new ProfileServiceError("INVALID_INPUT");
-        db.setIngredientRecipeCurve(id, enabled);
-        return null;
-      }),
-    loadAtfUsage: (ownerId: number, input: unknown) =>
-      network.loadUsage(owner(ownerId), parseInput(atfUsageRequestSchema, input)),
-    cancelAtfUsage: async (ownerId: number, input: unknown) =>
-      network.cancelUsage(owner(ownerId), parseInput(atfUsageCancelSchema, input).requestId),
-    getNetworkState: () =>
-      run(() => {
-        const active = requireDatabase();
-        return network.state(active);
-      }),
-    saveNetworkPermission: (input: unknown) =>
-      run(() => {
-        const command = parseInput(networkPermissionSchema, input);
-        const saved = network.permission(requireDatabase(), command);
-        automaticCheck = false;
-        updates.reset(command.enabled ? "idle" : "disabled");
-        if (!command.enabled) exchange.stopNetworkInput();
-        return saved;
-      }),
-    startCatalogUpdate: (input: unknown) =>
-      run(() => {
-        const command = parseInput(catalogUpdateRequestSchema, input);
-        const active = requireDatabase();
-        hydrateCatalogSeed(active, options.catalogSeedPath);
-        return network.start(active, command);
-      }),
-    cancelCatalogUpdate: (input: unknown) =>
-      run(() => network.cancel(requireDatabase(), parseInput(catalogCancelRequestSchema, input).jobId)),
-    getShoppingDetails: (input: unknown) =>
-      run(() => getShoppingDetails(requireDatabase(), input, preferredCurrency())),
-    saveShoppingDetails: (input: unknown) =>
-      run(() => saveShoppingDetails(requireDatabase(), input, preferredCurrency())),
-    listShopping: () => run(() => listShopping(requireDatabase())),
-    scanMissingShoppingFlavors: (input: unknown = { requestId: randomUUID() }, ownerId = 0) =>
-      shoppingMissing.scan(
-        input,
-        ownerId,
-        (operation) => run(() => operation(requireDatabase())),
-        () => !closing && !restored && !switching && Boolean(database)
-      ),
-    getShoppingMissingProgress: (input: unknown, ownerId = 0) =>
-      Promise.resolve(shoppingMissing.progress(input, ownerId)),
-    cancelShoppingMissingScan: (input: unknown, ownerId = 0) =>
-      Promise.resolve(shoppingMissing.cancel(input, ownerId)),
-    addMissingShoppingFlavors: (input: unknown) =>
-      run(() =>
-        addMissingShoppingFlavors(
-          requireDatabase(),
-          input,
-          () => !closing && !restored && !switching && Boolean(database)
-        )
-      ),
-    searchCatalog: (input: unknown) =>
-      run(() => {
-        const request = parseInput(catalogQuerySchema, input);
-        const active = requireDatabase();
-        if (request.source !== "stash") hydrateCatalogSeed(active, options.catalogSeedPath);
-        return searchCatalog(active, request);
-      }),
-    addCatalogToShopping: (input: unknown) => run(() => addCatalogToShopping(requireDatabase(), input)),
-    ...createInventoryCommands((operation) => run(() => operation(requireDatabase()))),
-    getMetadataContext: (input: unknown) =>
-      run(() => getMetadataContext(requireDatabase(), input, preferredCurrency())),
-    applyMetadata: (input: unknown) =>
-      run(() => applyMetadata(requireDatabase(), input, preferredCurrency())),
-    getCalculatorDefaults: () => run(() => readCalculatorDefaults(requireDatabase())),
-    saveCalculatorDefaults: (input: unknown) => run(() => writeCalculatorDefaults(requireDatabase(), input)),
-    getCalculatorDraft: (page?: WorkspacePage | null) =>
-      run(() => readCalculatorDraft(requireDatabase(), page)),
-    saveCalculatorDraft: (input: unknown, page?: WorkspacePage | null) =>
-      run(() => writeCalculatorDraft(requireDatabase(), input, page)),
-    getCalculatorContext: () =>
-      run(() => ({
-        currency: preferredCurrency(),
-        inventoryAutomationEnabled: inventoryAutomationEnabled(),
-        recipePackageManagementEnabled: requireDatabase().getRecipePackageManagementStatus().enabled
-      })),
-    listRecipes: () => run(() => requireDatabase().listRecipes()),
-    getRecipe: (input: unknown) =>
-      run(() => requireDatabase().getRecipeWithLines(parseInput(recordIdSchema, input).id)),
-    listLiquids: () => run(() => requireDatabase().listLiquids()),
-    getLiquid: (input: unknown) =>
-      run(() => requireDatabase().getLiquidSnapshot(parseInput(recordIdSchema, input).id)),
-    saveLiquidDetails: (input: unknown) => run(() => saveLiquidDetails(requireDatabase(), input)),
-    editLiquid: (input: unknown) =>
-      run(() => requireDatabase().editLiquid(parseInput(liquidEditSchema, input))),
-    rateRecipes: (input: unknown) =>
-      run(() => {
-        const command = parseInput(recipeRatingSchema, input);
-        return requireDatabase().bulkUpdateRecipes({ ids: command.ids, patch: { rating: command.rating } });
-      }),
-    renameRecipe: (input: unknown) =>
-      run(() => {
-        const command = parseInput(recipeRenameSchema, input);
-        const active = requireDatabase();
-        return active.runIdempotentMutation("flat-recipe-rename", randomUUID(), command, () => {
-          const detail = active.getRecipeWithLines(command.id);
-          if (!detail) throw new ProfileServiceError("INVALID_INPUT");
-          if (detail.recipe.row_revision !== command.expectedRevision)
-            throw new Error("Recipe changed. Please refresh and retry.");
-          const payload =
-            detail.recipe.payload_json === null
-              ? null
-              : JSON.parse(storedRecipeJsonSchema.parse(detail.recipe.payload_json));
-          const changed = {
-            ...detail.recipe,
-            name: command.name,
-            payload_json:
-              payload === null
-                ? null
-                : JSON.stringify({ ...payload, recipe: { ...payload.recipe, name: command.name } })
-          };
-          assertRecipeNameAvailable(active, changed);
-          return active.saveRecipeEdit(changed, detail.lines);
-        });
-      }),
-    saveCalculation: (input: unknown) =>
-      run(() => saveCalculation(requireDatabase(), input, inventoryAutomationEnabled(), preferredCurrency())),
+    ...createCatalogCommands({
+      ...context,
+      preferredCurrency,
+      shoppingMissing,
+      options,
+      isActive: () => !closing && !restored && !switching && Boolean(database)
+    }),
+    ...networkCommands,
     getStatus: () => run(status, true, true),
     getBackups: () => run(() => backupManager.snapshot()),
     exportDatabaseBackupZip: async (senderCurrent?: () => boolean) => {
@@ -1511,6 +1100,7 @@ export const createProfileService = (options: {
         resetSelection();
         backupScheduler.stop();
         const result = await backupManager.restore(command);
+        calculatorDrafts.clear();
         generation += 1;
         restored = {
           ownerId,
@@ -1546,51 +1136,7 @@ export const createProfileService = (options: {
         await initialize();
         return status();
       }, true),
-    getTranslations: translations.snapshot,
-    pickTranslation: translations.pick,
-    commitTranslation: translations.commit,
-    discardTranslation: translations.discard,
-    removeTranslation: translations.remove,
-    exportTranslationTemplate: translations.export,
-    nativeText: (scope: TranslationScope, language: string, key: string) =>
-      translations.nativeText(scope, language, key),
-    getPreferences: () =>
-      run(async () => {
-        const preferences = workspacePreferences();
-        try {
-          if (await translations.available(preferences.language)) return preferences;
-        } catch {
-          return { ...preferences, language: "en" as const };
-        }
-        return { ...preferences, language: "en" as const };
-      }),
-    patchPreferences: (input: unknown) =>
-      run(async () => {
-        const patch = parseInput(
-          z.strictObject({ before: workspacePreferencesSchema, after: workspacePreferencesSchema }),
-          input
-        );
-        const preferences = workspacePreferencesSchema.parse(
-          mergePreferenceChanges(patch.before, patch.after, workspacePreferences())
-        );
-        return persistWorkspacePreferences(preferences);
-      }),
-    savePreferences: (input: unknown) =>
-      run(async () => {
-        const preferences = parseInput(workspacePreferencesSchema, input);
-        return persistWorkspacePreferences(preferences);
-      }),
-    getIngredientContext: () =>
-      run(() => {
-        const active = requireDatabase();
-        return ingredientContextSchema.parse({
-          categories: active.getCategoryCatalog(),
-          categoryIcons: readCategoryIcons(active),
-          manufacturers: getManufacturerContext(active).entries.map((row) => row.code),
-          storage: active.listStorageContainers(),
-          packageManagementEnabled: active.getPackageManagementStatus().enabled
-        });
-      }),
+    ...preferenceCommands,
     setup: (input: unknown, ownerId?: number) =>
       run(async () => {
         if (locationRequired) throw new ProfileLocationError("LOCATION_UNAVAILABLE");
@@ -1795,21 +1341,6 @@ export const createProfileService = (options: {
       }),
     lock: () => lockProfile(),
     lockAutomatically: (allowed: () => boolean) => lockProfile(allowed),
-    listIngredients: () =>
-      run(() => {
-        const active = requireDatabase();
-        return ingredientRowSchema
-          .array()
-          .parse(withCatalogIngredientSummaries(active, active.listIngredients()));
-      }),
-    saveIngredients: (input: unknown) =>
-      run(() => {
-        const active = requireDatabase();
-        const rows = parseInput(ingredientWriteRowSchema.array().min(1).max(5000), input);
-        return ingredientRowSchema
-          .array()
-          .parse(withCatalogIngredientSummaries(active, active.saveIngredientEdits(rows)));
-      }),
     enableEncryption: (input: unknown) =>
       run(async () => {
         requireDatabase();
@@ -1894,7 +1425,3 @@ export const createProfileService = (options: {
 };
 
 export type ProfileService = ReturnType<typeof createProfileService>;
-
-import { getRuntimeSettings, changeRuntimeSettings } from "./runtime-settings-service";
-import type { DesktopConfiguration, DesktopPort } from "../../shared/application/runtime-settings-contract";
-import { readScalePreferences, writeScalePreferences } from "../../shared/application/scale-contract";

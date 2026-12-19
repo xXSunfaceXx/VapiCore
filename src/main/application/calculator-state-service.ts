@@ -5,6 +5,7 @@ import {
   calculatorDefaultsSchema,
   calculatorDraftRecordSchema,
   defaultCalculatorDefaults,
+  type CalculatorDraftRecord,
   type CalculatorDefaults
 } from "../../shared/application/calculator-state-contract";
 
@@ -40,17 +41,36 @@ export const writeCalculatorDefaults = (database: VapiDB, input: unknown): Calcu
 
 const draftKey = (page?: WorkspacePage | null) =>
   page ? `${CALCULATOR_DRAFT_KEY}:${workspacePageSchema.parse(page)}` : CALCULATOR_DRAFT_KEY;
-export const readCalculatorDraft = (database: VapiDB, page?: WorkspacePage | null) => {
-  const saved = database.getAppState(draftKey(page));
-  return saved ? currentDraftCategories(database, decodeStoredCalculatorDraft(JSON.parse(saved))) : null;
-};
 
-export const writeCalculatorDraft = (database: VapiDB, input: unknown, page?: WorkspacePage | null) => {
-  const draft = currentDraftCategories(database, input);
-  database.setAppState(draftKey(page), JSON.stringify(draft));
-  return draft;
-};
-
+// One bounded entry per workspace in the unlocked profile. Retain the validation
+// and queue used at window handoff, without writing the draft into SQLite.
+export function createCalculatorDraftSession() {
+  const snapshots = new Map<string, { current?: CalculatorDraftRecord }>();
+  return {
+    clear: () => snapshots.clear(),
+    release: (page?: WorkspacePage | null) => snapshots.delete(draftKey(page)),
+    read(database: VapiDB, page?: WorkspacePage | null) {
+      const key = draftKey(page);
+      const current = snapshots.get(key)?.current;
+      if (current) return currentDraftCategories(database, current);
+      // Older versions stored a snapshot here. Reads never migrate or erase it.
+      const saved = database.getAppState(key);
+      return saved ? currentDraftCategories(database, decodeStoredCalculatorDraft(JSON.parse(saved))) : null;
+    },
+    // Capture the current window before enqueueing. A late write after a reload
+    // can then only reach the old, detached slot.
+    prepare(input: unknown, page?: WorkspacePage | null) {
+      const key = draftKey(page);
+      const slot = snapshots.get(key) ?? {};
+      snapshots.set(key, slot);
+      return (database: VapiDB) => {
+        const draft = currentDraftCategories(database, input);
+        slot.current = draft;
+        return structuredClone(draft);
+      };
+    }
+  };
+}
 const currentDraftCategories = (database: VapiDB, input: unknown) => {
   const draft = calculatorDraftRecordSchema.parse(input);
   const available = new Set(database.getCategoryCatalog().entries.map((row) => row.id));

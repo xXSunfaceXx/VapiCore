@@ -52,18 +52,16 @@ export function DatabaseSettings(props: {
           chooseDatabase
         />
         <DatabaseFileSettings store={props.files} language={props.language} />
-        <fieldset disabled={props.files.dirty()}>
-          <SecurityPanel
-            certificateUnknown={props.certificateUnknown}
-            language={normalizeBundledLanguage(props.language)}
-            bridge={props.bridge}
-            status={props.status}
-            text={props.text}
-            onStatus={props.onStatus}
-            onCritical={props.onCritical}
-            onDirty={props.onDirty}
-          />
-        </fieldset>
+        <SecurityPanel
+          certificateUnknown={props.certificateUnknown}
+          language={normalizeBundledLanguage(props.language)}
+          bridge={props.bridge}
+          status={props.status}
+          text={props.text}
+          onStatus={props.onStatus}
+          onCritical={props.onCritical}
+          onDirty={props.onDirty}
+        />
         <Show when={props.status.encrypted}>
           <SecurityAction icon="databaseLock">
             <button

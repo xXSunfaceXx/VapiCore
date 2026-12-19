@@ -50,9 +50,14 @@ export function CalculatorPage(props: {
   onSave: (confirm?: () => void) => void;
 }) {
   const draft = () => props.store.draft();
+  const incomplete = createMemo(() =>
+    props.store
+      .issues()
+      .some(({ key }) => key === "ui.warnings.ingredientMissing" || key === "calculatorSelectionChanged")
+  );
   const massUnit = () => props.preferences.massUnit ?? DEFAULT_MASS_UNIT;
   const weight = (grams: number) =>
-    `${formatMass(grams, props.preferences.language, massUnit(), props.preferences.massRounding)} ${massUnit()}`;
+    `${incomplete() ? "—" : formatMass(grams, props.preferences.language, massUnit(), props.preferences.massRounding)} ${massUnit()}`;
   const disabled = () => !props.store.persistence.ready() || props.store.retryPending();
   const input = createMemo(() => draft().input);
   const updateInput = (change: Partial<ReturnType<typeof input>>) =>
@@ -150,9 +155,10 @@ export function CalculatorPage(props: {
         calculator: { ...next, sort: null, order: [...next.order], weights: {}, hidden: [...next.hidden] }
       }
     });
-  const format = (value: number) => formatCalculation(value, props.preferences.language);
+  const format = (value: number) =>
+    incomplete() ? "—" : formatCalculation(value, props.preferences.language);
   const volume = (value: number) =>
-    formatVolume(value, props.preferences.language, props.preferences.massRounding);
+    `${incomplete() ? "—" : formatVolume(value, props.preferences.language, props.preferences.massRounding)} ml`;
   const percentage = (value: number) => `${format(value)} %`;
   const quantitySummary = (value: string) => <CalculatorQuantity text={value} />;
   const editablePercent = (row: CalculationRow) => {
@@ -363,9 +369,9 @@ export function CalculatorPage(props: {
       label: "ml",
       weight: 10,
       width: 60,
-      value: (row) => `${volume(row.ml)} ml`,
+      value: (row) => volume(row.ml),
       sortValue: (row) => row.ml,
-      content: (row) => <CalculatorQuantity text={`${volume(row.ml)} ml`} />,
+      content: (row) => <CalculatorQuantity text={volume(row.ml)} />,
       summaryContent: quantitySummary
     },
     {
@@ -394,7 +400,7 @@ export function CalculatorPage(props: {
       pg: percentage(carrier.pg),
       vg: percentage(carrier.vg),
       grams: weight(totals.sumGrams),
-      ml: `${volume(totals.sumMl)} ml`
+      ml: volume(totals.sumMl)
     };
   };
   return (

@@ -470,6 +470,7 @@ else {
         if (page === null) window = current;
         const ownerId = current.webContents.id;
         const releaseOwner = () => {
+          service.releaseCalculatorDraft(page);
           service.releaseSetupTotpOwner(ownerId);
           service.releaseAtfUsageOwner(ownerId);
           service.releaseAromaMapOwner(ownerId);

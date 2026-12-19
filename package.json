@@ -1,6 +1,6 @@
 {
   "name": "vapicore",
-  "version": "0.2.2-beta",
+  "version": "0.2.3-beta",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "VapiCore liquid mixing and inventory management",
@@ -21,7 +21,9 @@
     "build:dmg": "node scripts/build-from-source.mjs dmg",
     "build": "npm run typecheck && npm run build:bundle",
     "build:bundle": "vite build && npm run build:core",
-    "start": "electron ."
+    "start": "electron .",
+    "test": "vitest run --config scripts/public-tests.mjs",
+    "test:native": "node scripts/test-native.mjs --public"
   },
   "dependencies": {
     "better-sqlite3-multiple-ciphers": "13.2.0",

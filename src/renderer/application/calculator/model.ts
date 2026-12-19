@@ -13,6 +13,7 @@ import {
 import { findRecipeMixStockShortages } from "../../../shared/domain/inventory/recipe-mix-stock";
 import { defaultNicotineSolutionDensity } from "../../../shared/domain/mixing/ingredient-density";
 import { purchasedRecipeIngredients } from "./recipe-ingredients";
+import { recipeDetails } from "./recipe-details";
 
 export type CalculatorLine = RecipeLine & { kind: IngredientRow["kind"] };
 export type CalculatorDraft = {
@@ -79,7 +80,8 @@ export const calculationFor = (
   ingredients: readonly IngredientRow[]
 ): CalcResult => {
   const byId = Object.fromEntries(ingredients.map((ingredient) => [ingredient.id, ingredient]));
-  const result = calcRecipe(byId, lines, input);
+  const active = input.isPreMix ? lines.filter((line) => line.kind === "Flavor") : lines;
+  const result = calcRecipe(byId, active, input);
   const nicotine = byId[input.selectedNicIngredientId ?? ""];
   if (result.status === "valid" || input.nicBaseOnlyMode || nicotine?.kind !== "Nicotine") return result;
 
@@ -90,7 +92,7 @@ export const calculationFor = (
   const carrierConflict = result.errors.includes("ui.warnings.carrierTargetNotReached");
   if (!(missingStrength || volumeConflict || carrierConflict)) return result;
 
-  const preview = calcRecipe(byId, lines, { ...input, selectedNicIngredientId: undefined });
+  const preview = calcRecipe(byId, active, { ...input, selectedNicIngredientId: undefined });
   const lineMl = Object.values(result.lines).reduce((sum, line) => sum + line.ml, 0);
   const exceedsAvailableVolume =
     volumeConflict &&
@@ -133,7 +135,7 @@ export type CalculationRow = {
   base?: "nic" | "vpg" | "pg" | "vg";
 };
 export const calculationRows = (
-  draft: Pick<CalculatorDraft, "input" | "lines" | "showVpg">,
+  draft: Pick<CalculatorDraft, "input" | "lines" | "showVpg"> & { source?: RecipeRow | null },
   ingredients: readonly IngredientRow[],
   result = calculationFor(draft, ingredients)
 ): CalculationRow[] => {
@@ -212,14 +214,23 @@ export const calculationRows = (
         )
       );
   }
+  let savedNames: Map<string, string> | undefined;
   for (const line of draft.lines) {
     if (draft.input.isPreMix && line.kind !== "Flavor") continue;
     const ingredient = byId.get(line.aromaId);
+    if (!ingredient && line.aromaId && draft.source && !savedNames) {
+      const saved = recipeDetails({ recipe: draft.source, lines: [] }, []);
+      savedNames = new Map(
+        saved.rows
+          .filter((row) => row.name && row.name !== row.ingredientId)
+          .map((row) => [row.ingredientId, [row.manufacturer, row.name].filter(Boolean).join(" - ")])
+      );
+    }
     const amount = result.lines[line.id];
     rows.push({
       id: line.id,
       ingredientId: line.aromaId,
-      name: ingredient?.name ?? "",
+      name: ingredient?.name ?? savedNames?.get(line.aromaId) ?? "",
       kind: ingredient?.kind ?? line.kind,
       percent: line.percent,
       ml: amount?.ml ?? 0,

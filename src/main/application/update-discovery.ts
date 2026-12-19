@@ -65,7 +65,7 @@ export async function discoverUpdate(options: {
   try {
     const candidates = new Set<string>();
     for (let page = 1; page <= 5; page += 1) {
-      const bytes = await transport.readReleasePage(page, controller.signal);
+      const { bytes, singlePageTotal } = await transport.readReleasePage(page, controller.signal);
       transport.assertAllowed(controller.signal);
       let releases: z.infer<typeof githubPageSchema>;
       try {
@@ -74,16 +74,16 @@ export async function discoverUpdate(options: {
       } catch {
         throw new UpdateDiscoveryError("UPDATE_RELEASES_INVALID");
       }
-      if (!releases.length) {
-        complete = true;
-        break;
-      }
       for (const release of releases) {
         if (release.draft || !release.tag_name.startsWith("v")) continue;
         const parsed = updateVersionSchema.safeParse(release.tag_name.slice(1));
         if (!parsed.success || !semver.gt(parsed.data, target.currentVersion)) continue;
         if (target.channel === "stable" && (release.prerelease || semver.prerelease(parsed.data))) continue;
         candidates.add(parsed.data);
+      }
+      if (!releases.length || releases.length === singlePageTotal) {
+        complete = true;
+        break;
       }
     }
     const versions = [...candidates].sort(

@@ -33,6 +33,8 @@
 
 ## 📥 Downloads · v0.2.2 Beta
 
+The `main` branch contains the work in progress for 0.2.3 Beta. [Release notes in German](RELEASE_NOTES.md)
+
 | System     | Architecture          | Package                           | Download                                             |
 | ---------- | --------------------- | --------------------------------- | ---------------------------------------------------- |
 | 🐧 Linux   | x64                   | Flatpak bundle                    | [GitHub][flatpak] · [GitLab][flatpak-gitlab]         |

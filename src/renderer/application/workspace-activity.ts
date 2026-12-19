@@ -19,10 +19,10 @@ type ActivitySource =
   | "operation"
   | "ingredients"
   | "calculator"
-  | "calculatorRetry"
+  | "mixRetry"
   | "calculatorPersistence"
   | "baseMix"
-  | "baseMixDirty"
+  | "mixDraft"
   | "storage"
   | "storageDirty"
   | "drawerOpen"
@@ -33,7 +33,6 @@ export type WorkspaceActivitySources = Readonly<Record<ActivitySource, () => boo
 
 /** Lazy accessors retain Solid tracking and the deliberate differences between operation gates. */
 export function createWorkspaceActivity(read: WorkspaceActivitySources) {
-  const baseMixInUse = () => read.baseMix() || read.baseMixDirty();
   const busyExceptStorage = () =>
     read.runtimeSettings() ||
     read.resets() ||
@@ -54,8 +53,11 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
     read.calculator() ||
     read.baseMix();
   const busy = () => busyExceptStorage() || read.storage();
-  const profileTransitionBlocked = () =>
-    baseMixInUse() ||
+  // Temporary inputs do not write to the profile. A submitted mix with no
+  // confirmed result still owns its original operation and source revisions.
+  const settingsWriteBlocked = () =>
+    read.maintenance() ||
+    read.baseMix() ||
     read.drawerOpen() ||
     read.settingsCritical() ||
     read.storage() ||
@@ -66,17 +68,20 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
     read.linkOperation() ||
     read.network() ||
     read.listActions() ||
-    read.features() ||
-    read.translations() ||
     read.ingredients() ||
     read.shopping() ||
     read.calculator() ||
+    read.mixRetry();
+  const profileWriteBlocked = () =>
+    settingsWriteBlocked() ||
+    read.features() ||
+    read.translations() ||
     read.preferencesPending() ||
-    read.calculatorPersistence() ||
-    read.calculatorRetry();
+    read.calculatorPersistence();
+  const otherSettingsActive = () => read.backups() || read.location() || read.files() || read.diagnostics();
   const gates = {
     page: read.maintenance,
-    storage: () => read.maintenance() || busyExceptStorage() || read.calculatorRetry(),
+    storage: () => read.maintenance() || busyExceptStorage() || read.mixRetry(),
     listAction: () =>
       read.maintenance() ||
       read.features() ||
@@ -88,26 +93,19 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
       read.ingredients() ||
       read.shopping() ||
       read.calculator() ||
-      read.calculatorRetry(),
-    features: () =>
-      baseMixInUse() ||
-      read.drawerOpen() ||
-      read.settingsCritical() ||
-      read.storage() ||
-      read.storageDirty() ||
-      read.settingsDirty() ||
-      read.critical() ||
-      read.operation() ||
-      read.linkOperation() ||
-      read.network() ||
-      read.listActions() ||
-      read.ingredients() ||
-      read.shopping() ||
-      read.calculator() ||
-      read.calculatorRetry(),
-    backups: () => read.filesDirty() || read.files() || read.location() || profileTransitionBlocked(),
-    location: () => read.files() || read.filesDirty() || read.backups() || profileTransitionBlocked(),
-    databaseFile: () => read.location() || read.backups() || profileTransitionBlocked(),
+      read.mixRetry(),
+    features: () => settingsWriteBlocked() || read.runtimeSettings() || read.resets(),
+    runtimeSettings: () =>
+      settingsWriteBlocked() ||
+      otherSettingsActive() ||
+      read.resets() ||
+      read.features() ||
+      read.translations() ||
+      read.preferencesPending(),
+    backups: () => read.files() || read.location() || profileWriteBlocked(),
+    location: () =>
+      read.files() || read.filesDirty() || read.mixDraft() || read.backups() || profileWriteBlocked(),
+    databaseFile: () => read.location() || read.backups() || profileWriteBlocked(),
     navigation: () =>
       read.runtimeSettings() ||
       read.resets() ||
@@ -123,31 +121,11 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
       read.critical() ||
       (read.drawerOpen() && busy()),
     reset: () =>
-      baseMixInUse() ||
-      read.drawerOpen() ||
-      read.critical() ||
-      read.settingsCritical() ||
-      read.storage() ||
-      read.storageDirty() ||
-      read.settingsDirty() ||
-      read.operation() ||
-      read.ingredients() ||
-      read.calculator() ||
-      read.shopping() ||
-      read.network() ||
+      profileWriteBlocked() ||
+      otherSettingsActive() ||
+      read.runtimeSettings() ||
       read.networkUpdating() ||
-      read.features() ||
-      read.translations() ||
-      read.backups() ||
-      read.location() ||
-      read.files() ||
-      read.filesDirty() ||
-      read.diagnostics() ||
-      read.listActions() ||
-      read.linkOperation() ||
-      read.preferencesPending() ||
-      read.calculatorPersistence() ||
-      read.calculatorRetry(),
+      read.filesDirty(),
     diagnostics: () =>
       read.settingsCritical() || read.settingsDirty() || read.location() || read.backups() || read.files()
   };

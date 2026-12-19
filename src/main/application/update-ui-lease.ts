@@ -14,6 +14,7 @@ export function createUpdateUiLease(options: {
   documentUrl: string;
   timeoutMs?: number;
   automaticLock?: boolean;
+  preserveDrafts?: boolean;
 }) {
   let occupied = false;
   return async () => {
@@ -100,7 +101,12 @@ export function createUpdateUiLease(options: {
     occupied = true;
     contents.on("did-start-loading", revoke);
     contents.on("render-process-gone", revoke);
-    if (!(await request(options.automaticLock ? "prepare-auto-lock" : "prepare"))) {
+    const prepare = options.automaticLock
+      ? "prepare-auto-lock"
+      : options.preserveDrafts
+        ? "prepare-in-place"
+        : "prepare";
+    if (!(await request(prepare))) {
       await release();
       throw new UpdateInstallationError("UPDATE_INSTALL_BLOCKED");
     }

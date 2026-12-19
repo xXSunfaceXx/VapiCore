@@ -62,12 +62,18 @@ export function calculatorIssues(
   )
     add("carrier", "calculatorPercentInvalid", ["pg-base", "vg-base"]);
   const byId = new Map(ingredients.map((ingredient) => [ingredient.id, ingredient]));
+  const missing = issues.find((issue) => issue.key === "ui.warnings.ingredientMissing");
   for (const row of rows) {
     if (!row.base && !range(row.percent, 100))
       add(`percent:${row.id}`, "calculatorPercentInvalid", [`percent:${row.id}`]);
     const selected = byId.get(row.ingredientId);
     const expectedKind = row.base ? row.kind : draft.lines.find((line) => line.id === row.id)?.kind;
-    if (attempted && row.ingredientId && (!selected || selected.kind !== expectedKind))
+    if (missing && !row.base && row.percent > 0 && !selected) missing.targets.push(rowTarget(row));
+    else if (
+      (attempted || row.base || row.percent > 0) &&
+      row.ingredientId &&
+      (!selected || selected.kind !== expectedKind)
+    )
       add(`selection:${row.id}`, "calculatorSelectionChanged", [rowTarget(row)]);
     else if (attempted && !row.base && row.percent > 0 && !selected)
       add(`selection:${row.id}`, "ui.actions.selectIngredient", [rowTarget(row)]);

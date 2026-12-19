@@ -3,7 +3,7 @@ import type { MaintenanceHandler } from "../../../shared/application/update-main
 
 export function createRendererMaintenance(options: {
   ready: () => boolean;
-  blocked: () => boolean;
+  blocked: (preserveDrafts: boolean) => boolean;
   flush: () => Promise<void>;
   settled: () => boolean;
   canDiscard?: () => boolean;
@@ -13,20 +13,27 @@ export function createRendererMaintenance(options: {
   let generation = 0;
   let disposed = false;
   let preparing = false;
-  let automaticLock = false;
-  const permitted = () => (automaticLock ? options.canDiscard?.() === true : !options.blocked());
+  let purpose: "prepare" | "prepare-auto-lock" | "prepare-in-place" = "prepare";
+  const permitted = (action = purpose) =>
+    action === "prepare-auto-lock"
+      ? options.canDiscard?.() === true
+      : !options.blocked(action === "prepare-in-place");
   const safe = () => !disposed && options.ready() && permitted() && options.settled();
   const handle: MaintenanceHandler = async (request) => {
     if (disposed) return false;
-    if (request.action === "prepare" || request.action === "prepare-auto-lock") {
+    if (
+      request.action === "prepare" ||
+      request.action === "prepare-auto-lock" ||
+      request.action === "prepare-in-place"
+    ) {
       if (lease()) return false;
-      const automatic = request.action === "prepare-auto-lock";
       if (
         !options.ready() ||
-        (automatic ? options.canDiscard?.() !== true || !options.settled() : options.blocked())
+        !permitted(request.action) ||
+        (request.action === "prepare-auto-lock" && !options.settled())
       )
         return false;
-      automaticLock = automatic;
+      purpose = request.action;
       const current = ++generation;
       preparing = true;
       setLease(request.leaseId);
@@ -40,7 +47,7 @@ export function createRendererMaintenance(options: {
         if (current === generation) {
           preparing = false;
           if (!allowed) {
-            automaticLock = false;
+            purpose = "prepare";
             setLease(null);
           }
         }
@@ -48,6 +55,8 @@ export function createRendererMaintenance(options: {
       return allowed;
     }
     if (lease() !== request.leaseId) return false;
+    if (purpose === "prepare-in-place" && (request.action === "seal" || request.action === "commit"))
+      return false;
     if (request.action === "seal") {
       if (preparing) return false;
       setClosing(true);
@@ -57,7 +66,7 @@ export function createRendererMaintenance(options: {
       if (closing()) return false;
       generation++;
       preparing = false;
-      automaticLock = false;
+      purpose = "prepare";
       setLease(null);
       return true;
     }
@@ -73,7 +82,7 @@ export function createRendererMaintenance(options: {
     dispose: () => {
       disposed = true;
       generation++;
-      automaticLock = false;
+      purpose = "prepare";
       setLease(null);
     }
   };

@@ -9,6 +9,7 @@ import { createUpdateVerifier, selectUpdateArtifact, UpdateVerificationError } f
 import {
   createUpdateTransport,
   updateSourceSchema,
+  UpdateRateLimitError,
   UpdateTransportError,
   type UpdateSource
 } from "./update-transport";
@@ -139,6 +140,7 @@ export function createUpdateService(options: {
   let cleanupFailed = false;
   let readingDownload: Promise<unknown> | undefined;
   const pending = new Set<Promise<void>>();
+  const retryAtByProvider = new Map<UpdateSource["provider"], number>();
   let notification = "";
   const publish = (next: UpdateState) => {
     state = Object.freeze(next);
@@ -241,6 +243,7 @@ export function createUpdateService(options: {
   const transport = (source: UpdateSource, job: Job) =>
     createUpdateTransport({
       source,
+      retryAtByProvider,
       fetchImpl: configuration!.fetchImpl,
       ensureAllowed: () => guard(job)
     });
@@ -261,6 +264,15 @@ export function createUpdateService(options: {
         const current = synchronize();
         if (!current.allowed || job.controller.signal.aborted) return;
         offer = null;
+        if (error instanceof UpdateRateLimitError) {
+          publish({
+            ...emptyUpdateState("failed"),
+            error: "rateLimited",
+            source: error.provider,
+            retryAt: new Date(error.retryAt).toISOString()
+          });
+          return;
+        }
         publish({ ...emptyUpdateState("failed"), error: failure(error) });
       })
       .finally(() => {

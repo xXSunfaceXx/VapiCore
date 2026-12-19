@@ -2,6 +2,7 @@ import type { ProfileCommand } from "../../shared/application/profile-bridge";
 
 type WorkspaceCommandEffect = Readonly<{
   exclusive: boolean;
+  preservesDrafts?: true;
   flushing: boolean;
   read: boolean;
   change: "profile" | "preferences" | "settings" | "data" | null;
@@ -12,8 +13,8 @@ const read = Object.freeze({ ...operation, read: true });
 const data = Object.freeze({ ...operation, change: "data" as const });
 const settings = Object.freeze({ ...operation, change: "settings" as const });
 const profile = Object.freeze({ ...operation, exclusive: true, change: "profile" as const });
-const exclusiveSettings = Object.freeze({ ...settings, exclusive: true });
-const exclusiveOperation = Object.freeze({ ...operation, exclusive: true });
+const inPlaceSettings = Object.freeze({ ...settings, exclusive: true, preservesDrafts: true as const });
+const inPlaceProtection = Object.freeze({ ...profile, preservesDrafts: true as const });
 const flushDraft = Object.freeze({ ...operation, flushing: true });
 const flushPreferences = Object.freeze({ ...flushDraft, change: "preferences" as const });
 
@@ -33,7 +34,7 @@ const effects = {
   writeAppImageMenuEntry: operation,
   openApplicationLink: operation,
   previewDataReset: read,
-  commitDataReset: exclusiveSettings,
+  commitDataReset: inPlaceSettings,
   getDiagnostics: read,
   changeDiagnostics: operation,
   getDiagnosticLog: read,
@@ -47,7 +48,7 @@ const effects = {
   discardDatabaseImport: operation,
   commitDatabaseImport: profile,
   getDatabaseFile: read,
-  renameDatabaseFile: exclusiveSettings,
+  renameDatabaseFile: inPlaceSettings,
   pickProfileLocation: operation,
   discardProfileLocation: operation,
   commitProfileLocation: profile,
@@ -76,7 +77,7 @@ const effects = {
   queryStatistics: read,
   exportStatistics: operation,
   getFeatureState: read,
-  changeFeature: exclusiveSettings,
+  changeFeature: inPlaceSettings,
   getBaseMixContext: read,
   commitBaseMix: data,
   readRecipeClipboard: operation,
@@ -167,21 +168,21 @@ const effects = {
   getDatabaseFactor: read,
   getDatabaseFactorCapabilities: read,
   importOpenPgpCertificate: operation,
-  setPortableCertificate: profile,
+  setPortableCertificate: inPlaceProtection,
   prepareDatabaseFactor: operation,
   cancelDatabaseFactor: operation,
-  changeDatabaseFactor: profile,
+  changeDatabaseFactor: inPlaceProtection,
   lock: profile,
   listIngredients: read,
   saveIngredients: data,
-  enableEncryption: profile,
-  changePassword: profile,
-  disableEncryption: profile,
-  beginTotp: exclusiveOperation,
+  enableEncryption: inPlaceProtection,
+  changePassword: inPlaceProtection,
+  disableEncryption: inPlaceProtection,
+  beginTotp: { ...operation, exclusive: true, preservesDrafts: true },
   confirmTotp: operation,
-  activateTotp: profile,
+  activateTotp: inPlaceProtection,
   cancelTotp: operation,
-  disableTotp: profile,
+  disableTotp: inPlaceProtection,
   skipTotpSetup: profile
 } satisfies Record<ProfileCommand, WorkspaceCommandEffect>;
 

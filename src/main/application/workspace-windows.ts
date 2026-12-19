@@ -183,7 +183,8 @@ export function createWorkspaceWindows(options: {
               await createUpdateUiLease({
                 ...options,
                 getWindow: () => window,
-                automaticLock: Boolean(autoAllowed)
+                automaticLock: Boolean(autoAllowed),
+                preserveDrafts: effect.preservesDrafts
               })()
             );
           } catch {

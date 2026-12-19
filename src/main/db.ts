@@ -3,13 +3,7 @@ import { ingredientCostPerMl as effectiveIngredientCostPerMl } from "../shared/d
 import { currencyOrEuro } from "../shared/currency";
 import { readAromaMap, buildAromaMap, buildAromaTable, readAromaMapChoices } from "./aroma-map";
 import { scanShoppingMissingSource } from "./shopping-missing-scan";
-import {
-  packageTables,
-  nextPackagePosition,
-  replacementPackagePositions,
-  writePackageOrder,
-  type PackageKind
-} from "./package-order";
+import { nextPackagePosition, type PackageKind } from "./package-order";
 import { StorageContainerRepository } from "./storage-container-repository";
 import type { StorageEdit } from "../shared/application/storage-contract";
 import { ratingsResetSnapshot, resetRatings } from "./ratings-reset";
@@ -17,11 +11,6 @@ import { pricesResetSnapshot, resetPrices } from "./price-reset";
 import { readRecordedMutation, runRecordedMutation } from "./mutation-receipts";
 import { STATISTICS_RESET_KEY, statisticsReset } from "./statistics-reset";
 import { baseConsumptionLedger, readStatisticsAnalysis } from "./statistics-analysis";
-import {
-  isStatisticsDate,
-  statisticsDayBoundary,
-  statisticsLocalDate
-} from "../shared/statistics-date-range";
 import { planPackageConsumption, type ConsumablePackage } from "./package-consumption";
 import { recipeImportCommandSchema, type RecipeImportCommand } from "../shared/contracts/recipe-import";
 import { createRecipeImportContext, materializeRecipeImport, recipeFileSourceKeys } from "./recipe-import";
@@ -29,8 +18,7 @@ import { RECIPE_FOLDER_CHUNK_SIZE } from "../shared/application/recipe-folder-co
 import { ingredientWriteRowSchema } from "../shared/contracts/database-records";
 import { planIngredientImport } from "./ingredient-import-plan";
 import { canonicalFlavorKey, type FlavorIdentity } from "../shared/flavor-identity";
-import { atfFlavorSlugFromUrl, parseAtfIngredientId, resolveAtfCatalogMatch } from "../shared/atf-identity";
-import { decodePackageStorage, packageStorageProjection } from "./package-storage-projection";
+import { decodePackageStorage } from "./package-storage-projection";
 import type Database from "./sqlite-driver";
 import {
   assertSqliteReadable,
@@ -45,24 +33,12 @@ import path from "path";
 import { existsSync } from "node:fs";
 import { createHash, randomUUID } from "crypto";
 import { ingredientCompositionsMatch } from "../shared/ingredient-composition";
-import {
-  CATEGORY_CATALOG_STATE_KEY,
-  applyCategoryCommand,
-  categoryCatalogSchema,
-  categoryCommandSchema,
-  categoryRecordSchema,
-  defaultCategoryRecords,
-  withCurrentDefaultCategoryIcons,
-  type CategoryCatalog,
-  type CategoryCommand
-} from "../shared/category-catalog";
+import type { CategoryCatalog, CategoryCommand } from "../shared/category-catalog";
 import { ensurePrivateDirectorySync, hardenSqliteFilesSync } from "./private-files";
 import { storedRecipeJsonSchema } from "../shared/contracts/stored-recipe-payload";
 import type {
   AtfCatalogRow,
   CurrencyCode,
-  InventoryLedgerCostStatus,
-  InventoryLedgerEventType,
   InventoryLedgerRow,
   IngredientStockUpdate,
   IngredientKind,
@@ -95,14 +71,11 @@ import type {
   RecordRecipeOutputCommand,
   RecordRecipeOutputResult,
   StorageContainerRow,
-  StatisticsBucket,
   StatisticsDataset,
   StatisticsQuery,
   StockEventRow
 } from "../shared/types";
 import { roundTo } from "../shared/utils/math";
-import { resolveShoppingIngredient, shoppingIdentityMatches } from "./shopping-ingredient";
-import { normalizeTextWords } from "../shared/utils/text-normalize";
 import { parsePayloadRecipeLines } from "./recipe-payload-lines";
 import { encodeUserError } from "../shared/user-error";
 import { DB_VERSION, runDbMigrations } from "./db-migrations";
@@ -119,6 +92,19 @@ import {
   PremixInventoryStore,
   type PremixInventoryProfile
 } from "./premix-inventory-profile";
+import { normalizeStockMl, recordStockEvent, type StockLedgerContext } from "./stock-events";
+import {
+  normalizeStorageAssignment,
+  normalizePackageInput,
+  normalizeRecipePackageOutputTarget
+} from "./package-input";
+import { ingredientProjection, recipeProjection, buildUpsertSql } from "./inventory-sql";
+import { AtfCatalogRepository } from "./atf-catalog-repository";
+import { CategoryCatalogRepository } from "./category-catalog-repository";
+import { PackageManagement } from "./package-management";
+import { resolveShoppingIngredient } from "./shopping-ingredient";
+import { ShoppingListRepository } from "./shopping-list-repository";
+import { readStatisticsDataset } from "./statistics-dataset";
 
 export type {
   AtfCatalogRow,
@@ -143,137 +129,9 @@ type RecipeLineSnapshot = {
   percent: number;
 };
 
-type StockLedgerContext = {
-  eventType?: InventoryLedgerEventType;
-  operationId?: string;
-  batchId?: string | null;
-  currency?: CurrencyCode;
-  unitCostMicros?: number | null;
-  totalCostMicros?: number | null;
-  costStatus?: InventoryLedgerCostStatus;
-  itemNameSnapshot?: string;
-  itemKindSnapshot?: string;
-  createdAt?: string | null;
-  excludeCost?: boolean;
-};
-
-export type ShoppingRestockConflictCode = "shopping-entry-not-found" | "shopping-entry-stale";
-
-export class ShoppingRestockConflictError extends Error {
-  constructor(
-    readonly code: ShoppingRestockConflictCode,
-    message: string
-  ) {
-    super(message);
-    this.name = "ShoppingRestockConflictError";
-  }
-}
+export { ShoppingRestockConflictError, type ShoppingRestockConflictCode } from "./shopping-list-repository";
 
 export { DB_VERSION };
-
-const normalizeAtfSearchKey = (valueRaw: string | null | undefined) =>
-  normalizeTextWords(String(valueRaw ?? ""));
-
-const normalizeStorageAssignment = (
-  containerIdRaw: string | null | undefined,
-  positionRaw: string | null | undefined
-) => {
-  const containerId = String(containerIdRaw ?? "").trim() || null;
-  const position = containerId
-    ? String(positionRaw ?? "")
-        .trim()
-        .toUpperCase() || null
-    : null;
-  if (containerId && containerId.length > 128) throw new Error("Storage container id is invalid.");
-  if (position && (position.length > 6 || !/^[\p{L}\p{N}-]+$/u.test(position))) {
-    throw new Error("Storage position is invalid.");
-  }
-  return { storage_container_id: containerId, storage_position: position };
-};
-
-const normalizePackageInput = (input: IngredientPackageInput): IngredientPackageInput => {
-  const id = String(input?.id ?? "").trim();
-  const label = String(input?.label ?? "")
-    .trim()
-    .replace(/\s+/g, " ");
-  const capacityMl = roundTo(Number(input?.capacity_ml), 6);
-  const remainingMl = roundTo(Number(input?.remaining_ml), 6);
-  const storage = normalizeStorageAssignment(input?.storage_container_id, input?.storage_position);
-  if (
-    !id ||
-    id.length > 128 ||
-    label.length > 24 ||
-    !Number.isFinite(capacityMl) ||
-    capacityMl <= 0 ||
-    capacityMl > 1_000_000 ||
-    !Number.isFinite(remainingMl) ||
-    remainingMl < 0 ||
-    remainingMl > capacityMl
-  ) {
-    throw new Error("Ingredient package is invalid.");
-  }
-  return {
-    id,
-    label,
-    capacity_ml: capacityMl,
-    remaining_ml: remainingMl,
-    storage_container_id: storage.storage_container_id,
-    storage_position: storage.storage_position
-  };
-};
-
-const normalizeRecipePackageInput = (input: RecipePackageInput): RecipePackageInput => {
-  const normalized = normalizePackageInput(input);
-  const inventoryKind = input?.inventory_kind === "finished" ? "finished" : "primary";
-  return {
-    ...normalized,
-    inventory_kind: inventoryKind
-  };
-};
-
-const normalizeRecipePackageOutputTarget = (input: RecipePackageOutputTarget): RecipePackageOutputTarget => {
-  if (input?.mode !== "new") throw new Error("New recipe package output required.");
-  const mode = "new";
-  const inventoryKind = input?.inventory_kind === "finished" ? "finished" : "primary";
-  const packageId = String(input?.package_id ?? "").trim();
-  const amountMl = roundTo(Number(input?.amount_ml), 6);
-  const expectedRemainingMl =
-    input?.expected_remaining_ml === null || input?.expected_remaining_ml === undefined
-      ? null
-      : roundTo(Number(input.expected_remaining_ml), 6);
-  const capacityMl =
-    input?.capacity_ml === null || input?.capacity_ml === undefined
-      ? null
-      : roundTo(Number(input.capacity_ml), 6);
-  const label = String(input?.label ?? "")
-    .trim()
-    .replace(/\s+/g, " ");
-  const storage = normalizeStorageAssignment(input?.storage_container_id, input?.storage_position);
-  if (
-    !packageId ||
-    packageId.length > 128 ||
-    label.length > 24 ||
-    !Number.isFinite(amountMl) ||
-    amountMl <= 0 ||
-    amountMl > 1_000_000
-  ) {
-    throw new Error("Recipe package output is invalid.");
-  }
-  if (expectedRemainingMl !== null || !Number.isFinite(capacityMl) || Number(capacityMl) < amountMl) {
-    throw new Error("New recipe package output is invalid.");
-  }
-  return {
-    mode,
-    inventory_kind: inventoryKind,
-    package_id: packageId,
-    amount_ml: amountMl,
-    expected_remaining_ml: null,
-    label,
-    capacity_ml: Number(capacityMl),
-    storage_container_id: storage.storage_container_id,
-    storage_position: storage.storage_position
-  };
-};
 
 const parseRecipeLineSnapshots = (payloadJson: string | null | undefined): RecipeLineSnapshot[] => {
   return parsePayloadRecipeLines(payloadJson)
@@ -331,13 +189,17 @@ const INSERT_MIX_COMPONENT = `INSERT INTO mix_batch_components (
 
 export class VapiDB {
   private db: Database.Database;
+  private readonly packages: PackageManagement;
+  private readonly atfCatalog: AtfCatalogRepository;
+  private readonly shopping: ShoppingListRepository;
+  private readonly categories: CategoryCatalogRepository;
 
   private get premixProfiles(): PremixInventoryStore {
     return new PremixInventoryStore(this.db);
   }
 
   private get liquidInventory(): LiquidInventoryStore {
-    return new LiquidInventoryStore(this.db, () => this.recipePackageManagementEnabled());
+    return new LiquidInventoryStore(this.db, () => this.packages.recipePackageManagementEnabled());
   }
 
   listLiquids() {
@@ -351,7 +213,7 @@ export class VapiDB {
       .transaction(() => {
         const previous = this.liquidInventory.get(command.id);
         const saved = this.liquidInventory.edit(command);
-        this.recordStockEvent({
+        recordStockEvent(this.db, {
           itemType: "liquid",
           itemId: saved.id,
           source: "liquids:edit",
@@ -369,7 +231,7 @@ export class VapiDB {
         for (const entry of entries) {
           const previous = this.liquidInventory.get(entry.id);
           this.liquidInventory.delete(entry.id, entry.expectedRevision);
-          this.recordStockEvent({
+          recordStockEvent(this.db, {
             itemType: "liquid",
             itemId: entry.id,
             source: "liquids:delete",
@@ -387,7 +249,7 @@ export class VapiDB {
       .transaction(() => {
         const previous = this.liquidInventory.get(id);
         const saved = this.liquidInventory.replacePackages(id, revision, packages);
-        this.recordStockEvent({
+        recordStockEvent(this.db, {
           itemType: "liquid",
           itemId: id,
           source: "liquids:packages",
@@ -449,7 +311,7 @@ export class VapiDB {
   }
 
   getPremixInventoryProfile(recipeId: string, amountMl?: number): PremixInventoryProfile | null {
-    if (!this.recipePackageManagementEnabled()) return this.premixProfiles.read(recipeId);
+    if (!this.packages.recipePackageManagementEnabled()) return this.premixProfiles.read(recipeId);
     const rows = this.consumptionPackages("recipe_packages", "recipe_id", recipeId).filter(
       (row) => row.remaining_ml > 0
     );
@@ -470,75 +332,6 @@ export class VapiDB {
     return profile;
   }
 
-  private ingredientProjection(alias = "ingredients") {
-    return `${alias}.*,
-      ${packageStorageProjection("ingredient_packages", "ingredient_id", `${alias}.id`)},
-      COALESCE((SELECT package_management_enabled FROM inventory_config WHERE id = 1), 0)
-        AS package_management_enabled,
-      (SELECT COUNT(*) FROM ingredient_packages WHERE ingredient_id = ${alias}.id) AS package_count,
-      CASE
-        WHEN COALESCE((SELECT package_management_enabled FROM inventory_config WHERE id = 1), 0) = 1
-        THEN (SELECT storage_container_id FROM ingredient_packages
-              WHERE ingredient_id = ${alias}.id AND remaining_ml > 0 ORDER BY sort_order, julianday(created_at), id LIMIT 1)
-        ELSE ${alias}.storage_container_id
-      END AS effective_storage_container_id,
-      CASE
-        WHEN COALESCE((SELECT package_management_enabled FROM inventory_config WHERE id = 1), 0) = 1
-        THEN (SELECT storage_position FROM ingredient_packages
-              WHERE ingredient_id = ${alias}.id AND remaining_ml > 0 ORDER BY sort_order, julianday(created_at), id LIMIT 1)
-        ELSE ${alias}.storage_position
-      END AS effective_storage_position`;
-  }
-
-  private recipeProjection(alias = "recipes") {
-    return `${alias}.*,
-      ${packageStorageProjection("recipe_packages", "recipe_id", `${alias}.id`, "AND inventory_kind = 'primary'")},
-      COALESCE((SELECT recipe_package_management_enabled FROM inventory_config WHERE id = 1), 0)
-        AS recipe_package_management_enabled,
-      (SELECT COUNT(*) FROM recipe_packages
-       WHERE recipe_id = ${alias}.id AND inventory_kind = 'primary') AS primary_package_count,
-      (SELECT COUNT(*) FROM recipe_packages
-       WHERE recipe_id = ${alias}.id AND inventory_kind = 'finished') AS finished_package_count,
-      CASE
-        WHEN COALESCE((SELECT recipe_package_management_enabled FROM inventory_config WHERE id = 1), 0) = 1
-        THEN (SELECT storage_container_id FROM recipe_packages
-              WHERE recipe_id = ${alias}.id AND inventory_kind = 'primary' AND remaining_ml > 0 ORDER BY sort_order, julianday(created_at), id LIMIT 1)
-        ELSE ${alias}.storage_container_id
-      END AS effective_storage_container_id,
-      CASE
-        WHEN COALESCE((SELECT recipe_package_management_enabled FROM inventory_config WHERE id = 1), 0) = 1
-        THEN (SELECT storage_position FROM recipe_packages
-              WHERE recipe_id = ${alias}.id AND inventory_kind = 'primary' AND remaining_ml > 0 ORDER BY sort_order, julianday(created_at), id LIMIT 1)
-        ELSE ${alias}.storage_position
-      END AS effective_storage_position,
-      CASE
-        WHEN COALESCE((SELECT recipe_package_management_enabled FROM inventory_config WHERE id = 1), 0) = 1
-        THEN (SELECT storage_container_id FROM recipe_packages
-              WHERE recipe_id = ${alias}.id AND inventory_kind = 'finished' AND remaining_ml > 0 ORDER BY sort_order, julianday(created_at), id LIMIT 1)
-        ELSE NULL
-      END AS effective_finished_storage_container_id,
-      CASE
-        WHEN COALESCE((SELECT recipe_package_management_enabled FROM inventory_config WHERE id = 1), 0) = 1
-        THEN (SELECT storage_position FROM recipe_packages
-              WHERE recipe_id = ${alias}.id AND inventory_kind = 'finished' AND remaining_ml > 0 ORDER BY sort_order, julianday(created_at), id LIMIT 1)
-        ELSE NULL
-      END AS effective_finished_storage_position`;
-  }
-
-  private packageManagementEnabled(): boolean {
-    const row = this.db
-      .prepare("SELECT package_management_enabled FROM inventory_config WHERE id = 1")
-      .get() as { package_management_enabled: number } | undefined;
-    return Number(row?.package_management_enabled ?? 0) === 1;
-  }
-
-  private recipePackageManagementEnabled(): boolean {
-    const row = this.db
-      .prepare("SELECT recipe_package_management_enabled FROM inventory_config WHERE id = 1")
-      .get() as { recipe_package_management_enabled: number } | undefined;
-    return Number(row?.recipe_package_management_enabled ?? 0) === 1;
-  }
-
   private queryInChunks<TRow>(
     items: readonly string[],
     sql: (placeholders: string) => string,
@@ -551,18 +344,6 @@ export class VapiDB {
       rows.push(...(this.db.prepare(sql(placeholders)).all(...chunk) as TRow[]));
     }
     return rows;
-  }
-
-  private countRows(sql: string, ...params: unknown[]): number {
-    const row = this.db.prepare(sql).get(...params) as { count: number } | undefined;
-    return Math.max(0, Math.trunc(Number(row?.count ?? 0)));
-  }
-
-  private normalizeStockMl(valueRaw: number | null | undefined): number | null {
-    if (valueRaw === null || valueRaw === undefined) return null;
-    const value = Number(valueRaw);
-    if (!Number.isFinite(value) || value < 0) return null;
-    return value;
   }
 
   private consumptionPackages(
@@ -610,7 +391,7 @@ export class VapiDB {
     expectedStockMl: number,
     stockMl: number
   ): boolean {
-    if (!this.packageManagementEnabled()) {
+    if (!this.packages.packageManagementEnabled()) {
       const info = this.db
         .prepare(
           `UPDATE ingredients
@@ -626,7 +407,7 @@ export class VapiDB {
     const ingredient = this.db
       .prepare("SELECT stock_ml, package_inventory_revision FROM ingredients WHERE id = ?")
       .get(ingredientId) as { stock_ml: number | null; package_inventory_revision: number } | undefined;
-    const currentStockMl = this.normalizeStockMl(ingredient?.stock_ml);
+    const currentStockMl = normalizeStockMl(ingredient?.stock_ml);
     const consumptionMl = roundTo(expectedStockMl - stockMl, 6);
     if (
       !ingredient ||
@@ -649,178 +430,6 @@ export class VapiDB {
       )
       .run(stockMl, ingredientId, ingredient.package_inventory_revision, expectedStockMl);
     return ingredientUpdate.changes === 1;
-  }
-
-  private inferStockEventType(deltaMlRaw: number): StockEventRow["event_type"] {
-    const deltaMl = Number(deltaMlRaw);
-    if (deltaMl > 0) return "refill";
-    if (deltaMl < 0) return "consume";
-    return "adjust";
-  }
-
-  private recordStockEvent(payload: {
-    itemType: StockEventRow["item_type"];
-    itemId: string;
-    source: string;
-    beforeMl: number | null;
-    afterMl: number | null;
-    ledger?: StockLedgerContext;
-  }) {
-    const itemId = String(payload.itemId ?? "").trim();
-    if (!itemId) return;
-    const beforeMl = this.normalizeStockMl(payload.beforeMl);
-    const afterMl = this.normalizeStockMl(payload.afterMl);
-    if (beforeMl === null && afterMl === null) return;
-    const beforeSafe = beforeMl ?? 0;
-    const afterSafe = afterMl ?? 0;
-    const deltaMl = roundTo(afterSafe - beforeSafe, 6);
-    if (deltaMl === 0) return;
-    const stockEventInfo = this.db
-      .prepare(
-        `INSERT INTO stock_events (
-           item_type,
-           item_id,
-           event_type,
-           source,
-           before_ml,
-           delta_ml,
-           after_ml,
-           created_at
-         )
-         VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))`
-      )
-      .run(
-        payload.itemType,
-        itemId,
-        this.inferStockEventType(deltaMl),
-        String(payload.source ?? "unknown").trim() || "unknown",
-        beforeMl,
-        deltaMl,
-        afterMl,
-        payload.ledger?.createdAt ?? null
-      );
-    const source = String(payload.source ?? "unknown").trim() || "unknown";
-    const snapshot =
-      payload.itemType === "ingredient"
-        ? (this.db
-            .prepare(
-              "SELECT name, kind, cost_per_ml, purchase_cost, purchase_volume_ml FROM ingredients WHERE id = ?"
-            )
-            .get(itemId) as
-            | Pick<IngredientRow, "name" | "kind" | "cost_per_ml" | "purchase_cost" | "purchase_volume_ml">
-            | undefined)
-        : (this.db.prepare("SELECT name, is_premix FROM recipes WHERE id = ?").get(itemId) as
-            | { name: string; is_premix: number }
-            | undefined);
-    const inferredEventType: InventoryLedgerEventType =
-      payload.ledger?.eventType ??
-      (source.includes("waste") && deltaMl < 0
-        ? "waste"
-        : source === "shopping:restock" && deltaMl > 0
-          ? "purchase"
-          : source === "recipes:mix" && payload.itemType === "ingredient"
-            ? "mix-consumption"
-            : source === "recipes:mix" && payload.itemType === "recipe"
-              ? "production"
-              : source === "premix:mix" && payload.itemType === "recipe" && deltaMl < 0
-                ? "consumption"
-                : "correction");
-    const previousProductionCost =
-      payload.itemType === "recipe" && (inferredEventType === "consumption" || inferredEventType === "waste")
-        ? (this.db
-            .prepare(
-              `SELECT unit_cost_micros, currency
-           FROM inventory_ledger
-           WHERE item_type = 'recipe'
-             AND item_id = ?
-             AND event_type = 'production'
-             AND cost_status = 'known'
-             AND unit_cost_micros IS NOT NULL
-           ORDER BY id DESC
-           LIMIT 1`
-            )
-            .get(itemId) as { unit_cost_micros: number; currency: CurrencyCode } | undefined)
-        : undefined;
-    const ingredientCostPerMl =
-      payload.itemType === "ingredient" &&
-      inferredEventType !== "correction" &&
-      snapshot &&
-      "cost_per_ml" in snapshot
-        ? effectiveIngredientCostPerMl(snapshot)
-        : null;
-    const inferredUnitCostMicros =
-      ingredientCostPerMl !== null && ingredientCostPerMl !== undefined
-        ? toMoneyMicros(ingredientCostPerMl)
-        : Number.isFinite(Number(previousProductionCost?.unit_cost_micros))
-          ? Number(previousProductionCost?.unit_cost_micros)
-          : null;
-    const excludeCost = payload.ledger?.excludeCost === true;
-    const unitCostMicros = excludeCost ? null : (payload.ledger?.unitCostMicros ?? inferredUnitCostMicros);
-    const totalCostMicros = excludeCost
-      ? null
-      : (payload.ledger?.totalCostMicros ?? multiplyMoneyMicros(unitCostMicros, Math.abs(deltaMl)));
-    const costStatus: InventoryLedgerCostStatus = excludeCost
-      ? "unknown"
-      : (payload.ledger?.costStatus ??
-        (unitCostMicros !== null && totalCostMicros !== null ? "known" : "unknown"));
-    const itemNameSnapshot =
-      (payload.ledger?.itemNameSnapshot ?? String(snapshot?.name ?? itemId).trim()) || itemId;
-    const itemKindSnapshot =
-      payload.ledger?.itemKindSnapshot ??
-      (payload.itemType === "ingredient" && snapshot && "kind" in snapshot
-        ? String(snapshot.kind ?? "unknown")
-        : snapshot && "is_premix" in snapshot && Number(snapshot.is_premix) === 1
-          ? "premix"
-          : "recipe");
-    this.db
-      .prepare(
-        `INSERT INTO inventory_ledger (
-         operation_id, item_type, item_id, event_type, source,
-         before_ml, delta_ml, after_ml, item_name_snapshot, item_kind_snapshot,
-         unit_cost_micros, total_cost_micros, currency, cost_status, batch_id, created_at
-       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))`
-      )
-      .run(
-        payload.ledger?.operationId ?? `stock:${String(stockEventInfo.lastInsertRowid)}`,
-        payload.itemType,
-        itemId,
-        inferredEventType,
-        source,
-        beforeMl,
-        deltaMl,
-        afterMl,
-        itemNameSnapshot,
-        itemKindSnapshot,
-        unitCostMicros,
-        totalCostMicros,
-        payload.ledger?.currency ?? previousProductionCost?.currency ?? "EUR",
-        costStatus,
-        payload.ledger?.batchId ?? null,
-        payload.ledger?.createdAt ?? null
-      );
-  }
-
-  private buildUpsertSql(config: {
-    table: string;
-    columns: readonly string[];
-    conflictKey: string;
-    insertValueByColumn?: Readonly<Record<string, string>>;
-    updateValueByColumn?: Readonly<Record<string, string>>;
-    skipUpdateColumns?: readonly string[];
-  }): string {
-    const insertValueByColumn = config.insertValueByColumn ?? {};
-    const updateValueByColumn = config.updateValueByColumn ?? {};
-    const skipUpdateColumns = new Set(config.skipUpdateColumns ?? []);
-    const columns = config.columns.join(",");
-    const values = config.columns.map((column) => insertValueByColumn[column] ?? `@${column}`).join(",");
-    const updates = config.columns
-      .filter((column) => column !== config.conflictKey && !skipUpdateColumns.has(column))
-      .map((column) => `${column}=${updateValueByColumn[column] ?? `excluded.${column}`}`)
-      .join(",\n         ");
-    return `INSERT INTO ${config.table} (${columns})
-       VALUES (${values})
-       ON CONFLICT(${config.conflictKey}) DO UPDATE SET
-         ${updates}`;
   }
 
   constructor(
@@ -855,6 +464,17 @@ export class VapiDB {
       hardenSqliteFilesSync(dbPath);
       this.db.pragma("busy_timeout = 5000");
       runDbMigrations(this.db, inspection);
+      this.packages = new PackageManagement(this.db, this, this.liquidInventory, this.premixProfiles, (id) =>
+        this.currentPremixProfile(id)
+      );
+      this.atfCatalog = new AtfCatalogRepository(this.db);
+      this.shopping = new ShoppingListRepository(
+        this.db,
+        this,
+        () => this.packages.packageManagementEnabled(),
+        (row, preservePrice) => resolveShoppingIngredient(this, row, preservePrice)
+      );
+      this.categories = new CategoryCatalogRepository(this.db, this);
     } catch (error) {
       this.db.close();
       throw error;
@@ -897,164 +517,29 @@ export class VapiDB {
 
   listIngredients(): IngredientRow[] {
     return this.db
-      .prepare(`SELECT ${this.ingredientProjection()} FROM ingredients ORDER BY name COLLATE NOCASE`)
+      .prepare(`SELECT ${ingredientProjection()} FROM ingredients ORDER BY name COLLATE NOCASE`)
       .all()
       .map((row) => decodePackageStorage(row as IngredientRow));
   }
 
   getPackageManagementStatus(): PackageManagementStatus {
-    const counts = this.db
-      .prepare(
-        `SELECT
-           (SELECT COUNT(*) FROM ingredients) AS ingredient_count,
-           (SELECT COUNT(*) FROM ingredient_packages) AS package_count`
-      )
-      .get() as { ingredient_count: number; package_count: number };
-    return {
-      enabled: this.packageManagementEnabled(),
-      ingredientCount: Math.max(0, Math.trunc(Number(counts.ingredient_count) || 0)),
-      packageCount: Math.max(0, Math.trunc(Number(counts.package_count) || 0))
-    };
+    return this.packages.getPackageManagementStatus();
   }
 
   setPackageManagementEnabled(enabledRaw: boolean): PackageManagementStatus {
-    const enabled = enabledRaw === true;
-    const tx = this.db.transaction(() => {
-      const currentlyEnabled = this.packageManagementEnabled();
-      if (currentlyEnabled === enabled) return;
-      if (enabled) {
-        const ingredients = this.db
-          .prepare(
-            `SELECT id, stock_ml, storage_container_id, storage_position
-             FROM ingredients
-             WHERE ROUND(COALESCE(stock_ml, 0), 6) > 0`
-          )
-          .all() as Array<{
-          id: string;
-          stock_ml: number;
-          storage_container_id: string | null;
-          storage_position: string | null;
-        }>;
-        const insertPackage = this.db.prepare(
-          `INSERT INTO ingredient_packages (
-             id, ingredient_id, capacity_ml, remaining_ml,
-             storage_container_id, storage_position
-           ) VALUES (?, ?, ?, ?, ?, ?)`
-        );
-        const incrementRevision = this.db.prepare(
-          "UPDATE ingredients SET package_inventory_revision = package_inventory_revision + 1 WHERE id = ?"
-        );
-        for (const ingredient of ingredients) {
-          const stockMl = roundTo(Number(ingredient.stock_ml), 6);
-          if (stockMl > 1_000_000) throw new Error(encodeUserError({ code: "PACKAGE_STOCK_TOO_LARGE" }));
-          if (!Number.isFinite(stockMl) || stockMl <= 0) continue;
-          insertPackage.run(
-            `pkg:${randomUUID()}`,
-            ingredient.id,
-            stockMl,
-            stockMl,
-            ingredient.storage_container_id,
-            ingredient.storage_position
-          );
-          incrementRevision.run(ingredient.id);
-        }
-        this.db.prepare("UPDATE ingredients SET stock_ml = 0 WHERE stock_ml IS NULL").run();
-        this.db
-          .prepare(
-            `UPDATE inventory_config
-             SET package_management_enabled = 1, updated_at = CURRENT_TIMESTAMP
-             WHERE id = 1`
-          )
-          .run();
-        return;
-      }
-
-      const packageTotals = this.db
-        .prepare(
-          `SELECT ingredient_id,
-                  ROUND(SUM(remaining_ml), 6) AS total_ml
-           FROM ingredient_packages
-           GROUP BY ingredient_id`
-        )
-        .all() as Array<{
-        ingredient_id: string;
-        total_ml: number;
-      }>;
-      const collapsePackages = this.db.prepare(
-        `UPDATE ingredients
-         SET stock_ml = ?,
-             storage_container_id = COALESCE(?, storage_container_id),
-             storage_position = CASE WHEN ? IS NOT NULL THEN ? ELSE storage_position END,
-             package_inventory_revision = package_inventory_revision + 1
-         WHERE id = ?`
-      );
-      for (const total of packageTotals) {
-        const entries = this.listIngredientPackages(total.ingredient_id);
-        const first = entries.find((entry) => entry.remaining_ml > 0) ?? entries[0];
-        collapsePackages.run(
-          Math.max(0, roundTo(Number(total.total_ml) || 0, 6)),
-          first?.storage_container_id ?? null,
-          first?.storage_container_id ?? null,
-          first?.storage_position ?? null,
-          total.ingredient_id
-        );
-      }
-      this.db.prepare("DELETE FROM ingredient_packages").run();
-      this.db
-        .prepare(
-          `UPDATE inventory_config
-           SET package_management_enabled = 0, updated_at = CURRENT_TIMESTAMP
-           WHERE id = 1`
-        )
-        .run();
-    });
-    tx.immediate();
-    return this.getPackageManagementStatus();
+    return this.packages.setPackageManagementEnabled(enabledRaw);
   }
 
   listIngredientPackages(ingredientIdRaw: string): IngredientPackageRow[] {
-    const ingredientId = String(ingredientIdRaw ?? "").trim();
-    if (!ingredientId) return [];
-    return this.db
-      .prepare(
-        `SELECT id, ingredient_id, label, capacity_ml, remaining_ml, storage_container_id, storage_position, created_at, updated_at FROM ingredient_packages
-         WHERE ingredient_id = ?
-         ORDER BY sort_order, julianday(created_at), id`
-      )
-      .all(ingredientId) as IngredientPackageRow[];
+    return this.packages.listIngredientPackages(ingredientIdRaw);
   }
 
   getIngredientPackagesSnapshot(ingredientIdRaw: string): IngredientPackagesSnapshot | null {
-    const ingredient = this.getIngredient(ingredientIdRaw);
-    if (!ingredient) return null;
-    return {
-      ingredient,
-      packages: this.listIngredientPackages(ingredient.id)
-    };
+    return this.packages.getIngredientPackagesSnapshot(ingredientIdRaw);
   }
 
   reorderPackages(kind: PackageKind, owner: string, expectedRevision: number, ids: readonly string[]) {
-    this.db
-      .transaction(() => {
-        if (
-          !(kind === "ingredient" ? this.packageManagementEnabled() : this.recipePackageManagementEnabled())
-        )
-          throw new Error("Package management is disabled.");
-        const { ownerTable, revision } = packageTables[kind];
-        const current = this.db
-          .prepare(
-            `SELECT ${revision} AS revision FROM ${ownerTable} WHERE id = ? ${kind === "premix" ? "AND is_premix = 1" : ""}`
-          )
-          .get(owner) as { revision: number } | undefined;
-        if (!current || current.revision !== expectedRevision)
-          throw new Error("Packages changed. Please refresh and retry.");
-        writePackageOrder(this.db, kind, owner, ids);
-        const changed = this.db
-          .prepare(`UPDATE ${ownerTable} SET ${revision} = ${revision} + 1 WHERE id = ? AND ${revision} = ?`)
-          .run(owner, expectedRevision);
-        if (changed.changes !== 1) throw new Error("Packages changed during reordering.");
-      })
-      .immediate();
+    return this.packages.reorderPackages(kind, owner, expectedRevision, ids);
   }
 
   replaceIngredientPackages(
@@ -1062,75 +547,7 @@ export class VapiDB {
     expectedRevisionRaw: number,
     inputs: IngredientPackageInput[]
   ): IngredientPackagesSnapshot {
-    const ingredientId = String(ingredientIdRaw ?? "").trim();
-    const expectedRevision = Math.max(0, Math.trunc(Number(expectedRevisionRaw) || 0));
-    if (!ingredientId || !Array.isArray(inputs) || inputs.length > 10_000) {
-      throw new Error("Ingredient package update is invalid.");
-    }
-    const packages = inputs.map(normalizePackageInput);
-    const ids = new Set(packages.map((entry) => entry.id));
-    if (ids.size !== packages.length) {
-      throw new Error("Ingredient package update contains duplicate or conflicting entries.");
-    }
-    const tx = this.db.transaction(() => {
-      if (!this.packageManagementEnabled()) {
-        throw new Error("Package management is disabled.");
-      }
-      const current = this.db
-        .prepare("SELECT stock_ml, package_inventory_revision FROM ingredients WHERE id = ?")
-        .get(ingredientId) as { stock_ml: number | null; package_inventory_revision: number } | undefined;
-      if (!current) throw new Error("Ingredient not found.");
-      if (Math.trunc(Number(current.package_inventory_revision) || 0) !== expectedRevision) {
-        throw new Error("Ingredient packages changed. Please refresh and retry.");
-      }
-      const previous = new Map(this.listIngredientPackages(ingredientId).map((entry) => [entry.id, entry]));
-      const positions = replacementPackagePositions(
-        this.db,
-        "ingredient",
-        ingredientId,
-        packages.map((entry) => entry.id)
-      );
-      this.db.prepare("DELETE FROM ingredient_packages WHERE ingredient_id = ?").run(ingredientId);
-      const insert = this.db.prepare(
-        `INSERT INTO ingredient_packages (
-           id, ingredient_id, label, capacity_ml, remaining_ml,
-           storage_container_id, storage_position, created_at, sort_order
-         ) VALUES (@id, @ingredient_id, @label, @capacity_ml, @remaining_ml,
-                   @storage_container_id, @storage_position, @created_at, @sort_order)`
-      );
-      for (const entry of packages)
-        insert.run({
-          ...entry,
-          ingredient_id: ingredientId,
-          created_at: previous.get(entry.id)?.created_at ?? new Date().toISOString(),
-          sort_order: positions.get(entry.id)!
-        });
-      const totalMl = roundTo(
-        packages.reduce((total, entry) => total + entry.remaining_ml, 0),
-        6
-      );
-      const update = this.db
-        .prepare(
-          `UPDATE ingredients
-           SET stock_ml = ?, package_inventory_revision = package_inventory_revision + 1
-           WHERE id = ? AND package_inventory_revision = ?`
-        )
-        .run(totalMl, ingredientId, expectedRevision);
-      if (update.changes !== 1) {
-        throw new Error("Ingredient packages changed. Please refresh and retry.");
-      }
-      this.recordStockEvent({
-        itemType: "ingredient",
-        itemId: ingredientId,
-        source: "packages:manage",
-        beforeMl: this.normalizeStockMl(current.stock_ml),
-        afterMl: totalMl
-      });
-    });
-    tx.immediate();
-    const snapshot = this.getIngredientPackagesSnapshot(ingredientId);
-    if (!snapshot) throw new Error("Ingredient package update could not be loaded.");
-    return snapshot;
+    return this.packages.replaceIngredientPackages(ingredientIdRaw, expectedRevisionRaw, inputs);
   }
 
   commitBaseIngredientMix(commit: BaseIngredientMixCommit): IngredientPackagesSnapshot {
@@ -1177,7 +594,7 @@ export class VapiDB {
           throw new Error("This mix operation was already committed with different inputs.");
         return receipt.result;
       }
-      if (this.packageManagementEnabled() !== packageMode) {
+      if (this.packages.packageManagementEnabled() !== packageMode) {
         throw new Error("Package management changed. Please refresh and retry.");
       }
       const outputBefore = this.getIngredient(outputIngredientId);
@@ -1247,7 +664,7 @@ export class VapiDB {
         if (!this.applyIngredientConsumption(ingredientId, expectedStockMl, stockMl)) {
           throw new Error("Ingredient package mix stock changed. Please refresh and retry.");
         }
-        this.recordStockEvent({
+        recordStockEvent(this.db, {
           itemType: "ingredient",
           itemId: ingredientId,
           source: "base-calculator:mix",
@@ -1278,7 +695,7 @@ export class VapiDB {
             ingredient_id: outputIngredientId,
             sort_order: nextPackagePosition(this.db, "ingredient", outputIngredientId)
           });
-      const outputStockBeforeMl = this.normalizeStockMl(outputBefore?.stock_ml) ?? 0;
+      const outputStockBeforeMl = normalizeStockMl(outputBefore?.stock_ml) ?? 0;
       const outputStockAfterMl = roundTo(outputStockBeforeMl + outputPackage.remaining_ml, 6);
       const outputUpdate = this.db
         .prepare(
@@ -1294,7 +711,7 @@ export class VapiDB {
         costComplete && outputPackage.remaining_ml > 0
           ? Math.round(totalCostMicros / outputPackage.remaining_ml)
           : null;
-      this.recordStockEvent({
+      recordStockEvent(this.db, {
         itemType: "ingredient",
         itemId: outputIngredientId,
         source: "base-calculator:mix",
@@ -1330,202 +747,19 @@ export class VapiDB {
   }
 
   getRecipePackageManagementStatus(): RecipePackageManagementStatus {
-    const counts = this.db
-      .prepare(
-        `SELECT
-           (SELECT COUNT(*) FROM recipes WHERE is_premix = 1) + (SELECT COUNT(*) FROM liquids) AS recipe_count,
-           (SELECT COUNT(*) FROM recipe_packages) + (SELECT COUNT(*) FROM liquid_packages) AS package_count`
-      )
-      .get() as { recipe_count: number; package_count: number };
-    return {
-      enabled: this.recipePackageManagementEnabled(),
-      recipeCount: Math.max(0, Math.trunc(Number(counts.recipe_count) || 0)),
-      packageCount: Math.max(0, Math.trunc(Number(counts.package_count) || 0))
-    };
+    return this.packages.getRecipePackageManagementStatus();
   }
 
   setRecipePackageManagementEnabled(enabledRaw: boolean): RecipePackageManagementStatus {
-    const enabled = enabledRaw === true;
-    const transaction = this.db.transaction(() => {
-      if (this.recipePackageManagementEnabled() === enabled) return;
-      this.liquidInventory.changePackageMode(enabled);
-      if (enabled) {
-        const recipes = this.db
-          .prepare(
-            `SELECT id, is_premix, premix_stock_unit, premix_stock_ml, finished_stock_ml,
-                    storage_container_id, storage_position
-             FROM recipes WHERE is_premix = 1`
-          )
-          .all() as Array<{
-          id: string;
-          is_premix: number;
-          premix_stock_unit: PremixStockUnit;
-          premix_stock_ml: number | null;
-          finished_stock_ml: number | null;
-          storage_container_id: string | null;
-          storage_position: string | null;
-        }>;
-        const insert = this.db.prepare(
-          `INSERT INTO recipe_packages (
-             id, recipe_id, inventory_kind, label, capacity_ml, remaining_ml,
-             storage_container_id, storage_position
-           ) VALUES (?, ?, ?, '', ?, ?, ?, ?)`
-        );
-        const incrementRevision = this.db.prepare(
-          "UPDATE recipes SET package_inventory_revision = package_inventory_revision + 1 WHERE id = ?"
-        );
-        for (const recipe of recipes) {
-          if (recipe.premix_stock_unit !== "physical-ml") {
-            throw new Error(encodeUserError({ code: "MIX_LEGACY_STOCK_REVIEW" }));
-          }
-          let inserted = false;
-          const primaryMl = this.normalizeStockMl(recipe.premix_stock_ml) ?? 0;
-          if (
-            primaryMl > 1_000_000 ||
-            (Number(recipe.is_premix) === 1 && Number(recipe.finished_stock_ml) > 1_000_000)
-          ) {
-            throw new Error(encodeUserError({ code: "PACKAGE_STOCK_TOO_LARGE" }));
-          }
-          if (primaryMl > 0.0005) {
-            const packageId = `recipe-pkg:${randomUUID()}`;
-            insert.run(
-              packageId,
-              recipe.id,
-              "primary",
-              primaryMl,
-              primaryMl,
-              recipe.storage_container_id,
-              recipe.storage_position
-            );
-            this.premixProfiles.write(recipe.id, packageId, this.premixProfiles.read(recipe.id));
-            this.premixProfiles.write(recipe.id, "", null);
-            inserted = true;
-          }
-          const finishedMl =
-            Number(recipe.is_premix) === 1 ? (this.normalizeStockMl(recipe.finished_stock_ml) ?? 0) : 0;
-          if (finishedMl > 0.0005) {
-            insert.run(
-              `recipe-pkg:${randomUUID()}`,
-              recipe.id,
-              "finished",
-              finishedMl,
-              finishedMl,
-              null,
-              null
-            );
-            inserted = true;
-          }
-          if (inserted) incrementRevision.run(recipe.id);
-        }
-        this.db
-          .prepare(
-            `UPDATE inventory_config
-             SET recipe_package_management_enabled = 1, updated_at = CURRENT_TIMESTAMP
-             WHERE id = 1`
-          )
-          .run();
-        return;
-      }
-
-      const recipes = this.db
-        .prepare("SELECT id, is_premix, premix_track_inventory FROM recipes WHERE is_premix = 1")
-        .all() as Array<{
-        id: string;
-        is_premix: number;
-        premix_track_inventory: number;
-      }>;
-      const totals = this.db.prepare(
-        `SELECT inventory_kind,
-                ROUND(SUM(remaining_ml), 6) AS total_ml,
-                COUNT(*) AS package_count
-         FROM recipe_packages
-         WHERE recipe_id = ?
-         GROUP BY inventory_kind`
-      );
-      const update = this.db.prepare(
-        `UPDATE recipes
-         SET premix_stock_ml = ?,
-             premix_track_inventory = ?,
-             finished_stock_ml = ?,
-             storage_container_id = COALESCE(?, storage_container_id),
-             storage_position = CASE WHEN ? IS NOT NULL THEN ? ELSE storage_position END,
-             package_inventory_revision = package_inventory_revision + 1,
-             updated_at = CURRENT_TIMESTAMP
-         WHERE id = ?`
-      );
-      for (const recipe of recipes) {
-        if (Number(recipe.is_premix) === 1) {
-          let profile: PremixInventoryProfile | null = null;
-          let profileVolume = 0;
-          for (const entry of this.listRecipePackages(recipe.id)) {
-            if (entry.inventory_kind !== "primary" || entry.remaining_ml <= 0) continue;
-            profile = combinePremixProfiles(
-              profile,
-              profileVolume,
-              this.premixProfiles.read(recipe.id, entry.id),
-              entry.remaining_ml
-            );
-            profileVolume += entry.remaining_ml;
-          }
-          this.db.prepare("DELETE FROM premix_inventory_profiles WHERE recipe_id = ?").run(recipe.id);
-          this.premixProfiles.write(recipe.id, "", profile);
-        }
-        const packageTotals = totals.all(recipe.id) as Array<{
-          inventory_kind: "primary" | "finished";
-          total_ml: number;
-          package_count: number;
-        }>;
-        const entries = this.listRecipePackages(recipe.id).filter(
-          (entry) => entry.inventory_kind === "primary"
-        );
-        const first = entries.find((entry) => entry.remaining_ml > 0) ?? entries[0];
-        const primary = packageTotals.find((entry) => entry.inventory_kind === "primary");
-        const finished = packageTotals.find((entry) => entry.inventory_kind === "finished");
-        const primaryMl = primary ? Math.max(0, roundTo(Number(primary.total_ml) || 0, 6)) : 0;
-        const finishedMl = finished ? Math.max(0, roundTo(Number(finished.total_ml) || 0, 6)) : null;
-        const tracksPrimary = Boolean(primary?.package_count) || Number(recipe.premix_track_inventory) === 1;
-        update.run(
-          tracksPrimary ? primaryMl : null,
-          tracksPrimary ? 1 : 0,
-          Number(recipe.is_premix) === 1 ? finishedMl : null,
-          first?.storage_container_id ?? null,
-          first?.storage_container_id ?? null,
-          first?.storage_position ?? null,
-          recipe.id
-        );
-      }
-      this.db.prepare("DELETE FROM recipe_packages").run();
-      this.db
-        .prepare(
-          `UPDATE inventory_config
-           SET recipe_package_management_enabled = 0, updated_at = CURRENT_TIMESTAMP
-           WHERE id = 1`
-        )
-        .run();
-    });
-    transaction.immediate();
-    return this.getRecipePackageManagementStatus();
+    return this.packages.setRecipePackageManagementEnabled(enabledRaw);
   }
 
   listRecipePackages(recipeIdRaw: string): RecipePackageRow[] {
-    const recipeId = String(recipeIdRaw ?? "").trim();
-    if (!recipeId) return [];
-    return this.db
-      .prepare(
-        `SELECT id, recipe_id, inventory_kind, label, capacity_ml, remaining_ml, storage_container_id, storage_position, created_at, updated_at FROM recipe_packages
-         WHERE recipe_id = ?
-         ORDER BY inventory_kind, sort_order, julianday(created_at), id`
-      )
-      .all(recipeId) as RecipePackageRow[];
+    return this.packages.listRecipePackages(recipeIdRaw);
   }
 
   getRecipePackagesSnapshot(recipeIdRaw: string): RecipePackagesSnapshot | null {
-    const detail = this.getRecipeWithLines(String(recipeIdRaw ?? "").trim());
-    if (!detail?.recipe) return null;
-    return {
-      recipe: detail.recipe,
-      packages: this.listRecipePackages(detail.recipe.id)
-    };
+    return this.packages.getRecipePackagesSnapshot(recipeIdRaw);
   }
 
   replaceRecipePackages(
@@ -1533,130 +767,7 @@ export class VapiDB {
     expectedRevisionRaw: number,
     inputs: RecipePackageInput[]
   ): RecipePackagesSnapshot {
-    const recipeId = String(recipeIdRaw ?? "").trim();
-    const expectedRevision = Math.max(0, Math.trunc(Number(expectedRevisionRaw) || 0));
-    if (!recipeId || !Array.isArray(inputs) || inputs.length > 10_000) {
-      throw new Error("Recipe package update is invalid.");
-    }
-    const packages = inputs.map(normalizeRecipePackageInput);
-    const ids = new Set(packages.map((entry) => entry.id));
-    if (ids.size !== packages.length) {
-      throw new Error("Recipe package update contains duplicate or conflicting entries.");
-    }
-    const transaction = this.db.transaction(() => {
-      if (!this.recipePackageManagementEnabled()) throw new Error("Recipe package management is disabled.");
-      const current = this.db
-        .prepare(
-          `SELECT is_premix, premix_stock_unit, premix_stock_ml, finished_stock_ml, package_inventory_revision
-           FROM recipes WHERE id = ?`
-        )
-        .get(recipeId) as
-        | {
-            is_premix: number;
-            premix_stock_unit: PremixStockUnit;
-            premix_stock_ml: number | null;
-            finished_stock_ml: number | null;
-            package_inventory_revision: number;
-          }
-        | undefined;
-      if (!current) throw new Error("Recipe not found.");
-      if (current.premix_stock_unit !== "physical-ml") {
-        throw new Error(encodeUserError({ code: "MIX_LEGACY_STOCK_REVIEW" }));
-      }
-      if (Math.trunc(Number(current.package_inventory_revision) || 0) !== expectedRevision) {
-        throw new Error("Recipe packages changed. Please refresh and retry.");
-      }
-      if (Number(current.is_premix) !== 1 || packages.some((entry) => entry.inventory_kind !== "primary")) {
-        throw new Error("Finished mixtures are managed as liquids, not as recipe packages.");
-      }
-      const previousPackages = this.listRecipePackages(recipeId);
-      const previousById = new Map(previousPackages.map((entry) => [entry.id, entry]));
-      if (Number(current.is_premix) === 1) {
-        const incomingProfile = this.currentPremixProfile(recipeId);
-        for (const entry of packages) {
-          const previous = previousById.get(entry.id);
-          if (entry.inventory_kind === "primary") {
-            this.premixProfiles.changeQuantity(
-              recipeId,
-              entry.id,
-              previous?.inventory_kind === "primary" ? previous.remaining_ml : 0,
-              entry.remaining_ml,
-              incomingProfile
-            );
-          } else this.premixProfiles.write(recipeId, entry.id, null);
-        }
-        for (const previous of previousPackages) {
-          if (!ids.has(previous.id)) this.premixProfiles.write(recipeId, previous.id, null);
-        }
-      }
-      const positions = replacementPackagePositions(
-        this.db,
-        "premix",
-        recipeId,
-        packages.map((entry) => entry.id)
-      );
-      this.db.prepare("DELETE FROM recipe_packages WHERE recipe_id = ?").run(recipeId);
-      const insert = this.db.prepare(
-        `INSERT INTO recipe_packages (
-           id, recipe_id, inventory_kind, label, capacity_ml, remaining_ml,
-           storage_container_id, storage_position, created_at, sort_order
-         ) VALUES (@id, @recipe_id, @inventory_kind, @label, @capacity_ml, @remaining_ml,
-                   @storage_container_id, @storage_position, @created_at, @sort_order)`
-      );
-      for (const entry of packages)
-        insert.run({
-          ...entry,
-          recipe_id: recipeId,
-          created_at: previousById.get(entry.id)?.created_at ?? new Date().toISOString(),
-          sort_order: positions.get(entry.id)!
-        });
-      const primaryMl = roundTo(
-        packages
-          .filter((entry) => entry.inventory_kind === "primary")
-          .reduce((total, entry) => total + entry.remaining_ml, 0),
-        6
-      );
-      const finishedMl = roundTo(
-        packages
-          .filter((entry) => entry.inventory_kind === "finished")
-          .reduce((total, entry) => total + entry.remaining_ml, 0),
-        6
-      );
-      const update = this.db
-        .prepare(
-          `UPDATE recipes
-           SET premix_stock_ml = ?,
-               premix_track_inventory = 1,
-               premix_stock_unit = 'physical-ml',
-               finished_stock_ml = CASE WHEN is_premix = 1 THEN ? ELSE NULL END,
-               package_inventory_revision = package_inventory_revision + 1,
-               updated_at = CURRENT_TIMESTAMP
-           WHERE id = ? AND package_inventory_revision = ?`
-        )
-        .run(primaryMl, finishedMl, recipeId, expectedRevision);
-      if (update.changes !== 1) throw new Error("Recipe packages changed. Please refresh and retry.");
-      this.recordStockEvent({
-        itemType: "recipe",
-        itemId: recipeId,
-        source: "recipe-packages:manage",
-        beforeMl: this.normalizeStockMl(current.premix_stock_ml),
-        afterMl: primaryMl
-      });
-      if (Number(current.is_premix) === 1) {
-        this.recordStockEvent({
-          itemType: "recipe-finished",
-          itemId: recipeId,
-          source: "recipe-packages:manage",
-          beforeMl: current.finished_stock_ml,
-          afterMl: finishedMl,
-          ledger: { itemKindSnapshot: "recipe" }
-        });
-      }
-    });
-    transaction.immediate();
-    const snapshot = this.getRecipePackagesSnapshot(recipeId);
-    if (!snapshot) throw new Error("Recipe package update could not be loaded.");
-    return snapshot;
+    return this.packages.replaceRecipePackages(recipeIdRaw, expectedRevisionRaw, inputs);
   }
 
   private createAutomaticRecipePackageOutput(
@@ -1682,7 +793,7 @@ export class VapiDB {
     expectedStockMl: number,
     stockMl: number
   ): boolean {
-    if (!this.recipePackageManagementEnabled()) {
+    if (!this.packages.recipePackageManagementEnabled()) {
       const update = this.db
         .prepare(
           `UPDATE recipes
@@ -1740,7 +851,7 @@ export class VapiDB {
     expectedAmountMlRaw: number,
     productionProfile?: PremixInventoryProfile | null
   ): string | null {
-    if (!this.recipePackageManagementEnabled()) {
+    if (!this.packages.recipePackageManagementEnabled()) {
       if (outputRaw) throw new Error("Recipe package management is disabled.");
       return null;
     }
@@ -1860,7 +971,7 @@ export class VapiDB {
         )
         .run(batch);
       const liquid = this.produceLiquid(detail.recipe, batch, command.outputPackage);
-      this.recordStockEvent({
+      recordStockEvent(this.db, {
         itemType: "liquid",
         itemId: liquid.id,
         source: "recipe:output",
@@ -1887,126 +998,11 @@ export class VapiDB {
   }
 
   getCategoryCatalog(): CategoryCatalog {
-    const stored = this.getAppState(CATEGORY_CATALOG_STATE_KEY);
-    if (stored !== null)
-      return withCurrentDefaultCategoryIcons(categoryCatalogSchema.parse(JSON.parse(stored)));
-    const preferences = JSON.parse(this.getAppState("app_preferences_v1") ?? "{}") as Record<string, unknown>;
-    const legacyRaw = preferences["vapi-categories-v1"];
-    const entries = new Map(defaultCategoryRecords().map((entry) => [entry.id, entry]));
-    if (typeof legacyRaw === "string") {
-      const legacy: unknown = JSON.parse(legacyRaw);
-      if (Array.isArray(legacy)) {
-        for (const entry of legacy) {
-          const parsed = categoryRecordSchema.safeParse(entry);
-          if (parsed.success) entries.set(parsed.data.id, parsed.data);
-        }
-      }
-    }
-    return withCurrentDefaultCategoryIcons(
-      categoryCatalogSchema.parse({ revision: 0, entries: Array.from(entries.values()) })
-    );
-  }
-
-  private validateBulkCategories(categoriesCsv: string | null) {
-    const available = new Set(this.getCategoryCatalog().entries.map((entry) => entry.id));
-    const selected = (categoriesCsv ?? "")
-      .split(",")
-      .map((id) => id.trim())
-      .filter(Boolean);
-    if (selected.some((id) => !available.has(id))) {
-      throw new Error(encodeUserError({ code: "CATEGORY_SELECTION_STALE" }));
-    }
+    return this.categories.getCategoryCatalog();
   }
 
   changeCategoryCatalog(input: CategoryCommand): CategoryCatalog {
-    const command = categoryCommandSchema.parse(input);
-    return this.db
-      .transaction(() => {
-        const current = this.getCategoryCatalog();
-        if (command.kind === "reset" && command.expectedRevision !== current.revision) {
-          throw new Error("Categories changed. Review the current catalog before resetting it.");
-        }
-        const next = categoryCatalogSchema.parse({
-          revision: current.revision + 1,
-          entries: applyCategoryCommand(current.entries, command)
-        });
-        const retained = new Set(next.entries.map((entry) => entry.id));
-        const removed = new Set(
-          current.entries.filter((entry) => !retained.has(entry.id)).map((entry) => entry.id)
-        );
-        const filterCsv = (csv: string | null) =>
-          csv
-            ?.split(",")
-            .filter((id) => !removed.has(id.trim()))
-            .join(",") || null;
-        if (removed.size > 0) {
-          const ingredients = this.db
-            .prepare("SELECT id, category, categories_csv FROM ingredients")
-            .all() as Array<{
-            id: string;
-            category: string | null;
-            categories_csv: string | null;
-          }>;
-          const updateIngredient = this.db.prepare(
-            "UPDATE ingredients SET category = ?, categories_csv = ? WHERE id = ?"
-          );
-          for (const ingredient of ingredients) {
-            const categories = filterCsv(ingredient.categories_csv);
-            const category =
-              ingredient.category && removed.has(ingredient.category)
-                ? (categories?.split(",")[0] ?? null)
-                : ingredient.category;
-            if (categories !== ingredient.categories_csv || category !== ingredient.category) {
-              updateIngredient.run(category, categories, ingredient.id);
-            }
-          }
-          const recipes = this.db
-            .prepare("SELECT id, categories_csv FROM recipes WHERE categories_csv IS NOT NULL")
-            .all() as Array<{ id: string; categories_csv: string }>;
-          const updateRecipe = this.db.prepare(
-            "UPDATE recipes SET categories_csv = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
-          );
-          for (const recipe of recipes) {
-            const categories = filterCsv(recipe.categories_csv);
-            if (categories !== recipe.categories_csv) updateRecipe.run(categories, recipe.id);
-          }
-          const shoppingRows = this.db
-            .prepare("SELECT id, ingredient_snapshot_json FROM shopping_list")
-            .all() as Array<{ id: string; ingredient_snapshot_json: string }>;
-          const updateSnapshot = this.db.prepare(
-            "UPDATE shopping_list SET ingredient_snapshot_json = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
-          );
-          for (const row of shoppingRows) {
-            const snapshot = JSON.parse(row.ingredient_snapshot_json) as Record<string, unknown>;
-            if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) continue;
-            const categories = filterCsv(
-              typeof snapshot.categories_csv === "string" ? snapshot.categories_csv : null
-            );
-            const category =
-              typeof snapshot.category === "string" && removed.has(snapshot.category)
-                ? (categories?.split(",")[0] ?? null)
-                : snapshot.category;
-            if (categories !== (snapshot.categories_csv ?? null) || category !== snapshot.category) {
-              updateSnapshot.run(
-                JSON.stringify({ ...snapshot, category, categories_csv: categories }),
-                row.id
-              );
-            }
-          }
-        }
-        if (command.kind === "delete" || command.kind === "reset") {
-          const preferences = JSON.parse(this.getAppState("app_preferences_v1") ?? "{}") as Record<
-            string,
-            unknown
-          >;
-          const iconIds = command.kind === "delete" ? [command.id] : current.entries.map((entry) => entry.id);
-          for (const id of iconIds) delete preferences[`vapi-category-icon-${id}`];
-          this.setAppState("app_preferences_v1", JSON.stringify(preferences));
-        }
-        this.setAppState(CATEGORY_CATALOG_STATE_KEY, JSON.stringify(next));
-        return next;
-      })
-      .immediate();
+    return this.categories.changeCategoryCatalog(input);
   }
 
   private get storageContainers() {
@@ -2041,7 +1037,7 @@ export class VapiDB {
     if (ids.length === 0) return [];
     const rowsById = new Map<string, IngredientRow>();
     const rows = this.queryInChunks<IngredientRow>(ids, (placeholders) => {
-      return `SELECT ${this.ingredientProjection()} FROM ingredients WHERE id IN (${placeholders})`;
+      return `SELECT ${ingredientProjection()} FROM ingredients WHERE id IN (${placeholders})`;
     });
     for (const row of rows) {
       const rowId = String(row.id ?? "").trim();
@@ -2057,9 +1053,9 @@ export class VapiDB {
   }
 
   getIngredient(id: string): IngredientRow | null {
-    const row = this.db
-      .prepare(`SELECT ${this.ingredientProjection()} FROM ingredients WHERE id = ?`)
-      .get(id) as IngredientRow | undefined;
+    const row = this.db.prepare(`SELECT ${ingredientProjection()} FROM ingredients WHERE id = ?`).get(id) as
+      | IngredientRow
+      | undefined;
     return row ? decodePackageStorage(row) : null;
   }
 
@@ -2134,7 +1130,7 @@ export class VapiDB {
           }
         }
         this.upsertIngredients(items);
-        if (this.packageManagementEnabled()) {
+        if (this.packages.packageManagementEnabled()) {
           for (const item of items) {
             if (item.row_revision === undefined) this.initializeIngredientPackages(item);
           }
@@ -2204,7 +1200,7 @@ export class VapiDB {
     return this.db
       .transaction(() => {
         const filtered = this.previewIngredientImport(items, excludeStock, fillMissingTemplateFields);
-        if (this.packageManagementEnabled() && filtered.stockCount > 0 && !excludeStock) {
+        if (this.packages.packageManagementEnabled() && filtered.stockCount > 0 && !excludeStock) {
           throw new Error(
             "Confirm importing without stock before retrying. " +
               encodeUserError({ code: "IMPORT_PACKAGE_STOCK_CONFIRMATION" })
@@ -2265,7 +1261,7 @@ export class VapiDB {
       "atf_stats_updated_at"
     ] as const;
     const stmt = this.db.prepare(
-      this.buildUpsertSql({
+      buildUpsertSql({
         table: "ingredients",
         columns,
         conflictKey: "id"
@@ -2293,7 +1289,7 @@ export class VapiDB {
         tagsCsv: string | null;
       }
     >();
-    const packageModeEnabled = this.packageManagementEnabled();
+    const packageModeEnabled = this.packages.packageManagementEnabled();
     const uniqueIds = Array.from(
       new Set(items.map((row) => String(row?.id ?? "").trim()).filter((id) => id.length > 0))
     );
@@ -2313,7 +1309,7 @@ export class VapiDB {
         const id = String(row.id ?? "").trim();
         if (!id) continue;
         ingredientBeforeLookup.set(id, {
-          stockMl: this.normalizeStockMl(row.stock_ml),
+          stockMl: normalizeStockMl(row.stock_ml),
           storageContainerId: row.storage_container_id ?? null,
           storagePosition: row.storage_position ?? null,
           tagsCsv: row.tags_csv
@@ -2336,16 +1332,16 @@ export class VapiDB {
         const normalizedRow = {
           ...row,
           tags_csv: row.tags_csv === undefined ? (before?.tagsCsv ?? null) : row.tags_csv,
-          stock_ml: packageModeEnabled ? packageManagedStockMl : (this.normalizeStockMl(row.stock_ml) ?? 0),
+          stock_ml: packageModeEnabled ? packageManagedStockMl : (normalizeStockMl(row.stock_ml) ?? 0),
           ...storageAssignment
         };
         stmt.run(normalizedRow);
         if (id) {
           syncShoppingMetadata.run(normalizedRow);
         }
-        const afterMl = this.normalizeStockMl(normalizedRow.stock_ml);
+        const afterMl = normalizeStockMl(normalizedRow.stock_ml);
         if (id) {
-          this.recordStockEvent({
+          recordStockEvent(this.db, {
             itemType: "ingredient",
             itemId: id,
             source: stockEventSource,
@@ -2381,7 +1377,7 @@ export class VapiDB {
     const hasCategories = patch.categoriesCsv !== undefined;
     const hasTags = patch.tagsCsv !== undefined;
     if (!hasStockDelta && !hasPrice && !hasStorage && !hasRating && !hasCategories && !hasTags) return 0;
-    const packageMode = this.packageManagementEnabled();
+    const packageMode = this.packages.packageManagementEnabled();
     if (
       (packageMode && hasStockDelta) ||
       (hasStorage && packageMode !== Boolean(patch.keepPackagePositions))
@@ -2460,11 +1456,11 @@ export class VapiDB {
         )
       : null;
     const tx = this.db.transaction(() => {
-      if (hasCategories) this.validateBulkCategories(categoriesCsv);
+      if (hasCategories) this.categories.validateBulkCategories(categoriesCsv);
       let changed = 0;
       for (const row of rows) {
         const storage = hasStorage ? storageAssignments.get(row.id) : null;
-        const beforeMl = this.normalizeStockMl(row.stock_ml);
+        const beforeMl = normalizeStockMl(row.stock_ml);
         const afterMl = hasStockDelta ? roundTo(Math.max(0, (beforeMl ?? 0) + stockDeltaMl), 6) : beforeMl;
         const info = update.run({
           id: row.id,
@@ -2490,7 +1486,7 @@ export class VapiDB {
           });
         }
         if (hasStockDelta) {
-          this.recordStockEvent({
+          recordStockEvent(this.db, {
             itemType: "ingredient",
             itemId: row.id,
             source: "ingredients:bulk-stock",
@@ -2554,183 +1550,29 @@ export class VapiDB {
   }
 
   createAtfCatalogResolver() {
-    const rowsBySearchKey = new Map<string, AtfCatalogRow[]>();
-    const resolvedByIdentity = new Map<string, AtfCatalogRow | null>();
-    const query = this.db.prepare(
-      `SELECT flavor_id, name, slug, vendor_name, vendor_abbr, recipes,
-       average_percent, rec_min_percent, rec_max_percent, NULL AS usage_json, updated_at
-       FROM atf_catalog WHERE name_search_key = ?`
-    );
-    return (identities: readonly FlavorIdentity[]) =>
-      identities.map((identity) => {
-        const key = canonicalFlavorKey(identity.manufacturer, identity.name);
-        if (!key) return null;
-        if (resolvedByIdentity.has(key)) return resolvedByIdentity.get(key) ?? null;
-        const searchKey = normalizeAtfSearchKey(identity.name);
-        if (!rowsBySearchKey.has(searchKey)) {
-          rowsBySearchKey.set(searchKey, query.all(searchKey) as AtfCatalogRow[]);
-        }
-        const match = resolveAtfCatalogMatch(identity, rowsBySearchKey.get(searchKey)!);
-        resolvedByIdentity.set(key, match);
-        return match;
-      });
+    return this.atfCatalog.createAtfCatalogResolver();
   }
 
   getAtfCatalogReference(
     ingredient: { id: string; url?: string | null },
     includeUsage = true
   ): AtfCatalogRow | null {
-    const columns = includeUsage
-      ? "*"
-      : "flavor_id, name, slug, vendor_name, vendor_abbr, recipes, average_percent, rec_min_percent, rec_max_percent, NULL AS usage_json, updated_at";
-    const flavorId = parseAtfIngredientId(ingredient.id);
-    const slug = atfFlavorSlugFromUrl(ingredient.url);
-    const byId = flavorId
-      ? (this.db.prepare(`SELECT ${columns} FROM atf_catalog WHERE flavor_id = ?`).get(flavorId) as
-          | AtfCatalogRow
-          | undefined)
-      : undefined;
-    const bySlug = slug
-      ? (this.db.prepare(`SELECT ${columns} FROM atf_catalog WHERE slug = ?`).all(slug) as AtfCatalogRow[])
-      : [];
-    if (bySlug.length > 1 || (byId && bySlug[0] && byId.flavor_id !== bySlug[0].flavor_id)) return null;
-    return byId ?? bySlug[0] ?? null;
+    return this.atfCatalog.getAtfCatalogReference(ingredient, includeUsage);
   }
 
   searchAtfCatalog(query: string, limit = 20, offset = 0, includeUsage = true): AtfCatalogRow[] {
-    const normalizedKey = normalizeAtfSearchKey(query);
-    if (!normalizedKey) return [];
-    const safeLimit = Math.max(1, Math.min(100_000, Math.trunc(limit) || 20));
-    const safeOffset = Math.max(0, Math.min(1_000_000, Math.trunc(offset) || 0));
-    const tokens = Array.from(new Set(normalizedKey.split(/\s+/).filter(Boolean))).slice(0, 8);
-    if (tokens.length === 0) return [];
-    const escapeLikeToken = (value: string) => value.replace(/[\\%_]/g, "\\$&");
-    const whereClauses: string[] = [];
-    const whereParams: unknown[] = [];
-    for (const token of tokens) {
-      const tokenPattern = `%${escapeLikeToken(token)}%`;
-      whereClauses.push(
-        "(name_search_key LIKE ? ESCAPE '\\' OR vendor_name_search_key LIKE ? ESCAPE '\\' OR vendor_abbr_search_key LIKE ? ESCAPE '\\')"
-      );
-      whereParams.push(tokenPattern, tokenPattern, tokenPattern);
-    }
-    const escaped = escapeLikeToken(normalizedKey);
-    const containsPattern = `%${escaped}%`;
-    const startsPattern = `${escaped}%`;
-    const wordPattern = `% ${escaped}%`;
-    return this.db
-      .prepare(
-        `SELECT ${includeUsage ? "*" : "flavor_id, name, slug, vendor_name, vendor_abbr, recipes, average_percent, rec_min_percent, rec_max_percent, NULL AS usage_json, updated_at"} FROM atf_catalog
-         WHERE ${whereClauses.join(" AND ")}
-         ORDER BY
-           CASE
-             WHEN name_search_key = ? THEN 0
-             WHEN (vendor_abbr_search_key || ' ' || name_search_key) = ? THEN 1
-             WHEN name_search_key LIKE ? ESCAPE '\\' THEN 2
-             WHEN (vendor_abbr_search_key || ' ' || name_search_key) LIKE ? ESCAPE '\\' THEN 3
-             WHEN name_search_key LIKE ? ESCAPE '\\' THEN 4
-             WHEN (vendor_name_search_key || ' ' || name_search_key) LIKE ? ESCAPE '\\' THEN 5
-             ELSE 6
-           END,
-           recipes DESC,
-           flavor_id ASC
-         LIMIT ?
-         OFFSET ?`
-      )
-      .all(
-        ...whereParams,
-        normalizedKey,
-        normalizedKey,
-        startsPattern,
-        startsPattern,
-        wordPattern,
-        containsPattern,
-        safeLimit,
-        safeOffset
-      ) as AtfCatalogRow[];
+    return this.atfCatalog.searchAtfCatalog(query, limit, offset, includeUsage);
   }
 
   listPopularAtfCatalog(limit = 20, includeUsage = true): AtfCatalogRow[] {
-    const safeLimit = Math.max(1, Math.min(100_000, Math.trunc(limit) || 20));
-    return this.db
-      .prepare(
-        `SELECT ${includeUsage ? "*" : "flavor_id, name, slug, vendor_name, vendor_abbr, recipes, average_percent, rec_min_percent, rec_max_percent, NULL AS usage_json, updated_at"} FROM atf_catalog
-         ORDER BY recipes DESC, flavor_id ASC
-         LIMIT ?`
-      )
-      .all(safeLimit) as AtfCatalogRow[];
+    return this.atfCatalog.listPopularAtfCatalog(limit, includeUsage);
   }
 
   upsertAtfCatalog(
     rows: AtfCatalogRow[],
     options: { preserveStatistics?: boolean; preserveStatisticsFor?: ReadonlySet<number> } = {}
   ) {
-    if (!Array.isArray(rows) || rows.length === 0) return;
-    const prepare = (preserveStatistics: boolean) =>
-      this.db.prepare(
-        `INSERT INTO atf_catalog (
-        flavor_id,
-        name,
-        slug,
-        vendor_name,
-        vendor_abbr,
-        name_search_key,
-        vendor_name_search_key,
-        vendor_abbr_search_key,
-        recipes,
-        average_percent,
-        rec_min_percent,
-        rec_max_percent,
-        usage_json,
-        updated_at
-      ) VALUES (
-        @flavor_id,
-        @name,
-        @slug,
-        @vendor_name,
-        @vendor_abbr,
-        @name_search_key,
-        @vendor_name_search_key,
-        @vendor_abbr_search_key,
-        @recipes,
-        @average_percent,
-        @rec_min_percent,
-        @rec_max_percent,
-        @usage_json,
-        @updated_at
-      )
-      ON CONFLICT(flavor_id) DO UPDATE SET
-        name = excluded.name,
-        slug = excluded.slug,
-        vendor_name = excluded.vendor_name,
-        vendor_abbr = excluded.vendor_abbr,
-        name_search_key = excluded.name_search_key,
-        vendor_name_search_key = excluded.vendor_name_search_key,
-        vendor_abbr_search_key = excluded.vendor_abbr_search_key
-        ${
-          preserveStatistics
-            ? ""
-            : `, recipes = excluded.recipes,
-        average_percent = excluded.average_percent,
-        rec_min_percent = excluded.rec_min_percent,
-        rec_max_percent = excluded.rec_max_percent,
-        usage_json = excluded.usage_json,
-        updated_at = excluded.updated_at`
-        }`
-      );
-    const stmt = prepare(options.preserveStatistics === true);
-    const preserved = options.preserveStatisticsFor?.size ? prepare(true) : stmt;
-    const tx = this.db.transaction((items: AtfCatalogRow[]) => {
-      for (const item of items) {
-        (options.preserveStatisticsFor?.has(item.flavor_id) ? preserved : stmt).run({
-          ...item,
-          name_search_key: normalizeAtfSearchKey(item.name),
-          vendor_name_search_key: normalizeAtfSearchKey(item.vendor_name),
-          vendor_abbr_search_key: normalizeAtfSearchKey(item.vendor_abbr)
-        });
-      }
-    });
-    tx(rows);
+    return this.atfCatalog.upsertAtfCatalog(rows, options);
   }
 
   setAtfCatalogCheckpoint(checkpoint: { finishedAt: string; maxFlavorId: number; totalCount: number }) {
@@ -2742,34 +1584,19 @@ export class VapiDB {
   }
 
   setAtfSyncMeta(key: string, value: string) {
-    this.db
-      .prepare(
-        `INSERT INTO atf_sync_meta(key, value) VALUES(?, ?)
-         ON CONFLICT(key) DO UPDATE SET value = excluded.value`
-      )
-      .run(key, value);
+    return this.atfCatalog.setAtfSyncMeta(key, value);
   }
 
   getAtfSyncMeta(key: string): string | null {
-    const row = this.db.prepare("SELECT value FROM atf_sync_meta WHERE key = ?").get(key) as
-      | { value: string }
-      | undefined;
-    return row?.value ?? null;
+    return this.atfCatalog.getAtfSyncMeta(key);
   }
 
   getAtfCatalogCount(): number {
-    return this.countRows("SELECT COUNT(*) AS count FROM atf_catalog");
+    return this.atfCatalog.getAtfCatalogCount();
   }
 
   listAtfCatalogVendors(): Array<{ vendor_name: string | null; vendor_abbr: string | null }> {
-    return this.db
-      .prepare(
-        `SELECT DISTINCT vendor_name, vendor_abbr
-         FROM atf_catalog
-         WHERE trim(COALESCE(vendor_name, '')) <> ''
-            OR trim(COALESCE(vendor_abbr, '')) <> ''`
-      )
-      .all() as Array<{ vendor_name: string | null; vendor_abbr: string | null }>;
+    return this.atfCatalog.listAtfCatalogVendors();
   }
 
   getOverviewStats(): {
@@ -2983,565 +1810,57 @@ export class VapiDB {
   }
 
   queryStatistics(query: StatisticsQuery): StatisticsDataset {
-    const dateFormat = query.granularity === "day" ? "%Y-%m-%d" : "%Y-%m";
-    const reset = JSON.stringify(statisticsReset(this.getAppState(STATISTICS_RESET_KEY)));
-    const parameters: Record<string, string> = { statisticsReset: reset };
-    const activeBatch = (id: string) =>
-      `${id} NOT IN (SELECT value FROM json_each(@statisticsReset, '$.batches'))`;
-    const activeLedger = "id NOT IN (SELECT value FROM json_each(@statisticsReset, '$.ledger'))";
-    if (query.fromDate) parameters.fromAt = statisticsDayBoundary(query.fromDate);
-    parameters.toAt = statisticsDayBoundary(query.toDate ?? statisticsLocalDate(), true);
-    const rangeWhere = (column: string) => {
-      const predicates: string[] = [];
-      if (parameters.fromAt) predicates.push(`datetime(${column}) >= datetime(@fromAt)`);
-      if (parameters.toAt) predicates.push(`datetime(${column}) <= datetime(@toAt)`);
-      return predicates.join(" AND ") || "1";
-    };
-    const componentBucket = `strftime('${dateFormat}', batch.mixed_at, 'localtime')`;
-
-    type ConsumptionRow = {
-      bucket: string;
-      flavor_ml: number;
-      nicotine_ml: number;
-      pg_ml: number;
-      vg_ml: number;
-      vpg_ml: number;
-      premix_ml: number;
-      total_ml: number;
-    };
-    type CostRow = {
-      bucket: string;
-      currency: CurrencyCode;
-      mixing_micros: number;
-      known_component_count: number;
-      unknown_component_count: number;
-    };
-    type PremixRow = {
-      bucket: string;
-      recipe_id: string;
-      recipe_name: string;
-      consumed_ml: number;
-    };
-
-    const consumptionRows = this.db
-      .prepare(
-        `SELECT ${componentBucket} AS bucket,
-          SUM(CASE WHEN component.role != 'premix-stock'
-                    AND component.item_kind_snapshot = 'Flavor'
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS flavor_ml,
-          SUM(CASE WHEN component.role != 'premix-stock'
-                    AND component.item_kind_snapshot = 'Nicotine'
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS nicotine_ml,
-          SUM(CASE WHEN component.role != 'premix-stock'
-                    AND component.item_kind_snapshot = 'PG'
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS pg_ml,
-          SUM(CASE WHEN component.role != 'premix-stock'
-                    AND component.item_kind_snapshot = 'VG'
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS vg_ml,
-          SUM(CASE WHEN component.role != 'premix-stock'
-                    AND component.item_kind_snapshot = 'Other'
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS vpg_ml,
-          SUM(CASE WHEN component.role = 'premix-stock'
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS premix_ml,
-          SUM(CASE WHEN component.role = 'premix-stock'
-                     OR component.item_kind_snapshot IN ('Flavor', 'Nicotine', 'PG', 'VG', 'Other')
-                   THEN MAX(0, component.tracked_ml) ELSE 0 END) AS total_ml
-         FROM mix_batches AS batch
-         JOIN mix_batch_components AS component ON component.batch_id = batch.id
-         WHERE ${activeBatch("batch.id")} AND ${rangeWhere("batch.mixed_at")}
-         GROUP BY bucket
-         ORDER BY bucket`
-      )
-      .all(parameters) as ConsumptionRow[];
-
-    const costRows = this.db
-      .prepare(
-        `SELECT ${componentBucket} AS bucket, component.currency,
-          SUM(CASE WHEN component.cost_status = 'known' AND component.total_cost_micros IS NOT NULL
-                   THEN component.total_cost_micros ELSE 0 END) AS mixing_micros,
-          SUM(CASE WHEN component.cost_status = 'known' AND component.total_cost_micros IS NOT NULL
-                   THEN 1 ELSE 0 END) AS known_component_count,
-          SUM(CASE WHEN component.cost_status != 'known' OR component.total_cost_micros IS NULL
-                   THEN 1 ELSE 0 END) AS unknown_component_count
-         FROM mix_batches AS batch
-         JOIN mix_batch_components AS component ON component.batch_id = batch.id
-         WHERE component.role != 'premix-stock'
-           AND component.amount_ml > 0
-           AND ${activeBatch("batch.id")} AND ${rangeWhere("batch.mixed_at")}
-         GROUP BY bucket, component.currency
-         ORDER BY bucket, component.currency`
-      )
-      .all(parameters) as CostRow[];
-
-    const premixRows = this.db
-      .prepare(
-        `SELECT bucket, recipe_id, recipe_name, SUM(consumed_ml) AS consumed_ml
-         FROM (
-           SELECT ${componentBucket} AS bucket,
-             COALESCE(component.item_id, batch.recipe_id) AS recipe_id,
-             component.item_name_snapshot AS recipe_name,
-             MAX(0, component.tracked_ml) AS consumed_ml,
-             julianday(batch.mixed_at) AS consumed_at
-           FROM mix_batches AS batch
-           JOIN mix_batch_components AS component ON component.batch_id = batch.id
-           WHERE component.role = 'premix-stock'
-             AND ${activeBatch("batch.id")} AND ${rangeWhere("batch.mixed_at")}
-           UNION ALL
-           SELECT strftime('${dateFormat}', created_at, 'localtime') AS bucket,
-             item_id AS recipe_id,
-             item_name_snapshot AS recipe_name,
-             MAX(0, -delta_ml) AS consumed_ml,
-             julianday(created_at) AS consumed_at
-           FROM inventory_ledger
-           WHERE source = 'premix:mix'
-             AND event_type = 'consumption'
-             AND batch_id IS NULL
-             AND delta_ml < 0
-             AND ${activeLedger} AND ${rangeWhere("created_at")}
-         )
-         GROUP BY bucket, recipe_id, recipe_name
-         ORDER BY bucket, MAX(consumed_at), recipe_name COLLATE NOCASE, recipe_name, recipe_id`
-      )
-      .all(parameters) as PremixRow[];
-
-    const createBucket = (key: string): StatisticsBucket => ({
-      key,
-      consumption: {
-        flavorMl: 0,
-        nicotineMl: 0,
-        pgMl: 0,
-        vgMl: 0,
-        vpgMl: 0,
-        premixMl: 0,
-        totalMl: 0
-      },
-      premixes: [],
-      costsByCurrency: {}
-    });
-    const buckets = new Map<string, StatisticsBucket>();
-    const bucketFor = (key: string) => {
-      const existing = buckets.get(key);
-      if (existing) return existing;
-      const created = createBucket(key);
-      buckets.set(key, created);
-      return created;
-    };
-
-    for (const row of consumptionRows) {
-      const bucket = bucketFor(row.bucket);
-      bucket.consumption.flavorMl = Number(row.flavor_ml) || 0;
-      bucket.consumption.nicotineMl = Number(row.nicotine_ml) || 0;
-      bucket.consumption.pgMl = Number(row.pg_ml) || 0;
-      bucket.consumption.vgMl = Number(row.vg_ml) || 0;
-      bucket.consumption.vpgMl = Number(row.vpg_ml) || 0;
-      bucket.consumption.premixMl = Number(row.premix_ml) || 0;
-      bucket.consumption.totalMl = Number(row.total_ml) || 0;
-    }
-    const baseUsage = this.db
-      .prepare(
-        `SELECT strftime('${dateFormat}', created_at, 'localtime') AS bucket, item_kind_snapshot AS kind, SUM(-delta_ml) AS ml
-       FROM inventory_ledger WHERE ${baseConsumptionLedger} AND ${activeLedger} AND ${rangeWhere("created_at")}
-       GROUP BY bucket, kind`
-      )
-      .all(parameters) as { bucket: string; kind: IngredientRow["kind"]; ml: number }[];
-    const usageField = {
-      Flavor: "flavorMl",
-      Nicotine: "nicotineMl",
-      PG: "pgMl",
-      VG: "vgMl",
-      Other: "vpgMl"
-    } as const;
-    for (const row of baseUsage) {
-      const field = usageField[row.kind];
-      if (!field) continue;
-      const consumption = bucketFor(row.bucket).consumption;
-      consumption[field] += row.ml;
-      consumption.totalMl += row.ml;
-    }
-    for (const row of premixRows) {
-      bucketFor(row.bucket).premixes.push({
-        recipeId: String(row.recipe_id ?? "").trim(),
-        recipeName: String(row.recipe_name ?? "").trim() || String(row.recipe_id ?? "").trim(),
-        ml: Number(row.consumed_ml) || 0
-      });
-    }
-    for (const bucket of buckets.values()) {
-      const completePremixMl = bucket.premixes.reduce((total, premix) => total + premix.ml, 0);
-      const legacyDifferenceMl = Math.max(0, completePremixMl - bucket.consumption.premixMl);
-      bucket.consumption.premixMl = completePremixMl;
-      bucket.consumption.totalMl += legacyDifferenceMl;
-    }
-    for (const row of costRows) {
-      bucketFor(row.bucket).costsByCurrency[row.currency] = {
-        mixingMicros: Number(row.mixing_micros) || 0,
-        knownComponentCount: Number(row.known_component_count) || 0,
-        unknownComponentCount: Number(row.unknown_component_count) || 0
-      };
-    }
-
-    type MetadataRow = {
-      batch_count: number;
-      component_count: number;
-      legacy_premix_count: number;
-      has_unknown_cost: number;
-    };
-    const metadata = this.db
-      .prepare(
-        `SELECT
-          (SELECT COUNT(*) FROM mix_batches WHERE ${activeBatch("id")} AND ${rangeWhere("mixed_at")}) AS batch_count,
-          (SELECT COUNT(*)
-             FROM mix_batch_components AS component
-             JOIN mix_batches AS batch ON batch.id = component.batch_id
-            WHERE ${activeBatch("batch.id")} AND ${rangeWhere("batch.mixed_at")}) AS component_count,
-          (SELECT COUNT(*)
-             FROM inventory_ledger
-            WHERE source = 'premix:mix'
-              AND event_type = 'consumption'
-              AND batch_id IS NULL
-              AND delta_ml < 0
-              AND ${activeLedger} AND ${rangeWhere("created_at")}) AS legacy_premix_count,
-          (SELECT EXISTS(
-             SELECT 1
-             FROM mix_batch_components AS component
-             JOIN mix_batches AS batch ON batch.id = component.batch_id
-             WHERE component.role != 'premix-stock'
-               AND component.amount_ml > 0
-               AND (component.cost_status != 'known' OR component.total_cost_micros IS NULL)
-               AND ${activeBatch("batch.id")} AND ${rangeWhere("batch.mixed_at")}
-           )) AS has_unknown_cost`
-      )
-      .get(parameters) as MetadataRow;
-    const bounds = this.db
-      .prepare(
-        `SELECT datetime(MIN(at), 'localtime') AS min_at
-         FROM (
-           SELECT MIN(datetime(mixed_at)) AS at FROM mix_batches WHERE ${activeBatch("id")}
-           UNION ALL
-           SELECT MIN(datetime(created_at)) AS at FROM inventory_ledger
-           WHERE ((event_type = 'purchase' AND delta_ml > 0) OR (${baseConsumptionLedger})) AND ${activeLedger}
-           UNION ALL
-           SELECT MIN(datetime(created_at)) AS at
-           FROM inventory_ledger
-           WHERE source = 'premix:mix'
-             AND event_type = 'consumption'
-             AND batch_id IS NULL
-             AND delta_ml < 0 AND ${activeLedger}
-         )`
-      )
-      .get({ statisticsReset: reset }) as { min_at: string | null };
-    const today = statisticsLocalDate();
-    let createdDate: string | null = null;
-    try {
-      const createdAt: unknown = JSON.parse(this.getAppState("database_created_at_v1") ?? "null");
-      if (typeof createdAt === "string" && Number.isFinite(Date.parse(createdAt))) {
-        const candidate = statisticsLocalDate(Date.parse(createdAt));
-        if (isStatisticsDate(candidate) && candidate <= today) createdDate = candidate;
-      }
-    } catch {
-      // Legacy profiles have no creation record. Their earliest history remains the start boundary.
-    }
-    const historyDate = bounds.min_at ? String(bounds.min_at).slice(0, 10) : null;
-    const minDate = [createdDate, historyDate, today]
-      .filter((value): value is string => value !== null)
-      .sort()[0]!;
-
-    return {
-      buckets: Array.from(buckets.values()).sort((left, right) => left.key.localeCompare(right.key)),
-      minDate,
-      maxDate: today,
-      hasUnknownCostData: Boolean(metadata.has_unknown_cost),
-      complete: true,
-      sourceRows: {
-        mixBatches: Number(metadata.batch_count) || 0,
-        mixComponents: Number(metadata.component_count) || 0,
-        legacyPremixEvents: Number(metadata.legacy_premix_count) || 0
-      }
-    };
+    return readStatisticsDataset(this.db, this, query);
   }
 
   listShoppingList(): ShoppingListRow[] {
-    return this.db
-      .prepare(
-        "SELECT * FROM shopping_list ORDER BY datetime(COALESCE(updated_at, created_at)) DESC, name COLLATE NOCASE"
-      )
-      .all() as ShoppingListRow[];
+    return this.shopping.listShoppingList();
   }
 
   getShoppingListItem(id: string): ShoppingListRow | null {
-    const row = this.db.prepare("SELECT * FROM shopping_list WHERE id = ?").get(id) as
-      | ShoppingListRow
-      | undefined;
-    return row ?? null;
+    return this.shopping.getShoppingListItem(id);
   }
 
   getLinkedShoppingLocation(ingredient: Pick<IngredientRow, "id" | "name" | "manufacturer">) {
-    const matches = this.db
-      .prepare(
-        `SELECT DISTINCT storage_container_id, storage_position FROM shopping_list
-        WHERE name = ? COLLATE NOCASE AND manufacturer = ? COLLATE NOCASE
-        AND linked_ingredient_id = ? AND storage_container_id IS NOT NULL LIMIT 2`
-      )
-      .all(ingredient.name, ingredient.manufacturer, ingredient.id) as {
-      storage_container_id: string;
-      storage_position: string | null;
-    }[];
-    return matches.length === 1 ? matches[0] : undefined;
+    return this.shopping.getLinkedShoppingLocation(ingredient);
   }
 
   findShoppingListItem(identity: Pick<ShoppingListRow, "name" | "manufacturer">): ShoppingListRow | null {
-    return this.listShoppingList().find((row) => shoppingIdentityMatches(row, identity)) ?? null;
+    return this.shopping.findShoppingListItem(identity);
   }
 
   findShoppingIngredient(identity: Pick<ShoppingListRow, "name" | "manufacturer">): IngredientRow | null {
-    const rows = this.db.prepare("SELECT id, name, manufacturer FROM ingredients").all() as Pick<
-      IngredientRow,
-      "id" | "name" | "manufacturer"
-    >[];
-    const matches = rows.filter((row) => shoppingIdentityMatches(row, identity));
-    if (matches.length > 1) throw new Error("Shopping list: ingredient identity is ambiguous.");
-    return matches[0] ? this.getIngredient(matches[0].id) : null;
+    return this.shopping.findShoppingIngredient(identity);
   }
 
   requireShoppingRevision(id: string, expectedRevision: number): ShoppingListRow {
-    const current = this.getShoppingListItem(id);
-    if (!current) {
-      throw new ShoppingRestockConflictError("shopping-entry-not-found", "Shopping list: entry not found.");
-    }
-    if (current.row_revision !== expectedRevision) {
-      throw new ShoppingRestockConflictError(
-        "shopping-entry-stale",
-        "Shopping list: entry changed. Please refresh and retry."
-      );
-    }
-    return current;
+    return this.shopping.requireShoppingRevision(id, expectedRevision);
   }
 
   upsertShoppingListItems(rows: ShoppingListRow[], syncLinkedIngredientShopUrl = false) {
-    if (!Array.isArray(rows) || rows.length === 0) return;
-    const columns = [
-      "id",
-      "name",
-      "manufacturer",
-      "linked_ingredient_id",
-      "atf_flavor_id",
-      "atf_slug",
-      "shop_url",
-      "stock_ml",
-      "storage_container_id",
-      "storage_position",
-      "ingredient_snapshot_json",
-      "created_at",
-      "updated_at"
-    ] as const;
-    const stmt = this.db.prepare(
-      this.buildUpsertSql({
-        table: "shopping_list",
-        columns,
-        conflictKey: "id",
-        insertValueByColumn: {
-          created_at: "COALESCE(@created_at, CURRENT_TIMESTAMP)",
-          updated_at: "COALESCE(@updated_at, CURRENT_TIMESTAMP)"
-        },
-        updateValueByColumn: {
-          updated_at: "CURRENT_TIMESTAMP"
-        },
-        skipUpdateColumns: ["created_at"]
-      })
-    );
-    const syncIngredientMetadata = syncLinkedIngredientShopUrl
-      ? this.db.prepare(
-          `UPDATE ingredients
-           SET shop_url = @shop_url,
-               storage_container_id = @storage_container_id,
-               storage_position = @storage_position
-           WHERE id = @linked_ingredient_id
-             AND (shop_url IS NOT @shop_url OR storage_container_id IS NOT @storage_container_id
-                  OR storage_position IS NOT @storage_position)`
-        )
-      : null;
-    const tx = this.db.transaction((items: ShoppingListRow[]) => {
-      for (const item of items) {
-        const storageAssignment = normalizeStorageAssignment(
-          item.storage_container_id,
-          item.storage_position
-        );
-        const normalizedItem = {
-          ...item,
-          ...storageAssignment
-        };
-        stmt.run(normalizedItem);
-        const linkedIngredientId = String(normalizedItem.linked_ingredient_id ?? "").trim();
-        const linked = linkedIngredientId ? this.getIngredient(linkedIngredientId) : null;
-        if (syncIngredientMetadata && linked && shoppingIdentityMatches(normalizedItem, linked)) {
-          syncIngredientMetadata.run(normalizedItem);
-        }
-      }
-    });
-    tx(rows);
+    return this.shopping.upsertShoppingListItems(rows, syncLinkedIngredientShopUrl);
   }
 
   deleteShoppingListItem(id: string): number {
-    const info = this.db.prepare("DELETE FROM shopping_list WHERE id = ?").run(id);
-    return info.changes;
+    return this.shopping.deleteShoppingListItem(id);
   }
 
   restockShoppingListItem(command: ShoppingRestockCommand): ShoppingRestockResult {
-    return this.runIdempotentMutation("shopping-restock", command.operationId, command, () => {
-      if (this.packageManagementEnabled())
-        throw new Error("Use package intake while package management is active.");
-      const deltaMl = roundTo(command.deltaMl, 3);
-      if (!Number.isFinite(deltaMl) || deltaMl === 0)
-        throw new Error("Shopping list: stock adjustment must be nonzero.");
-      const current = this.requireShoppingRevision(command.id, command.expectedRevision);
-      const resolved = resolveShoppingIngredient(this, current, command.preserveIngredientPrice);
-      if (deltaMl < 0 && !resolved.existing) throw new Error("Shopping list: no existing stock to reduce.");
-      const ingredient = deltaMl < 0 ? resolved.existing! : resolved.ingredient;
-      const stockMl = roundTo(Math.max(0, (ingredient.stock_ml ?? 0) + deltaMl), 3);
-      if (!Number.isFinite(stockMl) || (deltaMl > 0 && stockMl <= (ingredient.stock_ml ?? 0))) {
-        throw new Error("Shopping list: stock adjustment does not add a representable amount.");
-      }
-      this.upsertIngredients([{ ...ingredient, stock_ml: stockMl }], "shopping:restock", command.currency);
-      if (deltaMl > 0 && this.deleteShoppingListItem(current.id) !== 1) {
-        throw new ShoppingRestockConflictError(
-          "shopping-entry-stale",
-          "Shopping list: entry changed before restock was committed."
-        );
-      }
-      return {
-        shoppingId: current.id,
-        ingredientId: ingredient.id,
-        createdIngredient: resolved.createdIngredient,
-        stockMl
-      };
-    });
-  }
-
-  private appendIngredientPackages(
-    ingredientId: string,
-    packages: IngredientPackageInput[],
-    source: string,
-    currency: CurrencyCode
-  ) {
-    const before = this.getIngredient(ingredientId);
-    if (!before) throw new Error("Ingredient not found.");
-    if (this.listIngredientPackages(ingredientId).length + packages.length > 10_000)
-      throw new Error("Too many ingredient packages.");
-    for (const entry of packages) {
-      if (
-        entry.storage_container_id &&
-        !this.db.prepare("SELECT 1 FROM storage_containers WHERE id = ?").get(entry.storage_container_id)
-      ) {
-        throw new Error("Storage container not found.");
-      }
-    }
-    const insert = this.db.prepare(`INSERT INTO ingredient_packages (
-      id, ingredient_id, label, capacity_ml, remaining_ml, storage_container_id, storage_position, sort_order
-    ) VALUES (@id, @ingredient_id, @label, @capacity_ml, @remaining_ml, @storage_container_id, @storage_position, @sort_order)`);
-    let nextPosition = nextPackagePosition(this.db, "ingredient", ingredientId);
-    for (const entry of packages)
-      insert.run({ ...entry, ingredient_id: ingredientId, sort_order: nextPosition++ });
-    const addedMl = roundTo(
-      packages.reduce((total, entry) => total + entry.remaining_ml, 0),
-      6
-    );
-    this.db
-      .prepare(
-        `UPDATE ingredients SET stock_ml = ROUND(COALESCE(stock_ml, 0) + ?, 6),
-      package_inventory_revision = package_inventory_revision + 1 WHERE id = ?`
-      )
-      .run(addedMl, ingredientId);
-    const beforeMl = this.normalizeStockMl(before.stock_ml) ?? 0;
-    this.recordStockEvent({
-      itemType: "ingredient",
-      itemId: ingredientId,
-      source,
-      beforeMl,
-      afterMl: beforeMl + addedMl,
-      ledger: source === "shopping:package-intake" ? { currency, eventType: "purchase" } : undefined
-    });
+    return this.shopping.restockShoppingListItem(command);
   }
 
   completeShoppingPackageIntake(command: ShoppingPackageIntakeCommand): ShoppingPackageIntakeResult {
-    const { items, currency } = command;
-    if (!Array.isArray(items) || items.length === 0 || items.length > 10_000) {
-      throw new Error("Package intake is empty or too large.");
-    }
-    const normalized = items.map((item) => ({
-      ...item,
-      shoppingId: String(item?.shoppingId ?? "").trim(),
-      packages: item.packages.map(normalizePackageInput)
-    }));
-    const shoppingIds = new Set(normalized.map((item) => item.shoppingId));
-    const packageIds = new Set(normalized.flatMap((item) => item.packages.map((entry) => entry.id)));
-    const totalPackageCount = normalized.reduce((total, item) => total + item.packages.length, 0);
-    if (
-      shoppingIds.size !== normalized.length ||
-      totalPackageCount > 10_000 ||
-      packageIds.size !== totalPackageCount ||
-      normalized.some(
-        (item) =>
-          !item.shoppingId ||
-          !Number.isSafeInteger(item.expectedRevision) ||
-          item.expectedRevision < 0 ||
-          item.packages.length === 0
-      )
-    ) {
-      throw new Error("Package intake contains invalid or duplicate entries.");
-    }
-    return this.runIdempotentMutation(
-      "shopping-package-intake",
-      command.operationId,
-      command,
-      (): ShoppingPackageIntakeResult => {
-        if (!this.packageManagementEnabled()) {
-          throw new Error("Package management is disabled.");
-        }
-        const results: ShoppingPackageIntakeResult = {
-          processedShoppingIds: [],
-          skippedShoppingIds: [],
-          ingredientIds: [],
-          createdIngredientIds: [],
-          packageCount: 0
-        };
-        for (const item of normalized) {
-          const shopping = this.requireShoppingRevision(item.shoppingId, item.expectedRevision);
-          const incomingMl = roundTo(
-            item.packages.reduce((total, entry) => total + entry.remaining_ml, 0),
-            6
-          );
-          if (incomingMl <= 0.0005) {
-            results.skippedShoppingIds.push(item.shoppingId);
-            continue;
-          }
-          const resolved = resolveShoppingIngredient(this, shopping, item.preserveIngredientPrice);
-          const ingredientId = resolved.ingredient.id;
-          this.upsertIngredients([resolved.ingredient], "shopping:package-intake", currency);
-          this.appendIngredientPackages(ingredientId, item.packages, "shopping:package-intake", currency);
-          if (this.deleteShoppingListItem(item.shoppingId) !== 1) {
-            throw new ShoppingRestockConflictError(
-              "shopping-entry-stale",
-              "Shopping list: entry changed before package intake was committed."
-            );
-          }
-          results.processedShoppingIds.push(item.shoppingId);
-          results.ingredientIds.push(ingredientId);
-          if (resolved.createdIngredient) results.createdIngredientIds.push(ingredientId);
-          results.packageCount += item.packages.length;
-        }
-        return results;
-      }
-    );
+    return this.shopping.completeShoppingPackageIntake(command);
   }
 
   clearShoppingList(): number {
-    const info = this.db.prepare("DELETE FROM shopping_list").run();
-    return info.changes;
+    return this.shopping.clearShoppingList();
   }
 
   listRecipes(): RecipeRow[] {
     return this.db
       .prepare(
-        `SELECT ${this.recipeProjection()}
+        `SELECT ${recipeProjection()}
          FROM recipes
          ORDER BY datetime(COALESCE(updated_at, '1970-01-01T00:00:00Z')) DESC, name COLLATE NOCASE`
       )
@@ -3591,9 +1910,9 @@ export class VapiDB {
   }
 
   getRecipeWithLines(id: string): { recipe: RecipeRow; lines: RecipeLineRow[] } | null {
-    const rawRecipe = this.db
-      .prepare(`SELECT ${this.recipeProjection()} FROM recipes WHERE id = ?`)
-      .get(id) as RecipeRow | undefined;
+    const rawRecipe = this.db.prepare(`SELECT ${recipeProjection()} FROM recipes WHERE id = ?`).get(id) as
+      | RecipeRow
+      | undefined;
     if (!rawRecipe) return null;
     const recipe = decodePackageStorage(rawRecipe);
     const lines = this.db
@@ -3790,7 +2109,7 @@ export class VapiDB {
       "updated_at"
     ] as const;
     const insertRecipe = this.db.prepare(
-      this.buildUpsertSql({
+      buildUpsertSql({
         table: "recipes",
         columns,
         conflictKey: "id",
@@ -3862,7 +2181,7 @@ export class VapiDB {
       ) {
         throw new Error(encodeUserError({ code: "MIX_LEGACY_STOCK_REVIEW" }));
       }
-      if (this.recipePackageManagementEnabled()) {
+      if (this.packages.recipePackageManagementEnabled()) {
         recipeToSave = {
           ...recipeToSave,
           premix_stock_ml: existing?.premix_stock_ml ?? 0,
@@ -3875,7 +2194,7 @@ export class VapiDB {
       }
       const beforeMl =
         existing && Number(existing.premix_track_inventory ?? 0) === 1
-          ? this.normalizeStockMl(existing.premix_stock_ml)
+          ? normalizeStockMl(existing.premix_stock_ml)
           : null;
       if (Number(recipeToSave.is_premix) !== 1) {
         recipeToSave = {
@@ -3906,9 +2225,9 @@ export class VapiDB {
       );
       const afterMl =
         Number(recipeToSave.premix_track_inventory ?? 0) === 1
-          ? this.normalizeStockMl(recipeToSave.premix_stock_ml)
+          ? normalizeStockMl(recipeToSave.premix_stock_ml)
           : null;
-      if (Number(recipeToSave.is_premix) === 1 && !this.recipePackageManagementEnabled()) {
+      if (Number(recipeToSave.is_premix) === 1 && !this.packages.recipePackageManagementEnabled()) {
         this.premixProfiles.changeQuantity(
           recipeToSave.id,
           "",
@@ -3918,7 +2237,7 @@ export class VapiDB {
             (Number(afterMl) > Number(beforeMl) ? this.currentPremixProfile(recipeToSave.id) : null)
         );
       }
-      this.recordStockEvent({
+      recordStockEvent(this.db, {
         itemType: "recipe",
         itemId: recipeToSave.id,
         source: stockLedger?.eventType === "production" ? "recipes:mix" : "recipes:save",
@@ -4016,7 +2335,7 @@ export class VapiDB {
           if (!this.applyIngredientConsumption(ingredientId, expectedStockMl, stockMl)) {
             throw new Error("Recipe mix: ingredient stock changed. Please refresh and retry.");
           }
-          this.recordStockEvent({
+          recordStockEvent(this.db, {
             itemType: "ingredient",
             itemId: ingredientId,
             source: "recipes:mix",
@@ -4079,7 +2398,7 @@ export class VapiDB {
               recipeLines
             );
           const liquid = this.produceLiquid(recipeRow, batch, packageOutput);
-          this.recordStockEvent({
+          recordStockEvent(this.db, {
             itemType: "liquid",
             itemId: liquid.id,
             source: "recipes:mix",
@@ -4097,8 +2416,8 @@ export class VapiDB {
           batch.produced_ml,
           productionProfile
         );
-        if (this.recipePackageManagementEnabled()) {
-          this.recordStockEvent({
+        if (this.packages.recipePackageManagementEnabled()) {
+          recordStockEvent(this.db, {
             itemType: "recipe",
             itemId: recipeId,
             source: "recipes:mix",
@@ -4313,7 +2632,7 @@ export class VapiDB {
           : null;
         const unitCostMicros =
           costsKnown && trackedMl > 0 ? Math.round(Number(totalCostMicros ?? 0) / trackedMl) : null;
-        this.recordStockEvent({
+        recordStockEvent(this.db, {
           itemType: "ingredient",
           itemId: ingredientId,
           source: "premix:stock-mix",
@@ -4342,7 +2661,7 @@ export class VapiDB {
       ) {
         throw new Error("Premix mix: recipe changed. Please refresh and retry.");
       }
-      this.recordStockEvent({
+      recordStockEvent(this.db, {
         itemType: "recipe",
         itemId: recipeId,
         source: "premix:stock-mix",
@@ -4368,7 +2687,7 @@ export class VapiDB {
         payload.outputPackage
       );
       {
-        this.recordStockEvent({
+        recordStockEvent(this.db, {
           itemType: "liquid",
           itemId: liquid.id,
           source: "premix:stock-mix",
@@ -4410,7 +2729,7 @@ export class VapiDB {
     const hasRating = patch.rating !== undefined;
     const hasCategories = patch.categoriesCsv !== undefined;
     if (!hasStockDelta && !hasStorage && !hasRating && !hasCategories) return 0;
-    if (this.recipePackageManagementEnabled() && (hasStockDelta || hasStorage)) {
+    if (this.packages.recipePackageManagementEnabled() && (hasStockDelta || hasStorage)) {
       throw new Error("Stock and storage are managed by recipe packages.");
     }
 
@@ -4463,14 +2782,14 @@ export class VapiDB {
     const stockDeltaMl = hasStockDelta ? roundTo(Number(patch.stockDeltaMl), 6) : 0;
     const update = this.db.prepare(`UPDATE recipes SET ${setClauses.join(", ")} WHERE id = @id`);
     const tx = this.db.transaction(() => {
-      if (hasCategories) this.validateBulkCategories(categoriesCsv);
+      if (hasCategories) this.categories.validateBulkCategories(categoriesCsv);
       let changed = 0;
       for (const row of rows) {
         if (hasStockDelta && row.premix_stock_unit !== "physical-ml") {
           throw new Error(encodeUserError({ code: "MIX_LEGACY_STOCK_REVIEW" }));
         }
         const storage = hasStorage ? storageAssignments.get(row.id) : null;
-        const beforeMl = this.normalizeStockMl(row.premix_stock_ml);
+        const beforeMl = normalizeStockMl(row.premix_stock_ml);
         const afterMl = hasStockDelta ? roundTo(Math.max(0, (beforeMl ?? 0) + stockDeltaMl), 6) : beforeMl;
         const info = update.run({
           id: row.id,
@@ -4492,7 +2811,7 @@ export class VapiDB {
               Number(afterMl) > Number(beforeMl) ? this.currentPremixProfile(row.id) : null
             );
           }
-          this.recordStockEvent({
+          recordStockEvent(this.db, {
             itemType: "recipe",
             itemId: row.id,
             source: "recipes:bulk-stock",

@@ -38,12 +38,14 @@ export const updateStateSchema = z
       .max(8 * 1024 ** 3)
       .nullable(),
     checkedAt: z.iso.datetime().nullable(),
+    retryAt: z.iso.datetime().optional(),
     searchComplete: z.boolean().nullable(),
     error: z
       .enum([
         "network",
         "timeout",
         "http",
+        "rateLimited",
         "metadata",
         "integrity",
         "clock",
@@ -58,6 +60,12 @@ export const updateStateSchema = z
   })
   .refine(
     (state) =>
+      (state.error === "rateLimited"
+        ? state.phase === "failed" &&
+          state.source !== null &&
+          state.retryAt !== undefined &&
+          state.offerId === null
+        : state.retryAt === undefined) &&
       (!state.manualDownload || state.offerId !== null) &&
       (state.manualDownload !== "flatpak" ||
         (state.receivedBytes === 0 && ["available", "openingBrowser"].includes(state.phase))) &&

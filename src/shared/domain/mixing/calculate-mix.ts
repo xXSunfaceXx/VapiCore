@@ -247,10 +247,14 @@ export function calcRecipe(
   let nicFromLinesMl = 0;
   let nicFromLinesGrams = 0;
   let nicFromLinesMg = 0;
+  let missingIngredient = false;
 
   for (const line of lines) {
-    const ing = ingredients[line.aromaId];
-    if (!ing) continue;
+    const ing = line.aromaId && Object.hasOwn(ingredients, line.aromaId) && ingredients[line.aromaId];
+    if (!ing) {
+      if (line.percent > 0) missingIngredient = true;
+      continue;
+    }
     if (isPreMix && ing.kind !== "Flavor") {
       lineResults[line.id] = {
         ml: 0,
@@ -312,6 +316,12 @@ export function calcRecipe(
       nicMgPerMl,
       nicMgTotal
     };
+  }
+
+  // An unknown carrier must not be silently replaced with base.
+  if (missingIngredient) {
+    errors.push("ui.warnings.ingredientMissing");
+    return { status: "invalid", lines: lineResults, totals: zeroTotals(), errors, warnings: [...errors] };
   }
 
   let nicFromNicBaseMg = allowNic && nicBaseStrength > 0 ? clamp(nicTargetMg - nicFromLinesMg, 0) : 0;

@@ -1,12 +1,22 @@
 import { Show, createEffect, createSignal, createUniqueId, on, onCleanup } from "solid-js";
 import { Icon } from "../../components/Icon";
+import { formatDate } from "../../format-date";
 import { StatusMessage } from "../../status/Status";
 import { updateCancellable, type UpdateStore } from "./store";
 import { updateErrorText, type UpdateText } from "./text";
 import "./updates.css";
 
-export function UpdateStatus(props: { store: UpdateStore; text: UpdateText }) {
+export function UpdateStatus(props: { store: UpdateStore; text: UpdateText; language: string }) {
   const phase = () => props.store.data()?.phase;
+  const failureText = () => {
+    const state = props.store.data();
+    if (state?.error !== "rateLimited" || !state.retryAt) return props.text(state?.error ?? "internal");
+    const minute = Math.ceil(Date.parse(state.retryAt) / 60_000) * 60_000;
+    return props.text("rateLimited", {
+      source: state.source === "gitlab" ? "GitLab" : "GitHub",
+      date: formatDate(new Date(minute).toISOString(), props.language, true)
+    });
+  };
   const progressText = () => {
     const current = phase();
     return current === "checking" || current === "verifying" || current === "savingArchive"
@@ -63,7 +73,7 @@ export function UpdateStatus(props: { store: UpdateStore; text: UpdateText }) {
         </Show>
         <Show when={phase() === "failed"}>
           <StatusMessage source="update-failed" level="error">
-            {props.text(props.store.data()?.error ?? "internal")}
+            {failureText()}
           </StatusMessage>
         </Show>
         <Show when={phase() === "current"}>

@@ -1,4 +1,3 @@
-import { SaveButton } from "../components/SaveButton";
 import { ActionFeedback } from "../components/PointerFeedback";
 import { createAromaMapStore } from "./aroma-map/store";
 import { createManualReadingState } from "./manual/reading-state";
@@ -31,8 +30,6 @@ import { featureText } from "./features/text";
 import { createBaseMixStore } from "./base-mix/store";
 import { newBaseDraft } from "./base-mix/model";
 import {
-  DeferredManufacturerPanel,
-  DeferredCategoryPanel,
   DeferredDiagnosticsSettings,
   DeferredFeatureSettings,
   DeferredNetworkSettings,
@@ -46,40 +43,21 @@ import {
   DeferredDefaultsSettings,
   DeferredDatabaseSettings,
   DeferredInfoSettings,
-  DeferredLiquidDetailsPanel,
-  DeferredPremixMixPanel,
-  DeferredIntakePanel,
-  DeferredMetadataPanel,
-  DeferredShoppingDetailsPanel,
-  DeferredShoppingMissingPanel,
-  DeferredProductionPanel,
-  DeferredPackagePanel,
-  DeferredCatalogPanel,
-  DeferredRecipeDetails,
-  DeferredStatisticsFilters,
   DeferredStatisticsPage,
   DeferredManualPage,
   DeferredAromaMapPage,
-  DeferredAromaMapDetails,
-  DeferredAromaMapExclusions,
-  DeferredAromaMapCombination,
-  DeferredAromaMapCategories,
-  DeferredBaseMixPanel,
-  DeferredIngredientEditor,
-  DeferredExchangePanel,
-  DeferredAtfUsagePanel
+  DeferredBaseMixPanel
 } from "./deferred-views";
 import type { ViewLoadState } from "../components/DeferredView";
 import { ViewLoadStatus } from "./ViewLoadStatus";
 import type { CopyEntryQr } from "./exchange/ExchangeActions";
-import { exchangeText, exchangeActionError, recipeQrText } from "./exchange/common-text";
+import { exchangeActionError, recipeQrText } from "./exchange/common-text";
 import { CategoryImages } from "../components/CategoryImages";
 import { colorText } from "./colors/text";
 import { functionColorVariables } from "./colors/presentation";
 import { functionColors } from "../../shared/application/function-colors-contract";
 import { createListSession } from "./lists/state";
 import { createNetworkStore } from "./network/store";
-import { atfUsageText } from "./atf-usage/text";
 import { NetworkStatus } from "./network/NetworkStatus";
 import { networkText } from "./network/text";
 import { createUpdateStore } from "./updates/store";
@@ -96,7 +74,6 @@ import { createCatalogStore } from "./catalog/store";
 import { createShoppingStore } from "./shopping/store";
 import { createListActionStore } from "./list-actions/store";
 import { ListActionStatus } from "./list-actions/ListActionStatus";
-import { metadataTitles } from "./metadata/model";
 import {
   untrack,
   Match,
@@ -112,10 +89,9 @@ import type { ProfileBridge } from "../../shared/application/profile-bridge";
 import type { ProfileStatus } from "../../shared/application/profile-contract";
 import { Navigation } from "../components/Navigation";
 import { SettingsLayout, SettingsPage } from "../components/SettingsPage";
-import { Drawer } from "../components/Drawer";
+import { WorkspaceDrawer } from "./WorkspaceDrawer";
 import { Icon } from "../components/Icon";
 import { createDrawerState } from "../drawer-state";
-import { DRAWER_DEFAULT_WIDTH } from "../drawer-sizing";
 import { messages, type LabelKey, type Language } from "../labels";
 import { workflowText, errorText } from "./text";
 import { SettingsLeavePrompt } from "../components/SettingsLeavePrompt";
@@ -130,7 +106,6 @@ import type { WorkspacePanel as Panel } from "./workspace-panel";
 import { createWorkspaceListActions } from "./workspace-list-actions";
 import { createCalculatorStore } from "./calculator/store";
 import { CalculatorPage } from "./calculator/CalculatorPage";
-import { CalculatorNotesPanel } from "./calculator/CalculatorNotesPanel";
 import { MassUnitSettings } from "./settings/MassUnitSettings";
 
 type MixingPanel = Extract<Panel, { kind: "production" | "premix-mix" }>;
@@ -168,7 +143,6 @@ export function Workspace(props: {
   const qrCopy = createOperation();
   const [qrCopied, setQrCopied] = createSignal(false);
   const [starting, setStarting] = createSignal(true);
-  const [exchangeReady, setExchangeReady] = createSignal(false);
   const store = createIngredientStore(untrack(() => props.bridge));
   const calculator = createCalculatorStore(
     untrack(() => props.bridge),
@@ -181,7 +155,6 @@ export function Workspace(props: {
     () => refreshMixLists(),
     calculator.defaults
   );
-  const baseMixInUse = () => baseMix.busy() || baseMix.dirty();
   const shopping = createShoppingStore(untrack(() => props.bridge));
   const refreshShopping = () => refreshCoordinator.refreshAfter("shopping");
   const catalog = createCatalogStore(
@@ -205,15 +178,6 @@ export function Workspace(props: {
   const [storageDirty, setStorageDirty] = createSignal(false);
   const [storageDiscardBlocked, setStorageDiscardBlocked] = createSignal(false);
   const [drawerDiscardBlocked, setDrawerDiscardBlocked] = createSignal(false);
-  const [shoppingDetailsReady, setShoppingDetailsReady] = createSignal(false);
-  const [shoppingMissingReady, setShoppingMissingReady] = createSignal(false);
-  const [liquidReady, setLiquidReady] = createSignal(false);
-  const [liquidHtmlMode, setLiquidHtmlMode] = createSignal(false);
-  const [mixReady, setMixReady] = createSignal(false);
-  const [intakePackages, setIntakePackages] = createSignal(false);
-  const [intakeReady, setIntakeReady] = createSignal(false);
-  const [metadataReady, setMetadataReady] = createSignal(false);
-  const [width, setWidth] = createSignal(DRAWER_DEFAULT_WIDTH);
   const [available, setAvailable] = createSignal(window.innerWidth);
   let workspace!: HTMLElement;
   let overlays!: HTMLDivElement;
@@ -224,9 +188,8 @@ export function Workspace(props: {
   const pageLoadStatus = (state: ViewLoadState) => (
     <ViewLoadStatus state={state} text={workflow()} source="page-view-load" />
   );
-  const drawerLoadStatus = (state: ViewLoadState) => (
-    <ViewLoadStatus state={state} text={workflow()} source="drawer-view-load" />
-  );
+  const mixDraft = () => calculator.dirty() || baseMix.dirty();
+  const mixUnresolved = () => calculator.retryPending() || Boolean(baseMix.pending());
   const activity = createWorkspaceActivity({
     runtimeSettings: () => runtimeSettings.active(),
     resets: () => resets.active(),
@@ -248,10 +211,10 @@ export function Workspace(props: {
     operation: () => operation.busy(),
     ingredients: () => store.busy(),
     calculator: () => calculator.busy(),
-    calculatorRetry: () => calculator.retryPending(),
+    mixRetry: mixUnresolved,
     calculatorPersistence: () => calculator.persistence.pending(),
     baseMix: () => baseMix.busy(),
-    baseMixDirty: () => baseMix.dirty(),
+    mixDraft,
     storage: storageBusy,
     storageDirty,
     drawerOpen: () => drawer.current() !== null,
@@ -301,8 +264,6 @@ export function Workspace(props: {
   };
   const refreshStorageLists = (assignmentsChanged: boolean) =>
     refreshCoordinator.refreshAfter(assignmentsChanged ? "storage-assignments" : "storage-context");
-  const refreshCategories = () => refreshCoordinator.refreshAfter("categories");
-  const refreshShoppingDetails = () => refreshCoordinator.refreshAfter("shopping-details");
   const refreshExchange = () => refreshCoordinator.refreshAfter("exchange");
   const listActionBlocked = () => activity.blockedFor("listAction");
   const listActions = createListActionStore(
@@ -330,7 +291,8 @@ export function Workspace(props: {
   const backups = createBackupStore(
     untrack(() => props.bridge),
     () => activity.blockedFor("backups"),
-    (status) => props.onStatus(status)
+    (status) => props.onStatus(status),
+    () => mixDraft() || files.dirty()
   );
   const location = createLocationStore(
     untrack(() => props.bridge),
@@ -351,18 +313,10 @@ export function Workspace(props: {
     const panel = drawer.current();
     return panel?.kind === "settings-list" ? panel.page : undefined;
   };
-  const drawerSizeKey = () => {
-    const panel = drawer.current();
-    return panel?.kind === "settings-list" ? "settings-" + panel.page : panel?.kind;
-  };
   const changesPage = (destination: PageDestination) =>
     destination.page !== page() ||
     (destination.settings !== undefined && destination.settings !== settingsPage());
   const hasOpenDrawer = () => drawer.current() !== null;
-  const recipeToOpen = () => {
-    const panel = drawer.current();
-    if (panel?.kind === "details" && panel.recipe?.recipe.is_premix === 0) return panel.recipe.recipe.id;
-  };
   const navigation = createWorkspaceNavigation({
     initialPage: untrack(() => props.detachedPage),
     busy: () => activity.blockedFor("navigation"),
@@ -440,7 +394,7 @@ export function Workspace(props: {
     async (key) => {
       if (key === "currency") await refreshExchange();
     },
-    () => resets.active() || resets.blocked()
+    () => activity.blockedFor("runtimeSettings")
   );
   const aromaMap = createAromaMapStore(
     untrack(() => props.bridge),
@@ -495,7 +449,7 @@ export function Workspace(props: {
           void installation.recover();
       });
   createEffect(() => props.onCritical(busy() || preferences.pending() || calculator.persistence.pending()));
-  const unsavedChanges = () =>
+  const otherUnsavedChanges = () =>
     runtimeSettings.active() ||
     resets.active() ||
     diagnostics.confirmation() ||
@@ -506,21 +460,20 @@ export function Workspace(props: {
     backups.confirmation() !== null ||
     translations.confirmation() !== null ||
     drawer.dirty() ||
-    baseMix.dirty() ||
     settingsDirty() ||
     storageDirty() ||
     listActions.pending() !== null ||
     features.pending() !== null;
-  createEffect(() => props.onDirty(unsavedChanges()));
+  const refreshBlocked = () => otherUnsavedChanges() || mixUnresolved();
+  const sessionChangeBlocked = () => otherUnsavedChanges() || mixDraft();
+  createEffect(() => props.onDirty(otherUnsavedChanges() || baseMix.dirty()));
   const lockDisabled = () =>
     !props.status.encrypted ||
     maintenance.held() ||
     busy() ||
     preferences.pending() ||
     calculator.persistence.pending() ||
-    calculator.retryPending() ||
-    calculator.dirty() ||
-    unsavedChanges() ||
+    sessionChangeBlocked() ||
     Boolean(navigation.pending());
   const networkPermissionDisabled = () => maintenance.held() || network.permissionDisabled();
   const toggleNetworkPermission = () => {
@@ -547,14 +500,12 @@ export function Workspace(props: {
 
   const maintenanceReady = () =>
     preferences.loaded() && calculator.persistence.ready() && Boolean(store.context());
-  const maintenanceBlocked = () =>
+  const maintenanceBlocked = (preserveDrafts: boolean) =>
     busy() ||
     updates.busy() ||
-    unsavedChanges() ||
+    (preserveDrafts ? refreshBlocked() : sessionChangeBlocked()) ||
     Boolean(navigation.pending()) ||
     drawer.current() !== null ||
-    calculator.retryPending() ||
-    calculator.dirty() ||
     network.data()?.job.phase === "running";
   // Unsubmitted drafts may be discarded only for the user's opt-in background lock.
   // Pending or uncertain writes retain their operation identities until resolved.
@@ -662,7 +613,7 @@ export function Workspace(props: {
     subscribe: (receive) => window.vapiDesktop?.onWorkspaceChanged?.(receive),
     network: network.load,
     blocked: () =>
-      !preferences.loaded() || busy() || unsavedChanges() || maintenance.held() || preferences.pending(),
+      !preferences.loaded() || busy() || refreshBlocked() || maintenance.held() || preferences.pending(),
     refresh: (kinds, revision, active) =>
       operation.runAction(async () => {
         if (kinds.has("preferences") || kinds.has("settings")) await preferences.load();
@@ -1039,7 +990,9 @@ export function Workspace(props: {
                     text={workflow()}
                     lockDisabled={lockDisabled()}
                     blocked={
-                      baseMixInUse() ||
+                      baseMix.busy() ||
+                      Boolean(baseMix.pending()) ||
+                      calculator.retryPending() ||
                       drawer.current() !== null ||
                       critical() ||
                       operation.busy() ||
@@ -1184,699 +1137,38 @@ export function Workspace(props: {
               </Switch>
             </Show>
           </div>
-          <Show when={drawer.current()}>
-            {(panel) => (
-              <Drawer
-                autoFit
-                sizeKey={drawerSizeKey()}
-                titleIcon={
-                  panel().kind === "settings-list" ? (
-                    <img
-                      class="drawer-title-icon"
-                      src={`${import.meta.env.BASE_URL}ui-icons/navigation/Einstellungen.svg`}
-                      width="26"
-                      height="26"
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  ) : undefined
-                }
-                contained={
-                  panel().kind === "calculator-notes" ||
-                  (panel().kind === "liquid-details" && liquidHtmlMode()) ||
-                  panel().kind === "catalog" ||
-                  panel().kind === "settings-list" ||
-                  panel().kind === "aroma-map-exclusions" ||
-                  panel().kind === "aroma-map-combination" ||
-                  panel().kind === "aroma-map-categories"
-                }
-                title={
-                  panel().kind === "calculator-notes" ||
-                  (panel().kind === "liquid-details" && liquidHtmlMode())
-                    ? workflow()("noteHtmlTitle")
-                    : panel().kind === "aroma-map-categories"
-                      ? mapText()("categoryFilters")
-                      : panel().kind === "aroma-map-combination"
-                        ? mapText()("combination")
-                        : panel().kind === "aroma-map-exclusions"
-                          ? mapText()("exclusions")
-                          : panel().kind === "aroma-map-details"
-                            ? mapText()("details")
-                            : panel().kind === "shopping-missing"
-                              ? workflow()("status.shoppingMissingDialogTitle")
-                              : panel().kind === "statistics-filters"
-                                ? statisticsText(preferences.value().language)("period") +
-                                  " / " +
-                                  statisticsText(preferences.value().language)("lines")
-                                : panel().kind === "exchange"
-                                  ? exchangeText(preferences.value().language)(
-                                      (panel() as Extract<Panel, { kind: "exchange" }>).target.mode ===
-                                        "import"
-                                        ? "importTitle"
-                                        : (panel() as Extract<Panel, { kind: "exchange" }>).target.group ===
-                                            "ingredients"
-                                          ? "ui.exportDialog.ingredientsTitle"
-                                          : "ui.exportDialog.recipesTitle"
-                                    )
-                                  : panel().kind === "shopping-details"
-                                    ? workflow()("ui.actions.edit")
-                                    : panel().kind === "liquid-details"
-                                      ? workflow()("ui.liquids.details")
-                                      : panel().kind === "atf-usage"
-                                        ? atfUsageText(preferences.value().language)("title")
-                                        : panel().kind === "shopping-intake"
-                                          ? workflow()(
-                                              store.context()?.packageManagementEnabled
-                                                ? "ui.packages.managerTitle"
-                                                : "ui.shopping.restockWindowTitle"
-                                            )
-                                          : panel().kind === "catalog"
-                                            ? text("catalogue")
-                                            : panel().kind === "packages"
-                                              ? workflow()("ui.packages.managerTitle")
-                                              : panel().kind === "production"
-                                                ? workflow()(
-                                                    (panel() as Extract<Panel, { kind: "production" }>).source
-                                                      .kind === "recipe"
-                                                      ? "ui.liquids.create"
-                                                      : "ui.recipePackages.destinationTitle"
-                                                  )
-                                                : panel().kind === "premix-mix"
-                                                  ? workflow()("ui.actions.mixFromStock")
-                                                  : panel().kind === "metadata"
-                                                    ? workflow()(
-                                                        metadataTitles[
-                                                          (panel() as Extract<Panel, { kind: "metadata" }>)
-                                                            .action
-                                                        ],
-                                                        {
-                                                          count: (
-                                                            panel() as Extract<Panel, { kind: "metadata" }>
-                                                          ).selection.ids.length
-                                                        }
-                                                      )
-                                                    : panel().kind === "details"
-                                                      ? text("details")
-                                                      : panel().kind === "settings-list"
-                                                        ? text(
-                                                            (
-                                                              panel() as Extract<
-                                                                Panel,
-                                                                { kind: "settings-list" }
-                                                              >
-                                                            ).page
-                                                          )
-                                                        : text(
-                                                            (
-                                                              panel() as Extract<
-                                                                Panel,
-                                                                { kind: "ingredient" }
-                                                              >
-                                                            ).editing
-                                                              ? (
-                                                                  panel() as Extract<
-                                                                    Panel,
-                                                                    { kind: "ingredient" }
-                                                                  >
-                                                                ).row.row_revision !== undefined
-                                                                ? "ingredientEdit"
-                                                                : "ingredientAdd"
-                                                              : "ingredientDetails"
-                                                          )
-                }
-                width={width()}
-                availableWidth={available()}
-                onWidth={setWidth}
-                onClose={closeDrawer}
-                confirmDiscard={drawer.pending() !== null}
-                onDiscard={() => {
-                  if (!critical()) void drawerListActions.discard();
-                }}
-                onKeep={drawerListActions.keepEditing}
-                text={text}
-                footerVisible={
-                  Boolean(recipeToOpen()) ||
-                  panel().kind === "shopping-missing" ||
-                  panel().kind === "exchange" ||
-                  panel().kind === "shopping-details" ||
-                  panel().kind === "liquid-details" ||
-                  (panel().kind === "shopping-intake" && !intakePackages()) ||
-                  panel().kind === "metadata" ||
-                  panel().kind === "ingredient" ||
-                  panel().kind === "premix-mix" ||
-                  panel().kind === "production"
-                }
-                footer={
-                  <>
-                    <Show when={recipeToOpen()}>
-                      {(recipeId) => (
-                        <button
-                          type="button"
-                          data-open-recipe-calculator
-                          disabled={activity.blockedFor("navigation")}
-                          onClick={() => navigation.openRecipeInCalculator(recipeId())}
-                        >
-                          {workflow()("ui.actions.openInCalculator")}
-                        </button>
-                      )}
-                    </Show>
-                    <Show when={panel().kind === "shopping-missing"}>
-                      <button type="button" disabled={critical()} onClick={closeDrawer}>
-                        {workflow()("ui.actions.cancel")}
-                      </button>
-                      <button
-                        type="submit"
-                        form="shopping-missing"
-                        disabled={critical() || !shoppingMissingReady()}
-                      >
-                        {workflow()("ui.actions.apply")}
-                      </button>
-                    </Show>
-                    <Show when={panel().kind === "exchange"}>
-                      <div class="metadata-footer-actions">
-                        <button
-                          type="submit"
-                          form="exchange-editor"
-                          data-exchange-commit={
-                            (panel() as Extract<Panel, { kind: "exchange" }>).target.mode === "import"
-                              ? ""
-                              : undefined
-                          }
-                          data-exchange-export={
-                            (panel() as Extract<Panel, { kind: "exchange" }>).target.mode === "export"
-                              ? ""
-                              : undefined
-                          }
-                          disabled={critical() || !exchangeReady()}
-                        >
-                          <Icon
-                            name={
-                              (panel() as Extract<Panel, { kind: "exchange" }>).target.mode === "import"
-                                ? "import"
-                                : "export"
-                            }
-                          />
-                          {exchangeText(preferences.value().language)(
-                            (panel() as Extract<Panel, { kind: "exchange" }>).target.mode === "import"
-                              ? "commit"
-                              : "export"
-                          )}
-                        </button>
-                      </div>
-                    </Show>
-                    <Show when={panel().kind === "shopping-details"}>
-                      <div class="metadata-footer-actions">
-                        <button type="button" disabled={critical()} onClick={closeDrawer}>
-                          {workflow()("ui.actions.cancel")}
-                        </button>
-                        <SaveButton
-                          type="submit"
-                          form="shopping-details-editor"
-                          disabled={critical() || !shoppingDetailsReady()}
-                        >
-                          {text("save")}
-                        </SaveButton>
-                      </div>
-                    </Show>
-                    <Show when={panel().kind === "liquid-details"}>
-                      <div class="metadata-footer-actions">
-                        <button type="button" disabled={critical()} onClick={closeDrawer}>
-                          {workflow()("ui.actions.cancel")}
-                        </button>
-                        <SaveButton
-                          type="submit"
-                          form="liquid-details-editor"
-                          disabled={critical() || !liquidReady()}
-                        >
-                          {text("save")}
-                        </SaveButton>
-                      </div>
-                    </Show>
-                    <Show when={panel().kind === "shopping-intake" && !intakePackages()}>
-                      <div class="metadata-footer-actions">
-                        <button type="button" disabled={critical()} onClick={closeDrawer}>
-                          {workflow()("ui.actions.cancel")}
-                        </button>
-                        <button type="submit" form="shopping-intake" disabled={critical() || !intakeReady()}>
-                          {workflow()("ui.shopping.applyRestock")}
-                        </button>
-                      </div>
-                    </Show>
-                    <Show when={panel().kind === "metadata"}>
-                      <div class="metadata-footer-actions">
-                        <button type="button" disabled={critical()} onClick={closeDrawer}>
-                          {workflow()("ui.actions.cancel")}
-                        </button>
-                        <button
-                          type="submit"
-                          form="metadata-editor"
-                          disabled={critical() || !metadataReady()}
-                        >
-                          {workflow()("ui.actions.apply")}
-                        </button>
-                      </div>
-                    </Show>
-                    <Show when={panel().kind === "production"}>
-                      <SaveButton type="submit" form="recipe-production" disabled={critical() || !mixReady()}>
-                        {(panel() as Extract<Panel, { kind: "production" }>).source.kind === "recipe"
-                          ? workflow()("ui.liquids.create")
-                          : text("save")}
-                      </SaveButton>
-                    </Show>
-                    <Show when={panel().kind === "premix-mix"}>
-                      <button type="submit" form="premix-stock-mix" disabled={critical() || !mixReady()}>
-                        <Icon name="reset" />
-                        {workflow()("ui.actions.mixFromStock")}
-                      </button>
-                    </Show>
-                    <Show when={panel().kind === "ingredient"}>
-                      <Show
-                        when={(panel() as Extract<Panel, { kind: "ingredient" }>).editing}
-                        fallback={
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const current = panel();
-                              if (current.kind === "ingredient") open({ ...current, editing: true });
-                            }}
-                          >
-                            <Icon name="edit" />
-                            {text("edit")}
-                          </button>
-                        }
-                      >
-                        <SaveButton type="submit" form="real-ingredient-editor" disabled={critical()}>
-                          {text("save")}
-                        </SaveButton>
-                      </Show>
-                    </Show>
-                  </>
-                }
-              >
-                <Show
-                  when={
-                    panel().kind === "shopping-intake"
-                      ? (panel() as Extract<Panel, { kind: "shopping-intake" }>)
-                      : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredIntakePanel
-                      loadFallback={drawerLoadStatus}
-                      bridge={props.bridge}
-                      ids={current.ids}
-                      language={preferences.value().language}
-                      text={text}
-                      workflow={workflow()}
-                      mount={() => overlays}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onPrepareClose={drawer.setPrepareClose}
-                      onPackageMode={setIntakePackages}
-                      onReady={setIntakeReady}
-                      onCommitted={refreshMixLists}
-                    />
-                  )}
-                </Show>
-                <Show when={panel().kind === "catalog"}>
-                  <DeferredCatalogPanel
-                    loadFallback={drawerLoadStatus}
-                    store={catalog}
-                    preferences={preferences.value()}
-                    onPreferences={preferences.update}
-                    text={text}
-                    workflow={workflow()}
-                    mount={() => overlays}
-                    onBusy={setCritical}
-                  />
-                </Show>
-                <Show when={panel().kind === "shopping-missing"}>
-                  <DeferredShoppingMissingPanel
-                    loadFallback={drawerLoadStatus}
-                    bridge={props.bridge}
-                    preferences={preferences.value()}
-                    text={text}
-                    workflow={workflow()}
-                    mount={() => overlays}
-                    onBusy={setCritical}
-                    onReady={setShoppingMissingReady}
-                    onCommitted={refreshShopping}
-                  />
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "packages" ? (panel() as Extract<Panel, { kind: "packages" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredPackagePanel
-                      loadFallback={drawerLoadStatus}
-                      bridge={props.bridge}
-                      selection={current.selection}
-                      language={preferences.value().language}
-                      text={text}
-                      workflow={workflow()}
-                      mount={() => overlays}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onPrepareClose={drawer.setPrepareClose}
-                      onCommitted={refreshMixLists}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "metadata" ? (panel() as Extract<Panel, { kind: "metadata" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredMetadataPanel
-                      loadFallback={drawerLoadStatus}
-                      mount={() => overlays}
-                      bridge={props.bridge}
-                      selection={current.selection}
-                      action={current.action}
-                      language={preferences.value().language}
-                      text={text}
-                      workflow={workflow()}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onDiscardBlocked={setDrawerDiscardBlocked}
-                      onReady={setMetadataReady}
-                      onCommitted={refreshMixLists}
-                      onApplied={() => {
-                        if (drawer.current() === current) drawer.close();
-                      }}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "exchange" ? (panel() as Extract<Panel, { kind: "exchange" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredExchangePanel
-                      loadFallback={(state) => (
-                        <ViewLoadStatus state={state} text={workflow()} source="exchange-load" />
-                      )}
-                      bridge={props.bridge}
-                      target={current.target}
-                      language={preferences.value().language}
-                      text={text}
-                      workflow={workflow()}
-                      mount={() => overlays}
-                      onBusy={setCritical}
-                      onDirty={drawer.setDirty}
-                      onReady={setExchangeReady}
-                      onCommitted={refreshExchange}
-                      onTemplates={() => navigation.selectSettings("importTemplates")}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "production" ? (panel() as Extract<Panel, { kind: "production" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredProductionPanel
-                      loadFallback={drawerLoadStatus}
-                      bridge={props.bridge}
-                      source={current.source}
-                      language={preferences.value().language}
-                      labels={text}
-                      massUnit={preferences.value().massUnit}
-                      massRounding={preferences.value().massRounding}
-                      text={workflow()}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onDiscardBlocked={setDrawerDiscardBlocked}
-                      onReady={setMixReady}
-                      onCommitted={(amount) => finishMix(current, amount)}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "premix-mix" ? (panel() as Extract<Panel, { kind: "premix-mix" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredPremixMixPanel
-                      loadFallback={drawerLoadStatus}
-                      bridge={props.bridge}
-                      massUnit={preferences.value().massUnit}
-                      massRounding={preferences.value().massRounding}
-                      recipeId={current.id}
-                      language={preferences.value().language}
-                      text={text}
-                      workflow={workflow()}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onDiscardBlocked={setDrawerDiscardBlocked}
-                      onReady={setMixReady}
-                      onCommitted={(result) => finishMix(current, result.targetMl)}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "atf-usage" ? (panel() as Extract<Panel, { kind: "atf-usage" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredAtfUsagePanel
-                      loadFallback={(state) => (
-                        <ViewLoadStatus state={state} text={workflow()} source="atf-usage-load" />
-                      )}
-                      bridge={props.bridge}
-                      ingredientId={current.id}
-                      language={preferences.value().language}
-                      onUpdated={() => void store.load()}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "shopping-details"
-                      ? (panel() as Extract<Panel, { kind: "shopping-details" }>)
-                      : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredShoppingDetailsPanel
-                      loadFallback={drawerLoadStatus}
-                      language={preferences.value().language}
-                      bridge={props.bridge}
-                      id={current.id}
-                      text={text}
-                      workflow={workflow()}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onReady={setShoppingDetailsReady}
-                      onCommitted={refreshShoppingDetails}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "liquid-details"
-                      ? (panel() as Extract<Panel, { kind: "liquid-details" }>)
-                      : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredLiquidDetailsPanel
-                      loadFallback={drawerLoadStatus}
-                      bridge={props.bridge}
-                      id={current.id}
-                      language={preferences.value().language}
-                      text={text}
-                      workflow={workflow()}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onReady={setLiquidReady}
-                      onHtmlMode={setLiquidHtmlMode}
-                      onCommitted={calculator.refreshLists}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={panel().kind === "details" ? (panel() as Extract<Panel, { kind: "details" }>) : null}
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredRecipeDetails
-                      loadFallback={drawerLoadStatus}
-                      bridge={props.bridge}
-                      massUnit={preferences.value().massUnit}
-                      massRounding={preferences.value().massRounding}
-                      packageManagementEnabled={calculator.context()?.recipePackageManagementEnabled ?? false}
-                      recipe={current.recipe}
-                      ingredients={store.rows()}
-                      text={text}
-                      workflow={workflow()}
-                      language={preferences.value().language}
-                    />
-                  )}
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "ingredient" ? (panel() as Extract<Panel, { kind: "ingredient" }>) : null
-                  }
-                  keyed
-                >
-                  {(current) => (
-                    <DeferredIngredientEditor
-                      bridge={props.bridge}
-                      loadFallback={(state) => (
-                        <ViewLoadStatus state={state} text={workflow()} source="ingredient-load" />
-                      )}
-                      mount={() => overlays}
-                      language={preferences.value().language}
-                      row={current.row}
-                      defaults={calculator.defaults()}
-                      editing={current.editing}
-                      context={store.context()!}
-                      text={workflow()}
-                      onDirty={drawer.setDirty}
-                      onBusy={setCritical}
-                      onDiscardBlocked={setDrawerDiscardBlocked}
-                      onSave={store.save}
-                    />
-                  )}
-                </Show>
-                <Show when={panel().kind === "calculator-notes"}>
-                  <CalculatorNotesPanel
-                    store={calculator}
-                    text={workflow()}
-                    blocked={busy() || maintenance.held()}
-                  />
-                </Show>
-                <Show when={panel().kind === "aroma-map-details"}>
-                  <DeferredAromaMapDetails
-                    loadFallback={(state) => (
-                      <ViewLoadStatus state={state} text={workflow()} source="aroma-map-details-load" />
-                    )}
-                    store={aromaMap}
-                    text={mapText()}
-                    language={language()}
-                    onCenter={(id) => {
-                      aromaMap.setCenter(id);
-                      drawer.close();
-                    }}
-                  />
-                </Show>
-                <Show when={panel().kind === "aroma-map-categories"}>
-                  <DeferredAromaMapCategories
-                    loadFallback={(state) => (
-                      <ViewLoadStatus state={state} text={workflow()} source="aroma-map-categories-load" />
-                    )}
-                    store={aromaMap}
-                    categories={store.context()?.categories.entries ?? []}
-                    text={mapText()}
-                    language={language()}
-                    disabled={busy() || features.data()?.values.aromaMapEnabled !== true}
-                  />
-                </Show>
-                <Show when={panel().kind === "aroma-map-combination"}>
-                  <DeferredAromaMapCombination
-                    loadFallback={(state) => (
-                      <ViewLoadStatus state={state} text={workflow()} source="aroma-map-combination-load" />
-                    )}
-                    rows={aromaMap.choices()?.rows ?? []}
-                    selectedIds={
-                      aromaMap.selection().combinationIds.length
-                        ? aromaMap.selection().combinationIds
-                        : aromaMap.selection().focusId &&
-                            aromaMap.nodeById(aromaMap.selection().focusId!)?.kind === "Flavor"
-                          ? [aromaMap.selection().focusId!]
-                          : []
-                    }
-                    excludedIds={preferences.value().aromaMapExcludedIds ?? []}
-                    text={mapText()}
-                    language={language()}
-                    disabled={busy() || aromaMap.pending() || !!aromaMap.confirmation()}
-                    onDirty={drawer.setDirty}
-                    onApply={aromaMap.setCombination}
-                  />
-                </Show>
-                <Show when={panel().kind === "aroma-map-exclusions"}>
-                  <DeferredAromaMapExclusions
-                    loadFallback={(state) => (
-                      <ViewLoadStatus state={state} text={workflow()} source="aroma-map-exclusions-load" />
-                    )}
-                    rows={aromaMap.choices()?.rows ?? []}
-                    excludedIds={preferences.value().aromaMapExcludedIds ?? []}
-                    text={mapText()}
-                    language={language()}
-                    disabled={busy() || !!preferences.error()}
-                    onChange={(aromaMapExcludedIds) =>
-                      preferences.update({ ...preferences.value(), aromaMapExcludedIds })
-                    }
-                  />
-                </Show>
-                <Show when={panel().kind === "statistics-filters"}>
-                  <DeferredStatisticsFilters
-                    loadFallback={drawerLoadStatus}
-                    store={statistics}
-                    preferences={statisticChoices()}
-                    language={preferences.value().language}
-                    text={statisticsText(preferences.value().language)}
-                    onPreferences={(statistics) => preferences.update({ ...preferences.value(), statistics })}
-                  />
-                </Show>
-                <Show
-                  when={
-                    panel().kind === "settings-list"
-                      ? (panel() as Extract<Panel, { kind: "settings-list" }>)
-                      : null
-                  }
-                >
-                  {(current) => (
-                    <Switch>
-                      <Match when={current().page === "manufacturers"}>
-                        <DeferredManufacturerPanel
-                          loadFallback={drawerLoadStatus}
-                          bridge={props.bridge}
-                          language={preferences.value().language}
-                          text={text}
-                          workflow={workflow()}
-                          mount={() => overlays}
-                          onDirty={drawer.setDirty}
-                          onBusy={setCritical}
-                          onCommitted={refreshShoppingDetails}
-                        />
-                      </Match>
-                      <Match when={current().page === "categories"}>
-                        <DeferredCategoryPanel
-                          loadFallback={drawerLoadStatus}
-                          bridge={props.bridge}
-                          language={preferences.value().language}
-                          text={text}
-                          workflow={workflow()}
-                          mount={() => overlays}
-                          onDirty={drawer.setDirty}
-                          onBusy={setCritical}
-                          onCommitted={refreshCategories}
-                        />
-                      </Match>
-                    </Switch>
-                  )}
-                </Show>
-              </Drawer>
-            )}
-          </Show>
+          <WorkspaceDrawer
+            drawer={drawer}
+            bridge={props.bridge}
+            availableWidth={available()}
+            mount={() => overlays}
+            text={text}
+            workflow={workflow()}
+            preferences={preferences}
+            store={store}
+            calculator={calculator}
+            catalog={catalog}
+            aromaMap={aromaMap}
+            mapText={mapText()}
+            mapEnabled={features.data()?.values.aromaMapEnabled === true}
+            statistics={statistics}
+            critical={critical()}
+            busy={busy()}
+            maintenanceHeld={maintenance.held()}
+            navigationBlocked={activity.blockedFor("navigation")}
+            onBusy={setCritical}
+            onDiscardBlocked={setDrawerDiscardBlocked}
+            onDiscard={() => {
+              if (!critical()) void drawerListActions.discard();
+            }}
+            onKeep={drawerListActions.keepEditing}
+            onClose={closeDrawer}
+            onOpen={open}
+            onOpenRecipe={navigation.openRecipeInCalculator}
+            onTemplates={() => navigation.selectSettings("importTemplates")}
+            onMix={finishMix}
+            refreshAfter={refreshCoordinator.refreshAfter}
+          />
           <Show when={navigation.pending()}>
             <SettingsLeavePrompt
               text={text}
@@ -1931,7 +1223,7 @@ export function Workspace(props: {
           text={networkText(preferences.value().language)}
           quietLoading={starting()}
         />
-        <UpdateStatus store={updates} text={updateText(language())} />
+        <UpdateStatus store={updates} text={updateText(language())} language={language()} />
         <InstallationStatus store={installation} text={updateText(language())} />
         <ScaleStatus store={scale} language={preferences.value().language} workflow={workflow()} />
         <Show when={preferences.error()}>

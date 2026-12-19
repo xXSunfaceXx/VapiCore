@@ -27,7 +27,8 @@ export function createBackupStore(
     | "exportDatabaseBackupZip"
   >,
   blocked: () => boolean,
-  onRestored: (status: ProfileStatus) => void
+  onRestored: (status: ProfileStatus) => void,
+  restoreBlocked: () => boolean = () => false
 ) {
   const operation = createOperation();
   const reader = createOperation();
@@ -113,6 +114,7 @@ export function createBackupStore(
     saved,
     active,
     blocked,
+    restoreBlocked,
     exportZip,
     busy: () => operation.busy() || reader.busy(),
     error: () => operation.error() ?? reader.error(),
@@ -141,7 +143,7 @@ export function createBackupStore(
       );
     },
     restore: (entry: BackupEntry) => {
-      if (active() || blocked() || disposed) return;
+      if (active() || blocked() || restoreBlocked() || disposed) return;
       setSaved(null);
       operation.clearError();
       setConfirmationKind("restore");
@@ -160,6 +162,7 @@ export function createBackupStore(
     confirm: async () => {
       const entry = confirmation();
       if (!entry || operation.busy() || pending() || blocked() || disposed) return;
+      if (confirmationKind() === "restore" && restoreBlocked()) return;
       await operation.runAction(() =>
         execute({
           kind: confirmationKind(),

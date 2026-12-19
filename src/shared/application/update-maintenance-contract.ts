@@ -7,7 +7,7 @@ export const installationChannel = "vapicore:update:installation";
 export const maintenanceRequestSchema = z.strictObject({
   requestId: z.uuid(),
   leaseId: z.uuid(),
-  action: z.enum(["prepare", "prepare-auto-lock", "verify", "release", "commit", "seal"])
+  action: z.enum(["prepare", "prepare-in-place", "prepare-auto-lock", "verify", "release", "commit", "seal"])
 });
 export const maintenanceReplySchema = maintenanceRequestSchema.extend({ allow: z.boolean() });
 export type MaintenanceRequest = z.infer<typeof maintenanceRequestSchema>;
