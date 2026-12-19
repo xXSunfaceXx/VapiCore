@@ -28,6 +28,7 @@ export const UPDATE_IDLE_TIMEOUT_MS = 30_000;
 export const UPDATE_DOWNLOAD_TIMEOUT_MS = 30 * 60_000;
 export const UPDATE_RELEASE_PAGE_MAX_BYTES = 2 * 1024 * 1024;
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
+export const isUpdateRedirect = (status: number) => redirectStatuses.has(status);
 
 type TransportCode =
   | "UPDATE_SOURCE_INVALID"
@@ -212,7 +213,7 @@ export function createUpdateTransport(options: {
             })
         );
         if (response.redirected) throw new UpdateTransportError("UPDATE_REDIRECT_REJECTED");
-        if (!redirectStatuses.has(response.status)) break;
+        if (!isUpdateRedirect(response.status)) break;
         if (listing) throw new UpdateTransportError("UPDATE_REDIRECT_REJECTED");
         cancelBody(response);
         url = redirect(response.headers.get("location"), url);

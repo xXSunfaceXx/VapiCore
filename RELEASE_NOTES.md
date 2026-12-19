@@ -1,5 +1,13 @@
 # VapiCore
 
+## v0.2.4 Beta (in Entwicklung)
+
+Wer 0.2.2 oder 0.2.3 nutzt, muss dieses Update einmal manuell installieren. Für Flatpak kannst du auch den VapiCore Flatpak Helper verwenden.
+
+### Fixes
+
+- Die Updatesuche kann den Weiterleitungen von GitHub und GitLab wieder folgen und die signierten Updateinformationen prüfen.
+
 ## v0.2.3 Beta
 
 ### Neuerungen

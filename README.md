@@ -35,6 +35,10 @@
 
 [Änderungen in 0.2.3 Beta](RELEASE_NOTES.md)
 
+**Hinweis zu 0.2.2 und 0.2.3**
+
+Die Updatesuche kann bei beiden Versionen fehlschlagen. Sobald 0.2.4 verfügbar ist, installiere sie bitte einmal manuell. Für Flatpak kannst du auch den [VapiCore Flatpak Helper][flatpak-helper] verwenden.
+
 | System     | Architektur           | Paket                         | Download                                             |
 | ---------- | --------------------- | ----------------------------- | ---------------------------------------------------- |
 | 🐧 Linux   | x64                   | Flatpak-Installation          | [GitHub][flatpak] · [GitLab][flatpak-gitlab]         |

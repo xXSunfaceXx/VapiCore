@@ -10,7 +10,7 @@ import type {
   AuthInfo
 } from "electron";
 import { createUpdateRequestPolicy, type UpdateSource } from "./update-source";
-import { UpdateTransportError } from "./update-transport";
+import { isUpdateRedirect, UpdateTransportError } from "./update-transport";
 
 type RequestDetails = Pick<
   OnBeforeRequestListenerDetails,
@@ -21,6 +21,7 @@ type Lease = {
   kind: "listing" | "asset";
   controller: AbortController;
   id?: number;
+  redirect?: Response | null;
   release: () => void;
 };
 const requestHeaders = (kind: Lease["kind"]) => ({
@@ -88,7 +89,27 @@ export function createUpdateSession(options: {
     callback(lease ? { requestHeaders: requestHeaders(lease.kind) } : { cancel: true });
   });
   session.webRequest.onHeadersReceived((details, callback) => {
-    if (!authorized(details)) {
+    const lease = authorized(details);
+    if (!lease) {
+      callback({ cancel: true });
+      return;
+    }
+    // Electron rejects manual redirects instead of returning the 3xx response.
+    // Stop Chromium here. Only the transport may validate and request the next URL.
+    if (isUpdateRedirect(details.statusCode)) {
+      const locations = Object.entries(details.responseHeaders ?? {})
+        .filter(([name]) => name.toLowerCase() === "location")
+        .flatMap(([, values]) => values);
+      const location = locations[0];
+      lease.redirect =
+        lease.kind === "asset" &&
+        lease.redirect === undefined &&
+        locations.length === 1 &&
+        location &&
+        location.length <= 8192 &&
+        /^[!-~]+$/.test(location)
+          ? new Response(null, { status: details.statusCode, headers: { location } })
+          : null;
       callback({ cancel: true });
       return;
     }
@@ -178,6 +199,10 @@ export function createUpdateSession(options: {
       const cancelled = controller.signal.aborted || signal.aborted || disposed;
       controller.abort();
       lease.release();
+      if (!cancelled && lease.redirect !== undefined) {
+        if (!lease.redirect) throw new UpdateTransportError("UPDATE_REDIRECT_REJECTED");
+        return lease.redirect;
+      }
       throw new UpdateTransportError(cancelled ? "UPDATE_CANCELLED" : "UPDATE_TRANSPORT_FAILED");
     }
   };

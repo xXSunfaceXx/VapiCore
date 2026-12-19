@@ -1,6 +1,6 @@
 {
   "name": "vapicore",
-  "version": "0.2.3-beta",
+  "version": "0.2.4-beta",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "VapiCore liquid mixing and inventory management",

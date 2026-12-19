@@ -35,6 +35,10 @@
 
 [Release notes in German](RELEASE_NOTES.md)
 
+**For users of 0.2.2 and 0.2.3**
+
+Both versions may fail to check for updates. Please install 0.2.4 manually once it is available. If you use Flatpak, you can also use the [VapiCore Flatpak Helper][flatpak-helper].
+
 | System     | Architecture          | Package                           | Download                                             |
 | ---------- | --------------------- | --------------------------------- | ---------------------------------------------------- |
 | 🐧 Linux   | x64                   | Flatpak bundle                    | [GitHub][flatpak] · [GitLab][flatpak-gitlab]         |
