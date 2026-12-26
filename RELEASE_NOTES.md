@@ -1,6 +1,6 @@
 # VapiCore
 
-## v0.2.5 Beta (in development)
+## v0.2.5 Beta
 
 If you use 0.2.2 or 0.2.3, install this update manually once. Flatpak users can also use the VapiCore Flatpak Helper.
 
