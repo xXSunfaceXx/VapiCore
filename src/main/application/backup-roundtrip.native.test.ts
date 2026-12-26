@@ -13,11 +13,15 @@ import { readBackupZip } from "./database-backup-zip.test-support";
 import { prepareProfileLocation } from "./profile-location";
 import { createProfileService, PROFILE_DATABASE_FILENAME, type ProfileService } from "./profile-service";
 
-function snapshot(profileDirectory: string) {
-  const db = openSqliteDatabase(path.join(profileDirectory, PROFILE_DATABASE_FILENAME), {
-    readonly: true,
-    fileMustExist: true
-  });
+function snapshot(profileDirectory: string, password?: string) {
+  const db = openSqliteDatabase(
+    path.join(profileDirectory, PROFILE_DATABASE_FILENAME),
+    {
+      readonly: true,
+      fileMustExist: true
+    },
+    password
+  );
   try {
     return {
       recipes: db.prepare("SELECT * FROM recipes ORDER BY rowid").all(),
@@ -36,6 +40,74 @@ function snapshot(profileDirectory: string) {
     db.close();
   }
 }
+
+it.for([true, false])(
+  "preserves costs, receipts, revisions and counters after enabling encryption (personal curves table: %s)",
+  async (curves, { onTestFinished }) => {
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "vc-backup-conversion-")));
+    const profileDirectory = path.join(directory, "profile");
+    const service = createProfileService({ profileDirectory });
+    onTestFinished(async () => {
+      await service.close();
+      fs.rmSync(directory, { recursive: true, force: true });
+    });
+    const password = randomUUID();
+    const mix = await prepareRecipe(service);
+    const receipt = await service.commitRecipeRemix(mix);
+    const inspect = (key?: string) => {
+      const db = openSqliteDatabase(
+        path.join(profileDirectory, PROFILE_DATABASE_FILENAME),
+        { fileMustExist: true },
+        key
+      );
+      try {
+        if (!key) db.exec("UPDATE sqlite_sequence SET seq = seq + 100");
+        return {
+          schema: db.prepare("SELECT type, name, sql FROM sqlite_schema ORDER BY type, name").all(),
+          counters: db.prepare("SELECT * FROM sqlite_sequence ORDER BY name").all(),
+          revisions: db.prepare("SELECT * FROM entity_revision_counter").all()
+        };
+      } finally {
+        db.close();
+      }
+    };
+    const expected = inspect();
+    const before = snapshot(profileDirectory);
+    await service.createBackup({ operationId: randomUUID() });
+    if (!curves) {
+      const [plain] = (await service.getBackups()).entries;
+      const db = openSqliteDatabase(path.join(profileDirectory, "backups", plain!.id), {
+        fileMustExist: true
+      });
+      try {
+        db.exec("DROP TABLE ingredient_recipe_curves");
+      } finally {
+        db.close();
+      }
+    }
+    await service.enableEncryption({ password });
+    const [backup] = (await service.getBackups()).entries;
+    const file = path.join(profileDirectory, "backups", backup!.id);
+    const original = fs.readFileSync(file);
+    expect(original.includes(Buffer.from("Grüner Apfel"))).toBe(false);
+    const fruit = (await service.listIngredients()).find((row) => row.id === "fruit")!;
+    await service.saveIngredients([{ ...fruit, cost_per_ml: 2 }]);
+    const operationId = randomUUID();
+    await service.restoreBackup(9, {
+      operationId,
+      backupId: backup!.id,
+      expectedRevision: backup!.revision,
+      confirmed: true
+    });
+    await service.completeBackupRestore(9, { operationId });
+    await service.unlock({ password });
+    expect(inspect(password)).toEqual(expected);
+    expect(snapshot(profileDirectory, password)).toEqual(before);
+    expect(await service.commitRecipeRemix(mix)).toEqual(receipt);
+    expect(snapshot(profileDirectory, password)).toEqual(before);
+    expect(fs.readFileSync(file).equals(original)).toBe(true);
+  }
+);
 
 async function prepareRecipe(service: ProfileService) {
   await service.setup({
@@ -106,7 +178,7 @@ async function prepareRecipe(service: ProfileService) {
 it("preserves a stocked batch and its receipt through restore, ZIP import and restart", async ({
   onTestFinished
 }) => {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "vc-backup-roundtrip-")));
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), "vc-backup-roundtrip-")));
   const services: ProfileService[] = [];
   onTestFinished(async () => {
     for (const service of services) await service.close();

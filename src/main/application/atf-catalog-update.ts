@@ -8,14 +8,14 @@ import type { VapiDB } from "../db";
 import { ATF_CURVE_BATCH_SIZE, fetchAtfCatalogCurves, fetchAtfCatalogPage } from "../atf-service";
 import type { AtfCatalogRow } from "../../shared/types";
 import { ATF_MAX_AUTOMATIC_WAIT_MS, AtfRequestError, isRetryableAtfError } from "../atf-http";
-import { normalizeManufacturerLabel } from "../stash-import";
+import { normalizeManufacturerIdentityLabel } from "../../shared/manufacturer";
 import { checkAtfSignal, createAtfUpdateScheduler, waitAtfDelay } from "./atf-update-scheduler";
 import { type CatalogJob, type CatalogUpdateSelection } from "../../shared/application/network-contract";
 
 const vendorKey = (name: string | null, abbreviation: string | null) => {
-  const abbr = normalizeManufacturerLabel(abbreviation ?? "").trim();
+  const abbr = normalizeManufacturerIdentityLabel(abbreviation ?? "").trim();
   if (abbr) return "abbr:" + abbr.toUpperCase();
-  const label = normalizeManufacturerLabel(name ?? "").trim();
+  const label = normalizeManufacturerIdentityLabel(name ?? "").trim();
   return label ? "name:" + label.toLowerCase() : "";
 };
 const invalid = () =>
@@ -274,7 +274,7 @@ export async function updateAtfCatalog(deps: {
         saved.flatMap((id) => owners.get(id) ?? [])
       );
     }
-    if (skippedStatistics === 0 && unmatchedIngredients === 0) {
+    if (updatedStatistics > 0 && skippedStatistics === 0 && unmatchedIngredients === 0) {
       await deps.access((db) => db.setAtfSyncMeta("statistics_completed_at", new Date().toISOString()));
     }
   }

@@ -709,9 +709,11 @@ label.check-field {
   color: var(--muted);
 }
 .calculator-inactive-field input:disabled {
+  cursor: not-allowed;
+}
+.calculator-inactive-field input:disabled:not([aria-invalid="true"]) {
   color: var(--muted);
   opacity: 0.55;
-  cursor: not-allowed;
 }
 .calculator-steep {
   grid-area: steep;

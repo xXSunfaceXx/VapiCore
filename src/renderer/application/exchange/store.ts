@@ -12,7 +12,13 @@ import type {
   ExchangeResult,
   ExchangeExport
 } from "../../../shared/application/exchange-contract";
-import { isUncertainErrorCode, ApplicationError, createOperation, unwrap } from "../operation";
+import {
+  isUncertainErrorCode,
+  ApplicationError,
+  createOperation,
+  createCommittedRefresh,
+  unwrap
+} from "../operation";
 export const recipeNameKey = (name: string) => name.trim().normalize("NFC").toLocaleLowerCase("en-US");
 export function createExchangeStore(
   bridge: ProfileBridge,
@@ -55,16 +61,7 @@ export function createExchangeStore(
     skipped: number;
     unresolved: number;
   } | null>(null);
-  const [refreshFailed, setRefreshFailed] = createSignal(false);
-  const refresh = async () => {
-    if (disposed) return;
-    setRefreshFailed(false);
-    try {
-      await onCommitted();
-    } catch {
-      if (!disposed) setRefreshFailed(true);
-    }
-  };
+  const { refresh, refreshFailed } = createCommittedRefresh(onCommitted, () => disposed);
   const locked = () => operation.busy() || pending() !== null;
   onCleanup(() => {
     disposed = true;

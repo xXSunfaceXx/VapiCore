@@ -12,24 +12,12 @@ import {
 import { csvImportError } from "../shared/utils/csv";
 import { encodeUserError } from "../shared/user-error";
 import { densityFromCarrier, roundTo } from "../shared/utils/math";
-import { normalizeIdentityText, normalizeTextSlug } from "../shared/utils/text-normalize";
-import { canonicalFlavorKey } from "../shared/flavor-identity";
+import { normalizeTextSlug } from "../shared/utils/text-normalize";
 import { inferCarrierFromNameAndUrl, inferKindFromName, parseNicStrengthFromName } from "./import-inference";
 import { assertImportRowLimit, importFileLimitBytes } from "./import-limits";
 import { normalizeManufacturerIdentityKey, normalizeManufacturerIdentityLabel } from "../shared/manufacturer";
 import { createImportKindMismatchError } from "../shared/import-kind-mismatch";
 import { classifyCsvImportDocument, classifyJsonImportDocument } from "./import-document-kind";
-
-export const normalizeManufacturerKey = (value: string) => {
-  return normalizeManufacturerIdentityKey(value);
-};
-
-export const normalizeManufacturerLabel = (value: string) => {
-  return normalizeManufacturerIdentityLabel(value);
-};
-
-export const normalizeFlavorNameKey = normalizeIdentityText;
-export { canonicalFlavorKey };
 
 type AtfFlavorStashItem = {
   id?: number | string | null;
@@ -199,7 +187,7 @@ const atfItemToIngredientRow = (
   const name = toText(item.name);
   if (!name) return null;
 
-  const manufacturer = normalizeManufacturerLabel(toText(item.vendor)) || "ATF";
+  const manufacturer = normalizeManufacturerIdentityLabel(toText(item.vendor)) || "ATF";
   const rawId = item.id ?? null;
   const idPart =
     rawId !== null && rawId !== undefined && String(rawId).trim() !== ""
@@ -400,7 +388,7 @@ export function parseElrFlavorStashJson(filePath: string): {
       return;
     }
     const manufacturerRaw = pickText(rec, ["manufacturer", "vendor", "brand", "maker", "mfg", "company"]);
-    const manufacturer = normalizeManufacturerLabel(manufacturerRaw) || "ELR";
+    const manufacturer = normalizeManufacturerIdentityLabel(manufacturerRaw) || "ELR";
     const sourceIdRaw = pickText(rec, ["id", "flavorId", "flavourId", "flavor_id", "flavour_id"]);
     const sourceId = sourceIdRaw || `${buildIdSlug(manufacturer)}-${buildIdSlug(name)}-${index + 1}`;
     const url = pickText(rec, ["url", "link", "flavor_url", "flavour_url"]) || null;
@@ -446,10 +434,13 @@ const parseElrFlavorField = (rawValue: string, manufacturer: string) => {
   }
   const beforeVendor = raw.slice(0, vendorMatch.index).trim();
   const vendorRaw = (vendorMatch[1] ?? "").trim();
-  if (manufacturer && normalizeManufacturerKey(manufacturer) !== normalizeManufacturerKey(vendorRaw)) {
+  if (
+    manufacturer &&
+    normalizeManufacturerIdentityKey(manufacturer) !== normalizeManufacturerIdentityKey(vendorRaw)
+  ) {
     return { name: raw, manufacturer };
   }
-  const vendor = normalizeManufacturerLabel(vendorRaw) || vendorRaw.toUpperCase();
+  const vendor = normalizeManufacturerIdentityLabel(vendorRaw) || vendorRaw.toUpperCase();
   return {
     name: beforeVendor || raw,
     manufacturer: vendor
@@ -502,7 +493,8 @@ export function parseElrFlavorStashCsv(filePath: string): {
   for (let i = 1; i < table.length; i += 1) {
     const cells = table[i] ?? [];
     const flavorRaw = readCsvCell(cells, idxFlavor);
-    const vendorFromColumn = idxVendor >= 0 ? normalizeManufacturerLabel(readCsvCell(cells, idxVendor)) : "";
+    const vendorFromColumn =
+      idxVendor >= 0 ? normalizeManufacturerIdentityLabel(readCsvCell(cells, idxVendor)) : "";
     const parsedFlavor = parseElrFlavorField(flavorRaw, vendorFromColumn);
     const name = parsedFlavor.name.trim();
     if (!name) {
@@ -643,7 +635,7 @@ export function parseVccFlavorStashCsv(filePath: string): {
     }
 
     const manufacturerRaw = decodeHtmlEntities(readCsvCell(cells, idxManufacturer)).trim();
-    const manufacturer = normalizeManufacturerLabel(manufacturerRaw) || manufacturerRaw || "VCC";
+    const manufacturer = normalizeManufacturerIdentityLabel(manufacturerRaw) || manufacturerRaw || "VCC";
     const url = normalizeVccFlavorUrl(decodeHtmlEntities(readCsvCell(cells, idxUrl)), sourceId);
     const purchaseCost = numOrNull(readCsvCell(cells, idxPrice), "VCC", i + 1, "price");
     const amount = numOrNull(readCsvCell(cells, idxAmount), "VCC", i + 1, "amount");

@@ -26,7 +26,7 @@
     "restarting": "VapiCore startet mit dem gewählten Datenordner neu …",
     "newProfile": "Im gewählten leeren Ordner wird ein separates Profil eingerichtet.",
     "existingProfile": "Das vorhandene Profil wird geöffnet. Bei Verschlüsselung ist eine erneute Entsperrung nötig.",
-    "confirmLocation": "Zu {{directory}} wechseln? {{kind}} Die bisherigen Daten bleiben unverändert. Es wird nichts kopiert oder verschoben.",
+    "confirmLocation": "Zu {{directory}} wechseln? {{kind}} Gespeicherte Daten bleiben am bisherigen Ort. Beim Neustart gehen ungespeicherte Eingaben in allen Fenstern verloren.",
     "launchControlled": "Dieser Speicherort wird beim Start festgelegt. Ändere dafür die Startauswahl.",
     "changed": "Die Ordnerauswahl hat sich geändert. Wähle den Ordner erneut.",
     "pending": "Der Wechsel ist noch nicht bestätigt. Wiederhole denselben Auftrag, erst danach weiterarbeiten.",
@@ -36,7 +36,7 @@
     "copied": "Pfad kopiert.",
     "copyFailed": "Der Pfad konnte nicht kopiert werden.",
     "chooseDatabase": "Datenbank wählen",
-    "confirmDatabase": "Datenbank „{{name}}“ öffnen? VapiCore wird neu gestartet. Geschützte Datenbanken müssen erneut entsperrt werden.",
+    "confirmDatabase": "Datenbank „{{name}}“ öffnen? Beim Neustart gehen ungespeicherte Eingaben in allen Fenstern verloren. Geschützte Datenbanken musst du erneut entsperren.",
     "databaseProfileRequired": "Wähle die Datenbank im Profilordner eines VapiCore-Datenordners. Einzelne Datenbankdateien kannst du beim Einrichten eines neuen Datenordners übernehmen."
   },
   "en": {
@@ -66,7 +66,7 @@
     "restarting": "VapiCore is restarting with the selected data directory …",
     "newProfile": "A separate profile will be set up in the selected empty directory.",
     "existingProfile": "The existing profile will be opened. An encrypted profile must be unlocked again.",
-    "confirmLocation": "Switch to {{directory}}? {{kind}} Your current data stays unchanged. Nothing will be copied or moved.",
+    "confirmLocation": "Switch to {{directory}}? {{kind}} Saved data stays in its current location. Restarting discards unsaved changes in all windows.",
     "launchControlled": "This location is set at launch. Change the launch selection to use another location.",
     "changed": "The directory selection has changed. Choose the directory again.",
     "pending": "The switch is not yet confirmed. Retry the same request before continuing.",
@@ -76,7 +76,7 @@
     "copied": "Path copied.",
     "copyFailed": "The path could not be copied.",
     "chooseDatabase": "Choose database",
-    "confirmDatabase": "Open database “{{name}}”? VapiCore will restart. Protected databases must be unlocked again.",
+    "confirmDatabase": "Open database “{{name}}”? Restarting discards unsaved changes in all windows. You’ll need to unlock protected databases again.",
     "databaseProfileRequired": "Choose the database in the profile folder of a VapiCore data folder. Individual database files can be imported when setting up a new data folder."
   },
   "fr": {
@@ -106,7 +106,7 @@
     "restarting": "VapiCore redémarre avec le dossier de données sélectionné …",
     "newProfile": "Un profil distinct sera configuré dans le dossier vide sélectionné.",
     "existingProfile": "Le profil existant sera ouvert. Un profil chiffré doit être déverrouillé à nouveau.",
-    "confirmLocation": "Utiliser {{directory}} ? {{kind}} Vos données actuelles restent inchangées. Rien ne sera copié ni déplacé.",
+    "confirmLocation": "Utiliser {{directory}} ? {{kind}} Les données enregistrées restent à leur emplacement actuel. Au redémarrage, les saisies non enregistrées seront perdues dans toutes les fenêtres.",
     "launchControlled": "Cet emplacement est défini au lancement. Modifiez le choix au lancement pour changer d’emplacement.",
     "changed": "Le choix du dossier a changé. Sélectionnez à nouveau le dossier.",
     "pending": "Le changement n’est pas encore confirmé. Réessayez la même opération avant de continuer.",
@@ -116,7 +116,7 @@
     "copied": "Chemin copié.",
     "copyFailed": "Le chemin n’a pas pu être copié.",
     "chooseDatabase": "Choisir une base de données",
-    "confirmDatabase": "Ouvrir la base « {{name}} » ? VapiCore va redémarrer. Les bases protégées doivent être déverrouillées à nouveau.",
+    "confirmDatabase": "Ouvrir la base « {{name}} » ? Au redémarrage, les saisies non enregistrées seront perdues dans toutes les fenêtres. Vous devrez déverrouiller à nouveau les bases protégées.",
     "databaseProfileRequired": "Choisissez la base dans le dossier de profil d’un dossier de données VapiCore. Les fichiers isolés peuvent être importés lors de la configuration d’un nouveau dossier de données."
   },
   "es": {
@@ -145,7 +145,7 @@
     "restarting": "VapiCore se está reiniciando con la carpeta de datos seleccionada…",
     "newProfile": "Se creará un perfil independiente en la carpeta vacía seleccionada.",
     "existingProfile": "Se abrirá el perfil existente. Los perfiles cifrados deberán desbloquearse de nuevo.",
-    "confirmLocation": "¿Cambiar a {{directory}}? {{kind}} Tus datos actuales permanecerán sin cambios. No se copiará ni moverá nada.",
+    "confirmLocation": "¿Cambiar a {{directory}}? {{kind}} Los datos guardados se quedan en su ubicación actual. Al reiniciar perderás los cambios sin guardar de todas las ventanas.",
     "launchControlled": "Esta ubicación se establece al iniciar. Cambia la selección de inicio para utilizar otra ubicación.",
     "changed": "La selección de la carpeta ha cambiado. Vuelve a elegirla.",
     "pending": "El cambio aún no está confirmado. Reintenta la misma solicitud antes de continuar.",
@@ -155,7 +155,7 @@
     "copied": "Ruta copiada.",
     "copyFailed": "No se ha podido copiar la ruta.",
     "chooseDatabase": "Elegir base de datos",
-    "confirmDatabase": "¿Abrir la base de datos «{{name}}»? VapiCore se reiniciará. Las bases de datos protegidas deberán desbloquearse de nuevo.",
+    "confirmDatabase": "¿Abrir la base de datos «{{name}}»? Al reiniciar perderás los cambios sin guardar de todas las ventanas. Tendrás que volver a desbloquear las bases de datos protegidas.",
     "databaseProfileRequired": "Elige la base de datos de la carpeta profile dentro de una carpeta de datos de VapiCore. Los archivos de base de datos individuales pueden importarse al configurar una carpeta de datos nueva.",
     "cancel": "Cancelar"
   }

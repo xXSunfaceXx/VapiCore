@@ -1,6 +1,7 @@
 import { buildStatisticsChartData } from "../../components/statistics/statistics-chart-data";
 import { statisticsBucketLabel } from "../../../shared/statistics-date-range";
 import { MONEY_MICROS_PER_UNIT } from "../../../shared/domain/money/fixed-point";
+import { premixLineKeys } from "../../../shared/application/function-colors-contract";
 import type { ReadyStatistics, StatisticsPreferences } from "../../../shared/application/statistics-contract";
 import type { Language } from "../../labels";
 import type { StatisticsText } from "./text";
@@ -14,15 +15,7 @@ export type StatisticsSeries = {
   dashed?: boolean;
   valueLabels?: string[];
 };
-const premixColors = [
-  "var(--stats-flavor)",
-  "var(--stats-pg)",
-  "var(--stats-vg)",
-  "var(--stats-total)",
-  "var(--stats-vpg)",
-  "var(--stats-premix)",
-  "var(--stats-nicotine)"
-];
+const premixColors = premixLineKeys.map((key) => `var(--stats-${key})`);
 const premixColor = (recipeId: string) => {
   let hash = 2166136261;
   for (const character of recipeId) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
@@ -128,7 +121,7 @@ export function statisticsPresentation(
     {
       key: "mixing",
       label: text(incomplete ? "knownMixingCost" : "mixingCost"),
-      color: "var(--stats-vg)",
+      color: "var(--stats-mixingCost)",
       values: costKeys.map((key) => costs.get(key)?.micros ?? null),
       valueLabels: costKeys.map((key) => {
         const p = costs.get(key);
@@ -144,7 +137,7 @@ export function statisticsPresentation(
     {
       key: "purchases",
       label: text("purchases"),
-      color: "var(--stats-pg)",
+      color: "var(--stats-purchases)",
       values: costKeys.map((key) =>
         purchases.get(key)?.knownCount ? purchases.get(key)!.knownMicros : null
       ),
@@ -187,7 +180,7 @@ export function statisticsPresentation(
       {
         key: "mixing",
         label: text(incomplete ? "knownMixingCost" : "mixingCost"),
-        color: "var(--stats-vg)",
+        color: "var(--stats-mixingCost)",
         values: data.cost.mixingMicros,
         valueLabels: data.cost.points.map((point) =>
           point.micros === null

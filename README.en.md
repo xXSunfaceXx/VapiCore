@@ -33,7 +33,7 @@
 
 ## 📥 Downloads · v0.2.4 Beta
 
-[Release notes in German](RELEASE_NOTES.md)
+[Release notes for 0.2.4 Beta (German)](RELEASE_NOTES.md#v024-beta) · [0.2.5 Beta is in development](RELEASE_NOTES.md#v025-beta-in-development)
 
 **For users of 0.2.2 and 0.2.3**
 
@@ -67,7 +67,7 @@ Both versions may fail to check for updates. Please install 0.2.4 manually this 
 [mac-intel]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.4-beta/VapiCore-0.2.4-beta-darwin-x64.dmg
 [mac-intel-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.4-beta/downloads/VapiCore-0.2.4-beta-darwin-x64.dmg
 
-[GitHub releases](https://github.com/xXSunfaceXx/VapiCore/releases) · [GitLab releases](https://gitlab.com/xXSunfaceXx/VapiCore/-/releases) · [Release notes (German)](RELEASE_NOTES.md) · [Build from source (German)](BUILDING.md)
+[GitHub releases](https://github.com/xXSunfaceXx/VapiCore/releases) · [GitLab releases](https://gitlab.com/xXSunfaceXx/VapiCore/-/releases) · [Release notes](RELEASE_NOTES.md) · [Build from source (German)](BUILDING.md)
 
 > **macOS** · Testing of FIDO2 and OpenPGP keys on Intel and Apple Silicon is still limited. [Let us know](https://github.com/xXSunfaceXx/VapiCore/issues) how setup and unlocking work for you. Include your Mac's chip, macOS version and key model. Please keep PINs, key files and personal details private.
 
@@ -143,3 +143,6 @@ The offline manual is available under **Settings → Manual**.
 [GitHub](https://github.com/xXSunfaceXx/VapiCore) · [GitLab](https://gitlab.com/xXSunfaceXx/VapiCore) · [Build guide (German)](BUILDING.md)
 
 VapiCore and its original [Vapimoji](licenses/Vapimoji-AGPL-3.0-or-later.txt) are licensed under the [AGPL-3.0 or later](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for other components.
+
+- [All The Flavors](https://alltheflavors.com/) retains all rights to its flavor catalog and logo.
+- [Vapicon](https://vapicon.de/) retains all rights to its logo.

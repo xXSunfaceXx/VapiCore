@@ -58,12 +58,19 @@ export function createStorageStore(
   const [loading, setLoading] = createSignal(false);
   let disposed = false;
   let assignmentsChanged = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const [timer, setTimer] = createSignal<ReturnType<typeof setTimeout>>();
   const cancelTimer = () => {
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      timer = undefined;
-    }
+    clearTimeout(timer());
+    setTimer(undefined);
+  };
+  const schedule = () => {
+    clearTimeout(timer());
+    setTimer(
+      setTimeout(() => {
+        void flush();
+        setTimer(undefined);
+      }, 280)
+    );
   };
   onCleanup(() => {
     disposed = true;
@@ -84,6 +91,7 @@ export function createStorageStore(
     );
   const valid = (row: StorageDraft) =>
     storageEditSchema.safeParse(rowValues(row)).success && !missing(row) && !duplicateCode(row);
+  const savable = (row: StorageDraft) => changed(row) && valid(row);
   const locked = () => operation.busy() || pending() !== null || refreshFailed();
   const fieldsLocked = () =>
     loading() || !context() || refreshFailed() || Boolean(pending() && !operation.busy());
@@ -164,7 +172,7 @@ export function createStorageStore(
           if (disposed || refreshFailed()) return;
         }
         while (!disposed && context()) {
-          const row = rows.find((entry) => changed(entry) && valid(entry));
+          const row = rows.find(savable);
           if (!row) break;
           await execute({
             version: 2,
@@ -178,21 +186,13 @@ export function createStorageStore(
         if (committed) await refresh();
       }
     });
-    if (
-      !disposed &&
-      !refreshFailed() &&
-      !operation.error() &&
-      !pending() &&
-      rows.some((row) => changed(row) && valid(row))
-    ) {
-      cancelTimer();
-      timer = setTimeout(() => void flush(), 280);
-    }
+    if (!disposed && !refreshFailed() && !operation.error() && !pending() && rows.some(savable)) schedule();
   };
   return {
     rows,
     context,
     dirty,
+    autosaveQueued: () => timer() !== undefined && rows.some(savable),
     locked,
     fieldsLocked,
     pending,
@@ -239,8 +239,8 @@ export function createStorageStore(
       if (index < 0) return;
       setRows(index, patch);
       setSaved(false);
-      cancelTimer();
-      if (!operation.error()) timer = setTimeout(() => void flush(), 280);
+      if (operation.error()) cancelTimer();
+      else schedule();
     },
     remove: async (id: string) => {
       if (disposed || refreshFailed()) return;
@@ -266,8 +266,7 @@ export function createStorageStore(
         });
         await refresh();
       });
-      if (!disposed && !refreshFailed() && !operation.error() && dirty() && !pending())
-        timer = setTimeout(() => void flush(), 280);
+      if (!disposed && !refreshFailed() && !operation.error() && dirty() && !pending()) schedule();
     },
     flush,
     refresh: () => operation.runAction(refresh)

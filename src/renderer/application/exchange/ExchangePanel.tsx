@@ -225,6 +225,7 @@ export function ExchangePanel(props: {
             data-import-name={row.index}
             aria-describedby={store.conflicts().has(row.index) ? "exchange-rename-" + row.index : undefined}
             aria-label={copy("name") + ": " + row.name}
+            placeholder={props.workflow("ui.recipe.namePlaceholder")}
             aria-invalid={store.conflicts().has(row.index) || undefined}
             maxlength={512}
             value={store.names()[row.index] ?? row.name}

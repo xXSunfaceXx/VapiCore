@@ -59,13 +59,7 @@ export function Setup(props: {
   });
   const location = createLocationStore(
     untrack(() => props.bridge),
-    () =>
-      operation.busy() ||
-      totp.enabled() ||
-      importActive() ||
-      password().length > 0 ||
-      repeat().length > 0 ||
-      step() !== 0,
+    () => operation.busy() || totp.busy() || totp.enabled() || importActive() || step() !== 0,
     (status) => props.onReady(status),
     () => props.theme
   );
@@ -172,13 +166,7 @@ export function Setup(props: {
             bridge={props.bridge}
             language={props.language}
             theme={props.theme}
-            blocked={
-              operation.busy() ||
-              totp.enabled() ||
-              location.active() ||
-              password().length > 0 ||
-              repeat().length > 0
-            }
+            blocked={operation.busy() || totp.busy() || totp.enabled() || location.active()}
             chooseLabel={props.text("setupChooseDatabase")}
             onActive={setImportActive}
             onReady={props.onReady}
@@ -263,6 +251,7 @@ export function Setup(props: {
                 {props.text("setupDatabaseName")}
                 <input
                   name="setup-database-file"
+                  placeholder={DEFAULT_DATABASE_FILENAME}
                   maxLength={120}
                   value={databaseFileName()}
                   onInput={(event) => setDatabaseFileName(event.currentTarget.value)}
@@ -297,6 +286,7 @@ export function Setup(props: {
                 <label>
                   <input
                     name="setup-password"
+                    placeholder={props.text("passwordPlaceholder")}
                     type="password"
                     aria-labelledby="setup-password-heading"
                     aria-describedby="setup-password-hint"
@@ -311,6 +301,7 @@ export function Setup(props: {
                   {props.text("ui.setup.passwordRepeatLabel")}
                   <input
                     name="setup-repeat"
+                    placeholder={props.text("ui.setup.passwordRepeatLabel")}
                     type="password"
                     aria-describedby="setup-password-hint"
                     autocomplete="new-password"

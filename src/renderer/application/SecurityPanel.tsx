@@ -439,6 +439,7 @@ export function SecurityPanel(props: {
                             <input
                               type="password"
                               name="security-password"
+                              placeholder={props.text("passwordPlaceholder")}
                               autocomplete="current-password"
                               maxLength={256}
                               required
@@ -462,6 +463,7 @@ export function SecurityPanel(props: {
                               maxLength={256}
                               required
                               value={newPassword()}
+                              placeholder={props.text("ui.settings.dbNewPassword")}
                               onInput={(event) => setNewPassword(event.currentTarget.value)}
                             />
                           </label>
@@ -474,6 +476,7 @@ export function SecurityPanel(props: {
                               maxLength={256}
                               required
                               value={repeat()}
+                              placeholder={props.text("ui.setup.passwordRepeatLabel")}
                               onInput={(event) => setRepeat(event.currentTarget.value)}
                             />
                           </label>

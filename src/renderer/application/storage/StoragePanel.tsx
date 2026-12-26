@@ -71,6 +71,7 @@ export function StoragePanel(props: {
       content: (row) => (
         <input
           data-storage-name={row.id}
+          placeholder={props.workflow("storageNameExample")}
           aria-label={props.workflow("ui.storageManager.container")}
           maxlength={24}
           value={row.name}
@@ -88,6 +89,7 @@ export function StoragePanel(props: {
       content: (row) => (
         <input
           data-storage-code={row.id}
+          placeholder="B1"
           aria-label={props.workflow("ui.storageManager.code")}
           style={storageBadgeColors(row.color, row.text_color)}
           maxlength={3}
@@ -194,7 +196,7 @@ export function StoragePanel(props: {
   createEffect(() => {
     props.onDirty(store.dirty() || deleting() !== null);
     props.onBusy(store.busy());
-    props.onDiscardBlocked?.(store.pending() !== null);
+    props.onDiscardBlocked?.(store.pending() !== null || store.autosaveQueued());
   });
   onCleanup(() => {
     props.onDirty(false);

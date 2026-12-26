@@ -233,6 +233,7 @@ export function DatabaseFactorSettings(props: {
               <input
                 type="password"
                 name="factor-password"
+                placeholder={props.text("passwordPlaceholder")}
                 autocomplete="current-password"
                 required
                 maxLength={256}

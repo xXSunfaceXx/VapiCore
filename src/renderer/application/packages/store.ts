@@ -9,7 +9,13 @@ import type {
   PackageEntry,
   PackageSelection
 } from "../../../shared/application/packages-contract";
-import { isUncertainErrorCode, ApplicationError, createOperation, unwrap } from "../operation";
+import {
+  isUncertainErrorCode,
+  ApplicationError,
+  createOperation,
+  createCommittedRefresh,
+  unwrap
+} from "../operation";
 import { mergePackageDrafts, packageChanged, packageDraft, packageValues, type PackageDraft } from "./model";
 export function createPackageStore(
   bridge: ProfileBridge,
@@ -31,18 +37,15 @@ export function createPackageStore(
   const [loading, setLoading] = createSignal(false);
   const [review, setReview] = createSignal(false);
   const [saved, setSaved] = createSignal(false);
-  const [refreshFailed, setRefreshFailed] = createSignal(false);
   // Acknowledged batch edits need a fresh owner revision before another write.
   let acknowledged: PackageEntry[] = [];
   const [savingEdits, setSavingEdits] = createSignal(false);
   let saving: Promise<void> | undefined;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const [timer, setTimer] = createSignal<ReturnType<typeof setTimeout>>();
   let disposed = false;
   const pause = () => {
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      timer = undefined;
-    }
+    clearTimeout(timer());
+    setTimer(undefined);
   };
   onCleanup(() => {
     disposed = true;
@@ -73,6 +76,7 @@ export function createPackageStore(
     )
   );
   const currentDirty = createMemo(() => checks().some((check) => check().changed));
+  const hasSavableChanges = () => checks().some((check) => check().changed && check().entry);
   // An owner is cached only while it has unsaved entries. Its copy is immutable until reopened.
   const dirty = createMemo(() => Boolean(pending()) || currentDirty() || drafts().size > 0);
   const invalid = createMemo(() => checks().some((check) => !check().entry));
@@ -98,15 +102,7 @@ export function createPackageStore(
       setContext(next);
     });
   };
-  const refresh = async () => {
-    if (disposed) return;
-    setRefreshFailed(false);
-    try {
-      await onCommitted();
-    } catch {
-      if (!disposed) setRefreshFailed(true);
-    }
-  };
+  const { refresh, refreshFailed } = createCommittedRefresh(onCommitted, () => disposed);
   const read = (id: string) => unwrap(bridge.getPackageContext({ group: targets.group, id }));
   const execute = async (command: PackageCommand | PackageBatchCommand) => {
     setPending(command);
@@ -141,9 +137,14 @@ export function createPackageStore(
     }
   };
   const schedule = () => {
-    pause();
-    if (!disposed && !operation.error() && !review() && !pending() && !acknowledged.length)
-      timer = setTimeout(() => void flush(), 280);
+    if (disposed || operation.error() || review() || pending() || acknowledged.length) return pause();
+    clearTimeout(timer());
+    setTimer(
+      setTimeout(() => {
+        void flush();
+        setTimer(undefined);
+      }, 280)
+    );
   };
   const nextCommand = (owner: PackageContext): PackageCommand | PackageBatchCommand | null => {
     const changes: PackageBatchCommand["owners"][number]["changes"] = [];
@@ -195,8 +196,7 @@ export function createPackageStore(
       saving = undefined;
       setSavingEdits(false);
     }
-    if (!disposed && !operation.error() && checks().some((check) => check().changed && check().entry))
-      schedule();
+    if (!disposed && !operation.error() && hasSavableChanges()) schedule();
   };
   const prepareClose: PrepareDrawerClose = async () => {
     if (saving) await saving;
@@ -327,6 +327,7 @@ export function createPackageStore(
     reorderAvailable,
     count: targets.ids.length,
     prepareClose,
+    autosaveQueued: () => timer() !== undefined && hasSavableChanges(),
     dirty,
     currentDirty,
     missing,

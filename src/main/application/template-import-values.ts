@@ -2,7 +2,7 @@ import type { VapiDB } from "../db";
 import type { IngredientRow } from "../../shared/types";
 import { canonicalFlavorKey } from "../../shared/flavor-identity";
 import { atfCatalogIdentityMatches, atfFlavorSlugFromUrl } from "../../shared/atf-identity";
-import { buildAtfFlavorUrlFromSlug } from "../atf-service";
+import { buildAtfFlavorUrlFromSlug } from "../atf-flavor-url";
 import { readCalculatorDefaults } from "./calculator-state-service";
 import { ExchangeError } from "./exchange-error";
 import type { ImportTemplateIngredientMetadata } from "../../shared/application/import-template";

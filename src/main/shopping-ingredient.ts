@@ -4,8 +4,9 @@ import type { VapiDB } from "./db";
 import { ingredientRowSchema } from "../shared/contracts/database-records";
 import { PG_DENSITY_G_PER_ML } from "../shared/constants";
 import { flavorIdentityMatches } from "../shared/flavor-identity";
-import { buildAtfFlavorUrlFromSlug } from "./atf-service";
-import { normalizeFlavorNameKey, normalizeManufacturerKey } from "./stash-import";
+import { buildAtfFlavorUrlFromSlug } from "./atf-flavor-url";
+import { normalizeIdentityText } from "../shared/utils/text-normalize";
+import { normalizeManufacturerIdentityKey } from "../shared/manufacturer";
 
 export const shoppingIdentityMatches = (
   left: Pick<ShoppingListRow, "name" | "manufacturer">,
@@ -32,7 +33,7 @@ export const parseShoppingIngredientSnapshot = (row: ShoppingListRow): Ingredien
     const fallbackName = String(row.name ?? "").trim() || "Flavor";
     const fallbackManufacturer = String(row.manufacturer ?? "").trim() || "ATF";
     return {
-      id: `shopping:${normalizeManufacturerKey(fallbackManufacturer)}:${normalizeFlavorNameKey(fallbackName) || "flavor"}`,
+      id: `shopping:${normalizeManufacturerIdentityKey(fallbackManufacturer)}:${normalizeIdentityText(fallbackName) || "flavor"}`,
       name: fallbackName,
       manufacturer: fallbackManufacturer,
       kind: "Flavor",

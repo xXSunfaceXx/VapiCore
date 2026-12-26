@@ -6,7 +6,7 @@ import { captureUpdatePath, readUpdateJson, readUpdateRelease } from "./update-r
 import { resolveRuntimeUpdateTarget } from "./update-runtime";
 import {
   createUpdateVerifier,
-  createUpdateReceiptVerifier,
+  verifyMacUpdateReceipt,
   selectUpdateArtifact,
   verifyUpdateArtifact
 } from "./update-verification";
@@ -306,10 +306,7 @@ export function createMacMaintenance(
       throw recovery();
     const proof = Buffer.from(plan.envelope, "base64");
     if (proof.toString("base64") !== plan.envelope) throw recovery();
-    const manifest = createUpdateReceiptVerifier(current.release.keys)(proof);
-    const artifact = manifest.artifacts.find(
-      (file) => file.platform === "darwin" && file.arch === plan.target.arch && file.format === "dmg"
-    );
+    const { manifest, artifact } = verifyMacUpdateReceipt(current.release.keys, proof, plan.target.arch);
     if (
       !artifact ||
       manifest.version !== plan.version ||

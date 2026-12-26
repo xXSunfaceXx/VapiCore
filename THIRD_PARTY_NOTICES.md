@@ -6,7 +6,16 @@ VapiCore source is licensed under [AGPL-3.0-or-later](LICENSE). The `licenses/` 
 
 Vapimoji is VapiCore’s collection of original artwork, including its aroma category icons, menu tabs, action icons and aroma map nodes. The artwork is licensed under AGPL-3.0-or-later. See the [Vapimoji copyright and license notice](licenses/Vapimoji-AGPL-3.0-or-later.txt) for the covered assets and author.
 
-The 207 original aroma illustrations are in `category-icons/vapimoji/`. Their SVG descriptions reference Noto Emoji as a visual style. The All the Flavors and Vapicon partner logos are outside the Vapimoji license. Third-party designs and trademarks remain subject to their respective owners’ rights.
+The 207 original aroma illustrations are in `category-icons/vapimoji/`. Their SVG descriptions reference Noto Emoji as a visual style. Third-party designs and trademarks remain subject to their respective owners’ rights.
+
+## Flavor catalog and logos
+
+- [All The Flavors](https://alltheflavors.com/) retains all rights to its flavor catalog and both the light and dark versions of its logo.
+- [Vapicon](https://vapicon.de/) retains all rights to its logo.
+
+VapiCore’s AGPL license does not cover the ATF catalog or either logo.
+
+The ATF catalog includes flavors, manufacturer information and available usage statistics. VapiCore bundles an offline snapshot in `resources/atf-catalog-seed.ndjson`, copied to `dist/core/atf-catalog-seed.ndjson` in the packaged application.
 
 ## Third-party category icons
 
@@ -50,10 +59,6 @@ Database backup ZIP export uses **yazl 3.3.1** and **buffer-crc32**. Their MIT c
 The native core uses **better-sqlite3-multiple-ciphers** 13.2.0, MIT licensed by Mahesh Bandara Wijerathna, Joshua Wise and Ulrich Telle. Its unchanged license is retained in `licenses/Better-SQLite3-Multiple-Ciphers-MIT.txt`. The installed package also contains its SQLite and encryption source notices.
 
 Node dependency licenses remain included with the installed packages. Production packaging must preserve their applicable notices.
-
-## Bundled ATF catalog
-
-The public flavor catalog, manufacturer information and available usage statistics originate from [All the Flavors](https://alltheflavors.com/). VapiCore bundles an offline snapshot in `resources/atf-catalog-seed.ndjson`, copied to `dist/core/atf-catalog-seed.ndjson` in the packaged application.
 
 ## QR recipe cards
 

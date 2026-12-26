@@ -1,3 +1,4 @@
+import { buildAtfFlavorUrlFromSlug } from "./atf-flavor-url";
 import { net } from "electron";
 import { z } from "zod";
 import type { AtfCatalogRow, AtfFlavorStats } from "../shared/types";
@@ -254,9 +255,6 @@ const ensureAtfBodyIsUsable = (bodyText: string, contextLabel: string) => {
     );
   }
 };
-
-export const buildAtfFlavorUrlFromSlug = (slugValue: string) =>
-  `https://alltheflavors.com/flavor/${encodeURIComponent(slugValue.trim())}`;
 
 const extractAtfFlavorSlugFromUrl = (sourceUrl: string) => {
   const parsed = new URL(sourceUrl);

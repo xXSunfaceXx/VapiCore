@@ -53,7 +53,6 @@ import { ViewLoadStatus } from "./ViewLoadStatus";
 import type { CopyEntryQr } from "./exchange/ExchangeActions";
 import { exchangeActionError, recipeQrText } from "./exchange/common-text";
 import { CategoryImages } from "../components/CategoryImages";
-import { colorText } from "./colors/text";
 import { functionColorVariables } from "./colors/presentation";
 import { functionColors } from "../../shared/application/function-colors-contract";
 import { createListSession } from "./lists/state";
@@ -97,7 +96,7 @@ import { workflowText, errorText } from "./text";
 import { SettingsLeavePrompt } from "../components/SettingsLeavePrompt";
 import { createWorkspaceNavigation, type PageDestination } from "../workspace-navigation";
 import { StatusBar, StatusMessage } from "../status/Status";
-import { formatCalculation } from "../format-number";
+import { createMixFeedback, MixStatus } from "./MixFeedback";
 import { createIngredientStore } from "./ingredients/store";
 import { createPreferences } from "./preferences";
 import { ApplicationError, createOperation, unwrap } from "./operation";
@@ -107,8 +106,6 @@ import { createWorkspaceListActions } from "./workspace-list-actions";
 import { createCalculatorStore } from "./calculator/store";
 import { CalculatorPage } from "./calculator/CalculatorPage";
 import { MassUnitSettings } from "./settings/MassUnitSettings";
-
-type MixingPanel = Extract<Panel, { kind: "production" | "premix-mix" }>;
 
 export function Workspace(props: {
   bridge: ProfileBridge;
@@ -188,14 +185,13 @@ export function Workspace(props: {
   const pageLoadStatus = (state: ViewLoadState) => (
     <ViewLoadStatus state={state} text={workflow()} source="page-view-load" />
   );
-  const mixDraft = () => calculator.dirty() || baseMix.dirty();
+  const formWritePending = () => storageDiscardBlocked() || drawerDiscardBlocked();
   const mixUnresolved = () => calculator.retryPending() || Boolean(baseMix.pending());
   const activity = createWorkspaceActivity({
     runtimeSettings: () => runtimeSettings.active(),
     resets: () => resets.active(),
     diagnostics: () => diagnostics.active(),
     files: () => files.active(),
-    filesDirty: () => files.dirty(),
     location: () => location.active(),
     backups: () => backups.active(),
     translations: () => translations.active(),
@@ -207,16 +203,13 @@ export function Workspace(props: {
     shopping: () => shopping.busy(),
     critical,
     settingsCritical,
-    settingsDirty,
+    formWritePending,
     operation: () => operation.busy(),
     ingredients: () => store.busy(),
     calculator: () => calculator.busy(),
     mixRetry: mixUnresolved,
-    calculatorPersistence: () => calculator.persistence.pending(),
     baseMix: () => baseMix.busy(),
-    mixDraft,
     storage: storageBusy,
-    storageDirty,
     drawerOpen: () => drawer.current() !== null,
     preferencesPending: () => preferences.pending(),
     maintenance: () => maintenance.held()
@@ -244,24 +237,7 @@ export function Workspace(props: {
     catalogOpen: () => drawer.current()?.kind === "catalog"
   });
   const refreshMixLists = () => refreshCoordinator.refreshAfter("mix");
-  const [mixReceipt, setMixReceipt] = createSignal<{
-    kind: MixingPanel["kind"];
-    amount: number;
-    refreshFailed: boolean;
-  }>();
-  const refreshAfterMix = async (kind: MixingPanel["kind"], amount: number) => {
-    const receipt = { kind, amount, refreshFailed: false };
-    setMixReceipt(receipt);
-    try {
-      await refreshMixLists();
-    } catch {
-      setMixReceipt((current) => (current === receipt ? { ...receipt, refreshFailed: true } : current));
-    }
-  };
-  const finishMix = (current: MixingPanel, amount: number) => {
-    if (drawer.current() === current) drawer.close();
-    void refreshAfterMix(current.kind, amount);
-  };
+  const mixFeedback = createMixFeedback(drawer, refreshMixLists);
   const refreshStorageLists = (assignmentsChanged: boolean) =>
     refreshCoordinator.refreshAfter(assignmentsChanged ? "storage-assignments" : "storage-context");
   const refreshExchange = () => refreshCoordinator.refreshAfter("exchange");
@@ -291,8 +267,7 @@ export function Workspace(props: {
   const backups = createBackupStore(
     untrack(() => props.bridge),
     () => activity.blockedFor("backups"),
-    (status) => props.onStatus(status),
-    () => mixDraft() || files.dirty()
+    (status) => props.onStatus(status)
   );
   const location = createLocationStore(
     untrack(() => props.bridge),
@@ -305,7 +280,7 @@ export function Workspace(props: {
   );
   const open = (panel: Panel) =>
     void drawer.beforeLeave(() => {
-      if (busy()) return;
+      if (busy() || pageBlocked()) return;
       drawerListActions.cancel();
       drawer.open(panel);
     });
@@ -448,8 +423,11 @@ export function Workspace(props: {
         if (installation.state().phase === "recovery-required" && !installation.state().error)
           void installation.recover();
       });
-  createEffect(() => props.onCritical(busy() || preferences.pending() || calculator.persistence.pending()));
-  const otherUnsavedChanges = () =>
+  const cachingDraft = () => calculator.persistence.pending() && !calculator.persistence.error();
+  createEffect(() => props.onCritical(busy() || preferences.pending() || cachingDraft()));
+  // Guard a direct window reload separately from a confirmed profile transition.
+  const unsavedAtClose = () =>
+    calculator.persistence.error() !== null ||
     runtimeSettings.active() ||
     resets.active() ||
     diagnostics.confirmation() ||
@@ -464,17 +442,22 @@ export function Workspace(props: {
     storageDirty() ||
     listActions.pending() !== null ||
     features.pending() !== null;
-  const refreshBlocked = () => otherUnsavedChanges() || mixUnresolved();
-  const sessionChangeBlocked = () => otherUnsavedChanges() || mixDraft();
-  createEffect(() => props.onDirty(otherUnsavedChanges() || baseMix.dirty()));
+  createEffect(() => props.onDirty(unsavedAtClose() || baseMix.dirty() || mixUnresolved()));
+  const writePending = () => formWritePending() || mixUnresolved();
+  const maintenanceBlocked = () =>
+    busy() ||
+    writePending() ||
+    updates.busy() ||
+    network.uncertain() ||
+    network.data()?.job.phase === "running" ||
+    Boolean(navigation.pending());
   const lockDisabled = () =>
     !props.status.encrypted ||
     maintenance.held() ||
-    busy() ||
+    installation.busy() ||
+    installation.state().profileClosed ||
     preferences.pending() ||
-    calculator.persistence.pending() ||
-    sessionChangeBlocked() ||
-    Boolean(navigation.pending());
+    maintenanceBlocked();
   const networkPermissionDisabled = () => maintenance.held() || network.permissionDisabled();
   const toggleNetworkPermission = () => {
     if (networkPermissionDisabled()) return;
@@ -500,19 +483,11 @@ export function Workspace(props: {
 
   const maintenanceReady = () =>
     preferences.loaded() && calculator.persistence.ready() && Boolean(store.context());
-  const maintenanceBlocked = (preserveDrafts: boolean) =>
-    busy() ||
-    updates.busy() ||
-    (preserveDrafts ? refreshBlocked() : sessionChangeBlocked()) ||
-    Boolean(navigation.pending()) ||
-    drawer.current() !== null ||
-    network.data()?.job.phase === "running";
-  // Unsubmitted drafts may be discarded only for the user's opt-in background lock.
-  // Pending or uncertain writes retain their operation identities until resolved.
+  // Background locking may also dismiss unanswered confirmations. Submitted
+  // commands and queued autosaves must finish before the session can end.
   const automaticLockCanDiscard = () =>
     props.status.encrypted &&
-    !storageDiscardBlocked() &&
-    !drawerDiscardBlocked() &&
+    !writePending() &&
     !critical() &&
     !settingsCritical() &&
     !storageBusy() &&
@@ -522,9 +497,7 @@ export function Workspace(props: {
     !store.busy() &&
     !shopping.busy() &&
     !calculator.busy() &&
-    !calculator.retryPending() &&
     !baseMix.busy() &&
-    !baseMix.pending() &&
     !runtimeSettings.busy() &&
     !runtimeSettings.pending() &&
     !resets.busy() &&
@@ -549,14 +522,11 @@ export function Workspace(props: {
     !updates.busy() &&
     !installation.busy() &&
     !installation.state().profileClosed;
+  // An invalid or unsent RAM snapshot is still just an edit. A preference
+  // write changes the database and must be acknowledged before switching.
+  const settled = () => !preferences.pending() && !preferences.error() && !cachingDraft();
   const automaticLockReady = () =>
-    maintenanceReady() &&
-    !maintenance.held() &&
-    automaticLockCanDiscard() &&
-    !preferences.pending() &&
-    !calculator.persistence.pending() &&
-    !preferences.error() &&
-    !calculator.persistence.error();
+    maintenanceReady() && !maintenance.held() && automaticLockCanDiscard() && settled();
   const maintenance = createRendererMaintenance({
     ready: maintenanceReady,
     blocked: maintenanceBlocked,
@@ -564,11 +534,7 @@ export function Workspace(props: {
     flush: async () => {
       await Promise.all([preferences.flush(), calculator.persistence.flush()]);
     },
-    settled: () =>
-      !preferences.pending() &&
-      !preferences.error() &&
-      !calculator.persistence.pending() &&
-      !calculator.persistence.error()
+    settled
   });
   createEffect(() => {
     if (!lockDisabled()) setTrayLockBlocked(0);
@@ -613,7 +579,7 @@ export function Workspace(props: {
     subscribe: (receive) => window.vapiDesktop?.onWorkspaceChanged?.(receive),
     network: network.load,
     blocked: () =>
-      !preferences.loaded() || busy() || refreshBlocked() || maintenance.held() || preferences.pending(),
+      !preferences.loaded() || busy() || writePending() || maintenance.held() || preferences.pending(),
     refresh: (kinds, revision, active) =>
       operation.runAction(async () => {
         if (kinds.has("preferences") || kinds.has("settings")) await preferences.load();
@@ -652,7 +618,10 @@ export function Workspace(props: {
       <div
         class="app-shell application-shell"
         classList={{ "detached-workspace": detachedWithoutNavigation() }}
-        style={{ ...appearance.style(), ...functionColorVariables(functionColors(preferences.value())) }}
+        style={{
+          ...appearance.style(),
+          ...functionColorVariables(functionColors(preferences.value()), appearance.mode())
+        }}
         data-theme={appearance.mode()}
         data-palette={appearance.palette().id}
         data-density={preferences.value().density}
@@ -746,7 +715,7 @@ export function Workspace(props: {
                     language={language()}
                     text={text}
                     workflow={workflow()}
-                    blocked={maintenance.held() || drawer.current() !== null}
+                    blocked={pageBlocked()}
                     loadFallback={(state) => (
                       <ViewLoadStatus state={state} text={workflow()} source="base-mix-load" />
                     )}
@@ -762,16 +731,15 @@ export function Workspace(props: {
                     workflow={workflow()}
                     mount={() => overlays}
                     onPreferences={preferences.update}
-                    pickerDisabled={maintenance.held() || drawer.current() !== null}
+                    pickerDisabled={pageBlocked()}
                     onHtmlNotes={() => open({ kind: "calculator-notes" })}
                     onPickRecipe={(id) => {
-                      if (!busy() && !drawer.current() && !calculator.confirmReplace())
-                        void calculator.open(id);
+                      if (!busy() && !pageBlocked() && !calculator.confirmReplace()) void calculator.open(id);
                     }}
                     storage={store.context()?.storage ?? []}
                     categories={store.context()?.categories.entries ?? []}
                     onSave={(confirm) => {
-                      if (!busy() && !drawer.dirty()) void calculator.save(confirm);
+                      if (!busy() && !pageBlocked()) void calculator.save(confirm);
                     }}
                   />
                 </Match>
@@ -799,9 +767,9 @@ export function Workspace(props: {
                         onMixRecipe={(id) => open({ kind: "production", source: { kind: "recipe", id } })}
                         onMixPremix={(id) => open({ kind: "premix-mix", id })}
                         onDetails={(id, liquid) => {
-                          if (busy() || drawer.dirty()) return;
-                          if (liquid) open({ kind: "liquid-details", id });
-                          else
+                          if (liquid) return open({ kind: "liquid-details", id });
+                          void drawer.beforeLeave(() => {
+                            if (busy() || pageBlocked()) return;
                             void operation.runAction(async () => {
                               const detail = await unwrap(props.bridge.getRecipe({ id }));
                               if (detail) {
@@ -809,6 +777,7 @@ export function Workspace(props: {
                                 drawer.open({ kind: "details", recipe: detail });
                               }
                             });
+                          });
                         }}
                       />
                     )}
@@ -915,9 +884,7 @@ export function Workspace(props: {
                       text={mapText()}
                       workflow={workflow()}
                       mount={() => overlays}
-                      blocked={
-                        busy() || (drawer.current()?.kind === "aroma-map-combination" && drawer.dirty())
-                      }
+                      blocked={busy() || pageBlocked()}
                       onExclusions={() => open({ kind: "aroma-map-exclusions" })}
                       onCategories={() => open({ kind: "aroma-map-categories" })}
                       onCombination={() => open({ kind: "aroma-map-combination" })}
@@ -991,9 +958,7 @@ export function Workspace(props: {
                     lockDisabled={lockDisabled()}
                     blocked={
                       baseMix.busy() ||
-                      Boolean(baseMix.pending()) ||
-                      calculator.retryPending() ||
-                      drawer.current() !== null ||
+                      writePending() ||
                       critical() ||
                       operation.busy() ||
                       preferences.pending() ||
@@ -1070,7 +1035,8 @@ export function Workspace(props: {
                     loadFallback={pageLoadStatus}
                     title={text("colors")}
                     value={functionColors(preferences.value())}
-                    text={colorText(preferences.value().language)}
+                    mode={appearance.mode()}
+                    language={language()}
                     onChange={(functionColors) =>
                       preferences.update({ ...preferences.value(), functionColors })
                     }
@@ -1166,7 +1132,7 @@ export function Workspace(props: {
             onOpen={open}
             onOpenRecipe={navigation.openRecipeInCalculator}
             onTemplates={() => navigation.selectSettings("importTemplates")}
-            onMix={finishMix}
+            onMix={mixFeedback.finish}
             refreshAfter={refreshCoordinator.refreshAfter}
           />
           <Show when={navigation.pending()}>
@@ -1285,35 +1251,7 @@ export function Workspace(props: {
           </StatusMessage>
         </Show>
         <ListActionStatus store={listActions} text={text} workflow={workflow()} />
-        <Show when={mixReceipt()} keyed>
-          {(receipt) => (
-            <StatusMessage
-              level={receipt.refreshFailed ? "warning" : "success"}
-              source={receipt.kind === "production" ? "production-result" : "premix-result"}
-              actions={
-                receipt.refreshFailed
-                  ? [
-                      {
-                        id: "refresh",
-                        label: workflow()("refresh"),
-                        run: () => void refreshAfterMix(receipt.kind, receipt.amount),
-                        disabled: busy()
-                      }
-                    ]
-                  : undefined
-              }
-            >
-              {receipt.refreshFailed
-                ? workflow()("metadataRefreshFailed")
-                : workflow()(
-                    receipt.kind === "production" ? "ui.recipeMix.completed" : "ui.premixMix.completed",
-                    {
-                      amount: formatCalculation(receipt.amount, language())
-                    }
-                  )}
-            </StatusMessage>
-          )}
-        </Show>
+        <MixStatus feedback={mixFeedback} busy={busy()} language={language()} workflow={workflow()} />
         <Show when={qrCopied()}>
           <StatusMessage source="qr-direct-copy" level="success">
             {recipeQrText(preferences.value().language)("status.qrCopySuccess")}
@@ -1336,7 +1274,7 @@ export function Workspace(props: {
         <Show when={trayLockBlocked()} keyed>
           {(_request) => (
             <StatusMessage level="warning" source="tray-lock-blocked">
-              {workflow()("closeBlocked")}
+              {workflow()("workspaceBusy")}
             </StatusMessage>
           )}
         </Show>

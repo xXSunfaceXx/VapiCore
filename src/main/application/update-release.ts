@@ -39,7 +39,7 @@ const releaseSchema = z.strictObject({
     version: updateVersionSchema,
     channel: updateChannelSchema,
     platform: updatePlatformSchema,
-    arch: updateArchitectureSchema,
+    arch: updateArchitectureSchema.or(z.literal("universal")),
     format: z.enum(["appimage", "nsis", "dmg", "tar", "flatpak"]),
     macBuildNumber: z.number().int().positive().max(2147483647).optional()
   }),
@@ -121,6 +121,17 @@ export const readUpdateRelease = (resourcesDirectory: string) => {
     const file = readUpdateJson(filename, 16 * 1024);
     const parsed = releaseSchema.parse(file.value);
     if (parsed.build.channel === "stable" && semver.prerelease(parsed.build.version)) throw invalid();
+    // Only the local Mac bundle uses this marker. Staging and update targets stay CPU-specific.
+    const universal = parsed.build.arch === "universal";
+    if (
+      universal &&
+      (process.platform !== "darwin" ||
+        parsed.build.platform !== "darwin" ||
+        parsed.build.format !== "dmg" ||
+        !parsed.build.macBuildNumber)
+    )
+      throw invalid();
+    const arch = updateArchitectureSchema.parse(universal ? process.arch : parsed.build.arch);
     const keys = Object.freeze(
       parsed.keys.map((entry) => {
         const bytes = Buffer.from(entry.publicKey, "base64");
@@ -137,7 +148,7 @@ export const readUpdateRelease = (resourcesDirectory: string) => {
     );
     createUpdateVerifier(keys);
     return Object.freeze({
-      build: Object.freeze(parsed.build),
+      build: Object.freeze({ ...parsed.build, arch }),
       primary: Object.freeze(parsed.primary),
       mirror: parsed.mirror ? Object.freeze(parsed.mirror) : undefined,
       keys,

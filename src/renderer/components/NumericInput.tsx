@@ -8,6 +8,7 @@ export type NumericInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 
 /** Numeric editing through the existing input callback; wheel changes require focus. */
 export function NumericInput(props: NumericInputProps) {
   const [local, attributes] = splitProps(props, ["wheelStep", "onFocus", "onBlur", "onInput", "onKeyDown"]);
+  const placeholder = () => attributes.placeholder ?? "0";
   let hiddenZero: string | null = null;
   createRenderEffect(() => {
     // An external load/reset supersedes the temporary presentation of the old value.
@@ -28,8 +29,9 @@ export function NumericInput(props: NumericInputProps) {
   return (
     <input
       {...attributes}
+      placeholder={placeholder()}
       data-numeric-input
-      data-zero-placeholder={parseDecimalInput(attributes.placeholder ?? "") === 0 || undefined}
+      data-zero-placeholder={parseDecimalInput(placeholder()) === 0 || undefined}
       data-wheel-step={local.wheelStep}
       onFocus={(event) => {
         const field = event.currentTarget;

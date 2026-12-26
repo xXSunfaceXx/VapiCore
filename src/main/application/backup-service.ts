@@ -3,7 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import type { VapiDB } from "../db";
 import { DbBackupRestoreError, type createDbBackupService } from "../db-backup-service";
-import { FACTOR_SUFFIX } from "../database-factor/crypto";
+import { DatabaseFactorError, FACTOR_SUFFIX } from "../database-factor/crypto";
 import {
   DB_BACKUP_SETTINGS_DB_KEY,
   parseStoredDbBackupInterval,
@@ -224,6 +224,7 @@ export function createBackupManager(deps: {
         await deps.service.restoreBackup(entry.id);
         return { cleanupRequired: false };
       } catch (error) {
+        if (error instanceof DatabaseFactorError) throw new BackupError("BACKUP_ACCESS_CHANGED");
         if (error instanceof DbBackupRestoreError) {
           if (error.recovery === "cleanup-required") return { cleanupRequired: true };
           if (error.recovery !== "previous-database-restored")

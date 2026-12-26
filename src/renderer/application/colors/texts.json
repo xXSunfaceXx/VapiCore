@@ -6,7 +6,7 @@
     "labels.typeColor.VG": "VG",
     "labels.typeColor.Other": "VPG",
     "ui.settings.typeColors": "Rechner Farben",
-    "ui.settings.defaultColors": "Standardfarben",
+    "ui.settings.defaultColors": "Farben zurücksetzen",
     "ui.settings.steepRowColorsTitle": "Reifezeit-Stil",
     "ui.settings.steepRowColorsHint": "Stelle hier ein welche Farben deine Reifezeitstufen haben sollen.",
     "ui.settings.steepFreshColor": "Start",
@@ -27,7 +27,11 @@
     "ui.recipe.dayPlural": "{{days}} Tage",
     "ui.recipe.hourSingular": "{{hours}} Std",
     "ui.recipe.hourPlural": "{{hours}} Std",
-    "ui.shopping.owned": "Im Besitz"
+    "ui.shopping.owned": "Im Besitz",
+    "ui.settings.statisticsTitle": "Statistik",
+    "ui.settings.totalLine": "Gesamtlinie",
+    "ui.settings.premixLinesHint": "Jeder Premix behält seine Linienfarbe aus dieser Palette.",
+    "ui.settings.premixLine": "Premix-Linie {{number}}"
   },
   "en": {
     "labels.typeColor.Nicotine": "Nicotine",
@@ -36,7 +40,7 @@
     "labels.typeColor.VG": "VG",
     "labels.typeColor.Other": "VPG",
     "ui.settings.typeColors": "Calculator colors",
-    "ui.settings.defaultColors": "Default colors",
+    "ui.settings.defaultColors": "Reset colors",
     "ui.settings.steepRowColorsTitle": "Steep style",
     "ui.settings.steepRowColorsHint": "Choose the colors for your steeping stages.",
     "ui.settings.steepFreshColor": "Start",
@@ -57,7 +61,11 @@
     "ui.recipe.dayPlural": "{{days}} days",
     "ui.recipe.hourSingular": "{{hours}} hour",
     "ui.recipe.hourPlural": "{{hours}} hours",
-    "ui.shopping.owned": "Owned"
+    "ui.shopping.owned": "Owned",
+    "ui.settings.statisticsTitle": "Statistics",
+    "ui.settings.totalLine": "Total line",
+    "ui.settings.premixLinesHint": "Each premix keeps its assigned line color from this palette.",
+    "ui.settings.premixLine": "Premix line {{number}}"
   },
   "fr": {
     "labels.typeColor.Nicotine": "Nicotine",
@@ -66,7 +74,7 @@
     "labels.typeColor.VG": "VG",
     "labels.typeColor.Other": "VPG",
     "ui.settings.typeColors": "Couleurs du calculateur",
-    "ui.settings.defaultColors": "Couleurs par défaut",
+    "ui.settings.defaultColors": "Réinitialiser les couleurs",
     "ui.settings.steepRowColorsTitle": "Style de maturation",
     "ui.settings.steepRowColorsHint": "Choisissez les couleurs des étapes de maturation.",
     "ui.settings.steepFreshColor": "Début",
@@ -87,7 +95,11 @@
     "ui.recipe.dayPlural": "{{days}} jours",
     "ui.recipe.hourSingular": "{{hours}} heure",
     "ui.recipe.hourPlural": "{{hours}} heures",
-    "ui.shopping.owned": "Possédé"
+    "ui.shopping.owned": "Possédé",
+    "ui.settings.statisticsTitle": "Statistiques",
+    "ui.settings.totalLine": "Courbe du total",
+    "ui.settings.premixLinesHint": "Chaque prémix conserve la couleur de courbe qui lui est attribuée dans cette palette.",
+    "ui.settings.premixLine": "Courbe de prémix {{number}}"
   },
   "es": {
     "labels.typeColor.Nicotine": "Nicotina",
@@ -96,7 +108,7 @@
     "labels.typeColor.VG": "VG",
     "labels.typeColor.Other": "VPG",
     "ui.settings.typeColors": "Colores de la calculadora",
-    "ui.settings.defaultColors": "Colores predeterminados",
+    "ui.settings.defaultColors": "Restablecer colores",
     "ui.settings.steepRowColorsTitle": "Estilo de maceración",
     "ui.settings.steepRowColorsHint": "Elige los colores para las etapas de maceración.",
     "ui.settings.steepFreshColor": "Inicio",
@@ -117,6 +129,10 @@
     "ui.recipe.dayPlural": "{{days}} días",
     "ui.recipe.hourSingular": "{{hours}} hora",
     "ui.recipe.hourPlural": "{{hours}} horas",
-    "ui.shopping.owned": "Ya lo tienes"
+    "ui.shopping.owned": "Ya lo tienes",
+    "ui.settings.statisticsTitle": "Estadísticas",
+    "ui.settings.totalLine": "Línea del total",
+    "ui.settings.premixLinesHint": "Cada premezcla mantiene el color de línea que se le asigna en esta paleta.",
+    "ui.settings.premixLine": "Línea de premezcla {{number}}"
   }
 }

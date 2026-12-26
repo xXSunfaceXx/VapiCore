@@ -219,6 +219,7 @@ export function WorkspaceDrawer(props: {
                 mount={props.mount}
                 onDirty={props.drawer.setDirty}
                 onBusy={props.onBusy}
+                onDiscardBlocked={props.onDiscardBlocked}
                 onPrepareClose={props.drawer.setPrepareClose}
                 onCommitted={() => props.refreshAfter("mix")}
               />

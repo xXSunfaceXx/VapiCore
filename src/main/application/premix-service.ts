@@ -1,4 +1,5 @@
 import type { VapiDB } from "../db";
+import { MixPreviewChangedError } from "../mix-preview-error";
 import { createPremixStockMixService } from "../premix-stock-mix-service";
 import { premixCommandSchema, premixCommitSchema } from "../../shared/application/premix-contract";
 import { unavailablePremixSources } from "../../shared/application/premix-sources";
@@ -35,14 +36,10 @@ const unavailableSources = (db: VapiDB, command: PremixMixCommand) =>
 export function previewPremixMix(db: VapiDB, input: unknown, inventoryAutomationEnabled: boolean) {
   const command = premixCommandSchema.parse(input);
   requirePremixStock(db, command.recipeId);
-  const unavailable = unavailableSources(db, command);
-  const preview = createPremixStockMixService({
+  return createPremixStockMixService({
     db,
     inventoryAutomationEnabled: () => inventoryAutomationEnabled
   }).previewMix(command);
-  return unavailable.length
-    ? { ...preview, canCommit: false, errors: [...preview.errors, "premixSourceUnavailable"] }
-    : preview;
 }
 
 export function commitPremixMix(db: VapiDB, input: unknown, inventoryAutomationEnabled: boolean) {
@@ -50,10 +47,12 @@ export function commitPremixMix(db: VapiDB, input: unknown, inventoryAutomationE
   return db.runIdempotentMutation("flat-premix-mix", command.operationId, command, () => {
     requirePremixStock(db, command.recipeId);
     if (unavailableSources(db, command).length) {
-      throw new Error("Premix mix: preview changed. Selected source is no longer available.");
+      throw new MixPreviewChangedError(
+        "Premix mix: preview changed. Selected source is no longer available."
+      );
     }
     if (db.getRecipePackageManagementStatus().enabled !== Boolean(command.outputPackage)) {
-      throw new Error("Premix mix: preview changed. Package management changed.");
+      throw new MixPreviewChangedError("Premix mix: preview changed. Package management changed.");
     }
     return createPremixStockMixService({
       db,

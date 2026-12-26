@@ -2,6 +2,8 @@ import { createMemo, For, splitProps, type JSX } from "solid-js";
 import type { StorageContainerRow } from "../../../shared/types";
 import { createSelectBinding } from "../../components/createSelectBinding";
 
+export const STORAGE_POSITION_EXAMPLE = "A1";
+
 export type StorageChoice = Pick<StorageContainerRow, "id" | "code" | "name" | "color">;
 
 export function storageOptionLabel(container: StorageChoice) {

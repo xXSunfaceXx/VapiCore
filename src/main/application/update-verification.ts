@@ -119,6 +119,36 @@ export function createUpdateReceiptVerifier(keys: readonly { id: string; key: Ke
   };
 }
 
+// Manifest v1 requires distinct names for the two CPUs. The release signature
+// covers the exact Universal filename, and any Intel alias must be identical.
+function macImage(manifest: UpdateManifest, arch: UpdateTarget["arch"]) {
+  const image = (cpu: UpdateTarget["arch"]) =>
+    manifest.artifacts.find((a) => a.platform === "darwin" && a.format === "dmg" && a.arch === cpu);
+  const arm = image("arm64");
+  const intel = image("x64");
+  if (arm?.name !== `VapiCore-${manifest.version}-darwin-universal.dmg`) return arch === "x64" ? intel : arm;
+  if (
+    !arm.sparkleSignature ||
+    !arm.macBuildNumber ||
+    (intel &&
+      (arm.sha256 !== intel.sha256 ||
+        arm.size !== intel.size ||
+        arm.sparkleSignature !== intel.sparkleSignature ||
+        arm.macBuildNumber !== intel.macBuildNumber))
+  )
+    return fail("UPDATE_METADATA_INVALID");
+  return arch === "x64" && intel ? intel : arm;
+}
+
+export function verifyMacUpdateReceipt(
+  keys: readonly { id: string; key: KeyObject }[],
+  proof: Uint8Array,
+  arch: UpdateTarget["arch"]
+) {
+  const manifest = createUpdateReceiptVerifier(keys)(proof);
+  return { manifest, artifact: macImage(manifest, arch) };
+}
+
 export function selectUpdateArtifact(
   manifest: UpdateManifest,
   target: UpdateTarget,
@@ -133,6 +163,7 @@ export function selectUpdateArtifact(
     (target.channel === "stable" && manifest.channel !== "stable")
   )
     return null;
+  if (target.platform === "darwin" && target.format === "dmg") return macImage(manifest, target.arch) ?? null;
   return (
     manifest.artifacts.find(
       (artifact) =>

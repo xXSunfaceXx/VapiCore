@@ -6,9 +6,12 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { afterEach, describe, expect, it } from "vitest";
 import { VapiDB } from "../db";
+import { openSqliteDatabase } from "../sqlite-driver";
 import { createProfileService, PROFILE_DATABASE_FILENAME, type ProfileService } from "./profile-service";
 import { newIngredient } from "../../renderer/application/ingredients/model";
 import { newCalculatorDraft } from "../../renderer/application/calculator/model";
+import { recipeDetails } from "../../renderer/application/calculator/recipe-details";
+import { recipeRemixPreviewSchema } from "../../shared/application/recipe-remix-contract";
 import { calculationFromDraft } from "../../renderer/application/calculator/command";
 
 const services: ProfileService[] = [];
@@ -81,6 +84,7 @@ const harness = async (automation = false, packages = false) => {
   };
   return {
     service,
+    file: path.join(root, "profile", PROFILE_DATABASE_FILENAME),
     ingredients,
     draft,
     command,
@@ -127,6 +131,100 @@ describe("recipe remix and calculator destination native workflows", () => {
       return state;
     };
     describe.each(["calculator", "remix"])("%s", (source) => {
+      const snapshot = (state: Awaited<ReturnType<typeof prepare>>, receipt: string) =>
+        state.withDb((db) => ({
+          receipt: db.getAppState(receipt),
+          bottles: packages ? db.getIngredientPackagesSnapshot("flavor") : null,
+          ingredients: db.listIngredients(),
+          recipes: db.listRecipes(),
+          ledger: db.listInventoryLedger(),
+          batches: db.listMixBatches()
+        }));
+      it.each([10, 0.000499])(
+        "rechecks the stored result after reopening with %s ml available",
+        async (stock) => {
+          const state = await prepare(5, stock);
+          const command = { ...state.command(), fromStock: true };
+          const key =
+            "mutation-receipt:" +
+            (source === "remix" ? "flat-recipe-remix:" : "flat-calculation:") +
+            command.operationId;
+          let submit: (service: ProfileService, changed?: boolean) => Promise<{ producedMl: number }>;
+          if (source === "remix") {
+            await state.service.saveCalculation(state.command());
+            const context = await state.service.getRecipeRemixContext({ id: command.recipe.id });
+            const request = {
+              recipeId: command.recipe.id,
+              expectedRevision: context.detail.recipe.row_revision!,
+              amountMl: 5,
+              fromStock: true,
+              sources: context.sources
+            };
+            const preview = await state.service.previewRecipeRemix(request);
+            expect(preview.canCommit).toBe(stock === 10);
+            submit = (service, changed = false) =>
+              service.commitRecipeRemix({
+                ...request,
+                operationId: command.operationId,
+                previewToken: preview.previewToken,
+                startSteeping: changed,
+                outputPackage: null
+              });
+          } else {
+            submit = (service, changed = false) =>
+              service.saveCalculation({ ...command, startSteeping: changed });
+          }
+          const before = snapshot(state, key);
+          expect(before.receipt).toBeNull();
+          if (stock === 10) await submit(state.service);
+          else await expect(submit(state.service)).rejects.toThrow();
+          const after = snapshot(state, key);
+          await state.service.close();
+          const reopened = state.reopen();
+          expect((await reopened.getStatus()).phase).toBe("ready");
+          if (stock === 10) {
+            expect(after.receipt).toBeTruthy();
+            expect(after.batches).toHaveLength(1);
+            expect(after.batches[0]!.components.find((row) => row.item_id === "flavor")).toMatchObject({
+              amount_ml: 0.0005,
+              tracked_ml: 0.0005
+            });
+            expect(
+              after.ledger
+                .filter((row) => row.item_id === "flavor" && row.event_type === "mix-consumption")
+                .map((row) => row.delta_ml)
+            ).toEqual([-0.0005]);
+            if (packages) expect(after.bottles?.packages.map((row) => row.remaining_ml)).toEqual([0, 9.9995]);
+            expect((await submit(reopened)).producedMl).toBe(5);
+            await expect(submit(reopened, true)).rejects.toThrow(/different command/);
+          } else expect(after).toEqual(before);
+          expect(await reopened.listLiquids()).toHaveLength(stock === 10 ? 1 : 0);
+          expect(snapshot(state, key)).toEqual(after);
+        }
+      );
+      if (source === "calculator")
+        it("rolls back the entire mix when saving its receipt fails", async () => {
+          const state = await prepare(5, 10);
+          const request = { ...state.command(), fromStock: true };
+          const key = "mutation-receipt:flat-calculation:" + request.operationId;
+          const before = snapshot(state, key);
+          const db = openSqliteDatabase(state.file, { fileMustExist: true });
+          try {
+            db.exec(
+              "CREATE TRIGGER stop_receipt BEFORE INSERT ON app_state WHEN NEW.key LIKE 'mutation-receipt:flat-calculation:%' BEGIN SELECT RAISE(ABORT,'stop_receipt'); END"
+            );
+            await expect(state.service.saveCalculation(request)).rejects.toThrow(/stop_receipt/);
+            db.exec("DROP TRIGGER stop_receipt");
+          } finally {
+            db.close();
+          }
+          expect(snapshot(state, key)).toEqual(before);
+          await state.service.close();
+          const reopened = state.reopen();
+          expect((await reopened.getStatus()).phase).toBe("ready");
+          expect(await reopened.listLiquids()).toHaveLength(0);
+          expect(snapshot(state, key)).toEqual(before);
+        });
       const production = async (target: number, stockMl: number) => {
         const state = await prepare(target, stockMl);
         if (source === "remix") {
@@ -333,6 +431,148 @@ describe("recipe remix and calculator destination native workflows", () => {
       const stock = await state.service.listIngredients();
       expect(stock.find((i) => i.id === "nic-3")?.stock_ml).toBe(automation ? 10 : 100);
       expect(stock.find((i) => i.id === "nic-20")?.stock_ml).toBe(100);
+    }
+  );
+  it.each([false, true])(
+    "withholds unachievable recipe dosages until corrected (stock=%s)",
+    async (automation) => {
+      const state = await harness(automation);
+      state.draft.lines[0]!.percent = 3;
+      await state.service.saveCalculation(state.command());
+      await state.service.saveIngredients([
+        {
+          ...newIngredient(),
+          id: "weak",
+          name: "Weak",
+          manufacturer: "Test",
+          kind: "Nicotine",
+          nic_strength_mg_ml: 3,
+          carrier: "Mixed",
+          pg_pct: 25,
+          vg_pct: 75,
+          stock_ml: 25
+        }
+      ]);
+      const request = await state.remix();
+      const context = await state.service.getRecipeRemixContext({ id: request.recipeId });
+      const sources = { ...context.sources, selectedNicIngredientId: "weak", targetNicMgMl: 6 };
+      const preview = (overrides = {}) =>
+        state.service.previewRecipeRemix({
+          amountMl: request.amountMl,
+          recipeId: request.recipeId,
+          expectedRevision: request.expectedRevision,
+          fromStock: automation,
+          sources: { ...sources, ...overrides }
+        });
+      const failed = recipeRemixPreviewSchema.parse(await preview());
+      expect(failed).toMatchObject({
+        canCommit: false,
+        components: [],
+        shortages: [],
+        costComplete: false,
+        costMicros: 0,
+        errors: ["ui.warnings.nicBaseTooWeak"]
+      });
+      await expect(
+        state.service.commitRecipeRemix({ ...request, sources, previewToken: failed.previewToken })
+      ).rejects.toThrow();
+      expect(await state.service.listLiquids()).toEqual([]);
+      expect(await state.service.getRecipe({ id: request.recipeId })).toEqual(context.detail);
+      expect(await preview({ targetNicMgMl: 0.6 })).toMatchObject({
+        canCommit: true,
+        errors: [],
+        components: expect.arrayContaining([expect.objectContaining({ kind: "Nicotine", ml: 20 })])
+      });
+      expect((await preview({ targetNicMgMl: 0.6, targetPgPct: 98, targetVgPct: 2 })).errors).toEqual([
+        "ui.warnings.nicBaseCarrierConflict"
+      ]);
+    }
+  );
+  it.each([
+    { source: "saved", produced: false, density: 1.3 },
+    { source: "saved", produced: true, density: 1.3 },
+    { source: "saved", produced: true, density: 1.04 },
+    { source: "old pair", produced: false, density: 1.3 },
+    { source: "unknown", produced: false, density: null }
+  ])(
+    "retains $source mass after deletion and restart (produced=$produced, density=$density)",
+    async ({ source, produced, density }) => {
+      const state = await harness();
+      state.draft.input.totalMl = 100;
+      const ingredients = await state.service.saveIngredients(
+        state.ingredients.map((row) => (row.id === "flavor" ? { ...row, density_g_ml: density ?? 1.3 } : row))
+      );
+      const command = {
+        ...state.command(),
+        ...calculationFromDraft(state.draft, ingredients, "recipe:test"),
+        fromStock: produced,
+        startSteeping: produced
+      };
+      const payload = JSON.parse(command.recipe.payload_json!);
+      payload.lines[0].density_g_ml = 8;
+      const saved = await state.service.saveCalculation({
+        ...command,
+        recipe: { ...command.recipe, payload_json: JSON.stringify(payload) }
+      });
+      expect(JSON.parse(saved.detail.recipe.payload_json!).lines[0].density_g_ml).toBe(density ?? 1.3);
+      if (source !== "saved") {
+        delete payload.lines[0].density_g_ml;
+        if (source === "old pair") Object.assign(payload.lines[0], { ml: 5, grams: 6.5 });
+        state.withDb((db) =>
+          db.saveRecipeEdit(
+            { ...saved.detail.recipe, payload_json: JSON.stringify(payload) },
+            saved.detail.lines
+          )
+        );
+      }
+      const first = (await state.service.listIngredients()).find((i) => i.id === "flavor")!;
+      const [changed] = await state.service.saveIngredients([{ ...first, density_g_ml: 1.5 }]);
+      const before = await state.service.getRecipeRemixContext({ id: command.recipe.id });
+      const request = {
+        amountMl: 100,
+        recipeId: command.recipe.id,
+        expectedRevision: before.detail.recipe.row_revision!,
+        sources: before.sources,
+        fromStock: false
+      };
+      expect((await state.service.previewRecipeRemix(request)).components[0]!.grams).toBe(15);
+      await state.service.applyListAction({
+        operationId: randomUUID(),
+        group: "ingredients",
+        action: "delete",
+        targets: [{ id: "flavor", revision: changed!.row_revision! }]
+      });
+      await state.service.close();
+      const reopened = state.reopen();
+      await reopened.getStatus();
+      const preview = recipeRemixPreviewSchema.parse(await reopened.previewRecipeRemix(request));
+      const grams = density === null ? null : 10 * density;
+      expect(preview).toMatchObject({ canCommit: true, costComplete: false });
+      expect(preview.components[0]).toMatchObject({ ml: 10, grams });
+      if (source !== "old pair")
+        expect(recipeDetails(before.detail, await reopened.listIngredients()).rows[0]!.grams).toBe(grams);
+      expect(preview.totalGrams).toEqual(
+        grams === null ? null : expect.closeTo(grams + 40 * 1.04 + 50 * 1.26, 6)
+      );
+      expect((await reopened.previewRecipeRemix({ ...request, fromStock: true })).canCommit).toBe(false);
+      const previous = state.withDb((db) => db.listMixBatches());
+      const commit = {
+        ...request,
+        operationId: randomUUID(),
+        startSteeping: false,
+        outputPackage: null,
+        previewToken: preview.previewToken
+      };
+      const result = await reopened.commitRecipeRemix(commit);
+      expect(await reopened.commitRecipeRemix(commit)).toEqual(result);
+      const next = state.withDb((db) => db.listMixBatches());
+      expect(next).toHaveLength(previous.length + 1);
+      expect(next).toEqual(expect.arrayContaining(previous));
+      const batch = next.find((row) => !previous.some((old) => old.batch.id === row.batch.id))!;
+      const component = batch.components.find((c) => c.item_id === "flavor")!;
+      expect(JSON.parse(component.component_snapshot_json).ingredient.density_g_ml).toBe(density);
+      const totals = JSON.parse(batch.batch.recipe_snapshot_json).calculation.totals;
+      expect(totals).toMatchObject({ flavorGrams: grams, sumGrams: preview.totalGrams });
     }
   );
   it("uses the saved flavor in manual production when its ID now belongs to another kind", async () => {

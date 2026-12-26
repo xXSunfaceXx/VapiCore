@@ -75,12 +75,25 @@
   min-width: 0;
 }
 .rich-note-editor {
+  position: relative;
   flex: auto;
   min-height: 4rem;
   overflow: auto;
   padding: 0.2rem 0.65rem 0.65rem;
   outline: none;
   border-radius: inherit;
+}
+.rich-note-editor[data-empty]::before {
+  content: attr(aria-placeholder);
+  position: absolute;
+  inset-inline: 0.65rem 2.5rem;
+  top: 0.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.6;
 }
 .rich-note-disabled {
   opacity: 0.55;

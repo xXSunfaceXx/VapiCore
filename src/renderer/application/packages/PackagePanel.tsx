@@ -27,6 +27,7 @@ export function PackagePanel(props: {
   onPrepareClose?: (handler: PrepareDrawerClose | null) => void;
   onDirty: (value: boolean) => void;
   onBusy: (value: boolean) => void;
+  onDiscardBlocked?: (blocked: boolean) => void;
   onCommitted: () => Promise<void>;
 }) {
   const store = createPackageStore(
@@ -100,11 +101,13 @@ export function PackagePanel(props: {
   createEffect(() => {
     props.onDirty(store.dirty());
     props.onBusy(store.locked() || order.busy());
+    props.onDiscardBlocked?.(store.autosaveQueued());
   });
   onCleanup(() => {
     props.onPrepareClose?.(null);
     props.onDirty(false);
     props.onBusy(false);
+    props.onDiscardBlocked?.(false);
   });
   onMount(() => {
     props.onPrepareClose?.(store.prepareClose);

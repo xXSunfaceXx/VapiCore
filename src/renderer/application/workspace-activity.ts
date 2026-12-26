@@ -3,7 +3,6 @@ type ActivitySource =
   | "resets"
   | "diagnostics"
   | "files"
-  | "filesDirty"
   | "location"
   | "backups"
   | "translations"
@@ -15,16 +14,13 @@ type ActivitySource =
   | "shopping"
   | "critical"
   | "settingsCritical"
-  | "settingsDirty"
   | "operation"
   | "ingredients"
   | "calculator"
   | "mixRetry"
-  | "calculatorPersistence"
+  | "formWritePending"
   | "baseMix"
-  | "mixDraft"
   | "storage"
-  | "storageDirty"
   | "drawerOpen"
   | "preferencesPending"
   | "maintenance";
@@ -58,11 +54,9 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
   const settingsWriteBlocked = () =>
     read.maintenance() ||
     read.baseMix() ||
-    read.drawerOpen() ||
+    read.formWritePending() ||
     read.settingsCritical() ||
     read.storage() ||
-    read.storageDirty() ||
-    read.settingsDirty() ||
     read.critical() ||
     read.operation() ||
     read.linkOperation() ||
@@ -73,11 +67,7 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
     read.calculator() ||
     read.mixRetry();
   const profileWriteBlocked = () =>
-    settingsWriteBlocked() ||
-    read.features() ||
-    read.translations() ||
-    read.preferencesPending() ||
-    read.calculatorPersistence();
+    settingsWriteBlocked() || read.features() || read.translations() || read.preferencesPending();
   const otherSettingsActive = () => read.backups() || read.location() || read.files() || read.diagnostics();
   const gates = {
     page: read.maintenance,
@@ -85,9 +75,9 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
     listAction: () =>
       read.maintenance() ||
       read.features() ||
+      read.baseMix() ||
       read.storage() ||
-      read.storageDirty() ||
-      read.settingsDirty() ||
+      read.formWritePending() ||
       read.critical() ||
       read.operation() ||
       read.ingredients() ||
@@ -103,8 +93,7 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
       read.translations() ||
       read.preferencesPending(),
     backups: () => read.files() || read.location() || profileWriteBlocked(),
-    location: () =>
-      read.files() || read.filesDirty() || read.mixDraft() || read.backups() || profileWriteBlocked(),
+    location: () => read.files() || read.backups() || profileWriteBlocked(),
     databaseFile: () => read.location() || read.backups() || profileWriteBlocked(),
     navigation: () =>
       read.runtimeSettings() ||
@@ -121,13 +110,8 @@ export function createWorkspaceActivity(read: WorkspaceActivitySources) {
       read.critical() ||
       (read.drawerOpen() && busy()),
     reset: () =>
-      profileWriteBlocked() ||
-      otherSettingsActive() ||
-      read.runtimeSettings() ||
-      read.networkUpdating() ||
-      read.filesDirty(),
-    diagnostics: () =>
-      read.settingsCritical() || read.settingsDirty() || read.location() || read.backups() || read.files()
+      profileWriteBlocked() || otherSettingsActive() || read.runtimeSettings() || read.networkUpdating(),
+    diagnostics: () => read.settingsCritical() || read.location() || read.backups() || read.files()
   };
   return { busy, blockedFor: (operation: keyof typeof gates) => gates[operation]() };
 }

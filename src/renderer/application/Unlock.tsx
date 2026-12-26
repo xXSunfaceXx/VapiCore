@@ -105,6 +105,7 @@ export function Unlock(props: {
               </span>
               <input
                 name="unlock-password"
+                placeholder={props.text("passwordPlaceholder")}
                 type="password"
                 autocomplete="current-password"
                 maxLength={256}

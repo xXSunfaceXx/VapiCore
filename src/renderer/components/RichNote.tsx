@@ -55,6 +55,7 @@ export function RichNoteEditor(props: {
 }) {
   const id = createUniqueId();
   const [expanded, setExpanded] = createSignal(false);
+  const [empty, setEmpty] = createSignal(true);
   const [error, setError] = createSignal<"noteLimit" | "noteFormatFailed" | null>(null);
   let editor!: HTMLDivElement;
   let selection: Range | null = null;
@@ -96,6 +97,7 @@ export function RichNoteEditor(props: {
     } catch {
       editor.textContent = value;
     }
+    setEmpty(!editor.textContent);
     accepted = document.createDocumentFragment();
     accepted.append(...[...editor.childNodes].map((node) => node.cloneNode(true)));
     selection = null;
@@ -118,6 +120,7 @@ export function RichNoteEditor(props: {
       setError("noteLimit");
       return;
     }
+    setEmpty(!plain);
     accepted = editorFragment(value);
     setError(null);
     rememberSelection();
@@ -239,6 +242,8 @@ export function RichNoteEditor(props: {
         ref={editor}
         class="rich-note-content rich-note-editor"
         data-note-field={props.name}
+        data-empty={empty() || undefined}
+        aria-placeholder={props.text("notePlaceholder")}
         contentEditable={!props.disabled}
         role="textbox"
         aria-label={props.label}
@@ -317,6 +322,7 @@ export function HtmlNotePanel(props: {
           id={`${id}-source`}
           class="html-note-source"
           data-note-source={props.name}
+          placeholder={`<strong>${props.text("note_bold")}</strong>`}
           disabled={props.disabled}
           maxLength={maximum()}
           spellcheck={false}

@@ -1,5 +1,5 @@
 import { SaveButton } from "../../components/SaveButton";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import { NumericInput } from "../../components/NumericInput";
 import { RichNoteEditor } from "../../components/RichNote";
 import { formatCalculation, formatDecimal, formatMass, formatVolume } from "../../format-number";
@@ -11,8 +11,7 @@ import { categoryLabel } from "../categories";
 import { costLabel } from "./cost";
 import { rowTarget, shortageText } from "./feedback";
 import { StatusMessage } from "../../status/Status";
-import { createEffect, createMemo, createSignal, For, on, Show } from "solid-js";
-import { createStore, reconcile } from "solid-js/store";
+import { createMemo, For, Show } from "solid-js";
 import type { IngredientRow, StorageContainerRow } from "../../../shared/types";
 import type { WorkspacePreferences } from "../../../shared/application/workspace-contract";
 import {
@@ -30,6 +29,7 @@ import { type TableLayout } from "../../table-layout";
 import { errorText, type WorkflowText } from "../text";
 import type { CalculatorStore } from "./store";
 import { actualCarrier, emptyCalculatorLine, type CalculationRow } from "./model";
+import { createCalculatorRowOrder } from "./row-order";
 import { RecipeDropdown } from "./RecipeDropdown";
 import { IngredientDropdown } from "./IngredientDropdown";
 
@@ -50,20 +50,14 @@ export function CalculatorPage(props: {
   onSave: (confirm?: () => void) => void;
 }) {
   const draft = () => props.store.draft();
-  const incomplete = createMemo(() =>
-    props.store
-      .issues()
-      .some(({ key }) => key === "ui.warnings.ingredientMissing" || key === "calculatorSelectionChanged")
-  );
   const massUnit = () => props.preferences.massUnit ?? DEFAULT_MASS_UNIT;
-  const weight = (grams: number) =>
-    `${incomplete() ? "—" : formatMass(grams, props.preferences.language, massUnit(), props.preferences.massRounding)} ${massUnit()}`;
   const disabled = () => !props.store.persistence.ready() || props.store.retryPending();
   const input = createMemo(() => draft().input);
+  const nicotineTargetInactive = () =>
+    input().nicBaseOnlyMode || (input().isPreMix && !input().allowNicInPreMix);
   const updateInput = (change: Partial<ReturnType<typeof input>>) =>
     props.store.update({ ...draft(), input: { ...input(), ...change } });
-  const [rows, setRows] = createStore<CalculationRow[]>([]);
-  createEffect(() => setRows(reconcile(props.store.rows(), { key: "id" })));
+  const { rows, displayRows, sort, sortIngredients } = createCalculatorRowOrder(() => props.store);
   const ingredientsById = createMemo(() => new Map(props.ingredients.map((item) => [item.id, item])));
   const selectedBounds = createMemo(() => {
     let density = 0;
@@ -101,46 +95,6 @@ export function CalculatorPage(props: {
       "--strength-digits": digitWidth(strength, 2)
     };
   });
-  const [sort, setSort] = createSignal<TableLayout["sort"]>(null);
-  const [lineOrder, setLineOrder] = createSignal<readonly string[]>([]);
-  const sourceId = createMemo(() => draft().source?.id);
-  const rowIds = createMemo(() => JSON.stringify(rows.map((row) => row.id)));
-  const displayRows = createMemo(() => {
-    const remaining = new Map(rows.filter((row) => !row.base).map((row) => [row.id, row]));
-    const ordered: CalculationRow[] = rows.filter((row) => row.base);
-    for (const id of lineOrder()) {
-      const row = remaining.get(id);
-      if (row) ordered.push(row);
-      remaining.delete(id);
-    }
-    return [...ordered, ...remaining.values()];
-  });
-  createEffect(
-    on(sourceId, () => {
-      if (props.store.saved()) return;
-      setLineOrder([]);
-      setSort(null);
-    })
-  );
-  createEffect(
-    on(rowIds, () => {
-      const ids = rows.map((row) => row.id);
-      if (!lineOrder().some((id) => ids.includes(id))) {
-        setLineOrder([]);
-        setSort(null);
-      }
-    })
-  );
-  const sortIngredients = (next: NonNullable<TableLayout["sort"]>) => {
-    if (next.id !== "percent") return;
-    const lines = displayRows().filter((row) => !row.base);
-    const flavors = lines
-      .filter((row) => row.kind === "Flavor")
-      .sort((left, right) => next.direction * (left.percent - right.percent));
-    let index = 0;
-    setLineOrder(lines.map((row) => (row.kind === "Flavor" ? flavors[index++]!.id : row.id)));
-    setSort(next);
-  };
   // Content-sized columns ignore manual widths retained from other calculator layouts.
   const layout = () => ({
     ...props.preferences.tableLayouts.calculator,
@@ -155,11 +109,16 @@ export function CalculatorPage(props: {
         calculator: { ...next, sort: null, order: [...next.order], weights: {}, hidden: [...next.hidden] }
       }
     });
-  const format = (value: number) =>
-    incomplete() ? "—" : formatCalculation(value, props.preferences.language);
-  const volume = (value: number) =>
-    `${incomplete() ? "—" : formatVolume(value, props.preferences.language, props.preferences.massRounding)} ml`;
-  const percentage = (value: number) => `${format(value)} %`;
+  const preview = () => props.store.preview();
+  const unavailable = (row?: CalculationRow) =>
+    row && row.base !== "pg" && row.base !== "vg" && preview().omitted.has(rowTarget(row));
+  const format = (value: number, row?: CalculationRow) =>
+    unavailable(row) ? "—" : formatCalculation(value, props.preferences.language);
+  const volume = (value: number, row?: CalculationRow) =>
+    `${unavailable(row) ? "—" : formatVolume(value, props.preferences.language, props.preferences.massRounding)} ml`;
+  const weight = (grams: number, row?: CalculationRow) =>
+    `${unavailable(row) ? "—" : formatMass(grams, props.preferences.language, massUnit(), props.preferences.massRounding)} ${massUnit()}`;
+  const percentage = (value: number, row?: CalculationRow) => `${format(value, row)} %`;
   const quantitySummary = (value: string) => <CalculatorQuantity text={value} />;
   const editablePercent = (row: CalculationRow) => {
     if (row.base === "pg") return input().targetPgPct;
@@ -192,7 +151,7 @@ export function CalculatorPage(props: {
     if (field && field.getAttribute("name") !== "calc-name") props.store.dismissNameValidation();
   };
   const price = () =>
-    props.store.result().status === "valid" && !props.store.issues().length && props.store.context()
+    preview().canPrice && props.store.context()
       ? costLabel(props.store.cost(), props.preferences.language, props.store.context()!.currency)
       : "—";
   const stockChanged = () => ["MIX_STOCK_CONFLICT", "MIX_STOCK_REQUIRED"].includes(props.store.error() ?? "");
@@ -253,7 +212,7 @@ export function CalculatorPage(props: {
       label: "%",
       weight: 10,
       width: 92,
-      value: (row) => percentage(row.percent),
+      value: (row) => percentage(row.percent, row),
       sortValue: (row) => row.percent,
       summaryContent: (value) => (
         <div class="calculator-percent-control">
@@ -264,7 +223,7 @@ export function CalculatorPage(props: {
         <div class="calculator-percent-control">
           <Show
             when={!row.base || row.base === "pg" || row.base === "vg"}
-            fallback={<CalculatorQuantity text={percentage(row.percent)} />}
+            fallback={<CalculatorQuantity text={percentage(row.percent, row)} />}
           >
             <div class="calculator-percent">
               <DecimalInput
@@ -322,11 +281,12 @@ export function CalculatorPage(props: {
       label: props.workflow("ui.table.aromaShort"),
       weight: 8,
       width: 54,
-      value: (row) => (row.aroma === 0 && (row.base || row.kind !== "Flavor") ? "-" : percentage(row.aroma)),
+      value: (row) =>
+        row.aroma === 0 && (row.base || row.kind !== "Flavor") ? "-" : percentage(row.aroma, row),
       sortValue: (row) => row.aroma,
       content: (row) => (
         <CalculatorQuantity
-          text={row.aroma === 0 && (row.base || row.kind !== "Flavor") ? "-" : percentage(row.aroma)}
+          text={row.aroma === 0 && (row.base || row.kind !== "Flavor") ? "-" : percentage(row.aroma, row)}
         />
       ),
       summaryContent: quantitySummary
@@ -338,7 +298,7 @@ export function CalculatorPage(props: {
       weight: 8,
       width: 42,
       value: (row) =>
-        row.nicotine === 0 && ["PG", "VG", "Other"].includes(row.kind) ? "-" : format(row.nicotine),
+        row.nicotine === 0 && ["PG", "VG", "Other"].includes(row.kind) ? "-" : format(row.nicotine, row),
       sortValue: (row) => row.nicotine
     },
     {
@@ -347,9 +307,9 @@ export function CalculatorPage(props: {
       label: "PG %",
       weight: 8,
       width: 54,
-      value: (row) => percentage(row.pg),
+      value: (row) => percentage(row.pg, row),
       sortValue: (row) => row.pg,
-      content: (row) => <CalculatorQuantity text={percentage(row.pg)} />,
+      content: (row) => <CalculatorQuantity text={percentage(row.pg, row)} />,
       summaryContent: quantitySummary
     },
     {
@@ -358,9 +318,9 @@ export function CalculatorPage(props: {
       label: "VG %",
       weight: 8,
       width: 54,
-      value: (row) => percentage(row.vg),
+      value: (row) => percentage(row.vg, row),
       sortValue: (row) => row.vg,
-      content: (row) => <CalculatorQuantity text={percentage(row.vg)} />,
+      content: (row) => <CalculatorQuantity text={percentage(row.vg, row)} />,
       summaryContent: quantitySummary
     },
     {
@@ -369,9 +329,9 @@ export function CalculatorPage(props: {
       label: "ml",
       weight: 10,
       width: 60,
-      value: (row) => volume(row.ml),
+      value: (row) => volume(row.ml, row),
       sortValue: (row) => row.ml,
-      content: (row) => <CalculatorQuantity text={volume(row.ml)} />,
+      content: (row) => <CalculatorQuantity text={volume(row.ml, row)} />,
       summaryContent: quantitySummary
     },
     {
@@ -382,15 +342,15 @@ export function CalculatorPage(props: {
       },
       weight: 11,
       width: 72,
-      value: (row) => weight(row.grams),
+      value: (row) => weight(row.grams, row),
       sortValue: (row) => row.grams,
-      content: (row) => <CalculatorQuantity text={weight(row.grams)} />,
+      content: (row) => <CalculatorQuantity text={weight(row.grams, row)} />,
       summaryContent: quantitySummary
     }
   ]);
   const summary = () => {
-    const totals = props.store.result().totals;
-    const carrier = actualCarrier(draft(), props.ingredients, props.store.result());
+    const totals = preview().result.totals;
+    const carrier = actualCarrier(draft(), props.ingredients, preview().result);
     return {
       type: props.workflow("ui.table.total"),
       ingredient: `${props.workflow("calculatorPricePreview")}: ${price()}`,
@@ -431,7 +391,7 @@ export function CalculatorPage(props: {
                 onValue={(value) => updateInput({ totalMl: value ?? Number.NaN })}
               />
             </label>
-            <label classList={{ "calculator-inactive-field": input().nicBaseOnlyMode }}>
+            <label classList={{ "calculator-inactive-field": nicotineTargetInactive() }}>
               {props.workflow("fields.targetNic")}
               <DecimalInput
                 minimumFractionDigits={2}
@@ -443,9 +403,7 @@ export function CalculatorPage(props: {
                 min="0"
                 step="any"
                 value={input().targetNicMgPerMl}
-                disabled={
-                  disabled() || input().nicBaseOnlyMode || (input().isPreMix && !input().allowNicInPreMix)
-                }
+                disabled={disabled() || nicotineTargetInactive()}
                 onValue={(value) => updateInput({ targetNicMgPerMl: value ?? Number.NaN })}
               />
             </label>
@@ -595,6 +553,7 @@ export function CalculatorPage(props: {
                     name="calc-output-position"
                     maxLength={6}
                     value={props.store.outputLocation().position}
+                    placeholder={STORAGE_POSITION_EXAMPLE}
                     disabled={disabled() || !props.store.outputLocation().containerId}
                     onInput={(event) =>
                       props.store.updateOutputLocation({
@@ -866,8 +825,7 @@ export function CalculatorPage(props: {
       <Show
         when={
           !props.store.saved() &&
-          props.store.result().status === "valid" &&
-          !props.store.issues().length &&
+          preview().canPrice &&
           props.store.cost().overflow &&
           rows.some((row) => row.ingredientId && row.ml > 0)
         }

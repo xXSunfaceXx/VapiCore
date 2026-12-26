@@ -161,20 +161,22 @@
 }
 .ingredient-curve-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem;
 }
 .ingredient-curve-tabs {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 0.4rem;
 }
-.ingredient-curve-tabs button[aria-pressed="true"] {
-  border-color: var(--accent);
+.ingredient-curve-tabs button {
+  min-width: 0;
+  padding-inline: 0.3rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-
-.ingredient-curve-switch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+.ingredient-curve-tabs button[aria-selected="true"] {
+  border-color: var(--field-focus);
+  background: var(--selected);
 }

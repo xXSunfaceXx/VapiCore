@@ -49,6 +49,7 @@ export function InlineName(props: {
       <input
         ref={field}
         class="inline-name"
+        placeholder={props.value || props.label}
         aria-label={props.label}
         value={draft()}
         disabled={busy() || props.disabled}

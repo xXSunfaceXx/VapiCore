@@ -1,3 +1,4 @@
+import { DEFAULT_DATABASE_FILENAME } from "../../../shared/application/database-file-contract";
 import { onMount, Show } from "solid-js";
 import type { Language } from "../../labels";
 import { StatusMessage } from "../../status/Status";
@@ -17,6 +18,7 @@ export function DatabaseFileSettings(props: { store: DatabaseFileStore; language
         <span>{text()("title")}</span>
         <input
           name="database-file-name"
+          placeholder={DEFAULT_DATABASE_FILENAME}
           style={{ "text-align": "center" }}
           value={props.store.value()}
           maxLength={120}

@@ -152,6 +152,10 @@ export const mixingChapters: ManualChapter[] = [
             descriptionKey: "manual.mixing.interface.inputs.numbers.description"
           },
           {
+            labelKey: "manual.mixing.interface.inputs.hints.label",
+            descriptionKey: "manual.mixing.interface.inputs.hints.description"
+          },
+          {
             labelKey: "manual.mixing.interface.inputs.clipboard.label",
             descriptionKey: "manual.mixing.interface.inputs.clipboard.description",
             icon: "copy"

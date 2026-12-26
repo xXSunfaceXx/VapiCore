@@ -1,6 +1,7 @@
 import { createEffect, createSignal, on, onCleanup, untrack } from "solid-js";
 import type { ProfileBridge, ProfileErrorCode } from "../../../shared/application/profile-bridge";
-import { updateRunning, type UpdateState } from "../../../shared/application/update-state-contract";
+import { updateRunning } from "../../../shared/application/update-running";
+import type { UpdateState } from "../../../shared/application/update-state-contract";
 import type { UpdateSettings } from "../../../shared/application/update-settings-contract";
 import { ApplicationError, unwrap } from "../operation";
 

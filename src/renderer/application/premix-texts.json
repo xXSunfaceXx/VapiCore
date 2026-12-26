@@ -2,6 +2,7 @@
   "de": {
     "ui.premixMix.completed": "{{amount}} ml wurden erfolgreich aus Premixbestand gemischt.",
     "ui.recipeMix.completed": "{{amount}} ml Liquid hergestellt.",
+    "ui.recipeMix.unknownWeight": "Für mindestens eine Zutat fehlt die Dichte. Miss diese Zutat in ml ab.",
     "ui.premixMix.insufficientStock": "Nicht genügend Bestand oder keine passende Zutat ausgewählt.",
     "ui.premixMix.preview": "Benötigte Zutaten",
     "ui.premixMix.stockAfter": "Premixbestand danach",
@@ -45,6 +46,7 @@
   "en": {
     "ui.premixMix.completed": "{{amount}} ml was successfully mixed from premix stock.",
     "ui.recipeMix.completed": "{{amount}} ml of e-liquid mixed.",
+    "ui.recipeMix.unknownWeight": "At least one ingredient has no known density. Measure it in ml.",
     "ui.premixMix.insufficientStock": "Insufficient stock or no matching ingredient selected.",
     "ui.premixMix.preview": "Required ingredients",
     "ui.premixMix.stockAfter": "Premix stock afterwards",
@@ -88,6 +90,7 @@
   "fr": {
     "ui.premixMix.completed": "{{amount}} ml préparés avec succès à partir du stock de prémix.",
     "ui.recipeMix.completed": "{{amount}} ml de liquide préparés.",
+    "ui.recipeMix.unknownWeight": "La densité d’au moins un ingrédient est inconnue. Mesurez-le en ml.",
     "ui.premixMix.insufficientStock": "Stock insuffisant ou aucun ingrédient approprié sélectionné.",
     "ui.premixMix.preview": "Ingrédients nécessaires",
     "ui.premixMix.stockAfter": "Stock de prémix après mélange",
@@ -131,6 +134,7 @@
   "es": {
     "ui.premixMix.completed": "Se han mezclado correctamente {{amount}} ml a partir de las existencias de premezcla.",
     "ui.recipeMix.completed": "Se han preparado {{amount}} ml de líquido.",
+    "ui.recipeMix.unknownWeight": "Falta la densidad de al menos un ingrediente. Mídelo en ml.",
     "ui.premixMix.insufficientStock": "Existencias insuficientes o ningún ingrediente adecuado seleccionado.",
     "ui.premixMix.preview": "Ingredientes necesarios",
     "ui.premixMix.stockAfter": "Existencias de premezcla resultantes",

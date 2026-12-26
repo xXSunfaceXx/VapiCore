@@ -5,8 +5,8 @@ import { createHash, randomUUID } from "node:crypto";
 import type { VapiDB } from "../db";
 import type { AtfCatalogRow, IngredientRow, ShoppingListRow } from "../../shared/types";
 import { canonicalFlavorKey, indexFlavorIdentities } from "../../shared/flavor-identity";
-import { normalizeManufacturerLabel } from "../stash-import";
-import { buildAtfFlavorUrlFromSlug } from "../atf-service";
+import { normalizeManufacturerIdentityLabel } from "../../shared/manufacturer";
+import { buildAtfFlavorUrlFromSlug } from "../atf-flavor-url";
 import { PG_DENSITY_G_PER_ML } from "../../shared/constants";
 import { resolveStorageAssignment } from "../../shared/storage-location";
 import {
@@ -16,7 +16,7 @@ import {
   catalogAddedSchema
 } from "../../shared/application/catalog-contract";
 const manufacturer = (row: AtfCatalogRow) =>
-  normalizeManufacturerLabel(row.vendor_abbr?.trim() || row.vendor_name?.trim() || "") || "ATF";
+  normalizeManufacturerIdentityLabel(row.vendor_abbr?.trim() || row.vendor_name?.trim() || "") || "ATF";
 export const catalogRevision = (row: AtfCatalogRow) =>
   createHash("sha256")
     .update(JSON.stringify([row.flavor_id, row.name, row.slug, manufacturer(row)]))
@@ -82,7 +82,8 @@ export function searchCatalog(db: VapiDB, input: unknown) {
         )
         .map(
           (row) =>
-            normalizeManufacturerLabel(row.vendor_abbr?.trim() || row.vendor_name?.trim() || "") || "ATF"
+            normalizeManufacturerIdentityLabel(row.vendor_abbr?.trim() || row.vendor_name?.trim() || "") ||
+            "ATF"
         )
     )
   ].sort(collator.compare);

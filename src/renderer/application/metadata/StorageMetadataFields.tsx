@@ -1,5 +1,5 @@
 import { DRAWER_PAGE_SIZE } from "../../../shared/constants";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import { TablePagination } from "../../components/TablePagination";
 import { createMemo, createSignal, Show } from "solid-js";
 import type { MetadataContext } from "../../../shared/application/metadata-contract";
@@ -43,6 +43,7 @@ export function StorageMetadataFields(props: {
           maxlength={6}
           disabled={props.disabled || !props.draft.containerId}
           value={position(row.id)}
+          placeholder={STORAGE_POSITION_EXAMPLE}
           onInput={(event) => {
             const value = normalizeStoragePosition(event.currentTarget.value);
             event.currentTarget.value = value;

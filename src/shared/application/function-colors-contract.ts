@@ -2,6 +2,21 @@ import { z } from "zod";
 
 export const typeColorKeys = ["Nicotine", "Flavor", "PG", "VG", "Other"] as const;
 export type TypeColorKey = (typeof typeColorKeys)[number];
+export const statisticsSeriesKeys = [
+  "flavor",
+  "nicotine",
+  "pg",
+  "vg",
+  "vpg",
+  "premix",
+  "mixingCost",
+  "purchases",
+  "ingredientHistory",
+  "total"
+] as const;
+export const premixLineKeys = ["line1", "line2", "line3", "line4", "line5", "line6", "line7"] as const;
+const statisticsColorKeys = [...statisticsSeriesKeys, ...premixLineKeys] as const;
+export type StatisticsColorKey = (typeof statisticsColorKeys)[number];
 export const normalizeHexColor = (value: string) => {
   const upper = value.trim().toUpperCase();
   return upper.length === 4 ? `#${upper[1]}${upper[1]}${upper[2]}${upper[2]}${upper[3]}${upper[3]}` : upper;
@@ -22,6 +37,7 @@ export const functionColorsSchema = z
     typeColors: z
       .object({ Nicotine: hexColor, Flavor: hexColor, PG: hexColor, VG: hexColor, Other: hexColor })
       .strict(),
+    statisticsColors: z.partialRecord(z.enum(statisticsColorKeys), hexColor).optional(),
     steepColorFresh: hexColor,
     steepColorHalf: hexColor,
     steepColorDone: hexColor,
@@ -80,6 +96,13 @@ export function normalizeStoredFunctionColors(raw: unknown): FunctionColors {
   const result: FunctionColors = { ...defaults, typeColors: { ...defaults.typeColors } };
   for (const key of typeColorKeys)
     result.typeColors[key] = hexColor.safeParse(types[key]).data ?? defaults.typeColors[key];
+  if (input.statisticsColors !== undefined) {
+    const stored = record(input.statisticsColors);
+    for (const key of statisticsColorKeys) {
+      const value = hexColor.safeParse(stored[key]).data;
+      if (value) (result.statisticsColors ??= {})[key] = value;
+    }
+  }
   for (const key of [
     "steepColorFresh",
     "steepColorHalf",

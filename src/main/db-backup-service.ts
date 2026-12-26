@@ -4,13 +4,13 @@ import type { DbBackupEntry, DbBackupInterval, DbSecurityStatus } from "../share
 import type { VapiDB } from "./db";
 import {
   cleanupSqliteSidecars,
-  decryptDatabaseFile,
   encryptDatabaseFile,
+  isPlainSqliteFile,
   stageEncryptedBackup,
   readEncryptedBackup,
   removeFileIfExists
 } from "./db-security";
-import Database, {
+import {
   assertSqliteReadable,
   backupSqliteDatabase,
   configureSqlCipher,
@@ -19,6 +19,7 @@ import Database, {
 } from "./sqlite-driver";
 import { randomUUID } from "node:crypto";
 import { inspectOpenVapiDatabase } from "./db-profile";
+import { inspectProtectedSnapshot, restoreProtectedSnapshot } from "./backup-snapshot";
 import { createBackupProtection } from "./backup-protection";
 import { setPrivateMode } from "./private-permissions";
 import {
@@ -113,25 +114,59 @@ const assertHealthyBackup = async (filePath: string, password: string | null) =>
     return;
   }
   if (!password) throw new Error("Encrypted database backup requires a password for verification.");
-  // A killed verifier must never leave a decrypted scratch file next to the backup.
-  const snapshot = await readEncryptedBackup(filePath, password);
-  try {
-    if (snapshot.length < 100 || snapshot.toString("latin1", 0, 16) !== "SQLite format 3\0") {
-      throw new Error("Invalid SQLite backup.");
-    }
-    // A standalone snapshot has no WAL. Only normalize the private memory
-    // copy for sqlite3_deserialize (https://sqlite.org/c3ref/deserialize.html).
-    if (snapshot[18] === 2 && snapshot[19] === 2) snapshot[18] = snapshot[19] = 1;
-    const db = new Database(snapshot);
-    try {
-      if (db.pragma("quick_check", { simple: true }) !== "ok") throw new Error("Backup failed verification.");
-    } finally {
-      db.close();
-    }
-  } finally {
-    snapshot.fill(0);
-  }
+  await inspectProtectedSnapshot(filePath, password);
 };
+
+// Publish only new companions here. Holding the exclusive file open prevents
+// inode reuse while rename is outstanding. An ambiguous outcome keeps both files.
+async function publishNewBackup(
+  stage: string,
+  target: string,
+  fileOps: DbBackupWriteFileOps,
+  manifest: FactorManifest | null
+) {
+  const companion = target + FACTOR_SUFFIX;
+  const stat = (name: string) => fs.lstatSync(name, { bigint: true, throwIfNoEntry: false });
+  if (stat(target) || stat(companion)) throw new Error("Backup target changed.");
+  if (!manifest) return fileOps.rename(stage, target);
+
+  const bytes = Buffer.from(JSON.stringify(manifest) + "\n");
+  const fd = fs.openSync(companion, "wx+", 0o600);
+  let written = false;
+  try {
+    fs.writeFileSync(fd, bytes);
+    written = true;
+    fs.fsyncSync(fd);
+    syncDirectory(path.dirname(companion));
+    await fileOps.rename(stage, target);
+  } catch (error) {
+    const own = fs.fstatSync(fd, { bigint: true });
+    const current = stat(companion);
+    if (
+      current?.isFile() &&
+      current.nlink === 1n &&
+      own.nlink === 1n &&
+      current.dev === own.dev &&
+      current.ino === own.ino &&
+      (written ? current.size === BigInt(bytes.length) : current.size <= BigInt(bytes.length)) &&
+      stat(stage)?.isFile() &&
+      !stat(target)
+    ) {
+      // An interrupted write may have published only a prefix, including zero bytes.
+      const observed = Buffer.alloc(Number(current.size));
+      if (
+        fs.readSync(fd, observed, 0, observed.length, 0) === observed.length &&
+        observed.equals(bytes.subarray(0, observed.length))
+      ) {
+        fs.unlinkSync(companion);
+        syncDirectory(path.dirname(companion));
+      }
+    }
+    throw error;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
 
 const publishBackupFile = async (
   stagingPath: string,
@@ -140,11 +175,7 @@ const publishBackupFile = async (
   manifest: FactorManifest | null
 ): Promise<void> => {
   await fileOps.chmod(stagingPath, 0o600);
-  if (!fileOps.existsSync(targetPath)) {
-    await writeFactorManifest(targetPath, manifest);
-    await fileOps.rename(stagingPath, targetPath);
-    return;
-  }
+  if (!fileOps.existsSync(targetPath)) return publishNewBackup(stagingPath, targetPath, fileOps, manifest);
 
   const displacedPath = targetPath + ".invalid-" + randomUUID();
   const previousManifest = readFactorManifest(targetPath);
@@ -534,9 +565,8 @@ export const createDbBackupService = (deps: DbBackupServiceDeps) => {
       await backupFileOps.utimes(snapshotPath, current, current);
       syncFile(snapshotPath);
       verifySource();
-      if (backupFileOps.existsSync(targetPath) || backupFileOps.existsSync(targetPath + FACTOR_SUFFIX))
-        throw new Error("Backup target changed.");
-      await publishBackupFile(snapshotPath, targetPath, backupFileOps, manifest);
+      await backupFileOps.chmod(snapshotPath, 0o600);
+      await publishNewBackup(snapshotPath, targetPath, backupFileOps, manifest);
       syncDirectory(dir);
       await assertHealthyBackup(targetPath, password);
       verifySource();
@@ -560,8 +590,9 @@ export const createDbBackupService = (deps: DbBackupServiceDeps) => {
     if (encrypted !== (status.mode === "encrypted")) {
       throw new Error("Backup encryption mode does not match the active database mode.");
     }
-    const password = encrypted ? deps.getSessionPassword() : null;
-    if (encrypted && !password) throw new Error("Unlock the database before restoring an encrypted backup.");
+    // The active session's companion must remain usable for the next login.
+    // An older backup may legitimately have a different portable certificate.
+    const { password, verifySource } = captureSource();
 
     const dbPath = path.join(deps.getBaseDir(), deps.getDbFileName());
     const restoreId = randomUUID();
@@ -570,34 +601,18 @@ export const createDbBackupService = (deps: DbBackupServiceDeps) => {
     let content: BackupContentRestore | null = null;
     let transaction: Awaited<ReturnType<typeof beginDatabaseRestore>> | null = null;
     try {
-      if (encrypted) {
-        if (isLegacyEncryptedContainer(sourcePath)) {
-          await decryptDatabaseFile(sourcePath, stagingPath, password!);
-          const stagingDb = openSqliteDatabase(stagingPath, { fileMustExist: true });
-          try {
-            stagingDb.pragma("wal_checkpoint(TRUNCATE)");
-            const journalMode = stagingDb.pragma("journal_mode = DELETE", { simple: true });
-            if (String(journalMode).toLowerCase() !== "delete") {
-              throw new Error("Backup journal mode could not be prepared for encryption.");
-            }
-            configureSqlCipher(stagingDb);
-            stagingDb.rekey(Buffer.from(password!, "utf8"));
-            assertSqliteReadable(stagingDb);
-          } finally {
-            stagingDb.close();
-          }
-        } else {
-          await restoreFileOps.copyFile(sourcePath, stagingPath);
-        }
-        assertHealthySqlite(stagingPath, password);
+      if (password && isLegacyEncryptedContainer(sourcePath)) {
+        await restoreProtectedSnapshot(sourcePath, stagingPath, password);
       } else {
+        if (password && isPlainSqliteFile(sourcePath)) throw new Error("Unprotected backup.");
         await restoreFileOps.copyFile(sourcePath, stagingPath);
-        assertHealthySqlite(stagingPath);
       }
+      assertHealthySqlite(stagingPath, password);
 
       content = (await deps.prepareRestore?.(stagingPath, password)) ?? null;
       let stage: DbBackupRestoreStage = "staging_ready";
       await content?.verifyCurrent();
+      verifySource();
       deps.closeDb();
       try {
         cleanupSqliteSidecars(dbPath);

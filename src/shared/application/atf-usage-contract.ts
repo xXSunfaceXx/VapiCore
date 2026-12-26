@@ -79,13 +79,14 @@ export function readAtfUsageCache(ingredient: IngredientRow) {
   }
 }
 
-export const ingredientCurveSettingSchema = recordIdSchema.extend({ enabled: z.boolean() }).strict();
+export const ingredientCurveRequestSchema = recordIdSchema
+  .extend({ preferAtf: z.boolean().optional() })
+  .strict();
 export const ingredientCurveResultSchema = z
   .object({
     name: z.string(),
     manufacturer: z.string(),
     hasAtf: z.boolean(),
-    enabled: z.boolean(),
     distribution: z
       .object({
         recipes: z.number().int().nonnegative(),

@@ -12,6 +12,7 @@ export function TotpCodeInput(props: {
       data-recovery={recovery()}
       name={props.name}
       autocomplete="one-time-code"
+      placeholder="000000"
       inputmode={props.allowRecovery ? undefined : "numeric"}
       pattern={props.allowRecovery ? undefined : "[0-9]{6}"}
       maxLength={props.allowRecovery ? 80 : 6}

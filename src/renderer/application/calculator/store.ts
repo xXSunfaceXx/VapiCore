@@ -2,7 +2,7 @@ import { createLibraryList } from "./library-list";
 import { createRecipeCostIndex } from "./recipe-cost-index";
 import { ingredientKindsFor } from "./ingredient-selection";
 import { calculationFromDraft } from "./command";
-import { calculatorIssues } from "./feedback";
+import { baseSelectionKeys, calculatorIssues, calculatorTablePreview, rowTarget } from "./feedback";
 import { calculationCost } from "./cost";
 import { createDraftPersistence } from "./persistence";
 import {
@@ -40,12 +40,6 @@ export function createCalculatorStore(
   const persistence = createDraftPersistence(bridge);
   const [defaults, setDefaults] = createSignal(defaultCalculatorDefaults());
   const [defaultsReady, setDefaultsReady] = createSignal(false);
-  const refreshDefaults = async () => {
-    const next = await unwrap(bridge.getCalculatorDefaults());
-    setDefaults(next);
-    setDefaultsReady(true);
-    return next;
-  };
   const [draft, setDraft] = createSignal(newCalculatorDraft());
   const [baseline, setBaseline] = createSignal(untrack(() => JSON.stringify(draft())));
   const [context, setContext] = createSignal<CalculatorContext | null>(null);
@@ -56,6 +50,7 @@ export function createCalculatorStore(
   const listFor = (page?: LibraryPage) => (page === "liquids" ? liquidList : recipeList);
   let disposed = false;
   let contextGeneration = 0;
+  let defaultsGeneration = 0;
   onCleanup(() => {
     disposed = true;
   });
@@ -79,7 +74,19 @@ export function createCalculatorStore(
   const visibleIssues = createMemo(() =>
     nameValidationDismissed() ? issues().filter((issue) => issue.id !== "name") : issues()
   );
-  const cost = createMemo(() => calculationCost(rows(), ingredients()));
+  const preview = createMemo(() =>
+    calculatorTablePreview(draft(), ingredients(), result(), rows(), issues())
+  );
+  const cost = createMemo(() => {
+    const table = preview();
+    const priced = table.omitted.size
+      ? table.rows.filter((row) => !table.omitted.has(rowTarget(row)))
+      : table.rows;
+    const estimate = calculationCost(priced, ingredients());
+    return table.omitted.size || table.result.status !== "valid"
+      ? { ...estimate, complete: false }
+      : estimate;
+  });
   const shortages = createMemo(() =>
     draft().input.addToPremixStock ? calculationShortages(draft(), ingredients(), rows()) : []
   );
@@ -92,6 +99,27 @@ export function createCalculatorStore(
     );
   const dirty = () =>
     retryPending() || JSON.stringify(draft()) !== baseline() || !!outputLocation().containerId;
+  const setCleanDraft = (next: CalculatorDraft) => {
+    setDraft(next);
+    setBaseline(JSON.stringify(next));
+  };
+  const applyDefaults = (next: CalculatorDefaults) => {
+    if (disposed) return;
+    const changed = JSON.stringify(defaults()) !== JSON.stringify(next);
+    batch(() => {
+      setDefaults(next);
+      setDefaultsReady(true);
+      if (!changed || editingLocked() || confirmReplace() || draft().source || dirty()) return;
+      const fresh = newCalculatorDraft(next, draft().lines);
+      setCleanDraft(fresh);
+      if (persistence.pending() && !persistence.error()) persistence.update(fresh, false);
+    });
+  };
+  const refreshDefaults = async () => {
+    const generation = ++defaultsGeneration;
+    const next = await unwrap(bridge.getCalculatorDefaults());
+    if (generation === defaultsGeneration) applyDefaults(next);
+  };
   const update = (next: CalculatorDraft) => {
     if (editingLocked()) return;
     setDraft(next);
@@ -101,8 +129,7 @@ export function createCalculatorStore(
   };
   const installDraft = (next: CalculatorDraft) => {
     setCompositionChanged(false);
-    setDraft(next);
-    setBaseline(JSON.stringify(next));
+    setCleanDraft(next);
     persistence.update(next, false);
     setAttempted(false);
     setNameValidationDismissed(false);
@@ -186,7 +213,10 @@ export function createCalculatorStore(
     defaults,
     defaultsReady,
     refreshDefaults,
-    setDefaults: (next: CalculatorDefaults) => setDefaults(next),
+    setDefaults: (next: CalculatorDefaults) => {
+      defaultsGeneration++;
+      applyDefaults(next);
+    },
     retryPending,
     producing,
     outputLocation,
@@ -214,6 +244,7 @@ export function createCalculatorStore(
     dirty,
     result,
     rows,
+    preview,
     issues,
     visibleIssues,
     dismissNameValidation: () => {
@@ -246,17 +277,11 @@ export function createCalculatorStore(
       )
         return;
       if (row.base) {
-        const key = {
-          nic: "selectedNicIngredientId",
-          pg: "selectedPgIngredientId",
-          vg: "selectedVgIngredientId",
-          vpg: "selectedVpgIngredientId"
-        } as const;
         update({
           ...current,
           input: {
             ...current.input,
-            [key[row.base]]: ingredient?.id,
+            [baseSelectionKeys[row.base]]: ingredient?.id,
             ...(row.base === "nic" && ingredient
               ? {
                   nicBaseCarrier: ingredient.carrier,
@@ -288,12 +313,10 @@ export function createCalculatorStore(
         await refreshContext();
         if (disposed) return;
         if (!persistence.ready()) {
-          const nextDefaults = await refreshDefaults();
+          await refreshDefaults();
           await persistence.load();
           if (disposed) return;
-          const next = newCalculatorDraft(nextDefaults);
-          setDraft(next);
-          setBaseline(JSON.stringify(next));
+          setCleanDraft(newCalculatorDraft(defaults()));
         }
         await Promise.all([recipeList.retryIfRequested(), liquidList.retryIfRequested()]);
       }),

@@ -149,8 +149,7 @@ export function createNetworkCommands({
       run(() => {
         const command = parseInput(catalogUpdateRequestSchema, input);
         const active = requireDatabase();
-        hydrateCatalogSeed(active, options.catalogSeedPath);
-        return network.start(active, command);
+        return network.start(active, command, () => hydrateCatalogSeed(active, options.catalogSeedPath));
       }),
     cancelCatalogUpdate: (input: unknown) =>
       run(() => network.cancel(requireDatabase(), parseInput(catalogCancelRequestSchema, input).jobId))

@@ -1,81 +1,119 @@
 import { NumericInput } from "../../components/NumericInput";
-import { For } from "solid-js";
+import { createMemo, For } from "solid-js";
+import { Icon } from "../../components/Icon";
 import { SettingsLayout } from "../../components/SettingsPage";
 import {
   DEFAULT_FUNCTION_COLORS,
+  premixLineKeys,
+  statisticsSeriesKeys,
   typeColorKeys,
-  type FunctionColors
+  type FunctionColors,
+  type StatisticsColorKey
 } from "../../../shared/application/function-colors-contract";
 import { ColorField } from "./ColorField";
-import type { ColorText } from "./text";
+import type { Language } from "../../labels";
+import type { ResolvedUiTheme } from "../../../shared/ui-theme";
+import { statisticsText } from "../statistics/text";
+import { statisticsPalette } from "./presentation";
+import { colorText, type ColorText } from "./text";
 import "./colors.css";
 const steepFields = [
   ["steepColorFresh", "steepAlphaFresh", "ui.settings.steepFreshColor"],
   ["steepColorHalf", "steepAlphaHalf", "ui.settings.steepHalfColor"],
   ["steepColorDone", "steepAlphaDone", "ui.settings.steepDoneColor"]
 ] as const;
+function ColorHeader(props: {
+  id: string;
+  title: string;
+  reset: "types" | "steeping" | "statistics";
+  text: ColorText;
+  onReset: () => void;
+}) {
+  return (
+    <header>
+      <h2 id={props.id}>{props.title}</h2>
+      <button
+        type="button"
+        class="icon-button"
+        data-reset={props.reset}
+        title={props.text("ui.settings.defaultColors")}
+        aria-label={props.text("ui.settings.defaultColors")}
+        aria-describedby={props.id}
+        onClick={() => props.onReset()}
+      >
+        <Icon name="reset" />
+      </button>
+    </header>
+  );
+}
+
 export function ColorsSettings(props: {
   title: string;
   value: FunctionColors;
-  text: ColorText;
+  language: Language;
+  mode: ResolvedUiTheme;
   onChange: (value: FunctionColors) => void;
 }) {
   const update = (patch: Partial<FunctionColors>) => props.onChange({ ...props.value, ...patch });
+  const text = createMemo(() => colorText(props.language));
+  const statistics = createMemo(() => statisticsText(props.language));
+  const palette = createMemo(() => statisticsPalette(props.value, props.mode));
+  const setStatisticsColor = (key: StatisticsColorKey, value: string) =>
+    update({ statisticsColors: { ...props.value.statisticsColors, [key]: value } });
+  const label = (key: (typeof statisticsSeriesKeys)[number]) => {
+    if (key === "total") return text()("ui.settings.totalLine");
+    if (key === "pg" || key === "vg") return key.toUpperCase();
+    return statistics()(key);
+  };
   return (
     <SettingsLayout title={props.title}>
       <div class="function-colors-settings">
         <section aria-labelledby="type-colors-title">
-          <header>
-            <h2 id="type-colors-title">{props.text("ui.settings.typeColors")}</h2>
-            <button
-              type="button"
-              data-reset="types"
-              onClick={() => update({ typeColors: { ...DEFAULT_FUNCTION_COLORS.typeColors } })}
-            >
-              {props.text("ui.settings.defaultColors")}
-            </button>
-          </header>
+          <ColorHeader
+            id="type-colors-title"
+            title={text()("ui.settings.typeColors")}
+            reset="types"
+            text={text()}
+            onReset={() => update({ typeColors: { ...DEFAULT_FUNCTION_COLORS.typeColors } })}
+          />
           <For each={typeColorKeys}>
             {(kind) => (
               <ColorField
                 name={"type-" + kind}
-                label={props.text(`labels.typeColor.${kind}`)}
+                label={text()(`labels.typeColor.${kind}`)}
                 color={props.value.typeColors[kind]}
-                text={props.text}
+                text={text()}
                 onColor={(value) => update({ typeColors: { ...props.value.typeColors, [kind]: value } })}
               />
             )}
           </For>
         </section>
         <section aria-labelledby="steep-colors-title">
-          <header>
-            <h2 id="steep-colors-title">{props.text("ui.settings.steepRowColorsTitle")}</h2>
-            <button
-              type="button"
-              data-reset="steeping"
-              onClick={() =>
-                update(
-                  Object.fromEntries(
-                    steepFields.flatMap(([color, alpha]) => [
-                      [color, DEFAULT_FUNCTION_COLORS[color]],
-                      [alpha, DEFAULT_FUNCTION_COLORS[alpha]]
-                    ])
-                  )
+          <ColorHeader
+            id="steep-colors-title"
+            title={text()("ui.settings.steepRowColorsTitle")}
+            reset="steeping"
+            text={text()}
+            onReset={() =>
+              update(
+                Object.fromEntries(
+                  steepFields.flatMap(([color, alpha]) => [
+                    [color, DEFAULT_FUNCTION_COLORS[color]],
+                    [alpha, DEFAULT_FUNCTION_COLORS[alpha]]
+                  ])
                 )
-              }
-            >
-              {props.text("ui.settings.defaultColors")}
-            </button>
-          </header>
-          <p class="field-hint">{props.text("ui.settings.steepRowColorsHint")}</p>
+              )
+            }
+          />
+          <p class="field-hint">{text()("ui.settings.steepRowColorsHint")}</p>
           <For each={steepFields}>
             {([color, alpha, label]) => (
               <ColorField
                 name={color}
-                label={props.text(label)}
+                label={text()(label)}
                 color={props.value[color]}
                 alpha={props.value[alpha]}
-                text={props.text}
+                text={text()}
                 onColor={(value) => update({ [color]: value })}
                 onAlpha={(value) => update({ [alpha]: value })}
               />
@@ -85,7 +123,7 @@ export function ColorsSettings(props: {
             <For each={["steepDoneHideDays"] as const}>
               {(key) => (
                 <label>
-                  <span>{props.text(`ui.settings.${key}`)}</span>
+                  <span>{text()(`ui.settings.${key}`)}</span>
                   <div class="function-color-days">
                     <NumericInput
                       type="number"
@@ -104,7 +142,7 @@ export function ColorsSettings(props: {
                         event.currentTarget.value = String(props.value[key]);
                       }}
                     />
-                    <span>{props.text("ui.recipe.dayPlural", { days: "" }).trim()}</span>
+                    <span>{text()("ui.recipe.dayPlural", { days: "" }).trim()}</span>
                   </div>
                 </label>
               )}
@@ -112,7 +150,7 @@ export function ColorsSettings(props: {
           </div>
         </section>
         <section aria-labelledby="stock-colors-title">
-          <h2 id="stock-colors-title">{props.text("ui.settings.stockAlarmTitle")}</h2>
+          <h2 id="stock-colors-title">{text()("ui.settings.stockAlarmTitle")}</h2>
           <label class="function-color-toggle">
             <input
               type="checkbox"
@@ -120,13 +158,13 @@ export function ColorsSettings(props: {
               checked={props.value.stockAlarmEnabled}
               onChange={(event) => update({ stockAlarmEnabled: event.currentTarget.checked })}
             />
-            <span>{props.text("ui.settings.stockAlarmEnabled")}</span>
+            <span>{text()("ui.settings.stockAlarmEnabled")}</span>
           </label>
-          <p class="field-hint">{props.text("ui.settings.stockAlarmHint")}</p>
+          <p class="field-hint">{text()("ui.settings.stockAlarmHint")}</p>
           <ColorField
             name="stockAlarmColor"
-            label={props.text("ui.settings.stockAlarmColor")}
-            text={props.text}
+            label={text()("ui.settings.stockAlarmColor")}
+            text={text()}
             color={props.value.stockAlarmColor}
             alpha={props.value.stockAlarmAlpha}
             disabled={!props.value.stockAlarmEnabled}
@@ -135,7 +173,7 @@ export function ColorsSettings(props: {
           />
         </section>
         <section aria-labelledby="shopping-colors-title">
-          <h2 id="shopping-colors-title">{props.text("ui.settings.shoppingOwnedHighlightTitle")}</h2>
+          <h2 id="shopping-colors-title">{text()("ui.settings.shoppingOwnedHighlightTitle")}</h2>
           <label class="function-color-toggle">
             <input
               type="checkbox"
@@ -143,19 +181,58 @@ export function ColorsSettings(props: {
               checked={props.value.shoppingOwnedHighlightEnabled}
               onChange={(event) => update({ shoppingOwnedHighlightEnabled: event.currentTarget.checked })}
             />
-            <span>{props.text("ui.settings.shoppingOwnedHighlightEnabled")}</span>
+            <span>{text()("ui.settings.shoppingOwnedHighlightEnabled")}</span>
           </label>
-          <p class="field-hint">{props.text("ui.settings.shoppingOwnedHighlightHint")}</p>
+          <p class="field-hint">{text()("ui.settings.shoppingOwnedHighlightHint")}</p>
           <ColorField
             name="shoppingOwnedHighlightColor"
-            label={props.text("ui.settings.shoppingOwnedHighlightColor")}
-            text={props.text}
+            label={text()("ui.settings.shoppingOwnedHighlightColor")}
+            text={text()}
             color={props.value.shoppingOwnedHighlightColor}
             alpha={props.value.shoppingOwnedHighlightAlpha}
             disabled={!props.value.shoppingOwnedHighlightEnabled}
             onColor={(value) => update({ shoppingOwnedHighlightColor: value })}
             onAlpha={(value) => update({ shoppingOwnedHighlightAlpha: value })}
           />
+        </section>
+        <section aria-labelledby="statistics-colors-title">
+          <ColorHeader
+            id="statistics-colors-title"
+            title={text()("ui.settings.statisticsTitle")}
+            reset="statistics"
+            text={text()}
+            onReset={() => update({ statisticsColors: undefined })}
+          />
+          <div class="statistics-series-colors">
+            <For each={statisticsSeriesKeys}>
+              {(key) => (
+                <ColorField
+                  name={`statistics-${key}`}
+                  label={label(key)}
+                  color={palette()[key]}
+                  text={text()}
+                  onColor={(value) => setStatisticsColor(key, value)}
+                />
+              )}
+            </For>
+          </div>
+          <p class="field-hint" id="premix-line-hint">
+            {text()("ui.settings.premixLinesHint")}
+          </p>
+          <div class="statistics-premix-colors" role="group" aria-labelledby="premix-line-hint">
+            <For each={premixLineKeys}>
+              {(key, index) => (
+                <ColorField
+                  compact
+                  name={`statistics-${key}`}
+                  label={text()("ui.settings.premixLine", { number: index() + 1 })}
+                  color={palette()[key]}
+                  text={text()}
+                  onColor={(value) => setStatisticsColor(key, value)}
+                />
+              )}
+            </For>
+          </div>
         </section>
       </div>
     </SettingsLayout>

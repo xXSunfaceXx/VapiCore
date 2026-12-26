@@ -10,7 +10,7 @@ import type {
   RecipeRow
 } from "../shared/types";
 import { roundTo } from "../shared/utils/math";
-import { buildAtfFlavorUrlFromSlug } from "./atf-service";
+import { buildAtfFlavorUrlFromSlug } from "./atf-flavor-url";
 import { atfFlavorSlugFromUrl, resolveAtfCatalogMatch } from "../shared/atf-identity";
 
 export type AtfFlavorIdentity = {

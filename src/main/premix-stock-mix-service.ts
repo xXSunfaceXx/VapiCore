@@ -18,8 +18,10 @@ import type {
   RecipeDetail
 } from "../shared/types";
 import { PG_DENSITY_G_PER_ML } from "../shared/constants";
+import { unavailablePremixSources } from "../shared/application/premix-sources";
 import { premixProfileError, type PremixInventoryProfile } from "./premix-inventory-profile";
-import { calcRecipe } from "../shared/domain/mixing/calculate-mix";
+import { MixPreviewChangedError } from "./mix-preview-error";
+import { calculateMixPreview, unavailableAmounts } from "../shared/domain/mixing/mix-preview";
 import { multiplyMoneyMicros, toMoneyMicros } from "../shared/domain/money/fixed-point";
 import { clamp, roundTo } from "../shared/utils/math";
 
@@ -293,7 +295,7 @@ export const createPremixStockMixService = (deps: {
     for (const ingredient of [pgIngredient, vgIngredient, vpgIngredient, nicotineIngredient]) {
       if (ingredient) ingredientsForCalculation[ingredient.id] = ingredient;
     }
-    const calculation = calcRecipe(
+    const calculation = calculateMixPreview(
       ingredientsForCalculation,
       [{ id: "premix-stock", aromaId: syntheticId, percent: profile.percent }],
       {
@@ -432,6 +434,10 @@ export const createPremixStockMixService = (deps: {
     );
     const costComplete = premixCostMicros !== null && costs.every((cost) => cost.complete);
     const errors = [...calculation.errors];
+    const sources = [pgIngredient, vgIngredient, vpgIngredient, nicotineIngredient].filter(
+      (row): row is IngredientRow => row !== null
+    );
+    if (unavailablePremixSources(command, sources).length) errors.push("premixSourceUnavailable");
     if (targetMl <= 0) errors.push("ui.warnings.invalidVolume");
     const uniqueErrors = Array.from(new Set(errors));
     const mixedAt = now().toISOString();
@@ -541,6 +547,12 @@ export const createPremixStockMixService = (deps: {
       currency,
       costComplete
     };
+    if (uniqueErrors.length)
+      Object.assign(preview, unavailableAmounts(), {
+        requiredPremixMl: 0,
+        requiredPremixGrams: 0,
+        stockAfterMl: preview.stockBeforeMl
+      });
     preview.previewToken = createHash("sha256")
       .update(
         JSON.stringify({
@@ -611,7 +623,9 @@ export const createPremixStockMixService = (deps: {
       throw new Error("Premix mix: requirements are not satisfied.");
     }
     if (command.previewToken !== plan.preview.previewToken) {
-      throw new Error("Premix mix: preview changed. Please request a new preview before mixing.");
+      throw new MixPreviewChangedError(
+        "Premix mix: preview changed. Please request a new preview before mixing."
+      );
     }
     deps.db.commitPremixStockMix({ ...plan.commit, outputPackage: command.outputPackage });
     return {

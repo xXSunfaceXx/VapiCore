@@ -3,7 +3,7 @@ import type { MaintenanceHandler } from "../../../shared/application/update-main
 
 export function createRendererMaintenance(options: {
   ready: () => boolean;
-  blocked: (preserveDrafts: boolean) => boolean;
+  blocked: () => boolean;
   flush: () => Promise<void>;
   settled: () => boolean;
   canDiscard?: () => boolean;
@@ -15,9 +15,7 @@ export function createRendererMaintenance(options: {
   let preparing = false;
   let purpose: "prepare" | "prepare-auto-lock" | "prepare-in-place" = "prepare";
   const permitted = (action = purpose) =>
-    action === "prepare-auto-lock"
-      ? options.canDiscard?.() === true
-      : !options.blocked(action === "prepare-in-place");
+    action === "prepare-auto-lock" ? options.canDiscard?.() === true : !options.blocked();
   const safe = () => !disposed && options.ready() && permitted() && options.settled();
   const handle: MaintenanceHandler = async (request) => {
     if (disposed) return false;

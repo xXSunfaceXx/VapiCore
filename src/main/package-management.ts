@@ -29,17 +29,7 @@ import { normalizeStockMl, recordStockEvent } from "./stock-events";
 import { normalizePackageInput, normalizeRecipePackageInput } from "./package-input";
 import type { VapiDB } from "./db";
 
-type PackageOwners = Pick<
-  VapiDB,
-  | "getIngredient"
-  | "getRecipeWithLines"
-  | "getPackageManagementStatus"
-  | "getRecipePackageManagementStatus"
-  | "listIngredientPackages"
-  | "listRecipePackages"
-  | "getIngredientPackagesSnapshot"
-  | "getRecipePackagesSnapshot"
->;
+type PackageOwners = Pick<VapiDB, "getIngredient" | "getRecipeWithLines">;
 
 // Owner reads use the same connection and observe the current transaction.
 export class PackageManagement {
@@ -152,7 +142,7 @@ export class PackageManagement {
          WHERE id = ?`
       );
       for (const total of packageTotals) {
-        const entries = this.owner.listIngredientPackages(total.ingredient_id);
+        const entries = this.listIngredientPackages(total.ingredient_id);
         const first = entries.find((entry) => entry.remaining_ml > 0) ?? entries[0];
         collapsePackages.run(
           Math.max(0, roundTo(Number(total.total_ml) || 0, 6)),
@@ -172,7 +162,7 @@ export class PackageManagement {
         .run();
     });
     tx.immediate();
-    return this.owner.getPackageManagementStatus();
+    return this.getPackageManagementStatus();
   }
 
   listIngredientPackages(ingredientIdRaw: string): IngredientPackageRow[] {
@@ -192,7 +182,7 @@ export class PackageManagement {
     if (!ingredient) return null;
     return {
       ingredient,
-      packages: this.owner.listIngredientPackages(ingredient.id)
+      packages: this.listIngredientPackages(ingredient.id)
     };
   }
 
@@ -246,9 +236,7 @@ export class PackageManagement {
       if (Math.trunc(Number(current.package_inventory_revision) || 0) !== expectedRevision) {
         throw new Error("Ingredient packages changed. Please refresh and retry.");
       }
-      const previous = new Map(
-        this.owner.listIngredientPackages(ingredientId).map((entry) => [entry.id, entry])
-      );
+      const previous = new Map(this.listIngredientPackages(ingredientId).map((entry) => [entry.id, entry]));
       const positions = replacementPackagePositions(
         this.db,
         "ingredient",
@@ -293,7 +281,7 @@ export class PackageManagement {
       });
     });
     tx.immediate();
-    const snapshot = this.owner.getIngredientPackagesSnapshot(ingredientId);
+    const snapshot = this.getIngredientPackagesSnapshot(ingredientId);
     if (!snapshot) throw new Error("Ingredient package update could not be loaded.");
     return snapshot;
   }
@@ -426,7 +414,7 @@ export class PackageManagement {
         if (Number(recipe.is_premix) === 1) {
           let profile: PremixInventoryProfile | null = null;
           let profileVolume = 0;
-          for (const entry of this.owner.listRecipePackages(recipe.id)) {
+          for (const entry of this.listRecipePackages(recipe.id)) {
             if (entry.inventory_kind !== "primary" || entry.remaining_ml <= 0) continue;
             profile = combinePremixProfiles(
               profile,
@@ -444,9 +432,9 @@ export class PackageManagement {
           total_ml: number;
           package_count: number;
         }>;
-        const entries = this.owner
-          .listRecipePackages(recipe.id)
-          .filter((entry) => entry.inventory_kind === "primary");
+        const entries = this.listRecipePackages(recipe.id).filter(
+          (entry) => entry.inventory_kind === "primary"
+        );
         const first = entries.find((entry) => entry.remaining_ml > 0) ?? entries[0];
         const primary = packageTotals.find((entry) => entry.inventory_kind === "primary");
         const finished = packageTotals.find((entry) => entry.inventory_kind === "finished");
@@ -473,7 +461,7 @@ export class PackageManagement {
         .run();
     });
     transaction.immediate();
-    return this.owner.getRecipePackageManagementStatus();
+    return this.getRecipePackageManagementStatus();
   }
 
   listRecipePackages(recipeIdRaw: string): RecipePackageRow[] {
@@ -493,7 +481,7 @@ export class PackageManagement {
     if (!detail?.recipe) return null;
     return {
       recipe: detail.recipe,
-      packages: this.owner.listRecipePackages(detail.recipe.id)
+      packages: this.listRecipePackages(detail.recipe.id)
     };
   }
 
@@ -538,7 +526,7 @@ export class PackageManagement {
       if (Number(current.is_premix) !== 1 || packages.some((entry) => entry.inventory_kind !== "primary")) {
         throw new Error("Finished mixtures are managed as liquids, not as recipe packages.");
       }
-      const previousPackages = this.owner.listRecipePackages(recipeId);
+      const previousPackages = this.listRecipePackages(recipeId);
       const previousById = new Map(previousPackages.map((entry) => [entry.id, entry]));
       if (Number(current.is_premix) === 1) {
         const incomingProfile = this.currentPremixProfile(recipeId);
@@ -623,7 +611,7 @@ export class PackageManagement {
       }
     });
     transaction.immediate();
-    const snapshot = this.owner.getRecipePackagesSnapshot(recipeId);
+    const snapshot = this.getRecipePackagesSnapshot(recipeId);
     if (!snapshot) throw new Error("Recipe package update could not be loaded.");
     return snapshot;
   }

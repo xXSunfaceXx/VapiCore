@@ -41,3 +41,18 @@ export function createOperation() {
     }
   };
 }
+
+// Retrying a failed read must never repeat the write that has already succeeded.
+export function createCommittedRefresh(reload: () => Promise<void>, disposed: () => boolean) {
+  const [refreshFailed, setRefreshFailed] = createSignal(false);
+  const refresh = async () => {
+    if (disposed()) return;
+    setRefreshFailed(false);
+    try {
+      await reload();
+    } catch {
+      if (!disposed()) setRefreshFailed(true);
+    }
+  };
+  return { refresh, refreshFailed };
+}

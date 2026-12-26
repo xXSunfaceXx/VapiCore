@@ -4,7 +4,7 @@ import { DataTable, type TableColumn } from "../../components/DataTable";
 import { NumericInput } from "../../components/NumericInput";
 import { messages, type Language } from "../../labels";
 import { normalizeStoragePosition } from "../metadata/model";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import type { WorkflowText } from "../text";
 import type { OutputDraft } from "./output-model";
 
@@ -31,6 +31,7 @@ export function OutputPackageFields(props: {
       content: () => (
         <input
           name={props.prefix + "-package-label"}
+          placeholder={props.text("ui.packages.entryLabel", { index: 1 })}
           aria-label={props.text("ui.packages.name")}
           maxLength={24}
           value={output().label}
@@ -87,6 +88,7 @@ export function OutputPackageFields(props: {
           maxLength={6}
           disabled={props.disabled || !output().containerId}
           value={output().position}
+          placeholder={STORAGE_POSITION_EXAMPLE}
           onInput={(event) => {
             const position = normalizeStoragePosition(event.currentTarget.value);
             event.currentTarget.value = position;

@@ -31,14 +31,7 @@ export class ShoppingRestockConflictError extends Error {
 
 type ShoppingInventory = Pick<
   VapiDB,
-  | "listShoppingList"
-  | "getIngredient"
-  | "getShoppingListItem"
-  | "runIdempotentMutation"
-  | "requireShoppingRevision"
-  | "upsertIngredients"
-  | "deleteShoppingListItem"
-  | "listIngredientPackages"
+  "getIngredient" | "runIdempotentMutation" | "upsertIngredients" | "listIngredientPackages"
 >;
 
 export class ShoppingListRepository {
@@ -82,7 +75,7 @@ export class ShoppingListRepository {
   }
 
   findShoppingListItem(identity: Pick<ShoppingListRow, "name" | "manufacturer">): ShoppingListRow | null {
-    return this.inventory.listShoppingList().find((row) => shoppingIdentityMatches(row, identity)) ?? null;
+    return this.listShoppingList().find((row) => shoppingIdentityMatches(row, identity)) ?? null;
   }
 
   findShoppingIngredient(identity: Pick<ShoppingListRow, "name" | "manufacturer">): IngredientRow | null {
@@ -96,7 +89,7 @@ export class ShoppingListRepository {
   }
 
   requireShoppingRevision(id: string, expectedRevision: number): ShoppingListRow {
-    const current = this.inventory.getShoppingListItem(id);
+    const current = this.getShoppingListItem(id);
     if (!current) {
       throw new ShoppingRestockConflictError("shopping-entry-not-found", "Shopping list: entry not found.");
     }
@@ -185,7 +178,7 @@ export class ShoppingListRepository {
       const deltaMl = roundTo(command.deltaMl, 3);
       if (!Number.isFinite(deltaMl) || deltaMl === 0)
         throw new Error("Shopping list: stock adjustment must be nonzero.");
-      const current = this.inventory.requireShoppingRevision(command.id, command.expectedRevision);
+      const current = this.requireShoppingRevision(command.id, command.expectedRevision);
       const resolved = this.resolveIngredient(current, command.preserveIngredientPrice);
       if (deltaMl < 0 && !resolved.existing) throw new Error("Shopping list: no existing stock to reduce.");
       const ingredient = deltaMl < 0 ? resolved.existing! : resolved.ingredient;
@@ -198,7 +191,7 @@ export class ShoppingListRepository {
         "shopping:restock",
         command.currency
       );
-      if (deltaMl > 0 && this.inventory.deleteShoppingListItem(current.id) !== 1) {
+      if (deltaMl > 0 && this.deleteShoppingListItem(current.id) !== 1) {
         throw new ShoppingRestockConflictError(
           "shopping-entry-stale",
           "Shopping list: entry changed before restock was committed."
@@ -301,7 +294,7 @@ export class ShoppingListRepository {
           packageCount: 0
         };
         for (const item of normalized) {
-          const shopping = this.inventory.requireShoppingRevision(item.shoppingId, item.expectedRevision);
+          const shopping = this.requireShoppingRevision(item.shoppingId, item.expectedRevision);
           const incomingMl = roundTo(
             item.packages.reduce((total, entry) => total + entry.remaining_ml, 0),
             6
@@ -314,7 +307,7 @@ export class ShoppingListRepository {
           const ingredientId = resolved.ingredient.id;
           this.inventory.upsertIngredients([resolved.ingredient], "shopping:package-intake", currency);
           this.appendIngredientPackages(ingredientId, item.packages, "shopping:package-intake", currency);
-          if (this.inventory.deleteShoppingListItem(item.shoppingId) !== 1) {
+          if (this.deleteShoppingListItem(item.shoppingId) !== 1) {
             throw new ShoppingRestockConflictError(
               "shopping-entry-stale",
               "Shopping list: entry changed before package intake was committed."

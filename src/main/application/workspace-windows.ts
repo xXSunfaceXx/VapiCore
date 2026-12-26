@@ -11,7 +11,7 @@ import {
   type WorkspaceChange
 } from "../../shared/application/workspace-window-contract";
 import { createUpdateUiLease } from "./update-ui-lease";
-import { ProfileServiceError } from "./profile-service";
+import { ProfileServiceError } from "./profile-command-context";
 import { recipeFolderStateSchema } from "../../shared/application/recipe-folder-contract";
 
 const folderProgressSchema = recipeFolderStateSchema.pick({ imported: true, phase: true }).strip();

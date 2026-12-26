@@ -103,7 +103,8 @@ import {
 } from "../../shared/application/profile-contract";
 import { createSetupTotp } from "./setup-totp";
 import { getRuntimeSettings, changeRuntimeSettings } from "./runtime-settings-service";
-import type { DesktopConfiguration, DesktopPort } from "../../shared/application/runtime-settings-contract";
+import { createProfileDesktop } from "./profile-desktop";
+import type { DesktopPort } from "../../shared/application/runtime-settings-contract";
 import { writeScalePreferences } from "../../shared/application/scale-contract";
 
 export const PROFILE_DATABASE_FILENAME = DEFAULT_DATABASE_FILENAME;
@@ -182,7 +183,6 @@ export const createProfileService = (options: {
     ? "missing-directory"
     : undefined;
   let closing = false;
-  let lockedDesktop: DesktopConfiguration | null = null;
   let installation: symbol | null = null;
   let installationEpoch = 0;
   let pending: Promise<unknown> = Promise.resolve();
@@ -543,44 +543,17 @@ export const createProfileService = (options: {
     if (["flavors", "nicotine", "bases"].includes(action)) network.stopUsage();
   });
 
-  const readDesktopConfiguration = (): DesktopConfiguration => {
-    const values = getRuntimeSettings(requireDatabase()).values;
-    const language = workspacePreferences().language;
-    return {
-      trayEnabled: values.trayEnabled,
-      trayIconTone: values.trayIconTone,
-      closeToTray: values.closeToTray,
-      autoLockEnabled: values.autoLockEnabled,
-      autoLockMinutes: values.autoLockMinutes,
-      openLabel: translations.nativeText("runtime", language, "open"),
-      hideLabel: translations.nativeText("runtime", language, "hide"),
-      lockLabel: translations.nativeText("workflow", language, "lock"),
-      unlockLabel: translations.nativeText("runtime", language, "unlockApp"),
-      lockEnabled: lifecycle.dbSecurityStatus().mode === "encrypted",
-      locked: false,
-      quitLabel: translations.nativeText("runtime", language, "quit")
-    };
-  };
-
-  const syncDesktop = () => {
-    if (!options.desktop) return { available: false };
-    try {
-      if (closing || restored || switching || setupRequired) {
-        lockedDesktop = null;
-        return options.desktop.sync(null);
-      }
-      if (!database) return options.desktop.sync(lockedDesktop);
-      lockedDesktop = null;
-      return options.desktop.sync(readDesktopConfiguration());
-    } catch {
-      try {
-        options.desktop.sync(null);
-      } catch {
-        return { available: false };
-      }
-      return { available: false };
-    }
-  };
+  const { syncDesktop, snapshotForLock, didLock } = createProfileDesktop({
+    desktop: options.desktop,
+    state: () => {
+      if (closing || restored || switching || setupRequired) return "inactive";
+      return database ? "ready" : "locked";
+    },
+    settings: () => getRuntimeSettings(requireDatabase()).values,
+    language: () => workspacePreferences().language,
+    nativeText: translations.nativeText,
+    encrypted: () => lifecycle.dbSecurityStatus().mode === "encrypted"
+  });
 
   const close = () => {
     if (closePromise) return closePromise;
@@ -621,12 +594,7 @@ export const createProfileService = (options: {
       if (allowed && !allowed()) throw new ProfileServiceError("WORKSPACE_BUSY");
       if (lifecycle.dbSecurityStatus().mode !== "encrypted")
         throw new ProfileServiceError("PROFILE_NOT_ENCRYPTED");
-      let traySnapshot: DesktopConfiguration | null = null;
-      try {
-        if (options.desktop) traySnapshot = readDesktopConfiguration();
-      } catch {
-        // Cosmetic tray metadata must not prevent the authenticated profile from being locked.
-      }
+      const traySnapshot = snapshotForLock();
       await rememberStartupTheme();
       if (allowed && !allowed()) throw new ProfileServiceError("WORKSPACE_BUSY");
       stopNetworkServices();
@@ -638,20 +606,7 @@ export const createProfileService = (options: {
       factors.reset();
       runtime = createAppRuntimeState();
       lifecycle = makeLifecycle();
-      lockedDesktop = traySnapshot?.trayEnabled
-        ? {
-            trayEnabled: traySnapshot.trayEnabled,
-            trayIconTone: traySnapshot.trayIconTone,
-            closeToTray: traySnapshot.closeToTray,
-            openLabel: traySnapshot.openLabel,
-            hideLabel: traySnapshot.hideLabel,
-            lockLabel: traySnapshot.lockLabel,
-            unlockLabel: traySnapshot.unlockLabel,
-            quitLabel: traySnapshot.quitLabel,
-            locked: true,
-            lockEnabled: false
-          }
-        : null;
+      didLock(traySnapshot);
       return status();
     });
 
@@ -889,6 +844,7 @@ export const createProfileService = (options: {
             setupRequired ? command.setupTheme : undefined
           );
           setupTotp.dispose();
+          calculatorDrafts.clear();
           generation += 1;
           switching = { ownerId, command };
           stopNetworkServices();

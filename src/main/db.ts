@@ -98,7 +98,9 @@ import {
   normalizePackageInput,
   normalizeRecipePackageOutputTarget
 } from "./package-input";
-import { ingredientProjection, recipeProjection, buildUpsertSql } from "./inventory-sql";
+import { RecipeQueries } from "./recipe-queries";
+import { queryInChunks } from "./sqlite-query";
+import { ingredientProjection, buildUpsertSql } from "./inventory-sql";
 import { AtfCatalogRepository } from "./atf-catalog-repository";
 import { CategoryCatalogRepository } from "./category-catalog-repository";
 import { PackageManagement } from "./package-management";
@@ -193,6 +195,7 @@ export class VapiDB {
   private readonly atfCatalog: AtfCatalogRepository;
   private readonly shopping: ShoppingListRepository;
   private readonly categories: CategoryCatalogRepository;
+  private readonly recipeQueries: RecipeQueries;
 
   private get premixProfiles(): PremixInventoryStore {
     return new PremixInventoryStore(this.db);
@@ -332,20 +335,6 @@ export class VapiDB {
     return profile;
   }
 
-  private queryInChunks<TRow>(
-    items: readonly string[],
-    sql: (placeholders: string) => string,
-    chunkSize = 500
-  ): TRow[] {
-    const rows: TRow[] = [];
-    for (let index = 0; index < items.length; index += chunkSize) {
-      const chunk = items.slice(index, index + chunkSize);
-      const placeholders = chunk.map(() => "?").join(", ");
-      rows.push(...(this.db.prepare(sql(placeholders)).all(...chunk) as TRow[]));
-    }
-    return rows;
-  }
-
   private consumptionPackages(
     table: "ingredient_packages" | "recipe_packages",
     ownerColumn: "ingredient_id" | "recipe_id",
@@ -464,6 +453,7 @@ export class VapiDB {
       hardenSqliteFilesSync(dbPath);
       this.db.pragma("busy_timeout = 5000");
       runDbMigrations(this.db, inspection);
+      this.recipeQueries = new RecipeQueries(this.db);
       this.packages = new PackageManagement(this.db, this, this.liquidInventory, this.premixProfiles, (id) =>
         this.currentPremixProfile(id)
       );
@@ -1036,7 +1026,7 @@ export class VapiDB {
     );
     if (ids.length === 0) return [];
     const rowsById = new Map<string, IngredientRow>();
-    const rows = this.queryInChunks<IngredientRow>(ids, (placeholders) => {
+    const rows = queryInChunks<IngredientRow>(this.db, ids, (placeholders) => {
       return `SELECT ${ingredientProjection()} FROM ingredients WHERE id IN (${placeholders})`;
     });
     for (const row of rows) {
@@ -1057,16 +1047,6 @@ export class VapiDB {
       | IngredientRow
       | undefined;
     return row ? decodePackageStorage(row) : null;
-  }
-
-  ingredientRecipeCurveEnabled(id: string) {
-    return Boolean(this.db.prepare("SELECT 1 FROM ingredient_recipe_curves WHERE ingredient_id=?").get(id));
-  }
-
-  setIngredientRecipeCurve(id: string, enabled: boolean) {
-    if (enabled)
-      this.db.prepare("INSERT OR IGNORE INTO ingredient_recipe_curves(ingredient_id) VALUES (?)").run(id);
-    else this.db.prepare("DELETE FROM ingredient_recipe_curves WHERE ingredient_id=?").run(id);
   }
 
   ingredientRecipeDistribution(ingredient: IngredientRow) {
@@ -1294,13 +1274,14 @@ export class VapiDB {
       new Set(items.map((row) => String(row?.id ?? "").trim()).filter((id) => id.length > 0))
     );
     if (uniqueIds.length > 0) {
-      const ingredientRows = this.queryInChunks<{
+      const ingredientRows = queryInChunks<{
         id: string;
         stock_ml: number | null;
         storage_container_id: string | null;
         storage_position: string | null;
         tags_csv: string | null;
       }>(
+        this.db,
         uniqueIds,
         (placeholders) =>
           `SELECT id, stock_ml, storage_container_id, storage_position, tags_csv FROM ingredients WHERE id IN (${placeholders})`
@@ -1403,7 +1384,8 @@ export class VapiDB {
       }
     }
 
-    const rows = this.queryInChunks<{ id: string; stock_ml: number | null }>(
+    const rows = queryInChunks<{ id: string; stock_ml: number | null }>(
+      this.db,
       ids,
       (placeholders) => `SELECT id, stock_ml FROM ingredients WHERE id IN (${placeholders})`
     );
@@ -1696,7 +1678,8 @@ export class VapiDB {
       .all(limit) as MixBatchRow[];
     if (batches.length === 0) return [];
     const batchIds = batches.map((batch) => batch.id);
-    const components = this.queryInChunks<MixBatchComponentRow>(
+    const components = queryInChunks<MixBatchComponentRow>(
+      this.db,
       batchIds,
       (placeholders) =>
         `SELECT * FROM mix_batch_components WHERE batch_id IN (${placeholders}) ORDER BY batch_id, line_no`,
@@ -1858,82 +1841,23 @@ export class VapiDB {
   }
 
   listRecipes(): RecipeRow[] {
-    return this.db
-      .prepare(
-        `SELECT ${recipeProjection()}
-         FROM recipes
-         ORDER BY datetime(COALESCE(updated_at, '1970-01-01T00:00:00Z')) DESC, name COLLATE NOCASE`
-      )
-      .all()
-      .map((row) => decodePackageStorage(row as RecipeRow));
+    return this.recipeQueries.listRecipes();
   }
 
   listRecipeImportHeaders() {
-    return this.db.prepare("SELECT id, name, is_premix, row_revision FROM recipes ORDER BY id").all() as Pick<
-      RecipeRow,
-      "id" | "name" | "is_premix" | "row_revision"
-    >[];
+    return this.recipeQueries.listRecipeImportHeaders();
   }
 
   listRecipeImportSourceIds(keys: readonly string[]) {
-    const rows = this.queryInChunks<{ key: string; value_json: string }>(
-      keys,
-      (places) => `SELECT key, value_json FROM app_state WHERE key IN (${places})`
-    );
-    const sources = new Map<string, string>();
-    for (const row of rows) {
-      const id: unknown = JSON.parse(row.value_json);
-      if (typeof id === "string") sources.set(row.key, id);
-    }
-    return sources;
+    return this.recipeQueries.listRecipeImportSourceIds(keys);
   }
 
   listRecipeImportCandidates(ids: readonly string[]) {
-    const recipes = this.queryInChunks<Pick<RecipeRow, "id" | "payload_json">>(
-      ids,
-      (places) => `SELECT id, payload_json FROM recipes WHERE is_premix = 0 AND id IN (${places})`
-    );
-    const lines = this.queryInChunks<RecipeLineRow>(
-      ids,
-      (places) => `SELECT * FROM recipe_lines WHERE recipe_id IN (${places}) ORDER BY recipe_id, line_no`
-    );
-    const byRecipe = new Map<string, RecipeLineRow[]>();
-    for (const line of lines) {
-      const group = byRecipe.get(line.recipe_id);
-      if (group) group.push(line);
-      else byRecipe.set(line.recipe_id, [line]);
-    }
-    return recipes.map((recipe) => ({
-      recipe,
-      lines: byRecipe.get(recipe.id) ?? this.payloadRecipeLines(recipe)
-    }));
+    return this.recipeQueries.listRecipeImportCandidates(ids);
   }
 
   getRecipeWithLines(id: string): { recipe: RecipeRow; lines: RecipeLineRow[] } | null {
-    const rawRecipe = this.db.prepare(`SELECT ${recipeProjection()} FROM recipes WHERE id = ?`).get(id) as
-      | RecipeRow
-      | undefined;
-    if (!rawRecipe) return null;
-    const recipe = decodePackageStorage(rawRecipe);
-    const lines = this.db
-      .prepare("SELECT * FROM recipe_lines WHERE recipe_id = ? ORDER BY line_no ASC")
-      .all(id) as RecipeLineRow[];
-    return { recipe, lines: lines.length ? lines : this.payloadRecipeLines(recipe) };
-  }
-
-  private payloadRecipeLines(recipe: Pick<RecipeRow, "id" | "payload_json">) {
-    return parsePayloadRecipeLines(recipe.payload_json).map<RecipeLineRow>((line, index) => ({
-      recipe_id: recipe.id,
-      line_no: index + 1,
-      ingredient_id: line.ingredientId,
-      percent: line.percent,
-      ingredient_snapshot_json: JSON.stringify({
-        ingredientId: line.ingredientId,
-        name: line.name,
-        manufacturer: line.manufacturer,
-        percent: line.percent
-      })
-    }));
+    return this.recipeQueries.getRecipeWithLines(id);
   }
 
   saveRecipeEdit(recipe: RecipeRow, lines: RecipeLineRow[]): RecipeRow {
@@ -2750,12 +2674,13 @@ export class VapiDB {
       }
     }
 
-    const rows = this.queryInChunks<{
+    const rows = queryInChunks<{
       id: string;
       is_premix: number;
       premix_stock_unit: PremixStockUnit;
       premix_stock_ml: number | null;
     }>(
+      this.db,
       ids,
       (placeholders) =>
         `SELECT id, is_premix, premix_stock_unit, premix_stock_ml FROM recipes WHERE id IN (${placeholders})`

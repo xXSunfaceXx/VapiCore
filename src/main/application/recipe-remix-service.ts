@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { unavailableAmounts } from "../../shared/domain/mixing/mix-preview";
 import { calculateMixCarrierTotals } from "../../shared/domain/mixing/calculate-mix";
 import { mixSourceOptions } from "../premix-stock-mix-service";
 import { unavailablePremixSources } from "../../shared/application/premix-sources";
@@ -119,7 +120,7 @@ function buildRemix(
   const totals = plan.calculation.totals;
   const preview: RecipeRemixPreview = {
     targetMl: request.amountMl,
-    totalGrams: totals.sumGrams,
+    totalGrams: rows.some((row) => row.grams === null) ? null : totals.sumGrams,
     achievedPgPct: (carrier.pgMl / request.amountMl) * 100,
     achievedVgPct: (carrier.vgMl / request.amountMl) * 100,
     achievedNicMgMl: totals.nicAchievedMgPerMl,
@@ -140,6 +141,7 @@ function buildRemix(
     canCommit: !errors.length && !plan.stockShortages.length,
     previewToken: ""
   };
+  if (errors.length) Object.assign(preview, unavailableAmounts());
   preview.previewToken = createHash("sha256")
     .update(
       JSON.stringify({ request, preview, rows, compositions: plan.actualIngredients.map(calculationSource) })

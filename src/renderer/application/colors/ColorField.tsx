@@ -5,6 +5,7 @@ import type { ColorText } from "./text";
 export function ColorField(props: {
   name: string;
   label: string;
+  compact?: boolean;
   color: string;
   alpha?: number;
   disabled?: boolean;
@@ -14,7 +15,7 @@ export function ColorField(props: {
 }) {
   return (
     <div class="function-color-field" data-color-field={props.name}>
-      <label class="function-color-label">
+      <label class="function-color-label" title={props.compact ? props.label : undefined}>
         <span
           class="function-color-swatch"
           style={{ background: colorWithAlpha(props.color, props.alpha ?? 1) }}
@@ -28,7 +29,9 @@ export function ColorField(props: {
             onInput={(event) => props.onColor(event.currentTarget.value)}
           />
         </span>
-        <span>{props.label}</span>
+        <Show when={!props.compact}>
+          <span>{props.label}</span>
+        </Show>
       </label>
       <Show when={props.alpha !== undefined}>
         <label class="function-color-alpha">

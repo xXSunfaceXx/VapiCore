@@ -53,7 +53,7 @@ export function recipeImportEntry(data: RecipeSharePayload, source: RecipeImport
 }
 
 export function planRecipeImport(
-  db: VapiDB,
+  db: Pick<VapiDB, "listRecipeImportSourceIds" | "listRecipeImportCandidates">,
   headers: ReturnType<VapiDB["listRecipeImportHeaders"]>,
   ingredients: ReturnType<VapiDB["listIngredientMergeLookupRows"]>,
   entries: ReturnType<typeof recipeImportEntry>[]

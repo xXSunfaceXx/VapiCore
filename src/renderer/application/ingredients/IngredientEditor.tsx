@@ -1,7 +1,7 @@
 import { saveConfirmation } from "../../components/SaveButton";
 import type { ProfileBridge } from "../../../shared/application/profile-bridge";
 import { OwnerPackageOverview } from "../packages/OwnerPackageOverview";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import { europeanDateLocale } from "../../../shared/language";
 import { SearchSelect } from "../../components/SearchSelect";
 import { StarRating } from "../../components/StarRating";
@@ -90,6 +90,7 @@ export function IngredientEditor(props: {
       {props.text(label)}
       <DecimalInput
         validationMessage={props.text("invalidFields")}
+        placeholder={props.editing ? undefined : ""}
         name={field}
         min="0"
         max={options.max}
@@ -105,14 +106,20 @@ export function IngredientEditor(props: {
       />
     </label>
   );
-  const textField = (field: keyof IngredientRow, label: WorkflowKey, type = "text", required = false) => (
+  const textField = (
+    field: keyof IngredientRow,
+    label: WorkflowKey,
+    type = "text",
+    placeholder?: () => string
+  ) => (
     <label>
       {props.text(label)}
       <input
         type={type}
         lang={type === "date" ? europeanDateLocale(props.language) : undefined}
         name={field}
-        required={required}
+        required={field === "name"}
+        placeholder={props.editing ? placeholder?.() : undefined}
         readonly={!props.editing}
         value={String(draft()[field] ?? "")}
         aria-invalid={invalid().includes(field)}
@@ -159,6 +166,7 @@ export function IngredientEditor(props: {
             maxLength={6}
             disabled={!props.editing || managedStock() || !draft().storage_container_id}
             value={storageAssignment().storage_position ?? ""}
+            placeholder={props.editing ? STORAGE_POSITION_EXAMPLE : undefined}
             onInput={(event) => update("storage_position", event.currentTarget.value || null)}
           />
         </label>
@@ -194,7 +202,9 @@ export function IngredientEditor(props: {
     >
       <fieldset disabled={operation.busy()}>
         <legend>{props.text("fields")}</legend>
-        {textField("name", "labels.stashColumns.name", "text", true)}
+        {textField("name", "labels.stashColumns.name", "text", () =>
+          props.text(draft().kind === "Flavor" ? "flavorNameExample" : "ui.recipe.namePlaceholder")
+        )}
         <div class="paired-fields ingredient-identity-fields">
           <label>
             {props.text("labels.stashColumns.kind")}
@@ -237,7 +247,7 @@ export function IngredientEditor(props: {
             label={props.text("labels.stashColumns.manufacturer")}
             value={draft().manufacturer}
             options={(props.context.manufacturers ?? []).map((code) => ({ value: code, label: code }))}
-            placeholder="—"
+            placeholder={props.editing ? "FA" : "—"}
             searchLabel={messages[props.language].search}
             emptyLabel={messages[props.language].empty}
             allowCustom
@@ -274,6 +284,7 @@ export function IngredientEditor(props: {
           {props.text("ui.recipe.tagsLabel")}
           <input
             name="ingredient-tags"
+            placeholder={props.editing ? props.text("ui.recipe.tagsPlaceholder") : undefined}
             maxlength={4000}
             value={draft().tags_csv ?? ""}
             disabled={!props.editing || operation.busy()}
@@ -346,16 +357,17 @@ export function IngredientEditor(props: {
           </output>
         </label>
         {textField("purchase_date", "ui.ingredient.purchaseDate", "date")}
-        {textField("vendor", "ui.ingredient.vendor")}
+        {textField("vendor", "ui.ingredient.vendor", "text", () => props.text("vendorNameExample"))}
       </fieldset>
       <fieldset disabled={operation.busy()}>
         <legend>{props.text("links")}</legend>
-        {textField("url", "labels.stashColumns.url", "url")}
-        {textField("shop_url", "ui.shopping.shopUrl", "url")}
+        {textField("url", "labels.stashColumns.url", "url", () => "https://alltheflavors.com/flavor/…")}
+        {textField("shop_url", "ui.shopping.shopUrl", "url", () => "https://shop.example/…")}
         <label>
           {props.text("ui.ingredient.notes")}
           <textarea
             name="notes"
+            placeholder={props.editing ? props.text("notePlaceholder") : undefined}
             readonly={!props.editing}
             rows={5}
             value={draft().notes ?? ""}

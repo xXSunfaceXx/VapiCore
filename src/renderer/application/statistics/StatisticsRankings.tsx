@@ -257,7 +257,7 @@ export function StatisticsRankings(props: {
               {
                 key: "ingredient",
                 label: plotted()!.name,
-                color: "var(--stats-flavor)",
+                color: "var(--stats-ingredientHistory)",
                 values: trend().map((row) => row.ml)
               }
             ]}

@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { calculateMixPreview } from "../shared/domain/mixing/mix-preview";
 import { currentRecipeSource } from "../shared/ingredient-composition";
 import { ingredientCostPerMl as effectiveIngredientCostPerMl } from "../shared/domain/money/ingredient-cost";
 import { currencyOrEuro } from "../shared/currency";
@@ -50,6 +51,7 @@ type StoredPayloadLine = {
   pgPct?: unknown;
   vgPct?: unknown;
   nicMgPerMl?: unknown;
+  density_g_ml?: unknown;
   ml?: unknown;
   grams?: unknown;
 };
@@ -167,20 +169,23 @@ const carrierFromComposition = (pgPct: number, vgPct: number): IngredientRow["ca
   return "Mixed";
 };
 
+function savedDensity(snapshot?: StoredPayloadLine): number | null {
+  const density = snapshot?.density_g_ml;
+  if (typeof density === "number" && Number.isFinite(density) && density > 0) return density;
+  const { ml, grams } = snapshot ?? {};
+  if (typeof ml !== "number" || ml <= 0 || typeof grams !== "number" || grams <= 0) return null;
+  const ratio = grams / ml;
+  return ratio > 0 && Number.isFinite(ratio) ? ratio : null;
+}
+
 export const syntheticIngredient = (id: string, snapshot?: StoredPayloadLine): IngredientRow => {
   const pgContribution = clamp(Number(snapshot?.pgPct) || 0, 0, 100);
   const vgContribution = clamp(Number(snapshot?.vgPct) || 0, 0, 100);
   const contributionSum = pgContribution + vgContribution;
   const pgPct = contributionSum > 0 ? (pgContribution / contributionSum) * 100 : 100;
   const vgPct = contributionSum > 0 ? (vgContribution / contributionSum) * 100 : 0;
-  const ml = Number(snapshot?.ml);
-  const grams = Number(snapshot?.grams);
-  const snapshotDensity =
-    Number.isFinite(ml) && ml > 0 && Number.isFinite(grams) && grams > 0 ? grams / ml : 0;
   const density =
-    snapshotDensity > 0
-      ? snapshotDensity
-      : (pgPct / 100) * PG_DENSITY_G_PER_ML + (vgPct / 100) * VG_DENSITY_G_PER_ML;
+    savedDensity(snapshot) ?? (pgPct / 100) * PG_DENSITY_G_PER_ML + (vgPct / 100) * VG_DENSITY_G_PER_ML;
   const nicStrength = Math.max(0, Number(snapshot?.nicMgPerMl) || 0);
   return {
     id,
@@ -314,7 +319,7 @@ export const createRecipeMixService = (deps: {
       }
       calculationBatchMl = requestedAmountMl / unitResult.totals.sumMl;
     }
-    const calculation = calcRecipe(
+    const calculation = calculateMixPreview(
       calculationIngredients,
       calculationLines,
       buildCalculationInput(recipe, payload, calculationBatchMl)
@@ -337,7 +342,7 @@ export const createRecipeMixService = (deps: {
       ingredientId: string | null;
       fallbackName: string;
       requiredMl: number;
-      grams: number;
+      grams: number | null;
       fallbackKind: IngredientRow["kind"];
     }) => {
       const ingredient = input.ingredientId ? actualById.get(input.ingredientId) : undefined;
@@ -356,15 +361,20 @@ export const createRecipeMixService = (deps: {
         ...componentCosts(ingredient, input.requiredMl)
       };
     };
+    // The volume solver needs a numeric density, but a carrier estimate is not an
+    // ingredient weight. Keep it out of the preview and both historical snapshots.
+    const unknownDensities = new Set<string>();
     const stockRequirements = calculationLines.flatMap((line, index) => {
       const lineResult = calculation.lines[line.id];
       if (!lineResult || lineResult.ml <= 0) return [];
+      if (!actualById.has(line.aromaId) && savedDensity(payloadLineById.get(line.aromaId)) === null)
+        unknownDensities.add(line.aromaId);
       return [
         stockRequirement({
           key: `recipe-line:${index + 1}`,
           ingredientId: normalizeOptionalId(line.aromaId),
           fallbackName: line.aromaId,
-          grams: lineResult.grams,
+          grams: unknownDensities.has(line.aromaId) ? null : lineResult.grams,
           fallbackKind: "Flavor",
           requiredMl: lineResult.ml
         })
@@ -422,6 +432,7 @@ export const createRecipeMixService = (deps: {
       selectedVpgIngredientId,
       deductIngredientStock,
       stockRequirements,
+      unknownDensities,
       stockShortages
     };
   };
@@ -447,6 +458,7 @@ export const createRecipeMixService = (deps: {
       selectedVgIngredientId,
       selectedVpgIngredientId,
       deductIngredientStock,
+      unknownDensities,
       stockShortages
     } = plan;
     if (calculation.status === "invalid") {
@@ -554,7 +566,10 @@ export const createRecipeMixService = (deps: {
         currency,
         cost_status: totalCostMicros !== null ? "known" : "unknown",
         component_snapshot_json: JSON.stringify({
-          ingredient: input.ingredient ?? null,
+          ingredient:
+            input.ingredient && input.itemId && unknownDensities.has(input.itemId)
+              ? { ...input.ingredient, density_g_ml: null }
+              : (input.ingredient ?? null),
           role: input.role,
           amountMl,
           trackedMl: toNonNegative(input.trackedMl, 6),
@@ -676,6 +691,7 @@ export const createRecipeMixService = (deps: {
       premix_stock_unit: "physical-ml",
       payload_json: JSON.stringify(nextRecipePayload)
     };
+    const missingWeights = [...unknownDensities].map((id) => calculationIngredients[id]!);
     const mixBatch: MixBatchCommit = {
       batch: {
         id: batchId,
@@ -702,7 +718,15 @@ export const createRecipeMixService = (deps: {
           },
           calculation: {
             input: buildCalculationInput(recipe, payload, calculationBatchMl),
-            totals: calculation.totals
+            totals: {
+              ...calculation.totals,
+              ...(missingWeights.length && { sumGrams: null }),
+              ...(missingWeights.some((row) => row.kind === "Flavor") && { flavorGrams: null }),
+              ...(missingWeights.some((row) => (row.nic_strength_mg_ml ?? 0) > 0) && {
+                nicFromLinesGrams: null,
+                nicTotalGrams: null
+              })
+            }
           }
         })
       },

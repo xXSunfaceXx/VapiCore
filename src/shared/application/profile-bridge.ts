@@ -131,7 +131,7 @@ import {
 } from "./shopping-details-contract";
 import { liquidDetailsCommandSchema } from "./liquid-details-contract";
 import {
-  ingredientCurveSettingSchema,
+  ingredientCurveRequestSchema,
   ingredientCurveResultSchema,
   atfUsageRequestSchema,
   atfUsageCancelSchema,
@@ -328,8 +328,7 @@ export const profileCommands = {
   getShoppingDetails: { input: shoppingDetailsRequestSchema, output: shoppingDetailsContextSchema },
   saveShoppingDetails: { input: shoppingDetailsCommandSchema, output: shoppingDetailsContextSchema },
   saveLiquidDetails: { input: liquidDetailsCommandSchema, output: liquidSnapshotSchema },
-  getIngredientCurve: { input: recordIdSchema, output: ingredientCurveResultSchema },
-  setIngredientCurve: { input: ingredientCurveSettingSchema, output: z.null() },
+  getIngredientCurve: { input: ingredientCurveRequestSchema, output: ingredientCurveResultSchema },
   loadAtfUsage: { input: atfUsageRequestSchema, output: atfUsageResultSchema },
   cancelAtfUsage: { input: atfUsageCancelSchema, output: z.null() },
   getNetworkState: { input: z.undefined(), output: networkStateSchema },

@@ -9,18 +9,23 @@ import { formatCalculation, formatMass, formatMoney, formatVolume } from "../../
 import { typeColorStyle } from "../colors/presentation";
 import type { WorkflowText } from "../text";
 
-type MixRow = Omit<PremixMixComponent, "key"> & { key: string; kind: IngredientKind; concentrate?: boolean };
+type MixRow = Omit<PremixMixComponent, "key" | "grams"> & {
+  key: string;
+  grams: number | null;
+  kind: IngredientKind;
+  concentrate?: boolean;
+};
 type Totals = Pick<
   PremixMixPreview,
   | "targetMl"
-  | "totalGrams"
+  | "errors"
   | "achievedPgPct"
   | "achievedVgPct"
   | "achievedNicMgMl"
   | "costComplete"
   | "costMicros"
   | "currency"
-> & { stockAfterMl?: number };
+> & { stockAfterMl?: number; totalGrams: number | null };
 export function MixRequirements(props: {
   preview: Totals | null;
   rows: MixRow[];
@@ -33,17 +38,14 @@ export function MixRequirements(props: {
   workflow: WorkflowText;
 }) {
   const massUnit = () => props.massUnit ?? DEFAULT_MASS_UNIT;
-  const weight = (grams: number) => formatMass(grams, props.language, massUnit(), props.massRounding);
+  const weight = (grams: number | null) =>
+    grams === null ? "–" : formatMass(grams, props.language, massUnit(), props.massRounding);
   const volume = (ml: number) => formatVolume(ml, props.language, props.massRounding);
   const format = (value: number) => formatCalculation(value, props.language);
+  const invalid = () => Boolean(props.preview?.errors.length);
   const [rows, setRows] = createStore<MixRow[]>([]);
   createEffect(() =>
-    setRows(
-      reconcile(
-        props.rows.map((row) => ({ ...row })),
-        { key: "key" }
-      )
-    )
+    setRows(reconcile(invalid() ? [] : props.rows.map((row) => ({ ...row })), { key: "key" }))
   );
   const typeLabel = (row: MixRow) =>
     row.concentrate
@@ -89,11 +91,11 @@ export function MixRequirements(props: {
       weight: 15,
       width: 60,
       value: (row) => weight(row.grams),
-      sortValue: (row) => row.grams
+      sortValue: (row) => row.grams ?? ""
     }
   ]);
   return (
-    <section class="premix-mix-requirements" aria-busy={props.busy}>
+    <section class="premix-mix-requirements" aria-busy={props.busy} hidden={invalid()}>
       <h3>{props.workflow("ui.premixMix.preview")}</h3>
       <DataTable
         fitColumnHeaders
@@ -105,7 +107,7 @@ export function MixRequirements(props: {
         language={props.language}
         text={props.text}
         summary={
-          props.preview
+          props.preview && !invalid()
             ? {
                 name: props.workflow("ui.table.total"),
                 ml: volume(props.preview.targetMl),
@@ -114,34 +116,39 @@ export function MixRequirements(props: {
             : undefined
         }
       />
-      <Show when={props.preview}>
-        {(preview) => (
-          <dl class="premix-mix-summary">
-            <div>
-              <dt>PG / VG</dt>
-              <dd>
-                {format(preview().achievedPgPct)} / {format(preview().achievedVgPct)}
-              </dd>
-            </div>
-            <div>
-              <dt>{props.workflow("labels.typeColor.Nicotine")}</dt>
-              <dd>{format(preview().achievedNicMgMl)} mg/ml</dd>
-            </div>
-            <Show when={props.preview?.stockAfterMl !== undefined}>
+      <Show when={!invalid()}>
+        <Show when={props.preview?.totalGrams === null}>
+          <p>{props.workflow("ui.recipeMix.unknownWeight")}</p>
+        </Show>
+        <Show when={props.preview}>
+          {(preview) => (
+            <dl class="premix-mix-summary">
               <div>
-                <dt>{props.workflow("ui.premixMix.stockAfter")}</dt>
-                <dd>{format(preview().stockAfterMl!)} ml</dd>
+                <dt>PG / VG</dt>
+                <dd>
+                  {format(preview().achievedPgPct)} / {format(preview().achievedVgPct)}
+                </dd>
               </div>
-            </Show>
-            <div>
-              <dt>{props.workflow("ui.table.price")}</dt>
-              <dd data-mix-cost>
-                {preview().costComplete ? "" : "≥ "}
-                {formatMoney(preview().costMicros / 1_000_000, props.language, preview().currency)}
-              </dd>
-            </div>
-          </dl>
-        )}
+              <div>
+                <dt>{props.workflow("labels.typeColor.Nicotine")}</dt>
+                <dd>{format(preview().achievedNicMgMl)} mg/ml</dd>
+              </div>
+              <Show when={props.preview?.stockAfterMl !== undefined}>
+                <div>
+                  <dt>{props.workflow("ui.premixMix.stockAfter")}</dt>
+                  <dd>{format(preview().stockAfterMl!)} ml</dd>
+                </div>
+              </Show>
+              <div>
+                <dt>{props.workflow("ui.table.price")}</dt>
+                <dd data-mix-cost>
+                  {preview().costComplete ? "" : "≥ "}
+                  {formatMoney(preview().costMicros / 1_000_000, props.language, preview().currency)}
+                </dd>
+              </div>
+            </dl>
+          )}
+        </Show>
       </Show>
     </section>
   );

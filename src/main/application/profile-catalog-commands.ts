@@ -1,8 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { CurrencyCode } from "../../shared/currency";
 import { ingredientContextSchema } from "../../shared/application/workspace-contract";
-import { recordIdSchema } from "../../shared/application/calculator-contract";
-import { ingredientCurveSettingSchema, readAtfUsageCache } from "../../shared/application/atf-usage-contract";
+import { ingredientCurveRequestSchema, readAtfUsageCache } from "../../shared/application/atf-usage-contract";
 import { parseInput, ProfileServiceError, type ProfileCommandContext } from "./profile-command-context";
 import { catalogQuerySchema } from "../../shared/application/catalog-contract";
 import {
@@ -80,24 +79,17 @@ export function createCatalogCommands({
     getIngredientCurve: (input: unknown) =>
       run(async () => {
         const db = requireDatabase();
-        const row = db.getIngredient(parseInput(recordIdSchema, input).id);
+        const { id, preferAtf } = parseInput(ingredientCurveRequestSchema, input);
+        const row = db.getIngredient(id);
         if (!row) throw new ProfileServiceError("INVALID_INPUT");
-        const enabled = db.ingredientRecipeCurveEnabled(row.id);
+        const hasAtf = row.kind === "Flavor" && Boolean(readAtfUsageCache(row) || atfUsageSource(db, row));
         return {
           name: row.name,
           manufacturer: row.manufacturer,
-          enabled,
-          hasAtf: row.kind === "Flavor" && Boolean(readAtfUsageCache(row) || atfUsageSource(db, row)),
-          distribution: enabled ? await db.ingredientRecipeDistribution(row) : null
+          hasAtf,
+          // Avoid scanning saved formulas until the personal tab is visible.
+          distribution: preferAtf && hasAtf ? null : await db.ingredientRecipeDistribution(row)
         };
-      }),
-    setIngredientCurve: (input: unknown) =>
-      run(() => {
-        const { id, enabled } = parseInput(ingredientCurveSettingSchema, input);
-        const db = requireDatabase();
-        if (!db.getIngredient(id)) throw new ProfileServiceError("INVALID_INPUT");
-        db.setIngredientRecipeCurve(id, enabled);
-        return null;
       }),
     applyListAction: (input: unknown) => run(() => applyListAction(requireDatabase(), input)),
     getShoppingIntakeContext: (input: unknown) =>

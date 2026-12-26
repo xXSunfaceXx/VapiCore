@@ -77,8 +77,12 @@ export function ManufacturerPanel(props: {
       discardDraft();
   };
   const leaveDraft = (event: FocusEvent & { currentTarget: HTMLInputElement }) => {
-    const row = event.currentTarget.closest("tr");
-    if (event.relatedTarget instanceof Node && row?.contains(event.relatedTarget)) return;
+    const target = event.relatedTarget;
+    if (
+      menu() ||
+      (target instanceof Element && target.closest(".manufacturer-panel tbody, .manufacturer-bulk-actions"))
+    )
+      return;
     void saveDraft();
   };
   const confirmDraft = (event: KeyboardEvent) => {
@@ -104,7 +108,7 @@ export function ManufacturerPanel(props: {
           aria-label={row.draftId ? text("ui.settings.atfVendorsEnabled") : row.code}
           data-manufacturer-toggle={row.draftId ?? row.code}
           checked={row.draftId ? draftEnabled() : row.enabled}
-          disabled={disabled() || (!row.draftId && !!draft())}
+          disabled={disabled()}
           onChange={(event) => {
             if (row.draftId) setDraftEnabled(event.currentTarget.checked);
             else void store.change({ kind: "toggle", code: row.code, enabled: event.currentTarget.checked });
@@ -128,6 +132,7 @@ export function ManufacturerPanel(props: {
           <input
             ref={codeField}
             name="manufacturer-code"
+            placeholder="FA"
             aria-label={text("ui.settings.atfVendorsAddCode")}
             aria-invalid={invalid() && !code().trim()}
             maxlength={256}
@@ -154,6 +159,7 @@ export function ManufacturerPanel(props: {
         row.draftId ? (
           <input
             name="manufacturer-full-name"
+            placeholder="FlavourArt"
             aria-label={text("ui.settings.atfVendorsAddName")}
             maxlength={256}
             value={name()}
@@ -182,7 +188,7 @@ export function ManufacturerPanel(props: {
             type="button"
             class="storage-remove"
             aria-label={text("ui.actions.delete")}
-            disabled={disabled() || (!row.draftId && !!draft())}
+            disabled={disabled()}
             onPointerDown={(event) => {
               if (row.draftId) event.preventDefault();
             }}
@@ -199,14 +205,14 @@ export function ManufacturerPanel(props: {
       <div class="administration-actions manufacturer-bulk-actions">
         <button
           type="button"
-          disabled={disabled() || !!draft()}
+          disabled={disabled()}
           onClick={() => void store.change({ kind: "all", enabled: true })}
         >
           {text("ui.settings.atfVendorsEnableAll")}
         </button>
         <button
           type="button"
-          disabled={disabled() || !!draft()}
+          disabled={disabled()}
           onClick={() => void store.change({ kind: "all", enabled: false })}
         >
           {text("ui.settings.atfVendorsDisableAll")}
@@ -266,7 +272,7 @@ export function ManufacturerPanel(props: {
           </>
         }
         onContextMenu={(row, point) => {
-          if (!disabled() && !draft() && row.custom)
+          if (!disabled() && !store.locked() && row.custom && !row.draftId)
             setMenu({
               ...point,
               actions: [{ label: text("ui.actions.delete"), icon: "remove", run: () => setDeleting(row) }]

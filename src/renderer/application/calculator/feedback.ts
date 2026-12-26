@@ -3,7 +3,7 @@ import { calculatorValidationTargets } from "./validation-targets";
 import { getIngredientModePolicy } from "../../../shared/domain/mixing/ingredient-mode";
 import type { WorkflowKey, WorkflowText } from "../text";
 import type { Language } from "../../labels";
-import type { CalculatorDraft, CalculationRow, calculationFor } from "./model";
+import { calculationFor, calculationRows, type CalculatorDraft, type CalculationRow } from "./model";
 
 export type CalculatorIssue = {
   id: string;
@@ -86,6 +86,45 @@ export function calculatorIssues(
   )
     add("nicotine-selection", "ui.actions.selectIngredient", ["nicotine-base"]);
   return issues;
+}
+
+export const baseSelectionKeys = {
+  nic: "selectedNicIngredientId",
+  pg: "selectedPgIngredientId",
+  vg: "selectedVgIngredientId",
+  vpg: "selectedVpgIngredientId"
+} as const;
+
+const missingSelection = (key: WorkflowKey) =>
+  key === "ui.warnings.ingredientMissing" || key === "calculatorSelectionChanged";
+
+const missingBase = (key: string) =>
+  key === "ui.warnings.nicTargetNotReached" ||
+  key === "ui.warnings.nicBaseRequired" ||
+  key === "ui.warnings.vpgBaseRequired";
+
+// Only the table may omit unresolved selections. Validation, stock and saving use the full draft.
+export function calculatorTablePreview(
+  draft: CalculatorDraft,
+  ingredients: readonly IngredientRow[],
+  result: ReturnType<typeof calculationFor>,
+  rows: CalculationRow[],
+  issues: readonly CalculatorIssue[]
+) {
+  const omitted = new Set(issues.flatMap(({ key, targets }) => (missingSelection(key) ? targets : [])));
+  if (omitted.size) {
+    const input = { ...draft.input };
+    for (const row of rows) {
+      if (row.base && omitted.has(rowTarget(row))) input[baseSelectionKeys[row.base]] = undefined;
+    }
+    const lines = draft.lines.filter((line) => !omitted.has(line.id));
+    result = calculationFor({ input, lines }, ingredients);
+    // Keep the original rows, names and editable percentages beside the preview amounts.
+    rows = calculationRows(draft, ingredients, result);
+  }
+  const canPrice =
+    result.errors.every(missingBase) && issues.every(({ key }) => missingSelection(key) || missingBase(key));
+  return { result, rows, omitted, canPrice };
 }
 
 export function shortageText(

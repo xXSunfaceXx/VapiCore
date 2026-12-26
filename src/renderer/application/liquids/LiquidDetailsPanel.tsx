@@ -1,5 +1,5 @@
 import { saveConfirmation } from "../../components/SaveButton";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import { europeanDateLocale } from "../../../shared/language";
 import { NumericInput } from "../../components/NumericInput";
 import { HtmlNotePanel, RichNoteEditor } from "../../components/RichNote";
@@ -109,6 +109,7 @@ export function LiquidDetailsPanel(props: {
                   {props.workflow("ui.liquids.name")}
                   <input
                     name="name"
+                    placeholder={props.workflow("ui.recipe.namePlaceholder")}
                     required
                     maxLength={200}
                     value={draft().name}
@@ -195,6 +196,7 @@ export function LiquidDetailsPanel(props: {
                       maxLength={6}
                       disabled={!draft().container}
                       value={draft().position}
+                      placeholder={STORAGE_POSITION_EXAMPLE}
                       onInput={(event) =>
                         store.update({ position: normalizeStoragePosition(event.currentTarget.value) })
                       }

@@ -84,6 +84,7 @@ export function DatabaseImport(props: {
                   <input
                     type="password"
                     name="database-import-password"
+                    placeholder={workflowText(props.language)("passwordPlaceholder")}
                     autocomplete="current-password"
                     required
                     maxLength={256}

@@ -25,18 +25,7 @@ export const defaultWorkspacePreferences = (): WorkspacePreferences => ({
   density: "small",
   ingredientLayout: {
     order: [],
-    hidden: [
-      "nic",
-      "singlePct",
-      "recommendedPct",
-      "maxPct",
-      "atfAverage",
-      "atfRecommended",
-      "pgvg",
-      "density",
-      "price",
-      "url"
-    ],
+    hidden: ["pgvg", "density", "url"],
     weights: {},
     sort: { id: "name", direction: 1 }
   },

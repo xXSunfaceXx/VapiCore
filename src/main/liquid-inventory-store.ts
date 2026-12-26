@@ -18,6 +18,7 @@ import {
 import type { RecipePackageOutputTarget } from "../shared/types";
 import { roundTo } from "../shared/utils/math";
 import { readLiquidListMetadata, readLiquidProductionCost } from "./liquid-list-metadata";
+import { MixPreviewChangedError } from "./mix-preview-error";
 
 export type LiquidProduction = Pick<
   LiquidRow,
@@ -237,7 +238,7 @@ export class LiquidInventoryStore {
             expected_remaining_ml: null
           };
           if (Math.abs(target.amount_ml - row.produced_ml) > 0.0005)
-            throw new Error("Liquid output amount changed.");
+            throw new MixPreviewChangedError("Liquid output amount changed.");
           this.assertStorage(target.storage_container_id, target.storage_position);
           if (
             target.mode !== "new" ||

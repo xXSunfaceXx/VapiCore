@@ -8,6 +8,21 @@ import type { VapiDB } from "../db";
 import { createRecipeMixService } from "../recipe-mix-service";
 import { calculationSaveSchema } from "../../shared/application/calculator-contract";
 import { calculationSourcesMatch } from "../../shared/application/calculation-composition";
+import { storedRecipeJsonSchema } from "../../shared/contracts/stored-recipe-payload";
+import type { IngredientRow, RecipeRow } from "../../shared/types";
+
+// Keep a verified internal weight reference even if the ingredient is later removed.
+function withSourceDensities(recipe: RecipeRow, sources: ReadonlyMap<string, IngredientRow>): RecipeRow {
+  if (!recipe.payload_json) return recipe;
+  const payload: { lines?: { ingredientId?: string; density_g_ml?: number }[] } = JSON.parse(
+    recipe.payload_json
+  );
+  if (!payload.lines?.length) return recipe;
+  for (const line of payload.lines) {
+    line.density_g_ml = line.ingredientId ? sources.get(line.ingredientId)?.density_g_ml : undefined;
+  }
+  return { ...recipe, payload_json: storedRecipeJsonSchema.parse(JSON.stringify(payload)) };
+}
 
 export const saveCalculation = (
   database: VapiDB,
@@ -24,6 +39,7 @@ export const saveCalculation = (
     if (!calculationSourcesMatch(sources, command.sourceCompositions))
       throw new Error("RECIPE_COMPOSITION_CHANGED");
     validateRecipeIngredientMode(database, command);
+    const recipe = withSourceDensities(command.recipe, sources);
     const shouldProduce =
       command.fromStock ||
       (!inventoryAutomationEnabled && !command.recipe.is_premix && command.startSteeping);
@@ -48,12 +64,12 @@ export const saveCalculation = (
           deductIngredientStock: command.fromStock,
           outputPackage: command.outputPackage
         },
-        { recipe: command.recipe, lines: command.lines }
+        { recipe, lines: command.lines }
       );
       producedMl = result.producedBatchMl;
     } else {
       if (command.outputPackage) throw new Error("OUTPUT_PACKAGE_CHANGED");
-      database.saveRecipeEdit(command.recipe, command.lines);
+      database.saveRecipeEdit(recipe, command.lines);
     }
     return { detail: database.getRecipeWithLines(command.recipe.id)!, producedMl };
   });

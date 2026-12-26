@@ -43,7 +43,7 @@ export const recipeRemixPreviewSchema = z
   .object({
     previewToken: token,
     targetMl: nonNegativeNumberSchema,
-    totalGrams: nonNegativeNumberSchema,
+    totalGrams: nonNegativeNumberSchema.nullable(),
     achievedPgPct: nonNegativeNumberSchema,
     achievedVgPct: nonNegativeNumberSchema,
     achievedNicMgMl: nonNegativeNumberSchema,
@@ -61,7 +61,7 @@ export const recipeRemixPreviewSchema = z
             manufacturer: z.string(),
             percent: nonNegativeNumberSchema,
             ml: nonNegativeNumberSchema,
-            grams: nonNegativeNumberSchema
+            grams: nonNegativeNumberSchema.nullable()
           })
           .strict()
       )

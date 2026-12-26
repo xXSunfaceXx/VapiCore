@@ -10,7 +10,7 @@ import {
   preferredAtfStatistics,
   readAtfUsageCache
 } from "../../shared/application/atf-usage-contract";
-import { buildAtfFlavorUrlFromSlug } from "../atf-service";
+import { buildAtfFlavorUrlFromSlug } from "../atf-flavor-url";
 import type { VapiDB } from "../db";
 import { checkAtfSignal } from "./atf-update-scheduler";
 

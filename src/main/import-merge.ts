@@ -1,9 +1,14 @@
 import type { IngredientMergeLookupRow } from "./db";
 import type { AtfCatalogRow, IngredientRow } from "../shared/types";
-import { createImportedIngredientId, indexFlavorIdentities } from "../shared/flavor-identity";
-import { buildAtfFlavorUrlFromSlug } from "./atf-service";
+import {
+  canonicalFlavorKey,
+  createImportedIngredientId,
+  indexFlavorIdentities
+} from "../shared/flavor-identity";
+import { buildAtfFlavorUrlFromSlug } from "./atf-flavor-url";
 import { atfCatalogIdentityMatches } from "../shared/atf-identity";
-import { canonicalFlavorKey, normalizeManufacturerLabel, type ImportFlavorCandidate } from "./stash-import";
+import { normalizeManufacturerIdentityLabel } from "../shared/manufacturer";
+import type { ImportFlavorCandidate } from "./stash-import";
 import { densityFromCarrier, roundTo } from "../shared/utils/math";
 import { PG_DENSITY_G_PER_ML, VG_DENSITY_G_PER_ML } from "../shared/constants";
 import { inferCarrierFromNameAndUrl, inferKindFromName, parseNicStrengthFromName } from "./import-inference";
@@ -41,7 +46,7 @@ const buildMergedIngredientRow = (args: {
       ? (parseNicStrengthFromName(candidate.name) ?? targetBase?.nic_strength_mg_ml ?? null)
       : null;
   const manufacturer =
-    normalizeManufacturerLabel(candidate.manufacturer) || targetBase?.manufacturer || "ELR";
+    normalizeManufacturerIdentityLabel(candidate.manufacturer) || targetBase?.manufacturer || "ELR";
   const url =
     targetBase?.url ??
     targetMatchedUrl ??

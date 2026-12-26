@@ -1,5 +1,5 @@
 import { Icon } from "../../components/Icon";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import { NumericInput } from "../../components/NumericInput";
 import { createMemo, Show } from "solid-js";
 import type { TableColumn } from "../../components/DataTable";
@@ -112,6 +112,7 @@ export function packageColumns(options: {
           aria-label={options.text("ui.storageManager.position")}
           maxlength={6}
           value={row.storage_position ?? ""}
+          placeholder={STORAGE_POSITION_EXAMPLE}
           title={row.storage_position ?? ""}
           disabled={options.disabled() || !row.storage_container_id}
           onInput={(event) => {

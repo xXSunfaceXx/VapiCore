@@ -28,6 +28,14 @@ const { createAtfTransport } = require("./network.cjs");
 const { applyRendererSecurity } = require("./security.cjs");
 const { configureProfileRuntime, windowsUpdateArguments } = require("./profile-runtime.cjs");
 const { version: applicationVersion } = require("../package.json");
+function hardwareDirectory() {
+  const directory = path.join(app.getAppPath().replace(/\.asar$/, ".asar.unpacked"), "dist/security");
+  if (app.isPackaged && process.platform === "darwin") {
+    const native = path.join(directory, process.arch);
+    if (fs.existsSync(native)) return native;
+  }
+  return directory;
+}
 const inFlatpak = process.platform === "linux" && fs.existsSync("/.flatpak-info");
 const supervisedFlatpak = inFlatpak && app.isPackaged && process.env.VAPICORE_FLATPAK_LAUNCHER === "1";
 
@@ -311,11 +319,8 @@ else {
           }
         },
         profileDirectory: location.info.profileDirectory,
-        factorHardware: core.createHardwarePort(
-          path.join(app.getAppPath().replace(/\.asar$/, ".asar.unpacked"), "dist/security"),
-          undefined,
-          undefined,
-          () => core.resolveUiThemePalette(startupTheme.get(), nativeTheme.shouldUseDarkColors)
+        factorHardware: core.createHardwarePort(hardwareDirectory(), undefined, undefined, () =>
+          core.resolveUiThemePalette(startupTheme.get(), nativeTheme.shouldUseDarkColors)
         ),
         factorFiles: {
           chooseCertificate: async (owner, language) => {

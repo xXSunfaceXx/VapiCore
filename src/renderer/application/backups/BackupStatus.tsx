@@ -18,6 +18,7 @@ export function BackupStatus(props: {
     if (props.store.pending()) return props.text("pending");
     if (code === "BACKUP_CHANGED") return props.text("changed");
     if (code === "BACKUP_UNSAFE") return props.text("unsafe");
+    if (code === "BACKUP_ACCESS_CHANGED") return props.text("accessChanged");
     if (code === "BACKUP_RESTORE_FAILED") return props.text("restoreFailed");
     if (code === "BACKUP_RECOVERY_REQUIRED") return props.text("recovery");
     if (code === "BACKUP_FAILED") return props.text("failed");

@@ -6,7 +6,8 @@ import {
 } from "./catalog-statistics";
 import type { IngredientRow } from "../../shared/types";
 import { atfFlavorSlugFromUrl, atfStatsMatchIngredient } from "../../shared/atf-identity";
-import { buildAtfFlavorUrlFromSlug, fetchAtfFlavorStats } from "../atf-service";
+import { buildAtfFlavorUrlFromSlug } from "../atf-flavor-url";
+import { fetchAtfFlavorStats } from "../atf-service";
 import { AtfRequestError } from "../atf-http";
 import { checkAtfSignal, type createAtfUpdateScheduler } from "./atf-update-scheduler";
 import {

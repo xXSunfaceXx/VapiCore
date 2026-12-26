@@ -12,7 +12,7 @@ import {
   recipeFlavorKey
 } from "../shared/flavor-identity";
 import { parseAtfIngredientId, atfFlavorSlugFromUrl } from "../shared/atf-identity";
-import { buildAtfFlavorUrlFromSlug } from "./atf-service";
+import { buildAtfFlavorUrlFromSlug } from "./atf-flavor-url";
 
 // Keep reading original source receipts. Only new writes mark the decimal aggregation.
 export const recipeFileSourceKeys = (fingerprint: string) => ({
@@ -153,13 +153,19 @@ export const materializeRecipeImport = (
           steepDays: command.recipe.steep_days,
           notes: command.recipe.notes
         },
-        lines: lines.map((line) => ({
-          ingredientId: line.ingredient_id,
-          name: ingredientsById.get(line.ingredient_id)!.name,
-          manufacturer: ingredientsById.get(line.ingredient_id)!.manufacturer,
-          kind: "Flavor",
-          percent: line.percent
-        }))
+        lines: lines.map((line) => {
+          const ingredient = ingredientsById.get(line.ingredient_id)!;
+          return {
+            ingredientId: ingredient.id,
+            name: ingredient.name,
+            manufacturer: ingredient.manufacturer,
+            density_g_ml: ingredient.density_g_ml,
+            pgPct: ingredient.pg_pct,
+            vgPct: ingredient.vg_pct,
+            kind: "Flavor",
+            percent: line.percent
+          };
+        })
       })
     }
   };

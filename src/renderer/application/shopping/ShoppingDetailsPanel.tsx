@@ -1,5 +1,5 @@
 import { saveConfirmation } from "../../components/SaveButton";
-import { StorageSelect } from "../storage/StorageOptions";
+import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
 import { NumericMetadataFields } from "../metadata/NumericMetadataFields";
 import { parseBulkDecimal } from "../metadata/model";
 import { createEffect, onCleanup, onMount, Show, untrack } from "solid-js";
@@ -50,6 +50,7 @@ export function ShoppingDetailsPanel(props: {
               {props.workflow("ui.table.name")}
               <input
                 name="name"
+                placeholder={props.workflow("flavorNameExample")}
                 required
                 maxLength={220}
                 value={draft().name}
@@ -60,6 +61,7 @@ export function ShoppingDetailsPanel(props: {
               {props.workflow("ui.table.manufacturer")}
               <input
                 name="manufacturer"
+                placeholder="FA"
                 required
                 maxLength={220}
                 value={draft().manufacturer}
@@ -70,6 +72,7 @@ export function ShoppingDetailsPanel(props: {
               {props.workflow("ui.shopping.shopUrl")}
               <input
                 name="shopUrl"
+                placeholder="https://shop.example/…"
                 type="url"
                 maxLength={2000}
                 value={draft().shopUrl}
@@ -104,6 +107,7 @@ export function ShoppingDetailsPanel(props: {
                 maxLength={6}
                 disabled={!store.snapshot()?.storageEditable || !draft().storageContainerId}
                 value={draft().storagePosition}
+                placeholder={STORAGE_POSITION_EXAMPLE}
                 onInput={(event) =>
                   store.update({ storagePosition: normalizeStoragePosition(event.currentTarget.value) })
                 }

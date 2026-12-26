@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import type { PremixMixIngredientOption, PremixMixPreview, PremixMixSetup } from "../../../shared/types";
+import { calculatorValidationTargets } from "../calculator/validation-targets";
 import { NumericInput } from "../../components/NumericInput";
 import { createSelectBinding } from "../../components/createSelectBinding";
 import { formatCalculation, formatDecimal } from "../../format-number";
@@ -168,7 +169,7 @@ export function MixFields(props: {
                     aria-invalid={
                       props.invalidSource(field.kind) ||
                       (field.kind === "nicotine" &&
-                        props.preview?.errors.includes("ui.warnings.nicBaseRequired")) ||
+                        calculatorValidationTargets(props.preview?.errors ?? []).has("nicotine-base")) ||
                       (field.kind === "vpg" && props.draft.vpgOnly && !props.draft.vpgId)
                     }
                     title={selectedLabel()}

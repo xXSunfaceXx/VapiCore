@@ -36,13 +36,17 @@ export function CategoryPanel(props: {
   onCommitted: () => Promise<void>;
 }) {
   const bridge = untrack(() => props.bridge);
+  const [drafts, setDrafts] = createSignal<Record<string, string>>({});
   const store = createAdministrationStore<CategoryAdministration, CategoryAdministrationCommand["change"]>(
     () => bridge.getCategoryAdministration(),
-    (command) => bridge.changeCategoryAdministration(command),
+    async (command) => {
+      const result = await bridge.changeCategoryAdministration(command);
+      if (result.ok && command.change.kind === "reset") setDrafts({});
+      return result;
+    },
     () => props.onCommitted()
   );
   const text = (key: AdministrationKey) => administrationText(props.language)(key);
-  const [drafts, setDrafts] = createSignal<Record<string, string>>({});
   const [picker, setPicker] = createSignal<string | null>(null);
   const [importing, setImporting] = createSignal(false);
   const [confirm, setConfirm] = createSignal<
@@ -62,11 +66,7 @@ export function CategoryPanel(props: {
     return row.iconFile.startsWith("custom-category-icon:") ? label(row) : "";
   };
   const draft = (row: CategoryRecord) => drafts()[row.id] ?? label(row);
-  const dirty = () =>
-    Object.entries(drafts()).some(([id, value]) => {
-      const row = rows().find((entry) => entry.id === id);
-      return !row || value !== label(row);
-    });
+  const dirty = () => rows().some((row) => drafts()[row.id] !== undefined && drafts()[row.id] !== label(row));
   const disabled = () =>
     (!store.busy() && store.locked()) || Boolean(store.error()) || confirm() !== null || !store.context();
   createEffect(() => {
@@ -78,24 +78,18 @@ export function CategoryPanel(props: {
     props.onBusy(false);
   });
   onMount(() => void store.load());
-  const saveName = async (row: CategoryRecord) => {
+  const clearDraft = (id: string) =>
+    setDrafts((previous) => {
+      const next = { ...previous };
+      delete next[id];
+      return next;
+    });
+  const saveName = (row: CategoryRecord) => {
     if (store.locked() || importing() || disabled()) return;
     const value = draft(row).trim();
     if (!value) return;
-    if (value === label(row)) {
-      setDrafts((previous) => {
-        const next = { ...previous };
-        delete next[row.id];
-        return next;
-      });
-      return;
-    }
-    if (await store.change({ kind: "patch", id: row.id, patch: { label: value } }))
-      setDrafts((previous) => {
-        const next = { ...previous };
-        delete next[row.id];
-        return next;
-      });
+    if (value === label(row)) clearDraft(row.id);
+    else void store.change({ kind: "patch", id: row.id, patch: { label: value } });
   };
   createEffect(() => {
     const current = store.context();
@@ -103,18 +97,19 @@ export function CategoryPanel(props: {
     untrack(() =>
       setDrafts((previous) =>
         Object.fromEntries(
-          Object.entries(previous).filter(
-            ([id, value]) => current.catalog.entries.find((row) => row.id === id)?.label !== value.trim()
-          )
+          Object.entries(previous).filter(([id, value]) => {
+            const row = current.catalog.entries.find((entry) => entry.id === id);
+            return row && label(row) !== value.trim();
+          })
         )
       )
     );
   });
   const pick = (row: CategoryRecord) => {
-    if (!disabled() && !dirty()) setPicker(row.id);
+    if (!disabled() && !store.locked()) setPicker(row.id);
   };
   const remove = (row: CategoryRecord) => {
-    if (!disabled() && !dirty()) setConfirm({ kind: "delete", id: row.id, label: label(row) });
+    if (!disabled() && !store.locked()) setConfirm({ kind: "delete", id: row.id, label: label(row) });
   };
   const columns = createMemo<TableColumn<CategoryRecord>[]>(() => [
     {
@@ -135,7 +130,7 @@ export function CategoryPanel(props: {
             class="category-pick-icon"
             title={iconName(row) || text("ui.settings.pickIcon")}
             aria-label={text("ui.settings.pickIcon") + ": " + label(row)}
-            disabled={disabled() || dirty()}
+            disabled={disabled()}
             onClick={() => pick(row)}
           >
             <Show when={source()} fallback={<Icon name="add" />}>
@@ -154,23 +149,24 @@ export function CategoryPanel(props: {
         <input
           aria-label={props.text("name") + ": " + label(row)}
           data-category-name={row.id}
+          placeholder={props.workflow("categoryNameExample")}
           maxlength={64}
           value={draft(row)}
           disabled={disabled()}
           onInput={(event) => setDrafts((previous) => ({ ...previous, [row.id]: event.currentTarget.value }))}
-          onBlur={() => void saveName(row)}
+          onBlur={(event) => {
+            const next = event.relatedTarget;
+            if (menu() || (next instanceof HTMLButtonElement && next.closest(".category-panel"))) return;
+            saveName(row);
+          }}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
               event.preventDefault();
-              void saveName(row);
+              saveName(row);
             } else if (event.key === "Escape") {
               event.preventDefault();
               event.stopPropagation();
-              setDrafts((previous) => {
-                const next = { ...previous };
-                delete next[row.id];
-                return next;
-              });
+              clearDraft(row.id);
             }
           }}
         />
@@ -188,7 +184,7 @@ export function CategoryPanel(props: {
           type="button"
           class="storage-remove"
           aria-label={text("ui.actions.delete") + ": " + label(row)}
-          disabled={disabled() || dirty()}
+          disabled={disabled()}
           onClick={() => remove(row)}
         >
           <Icon name="close" class="button-cross" />
@@ -220,7 +216,7 @@ export function CategoryPanel(props: {
                   type="button"
                   class="icon-button"
                   aria-label={text("ui.settings.addCategory")}
-                  disabled={disabled() || dirty()}
+                  disabled={disabled()}
                   onClick={() => void store.change({ kind: "add", id: "custom-" + crypto.randomUUID() })}
                 >
                   <Icon name="add" />
@@ -230,7 +226,7 @@ export function CategoryPanel(props: {
                   class="icon-button"
                   aria-label={text("ui.settings.resetCategories")}
                   title={text("ui.settings.resetCategories")}
-                  disabled={disabled() || dirty()}
+                  disabled={disabled()}
                   onClick={() => setConfirm({ kind: "reset" })}
                 >
                   <Icon name="reset" />
@@ -238,7 +234,7 @@ export function CategoryPanel(props: {
               </>
             }
             onContextMenu={(row, point) => {
-              if (!disabled() && !dirty())
+              if (!disabled() && !store.locked())
                 setMenu({
                   ...point,
                   actions: [

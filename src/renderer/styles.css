@@ -1552,6 +1552,11 @@ input[type="checkbox"]:disabled {
   height: 30px;
   flex: 0 0 30px;
 }
+input::placeholder,
+textarea::placeholder {
+  color: currentColor;
+  opacity: 0.6;
+}
 [data-numeric-input][data-zero-placeholder]:focus::placeholder {
   color: transparent;
 }

@@ -190,7 +190,7 @@ export function createNetworkService(deps: {
       stopCatalog();
       return state(db);
     },
-    start: (db: VapiDB, request: CatalogUpdateRequest) => {
+    start: (db: VapiDB, request: CatalogUpdateRequest, prepareCatalog: () => void) => {
       const selection = request.selection;
       if (job.id === request.operationId) {
         if (JSON.stringify(selection) !== db.getAtfSyncMeta("update_selection"))
@@ -200,6 +200,7 @@ export function createNetworkService(deps: {
       if (job.phase === "running") throw new NetworkError("NETWORK_BUSY");
       if (request.expectedJobId !== job.id) throw new NetworkError("NETWORK_CHANGED");
       deps.ensureAllowed();
+      prepareCatalog();
       db.setAtfSyncMeta("update_selection", JSON.stringify(selection));
       controller = new AbortController();
       const signal = controller.signal;

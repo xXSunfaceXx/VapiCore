@@ -190,11 +190,13 @@ export const settingsChapters: ManualChapter[] = [
         controls: [
           {
             labelKey: "manual.settings.colors.meaning.c1.label",
-            descriptionKey: "manual.settings.colors.meaning.c1.description"
+            descriptionKey: "manual.settings.colors.meaning.c1.description",
+            icon: "reset"
           },
           {
             labelKey: "manual.settings.colors.meaning.c2.label",
-            descriptionKey: "manual.settings.colors.meaning.c2.description"
+            descriptionKey: "manual.settings.colors.meaning.c2.description",
+            icon: "reset"
           },
           {
             labelKey: "manual.settings.colors.meaning.c3.label",
@@ -203,6 +205,11 @@ export const settingsChapters: ManualChapter[] = [
           {
             labelKey: "manual.settings.colors.meaning.c4.label",
             descriptionKey: "manual.settings.colors.meaning.c4.description"
+          },
+          {
+            labelKey: "manual.settings.colors.meaning.c5.label",
+            descriptionKey: "manual.settings.colors.meaning.c5.description",
+            icon: "reset"
           }
         ]
       }

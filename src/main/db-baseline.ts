@@ -382,9 +382,12 @@ BEGIN
 END;
 `;
 
-export function createBaseline(db: Database.Database): void {
+// A restored snapshot already contains the original seeds and revisions.
+// Load its rows before installing indexes and revision/append-only triggers.
+export function createBaselineSchema(db: Database.Database, loadRows?: () => void): void {
   db.exec(TABLES);
   db.exec(RECIPE_CURVES_TABLE);
+  loadRows?.();
   db.exec(INDEXES);
   db.exec(TRIGGERS);
   for (const [table, prefix] of [
@@ -420,6 +423,10 @@ export function createBaseline(db: Database.Database): void {
       END;`);
   }
   db.pragma(`application_id = ${VAPICORE_SQLITE_APPLICATION_ID}`);
+}
+
+export function createBaseline(db: Database.Database): void {
+  createBaselineSchema(db);
   db.prepare("INSERT INTO meta(version, min_writer_version) VALUES (?, ?)").run(
     BASELINE_SCHEMA_VERSION,
     BASELINE_SCHEMA_VERSION

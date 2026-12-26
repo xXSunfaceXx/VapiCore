@@ -1,7 +1,7 @@
 import { createEffect, createSignal, onCleanup, onMount, untrack } from "solid-js";
 import type { WorkspaceChange } from "../../shared/application/workspace-window-contract";
 
-/** Reads may refresh job status immediately, while data refreshes wait for local drafts and writes. */
+/** Reads may refresh job status immediately, while data refreshes wait for local writes. */
 export function createWorkspaceRefresh(options: {
   subscribe: (receive: (change: WorkspaceChange) => void) => (() => void) | undefined;
   blocked: () => boolean;

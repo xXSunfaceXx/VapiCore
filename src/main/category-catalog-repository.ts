@@ -16,7 +16,7 @@ import type { VapiDB } from "./db";
 export class CategoryCatalogRepository {
   constructor(
     private readonly db: Database.Database,
-    private readonly state: Pick<VapiDB, "getAppState" | "setAppState" | "getCategoryCatalog">
+    private readonly state: Pick<VapiDB, "getAppState" | "setAppState">
   ) {}
 
   getCategoryCatalog(): CategoryCatalog {
@@ -44,7 +44,7 @@ export class CategoryCatalogRepository {
   }
 
   validateBulkCategories(categoriesCsv: string | null) {
-    const available = new Set(this.state.getCategoryCatalog().entries.map((entry) => entry.id));
+    const available = new Set(this.getCategoryCatalog().entries.map((entry) => entry.id));
     const selected = (categoriesCsv ?? "")
       .split(",")
       .map((id) => id.trim())
@@ -58,7 +58,7 @@ export class CategoryCatalogRepository {
     const command = categoryCommandSchema.parse(input);
     return this.db
       .transaction(() => {
-        const current = this.state.getCategoryCatalog();
+        const current = this.getCategoryCatalog();
         if (command.kind === "reset" && command.expectedRevision !== current.revision) {
           throw new Error("Categories changed. Review the current catalog before resetting it.");
         }

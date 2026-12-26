@@ -109,7 +109,6 @@ const effects = {
   saveShoppingDetails: data,
   saveLiquidDetails: data,
   getIngredientCurve: read,
-  setIngredientCurve: data,
   loadAtfUsage: operation,
   cancelAtfUsage: operation,
   getNetworkState: read,

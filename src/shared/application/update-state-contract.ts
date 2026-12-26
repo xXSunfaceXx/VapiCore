@@ -81,10 +81,7 @@ export const updateStateSchema = z
         : state.version !== null && state.source !== null && state.totalBytes !== null)
   );
 export type UpdateState = Readonly<z.infer<typeof updateStateSchema>>;
-export const updateRunning = (state: UpdateState | null) =>
-  Boolean(
-    state && ["checking", "openingBrowser", "downloading", "verifying", "savingArchive"].includes(state.phase)
-  );
+export { updateRunning } from "./update-running";
 
 export const emptyUpdateState = (phase: UpdateState["phase"]): UpdateState =>
   Object.freeze({

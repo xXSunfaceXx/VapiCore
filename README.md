@@ -33,7 +33,7 @@
 
 ## 📥 Downloads · v0.2.4 Beta
 
-[Änderungen in 0.2.4 Beta](RELEASE_NOTES.md)
+[Änderungen in 0.2.4 Beta](RELEASE_NOTES.md#v024-beta) · [0.2.5 Beta ist in Entwicklung](RELEASE_NOTES.md#v025-beta-in-development)
 
 **Hinweis zu 0.2.2 und 0.2.3**
 
@@ -143,3 +143,6 @@ Das Handbuch findest du auch offline unter **Einstellungen → Handbuch**.
 [GitHub](https://github.com/xXSunfaceXx/VapiCore) · [GitLab](https://gitlab.com/xXSunfaceXx/VapiCore) · [Anleitung zum Eigenbau](BUILDING.md)
 
 VapiCore und die eigenen [Vapimoji](licenses/Vapimoji-AGPL-3.0-or-later.txt) stehen unter der [AGPL-3.0 oder neuer](LICENSE). Für weitere Bestandteile gelten die [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).
+
+- [All The Flavors](https://alltheflavors.com/) behält alle Rechte am Aromakatalog und am ATF-Logo.
+- [Vapicon](https://vapicon.de/) behält alle Rechte am Vapicon-Logo.

@@ -4,12 +4,12 @@ import {
 } from "../../../shared/application/calculator-state-contract";
 import type { IngredientRow, RecipeDetail, RecipeRow } from "../../../shared/types";
 import {
-  calcRecipe,
   calculateMixCarrierTotals,
   type CalcResult,
   type RecipeInput,
   type RecipeLine
 } from "../../../shared/domain/mixing/calculate-mix";
+import { calculateMixPreview } from "../../../shared/domain/mixing/mix-preview";
 import { findRecipeMixStockShortages } from "../../../shared/domain/inventory/recipe-mix-stock";
 import { defaultNicotineSolutionDensity } from "../../../shared/domain/mixing/ingredient-density";
 import { purchasedRecipeIngredients } from "./recipe-ingredients";
@@ -36,7 +36,8 @@ export const emptyCalculatorLine = (): CalculatorLine => ({
   kind: "Flavor"
 });
 export const newCalculatorDraft = (
-  defaults: CalculatorDefaults = defaultCalculatorDefaults()
+  defaults: CalculatorDefaults = defaultCalculatorDefaults(),
+  lines = [emptyCalculatorLine(), emptyCalculatorLine()]
 ): CalculatorDraft => ({
   source: null,
   name: "",
@@ -64,7 +65,7 @@ export const newCalculatorDraft = (
     vpgOnlyMode: false,
     addToPremixStock: false
   },
-  lines: [emptyCalculatorLine(), emptyCalculatorLine()],
+  lines,
   startSteeping: false,
   showVpg: false
 });
@@ -81,43 +82,7 @@ export const calculationFor = (
 ): CalcResult => {
   const byId = Object.fromEntries(ingredients.map((ingredient) => [ingredient.id, ingredient]));
   const active = input.isPreMix ? lines.filter((line) => line.kind === "Flavor") : lines;
-  const result = calcRecipe(byId, active, input);
-  const nicotine = byId[input.selectedNicIngredientId ?? ""];
-  if (result.status === "valid" || input.nicBaseOnlyMode || nicotine?.kind !== "Nicotine") return result;
-
-  const missingStrength =
-    result.totals.nicBaseStrengthUsed === 0 && result.errors.includes("ui.warnings.nicTargetNotReached");
-  if (!(missingStrength || result.totals.nicBaseMl > 0)) return result;
-  const volumeConflict = result.errors.includes("ui.warnings.volumeExceeded");
-  const carrierConflict = result.errors.includes("ui.warnings.carrierTargetNotReached");
-  if (!(missingStrength || volumeConflict || carrierConflict)) return result;
-
-  const preview = calcRecipe(byId, active, { ...input, selectedNicIngredientId: undefined });
-  const lineMl = Object.values(result.lines).reduce((sum, line) => sum + line.ml, 0);
-  const exceedsAvailableVolume =
-    volumeConflict &&
-    lineMl <= input.totalMl &&
-    lineMl + result.totals.nicBaseMl > input.totalMl * (1 + 1e-9);
-  const incompatibleCarrier =
-    carrierConflict && !preview.errors.includes("ui.warnings.carrierTargetNotReached");
-  if (!(missingStrength || exceedsAvailableVolume || incompatibleCarrier)) return result;
-
-  const reason =
-    missingStrength || exceedsAvailableVolume
-      ? "ui.warnings.nicBaseTooWeak"
-      : result.errors.includes("ui.warnings.nicCarrierNot100")
-        ? "ui.warnings.nicCarrierNot100"
-        : "ui.warnings.nicBaseCarrierConflict";
-  const previewIssues = (keys: string[]) => [
-    reason,
-    ...keys.filter((key) => key !== "ui.warnings.nicTargetNotReached")
-  ];
-  return {
-    ...preview,
-    status: "invalid",
-    errors: previewIssues(preview.errors),
-    warnings: previewIssues(preview.warnings)
-  };
+  return calculateMixPreview(byId, active, input);
 };
 
 export type CalculationRow = {
