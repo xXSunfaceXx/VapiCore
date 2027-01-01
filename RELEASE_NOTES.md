@@ -1,6 +1,6 @@
 # VapiCore
 
-## v0.2.6 Beta (in development)
+## v0.2.6 Beta
 
 ### Important database upgrade
 
