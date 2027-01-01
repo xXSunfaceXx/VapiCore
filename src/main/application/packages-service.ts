@@ -85,6 +85,16 @@ export function getPackageContext(db: VapiDB, input: unknown) {
   const data = snapshot(db, owner);
   const storage = getStorageContext(db);
   const revision = packageRevision(owner, data, storage.revision);
+  const batches = data.packages.length
+    ? db.withProductionBatches(owner.group, [owner])[0]?.production_batches
+    : undefined;
+  const batchCodes = batches?.length
+    ? Object.fromEntries(
+        owner.group === "liquids"
+          ? data.packages.map((row) => [row.id, batches[0]!.code])
+          : batches.filter((batch) => batch.package_id).map((batch) => [batch.package_id!, batch.code])
+      )
+    : undefined;
   return packageContextSchema.parse({
     owner: {
       ...owner,
@@ -99,6 +109,7 @@ export function getPackageContext(db: VapiDB, input: unknown) {
     enabled: data.enabled,
     revision,
     storage,
+    ...(batchCodes && Object.keys(batchCodes).length && { batchCodes }),
     packages: data.packages
   });
 }

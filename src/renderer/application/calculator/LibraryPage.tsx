@@ -1,4 +1,6 @@
-import { listColumnSizes } from "../lists/column-sizes";
+import type { LabelEntry } from "../labels/entry";
+import { batchColumn, batchSearch, labelMenu } from "../labels/batches";
+import { aromaColumnSize, listColumnSizes, maxCategoryCount } from "../lists/column-sizes";
 import { formatDate } from "../../format-date";
 import { StorageBadge } from "../../components/StorageBadge";
 import { describeStorage, type StorageDescription } from "../storage/presentation";
@@ -66,6 +68,7 @@ type LibraryRow = {
   vg: number | null;
   updated: string | null;
   productionCost?: LiquidSummary["production_cost"];
+  production_batches?: LiquidSummary["production_batches"];
 };
 export function LibraryPage(props: {
   session?: ListSession;
@@ -82,6 +85,7 @@ export function LibraryPage(props: {
   onPackages?: PackageHandler;
   onExchange?: (target: ExchangeTarget) => void;
   onCopyQr?: CopyEntryQr;
+  onLabel?: (entry: LabelEntry) => void;
   blocked: boolean;
   onOpen: (id: string) => void;
   onDetails: (id: string, liquid: boolean) => void;
@@ -97,6 +101,7 @@ export function LibraryPage(props: {
     () => props.preferences.language,
     (target) => props.onExchange?.(target)
   );
+  const openDetails = (row: LibraryRow) => props.onDetails(row.id, props.page === "liquids");
   const search = () => state.filters().query;
   const query = createMemo(() => normalizeIngredientSearchQuery(search()));
   const ratingFilter = createMemo(() => state.filters().rating);
@@ -136,6 +141,7 @@ export function LibraryPage(props: {
     props.page === "liquids"
       ? props.store.liquids().map((row) => ({
           id: row.id,
+          production_batches: row.production_batches,
           name: row.name,
           rating: 0,
           stock: row.stock_ml,
@@ -144,7 +150,9 @@ export function LibraryPage(props: {
           categories: row.categories_csv?.split(",").filter(Boolean) ?? [],
           tags: "",
           parsedTags: [],
-          search: normalizeIngredientSearchQuery(`${row.name} ${row.aroma_names.join(" ")}`),
+          search: normalizeIngredientSearchQuery(
+            `${row.name} ${row.aroma_names.join(" ")} ${batchSearch(row)}`
+          ),
           storageIds: resolveStorageLocations({
             ...row,
             recipe_package_management_enabled: props.store.context()?.recipePackageManagementEnabled ? 1 : 0
@@ -168,6 +176,7 @@ export function LibraryPage(props: {
           .filter((row) => Boolean(row.is_premix) === (props.page === "premixes"))
           .map((row) => ({
             id: row.id,
+            production_batches: row.production_batches,
             name: row.name,
             rating: row.rating,
             stock: row.premix_stock_ml ?? 0,
@@ -181,6 +190,7 @@ export function LibraryPage(props: {
                 row.name,
                 row.tags_csv,
                 row.notes,
+                batchSearch(row),
                 (row.categories_csv?.split(",").filter(Boolean) ?? [])
                   .flatMap((id) => [id, categoryLabels().get(id)?.trim() ?? ""])
                   .join(" ")
@@ -215,6 +225,7 @@ export function LibraryPage(props: {
       : remaining(row) === 0
         ? props.workflow("ui.liquids.ready")
         : props.workflow("ui.recipe.readyInDays", { days: remaining(row)! }));
+  const categoryCount = createMemo(() => maxCategoryCount(rows()));
   const categories = (row: LibraryRow) =>
     row.categories.map((id) => props.context?.categories.entries.find((category) => category.id === id));
   const columns = createMemo<TableColumn<LibraryRow>[]>(() => {
@@ -266,7 +277,7 @@ export function LibraryPage(props: {
         id: "aroma",
         label: props.workflow("labels.recipeColumns.aroma"),
         weight: 13,
-        ...listColumnSizes.aroma,
+        ...aromaColumnSize(categoryCount()),
         value: (row) =>
           categories(row)
             .map((category) => category?.label ?? "")
@@ -366,7 +377,8 @@ export function LibraryPage(props: {
           value: (row) => row.storage.text || "—",
           title: (row) => row.storage.title,
           content: (row) => <StorageBadge location={row.storage} />
-        }
+        },
+        batchColumn(props.text, openDetails, props.page === "premixes" ? props.text("noPremixBatch") : "")
       );
     if (props.page === "liquids")
       result.push({
@@ -592,7 +604,7 @@ export function LibraryPage(props: {
                 label: props.workflow(
                   props.page === "liquids" ? "ui.liquids.details" : "ui.actions.viewDetails"
                 ),
-                run: () => props.onDetails(row.id, props.page === "liquids")
+                run: () => openDetails(row)
               },
               ...(props.page === "recipes"
                 ? [
@@ -625,6 +637,15 @@ export function LibraryPage(props: {
                     }
                   ]
                 : []),
+              ...labelMenu(
+                {
+                  kind: props.page === "recipes" ? "recipe" : props.page === "liquids" ? "liquid" : "premix",
+                  id: row.id
+                },
+                props.text,
+                props.onLabel,
+                props.blocked || props.store.busy()
+              ),
               ...(props.page === "recipes" && props.onExchange && !props.blocked && !props.store.busy()
                 ? tableExport.menu(row.id, props.onCopyQr)
                 : []),

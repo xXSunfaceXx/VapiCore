@@ -1,5 +1,7 @@
 import { createMemo, Show } from "solid-js";
 import { RichNoteView } from "../../components/RichNote";
+import { BatchDetails } from "../labels/batches";
+import type { LabelEntry } from "../labels/entry";
 import type { ProfileBridge } from "../../../shared/application/profile-bridge";
 import type { IngredientRow, RecipeDetail } from "../../../shared/types";
 import { DataTable, type TableColumn } from "../../components/DataTable";
@@ -14,6 +16,7 @@ import type { WorkflowText } from "../text";
 import { recipeDetails, type RecipeDetailsRow } from "./recipe-details";
 
 export function RecipeDetails(props: {
+  onLabel?: (entry: LabelEntry) => void;
   bridge: Pick<ProfileBridge, "getPackageContext">;
   packageManagementEnabled: boolean;
   recipe?: RecipeDetail;
@@ -102,6 +105,14 @@ export function RecipeDetails(props: {
         </StatusMessage>
       </Show>
       <h2>{props.recipe?.recipe.name}</h2>
+      <Show when={props.recipe?.recipe.is_premix === 1}>
+        <BatchDetails
+          owner={{ kind: "premix", id: props.recipe!.recipe.id }}
+          batches={props.recipe?.recipe.production_batches}
+          language={props.language}
+          onLabel={props.onLabel}
+        />
+      </Show>
       <DataTable
         fitColumnHeaders
         label={props.workflow("ui.recipe.ingredientsUsed")}

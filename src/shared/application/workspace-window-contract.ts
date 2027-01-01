@@ -11,6 +11,7 @@ export const workspacePageSchema = z.enum([
   "storage",
   "statistics",
   "aromaMap",
+  "labels",
   "settings"
 ]);
 export type WorkspacePage = z.infer<typeof workspacePageSchema>;

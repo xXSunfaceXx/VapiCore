@@ -2,12 +2,14 @@ import fs from "node:fs/promises";
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
 import { buildWindowsHelper } from "./build-windows-helper.mjs";
+import { buildLinuxPrintHelper } from "./build-linux-helper.mjs";
 import { coreBuildOptions } from "./core-build-config.mjs";
 import { buildMacHelper } from "./build-macos-helper.mjs";
 import { buildDatabaseFido } from "./build-database-fido.mjs";
 
 buildDatabaseFido();
 
+if (process.platform === "linux") buildLinuxPrintHelper();
 if (process.platform === "win32")
   buildWindowsHelper(fileURLToPath(new URL("../dist/helper/vapicore-update-helper.exe", import.meta.url)));
 if (process.platform === "darwin") {

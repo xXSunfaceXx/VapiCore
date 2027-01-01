@@ -1,9 +1,15 @@
 import { batch, createSignal } from "solid-js";
+import type { LabelEntry } from "./application/labels/entry";
 import type { PageId, SettingsPage } from "./components/Navigation";
 import { createNavigationGuard } from "./navigation-guard";
 import { isSettingsDrawerPage, type SettingsDrawerPage } from "./settings-navigation";
 
-export type PageDestination = { page: PageId; settings?: SettingsPage; recipeId?: string };
+export type PageDestination = {
+  page: PageId;
+  settings?: SettingsPage;
+  recipeId?: string;
+  labelEntry?: LabelEntry;
+};
 
 export function createWorkspaceNavigation(options: {
   initialPage?: PageId;
@@ -42,6 +48,7 @@ export function createWorkspaceNavigation(options: {
     pending: guard.pending,
     keepEditing: guard.keepEditing,
     discard: guard.discard,
+    openLabel: (labelEntry: LabelEntry) => request({ page: "labels", labelEntry }),
     openRecipeInCalculator: (recipeId: string) => request({ page: "calculator", recipeId }),
     navigate: (next: PageId) => {
       if (next === "settings") {

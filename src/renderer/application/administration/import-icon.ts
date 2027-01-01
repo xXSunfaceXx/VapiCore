@@ -1,7 +1,11 @@
-const ACCEPTED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/svg+xml", "image/webp"]);
-const ACCEPTED_FILE_EXTENSIONS = new Set(["jpeg", "jpg", "png", "svg", "webp"]);
+import {
+  categoryIconFileTypes,
+  categoryIconExtensionSchema,
+  MAX_CATEGORY_ICON_SOURCE_BYTES
+} from "../../../shared/application/administration-contract";
+
+const ACCEPTED_IMAGE_TYPES = new Set<string>(Object.values(categoryIconFileTypes));
 const CATEGORY_ICON_OUTPUT_SIZE_PX = 64;
-const MAX_CATEGORY_ICON_SOURCE_BYTES = 5 * 1024 * 1024;
 const MAX_CATEGORY_ICON_SOURCE_DIMENSION_PX = 8192;
 export class CategoryIconImportError extends Error {
   constructor(readonly code: "empty" | "format" | "invalid" | "size" | "dimensions") {
@@ -53,15 +57,15 @@ const resolveFileKind = (file: File) => {
     .toLowerCase()
     .split(";", 1)[0];
   if (mimeType) return ACCEPTED_IMAGE_TYPES.has(mimeType) ? mimeType : "";
-  const extension = String(file.name ?? "")
-    .trim()
-    .toLowerCase()
-    .split(".")
-    .pop();
-  if (!extension || !ACCEPTED_FILE_EXTENSIONS.has(extension)) return "";
-  if (extension === "svg") return "image/svg+xml";
-  if (extension === "jpg" || extension === "jpeg") return "image/jpeg";
-  return `image/${extension}`;
+  const extension = categoryIconExtensionSchema.safeParse(file.name.trim().toLowerCase().split(".").pop());
+  return extension.success ? categoryIconFileTypes[extension.data] : "";
+};
+
+export const selectedCategoryIconFile = (extension: keyof typeof categoryIconFileTypes, base64: string) => {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  return new File([bytes], "icon." + extension, { type: categoryIconFileTypes[extension] });
 };
 
 const loadImage = (source: Blob) =>

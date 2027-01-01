@@ -31,6 +31,8 @@ function snapshot(profileDirectory: string, password?: string) {
       liquids: db.prepare("SELECT * FROM liquids ORDER BY rowid").all(),
       packages: db.prepare("SELECT * FROM liquid_packages ORDER BY rowid").all(),
       batches: db.prepare("SELECT * FROM mix_batches ORDER BY rowid").all(),
+      productionBatches: db.prepare("SELECT * FROM production_batches ORDER BY id").all(),
+      productionCounters: db.prepare("SELECT * FROM production_counters ORDER BY prefix").all(),
       components: db.prepare("SELECT * FROM mix_batch_components ORDER BY rowid").all(),
       ledger: db.prepare("SELECT * FROM inventory_ledger ORDER BY rowid").all(),
       storage: db.prepare("SELECT * FROM storage_containers ORDER BY rowid").all(),
@@ -80,7 +82,17 @@ it.for([true, false])(
         fileMustExist: true
       });
       try {
-        db.exec("DROP TABLE ingredient_recipe_curves");
+        // Recreate the first published schema, before curves and printed identifiers.
+        db.exec(`
+          DROP TABLE ingredient_recipe_curves;
+          DROP TABLE production_batches;
+          DROP TABLE production_counters;
+          DELETE FROM meta;
+          INSERT INTO meta(version, min_writer_version) VALUES (37, 37);
+        `);
+        // On restore the original production date and volume must recreate
+        // exactly the same liquid batch and counter, even from schema 37.
+        expect(before.productionBatches).toHaveLength(1);
       } finally {
         db.close();
       }
@@ -204,6 +216,8 @@ it("preserves a stocked batch and its receipt through restore, ZIP import and re
   expect(retry).toEqual(receipt);
   const initial = snapshot(original);
   expect(initial.batches).toHaveLength(1);
+  expect(initial.productionBatches).toMatchObject([{ code: expect.stringMatching(/^L-\d{6}-01$/) }]);
+  expect(initial.productionCounters).toMatchObject([{ counter: 1 }]);
   expect(initial.components).toHaveLength(3);
   expect(initial.ledger.length).toBeGreaterThan(0);
   expect(initial.events.length).toBeGreaterThan(0);

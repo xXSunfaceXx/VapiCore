@@ -2,7 +2,7 @@ declare module "qrcode" {
   const QRCode: {
     create(
       value: string,
-      options: { errorCorrectionLevel: "H" | "Q"; version?: number }
+      options: { errorCorrectionLevel: "H" | "Q" | "M"; version?: number }
     ): {
       version: number;
       modules: {

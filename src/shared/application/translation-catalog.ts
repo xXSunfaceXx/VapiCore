@@ -18,6 +18,7 @@ import features from "../../renderer/application/features/texts.json";
 import administration from "../../renderer/application/administration/texts.json";
 import iconPicker from "../../renderer/application/administration/icon-picker-texts.json";
 import colors from "../../renderer/application/colors/texts.json";
+import printing from "../../renderer/application/labels/texts.json";
 import usage from "../../renderer/application/atf-usage/texts.json";
 import network from "../../renderer/application/network/texts.json";
 import base from "./base-mix-texts.json";
@@ -53,6 +54,7 @@ export const translationCatalog = {
   features,
   administration: mergeTranslationBundles(administration, iconPicker),
   colors,
+  printing,
   "atf-usage": usage,
   network,
   "base-mix": base,

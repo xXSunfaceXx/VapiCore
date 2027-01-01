@@ -26,7 +26,7 @@ bash build-linux.sh appimage --install
 
 Ersetze `appimage` im Befehl bei Bedarf durch `portable`, `tar` oder `flatpak`. Das Skript unterstützt die Paketmanager APT unter Debian und Ubuntu, DNF unter Fedora und Nobara sowie Pacman unter Arch Linux. Für eine Systeminstallation zeigt es den Befehl vorab. Erst nach deiner Zustimmung kann der Paketmanager das Systempasswort anfordern. Bei anderen Distributionen installierst du die angezeigten Pakete über deine Paketverwaltung. Verwende ein System mit glibc.
 
-- Für alle Formate brauchst du Bash, einen C-Compiler, `ldd`, `pkg-config` und die Entwicklungspakete von libfido2, OpenSSL und GLib.
+- Für alle Formate brauchst du Bash, einen C-Compiler, `ldd`, `pkg-config` und die Entwicklungspakete von libfido2, OpenSSL, GLib und GTK 3 mit `gtk+-unix-print-3.0` für den Druckdialog.
 - Für AppImage, TAR.GZ und Portable kommen ein C++-Compiler, Binutils, Make, Patch, curl, file, tar, gzip, bzip2, CMake und Ninja hinzu. Der PIN-Dialog benötigt Wayland einschließlich Scanner und Protokollen, xkbcommon, Cairo, Pango sowie X11, Xext, Xrender, Xft, Xinerama, Xcursor und Xfixes samt Headern.
 - Für Flatpak brauchst du Flatpak und entweder `flatpak-builder` oder `org.flatpak.Builder`. Der Build verwendet `org.freedesktop.Platform`, `org.freedesktop.Sdk` und `org.electronjs.Electron2.BaseApp` im Zweig `25.08`. Fehlen Komponenten, kann das Skript sie über ein bereits für deinen Benutzer eingerichtetes [Flathub](https://flathub.org/setup) installieren. Du kannst die Komponenten auch selbst bereitstellen.
 

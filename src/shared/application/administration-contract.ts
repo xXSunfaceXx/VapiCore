@@ -3,6 +3,30 @@ import { categoryCatalogSchema, categoryCommandSchema } from "../category-schema
 import { normalizeManufacturerIdentityLabel } from "../manufacturer";
 
 const revisionSchema = z.string().regex(/^[a-f0-9]{64}$/);
+export const MAX_CATEGORY_ICON_SOURCE_BYTES = 5 * 1024 * 1024;
+export const categoryIconFileTypes = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  svg: "image/svg+xml"
+} as const;
+export const categoryIconExtensionSchema = z.enum(
+  Object.keys(categoryIconFileTypes) as Array<keyof typeof categoryIconFileTypes>
+);
+export const categoryIconSelectionSchema = z
+  .union([
+    z.strictObject({
+      extension: categoryIconExtensionSchema,
+      base64: z
+        .string()
+        .min(4)
+        .max(Math.ceil(MAX_CATEGORY_ICON_SOURCE_BYTES / 3) * 4)
+        .regex(/^[A-Za-z0-9+/]+={0,2}$/)
+    }),
+    z.strictObject({ error: z.enum(["size", "format"]) })
+  ])
+  .nullable();
 export const categoryIconDataSchema = z
   .string()
   .max(32768)

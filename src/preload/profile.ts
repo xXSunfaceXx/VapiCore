@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld(
 contextBridge.exposeInMainWorld(
   "vapiDesktop",
   Object.freeze({
+    labelPrintUsesPdf: process.platform === "linux",
     startupTheme: readStartupTheme(() =>
       process.argv.includes("--vapicore-startup-theme")
         ? ipcRenderer.sendSync(startupThemeChannel)

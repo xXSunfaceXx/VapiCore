@@ -65,6 +65,11 @@ export const changePasswordSchema = z
 export const profileStatusSchema = z.discriminatedUnion("phase", [
   backupRestartSchema,
   locationRestartSchema,
+  z.strictObject({
+    phase: z.literal("update-required"),
+    version: z.string().min(1).max(80),
+    flatpak: z.boolean()
+  }),
   z
     .object({
       phase: z.literal("setup-required"),
@@ -99,6 +104,9 @@ export const profileFaultSchema = z.enum([
   "PROFILE_NOT_ENCRYPTED",
   "PROFILE_CLOSED",
   "PROFILE_OPERATION_FAILED",
+  "LABEL_PRINTER_UNAVAILABLE",
+  "LABEL_PRINT_FORMAT",
+  "LABEL_PRINT_FAILED",
   "WORKSPACE_BUSY"
 ]);
 

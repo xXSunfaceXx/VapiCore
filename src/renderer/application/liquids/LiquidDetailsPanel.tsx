@@ -6,6 +6,8 @@ import { HtmlNotePanel, RichNoteEditor } from "../../components/RichNote";
 import { PackageOverview } from "../packages/PackageOverview";
 import { formatCalculation } from "../../format-number";
 import { createEffect, createMemo, createSignal, onCleanup, onMount, Show, untrack } from "solid-js";
+import { BatchDetails } from "../labels/batches";
+import type { LabelEntry } from "../labels/entry";
 import type { ProfileBridge } from "../../../shared/application/profile-bridge";
 import { readLiquidComposition } from "../../../shared/liquid-inventory";
 import { DataTable, type TableColumn } from "../../components/DataTable";
@@ -19,6 +21,7 @@ import { createLiquidDetailsStore } from "./store";
 import "./liquids.css";
 
 export function LiquidDetailsPanel(props: {
+  onLabel?: (entry: LabelEntry) => void;
   bridge: ProfileBridge;
   id: string;
   language: Language;
@@ -116,6 +119,12 @@ export function LiquidDetailsPanel(props: {
                     onInput={(event) => store.update({ name: event.currentTarget.value })}
                   />
                 </label>
+                <BatchDetails
+                  owner={{ kind: "liquid", id: props.id }}
+                  batches={store.snapshot()?.liquid.production_batches}
+                  language={props.language}
+                  onLabel={props.onLabel}
+                />
                 <Show when={!managed()}>
                   <label>
                     {props.workflow("ui.liquids.stock")}

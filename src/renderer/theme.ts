@@ -25,6 +25,8 @@ export function themeVariables(palette: UiThemePaletteDefinition): Record<string
   const panel = tokens["--card"];
   const text = tokens["--text"];
   const accent = tokens["--accent"];
+  const hover = mix(accent, panel, 0.12);
+  const dark = palette.mode === "dark";
   return {
     "--background": tokens["--bg"],
     "--sidebar": mix(tokens["--bg"], panel, 0.8),
@@ -35,15 +37,14 @@ export function themeVariables(palette: UiThemePaletteDefinition): Record<string
     "--line": mix(text, panel, 0.25),
     "--table-line": mix(text, panel, 0.16),
     "--button": mix(text, panel, 0.07),
-    "--hover": mix(accent, panel, 0.12),
+    "--hover": hover,
+    "--menu-hover": dark ? mix(text, hover, 0.11) : hover,
     "--stripe": tokens["--table-stripe"],
     "--selected": mix(accent, panel, 0.2),
     "--focus": text,
     "--field-focus": accent,
     "--danger": tokens["--danger"],
-    "--nav-button": mix(text, panel, 0.07),
-    "--nav-active": mix(accent, panel, 0.2),
-    "--nav-active-border": accent
+    "--nav-button": mix(text, panel, 0.07)
   };
 }
 

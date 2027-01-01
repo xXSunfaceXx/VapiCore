@@ -1,6 +1,6 @@
 {
   "de": {
-    "hint": "Der lokale Katalog bleibt ohne Internet nutzbar. Eine Onlineaktualisierung startet erst mit „Aktualisieren“.",
+    "hint": "Ohne Internetverbindung kannst du keine Updates und Aktualisierungen vornehmen.",
     "seed": "Mitgelieferter Datenstand: {{date}}",
     "reload": "Anzeige neu laden",
     "saved": "Netzwerkeinstellung gespeichert.",
@@ -22,7 +22,7 @@
     "catalogCount": "Katalogeinträge: {{count}}",
     "lastSync": "Letzter erfolgreicher Katalogabgleich: {{value}}",
     "update": "Aktualisieren",
-    "durationHint": "Alle Statistiken zu aktualisieren kann etwa 20 bis 30 Minuten dauern. Die Anfragen werden begrenzt, um die ATF-API zu schonen.",
+    "durationHint": "Die Aktualisierung des Katalogs kann eine Weile dauern.",
     "running": "Synchronisierung läuft...",
     "progress": "ATF-Aromen und Hersteller werden aktualisiert. {{value}}",
     "done": "ATF aktualisiert. Neue Aromen: {{newFlavors}}, neue Hersteller: {{newVendors}}, aktualisierte Statistiken: {{curves}}, Katalogeinträge: {{stored}}.",
@@ -44,7 +44,7 @@
     "disableNetwork": "Internet deaktivieren"
   },
   "en": {
-    "hint": "The local catalog remains available offline. An online update only starts when you select “Update”.",
+    "hint": "You need an internet connection to update the app or the catalog.",
     "seed": "Bundled data as of: {{date}}",
     "reload": "Reload status",
     "saved": "Network setting saved.",
@@ -66,7 +66,7 @@
     "catalogCount": "Catalog entries: {{count}}",
     "lastSync": "Last successful catalog update: {{value}}",
     "update": "Update",
-    "durationHint": "Updating all statistics can take around 20 to 30 minutes. Requests are limited to reduce load on the ATF API.",
+    "durationHint": "Updating the catalog may take a while.",
     "running": "Sync in progress...",
     "progress": "Updating ATF flavors and manufacturers. {{value}}",
     "done": "ATF updated. New flavors: {{newFlavors}}, new vendors: {{newVendors}}, statistics updated: {{curves}}, catalog entries: {{stored}}.",
@@ -88,7 +88,7 @@
     "disableNetwork": "Disable internet"
   },
   "fr": {
-    "hint": "Le catalogue local reste disponible hors ligne. La mise à jour en ligne ne démarre que si vous cliquez sur « Mettre à jour ».",
+    "hint": "Une connexion Internet est nécessaire pour mettre à jour l’application ou le catalogue.",
     "seed": "Données fournies au : {{date}}",
     "reload": "Recharger le statut",
     "saved": "Paramètre réseau enregistré.",
@@ -110,7 +110,7 @@
     "catalogCount": "Entrées du catalogue : {{count}}",
     "lastSync": "Dernière mise à jour réussie du catalogue : {{value}}",
     "update": "Mettre à jour",
-    "durationHint": "La mise à jour de toutes les statistiques peut prendre environ 20 à 30 minutes. Les requêtes sont limitées pour réduire la charge sur l’API ATF.",
+    "durationHint": "La mise à jour du catalogue peut prendre un certain temps.",
     "running": "Synchronisation en cours…",
     "progress": "Mise à jour des arômes et des fabricants ATF. {{value}}",
     "done": "ATF mis à jour. Nouveaux arômes : {{newFlavors}}, nouveaux fabricants : {{newVendors}}, statistiques actualisées : {{curves}}, entrées du catalogue : {{stored}}.",
@@ -132,7 +132,7 @@
     "disableNetwork": "Désactiver Internet"
   },
   "es": {
-    "hint": "El catálogo local sigue disponible sin conexión. La actualización en línea solo comienza al pulsar «Actualizar».",
+    "hint": "Necesitas conexión a Internet para actualizar la aplicación o el catálogo.",
     "seed": "Datos incluidos del {{date}}",
     "reload": "Recargar estado",
     "saved": "Ajuste de red guardado.",
@@ -154,7 +154,7 @@
     "catalogCount": "Entradas del catálogo: {{count}}",
     "lastSync": "Última actualización completa del catálogo: {{value}}",
     "update": "Actualizar",
-    "durationHint": "Actualizar todas las estadísticas puede tardar entre 20 y 30 minutos. Las solicitudes se limitan para reducir la carga de la API de ATF.",
+    "durationHint": "La actualización del catálogo puede tardar un poco.",
     "running": "Sincronización en curso...",
     "progress": "Actualizando aromas y fabricantes de ATF. {{value}}",
     "done": "ATF actualizado. Aromas nuevos: {{newFlavors}}, fabricantes nuevos: {{newVendors}}, estadísticas actualizadas: {{curves}}, entradas del catálogo: {{stored}}.",

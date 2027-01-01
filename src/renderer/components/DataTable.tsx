@@ -15,7 +15,9 @@ import {
   columnWeight,
   contentColumnBudget,
   emptyTableLayout,
-  resizeColumnPair,
+  resizeColumn,
+  savedWidth,
+  type ColumnDefinition,
   visibleColumnIds,
   type TableLayout
 } from "../table-layout";
@@ -25,15 +27,9 @@ import { sortTableRows } from "../table-sort";
 import type { TableScrollState } from "../table-scroll";
 import { tableSummary } from "../table-summary";
 
-export type TableColumn<Row> = {
-  id: string;
+export type TableColumn<Row> = ColumnDefinition & {
   label: string;
-  weight: number;
-  preferredWidth?: number;
-  grow?: number;
   width?: number;
-  minWidth?: number;
-  compactWidth?: number;
   value: (row: Row) => string | number;
   title?: (row: Row) => string;
   sortValue?: (row: Row) => string | number;
@@ -138,26 +134,74 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
   }
   const selectionWidth = () => (props.selection === undefined ? 0 : 28);
   const contentBudget = createMemo(() =>
-    props.fixedWidths || props.fitColumnHeaders || reportDrawerSize || compactWidth()
+    props.fixedWidths || props.fitColumnHeaders || reportDrawerSize
       ? null
       : contentColumnBudget(visibleColumns(), layout())
   );
-  const columnWidth = (column: TableColumn<Row>) => {
+  const customized = createMemo(
+    () =>
+      !props.fixedWidths &&
+      visibleColumns().some((column) => !column.compactWidth && savedWidth(column, layout()) !== undefined)
+  );
+  // Detail tables initially use intrinsic layout. Capture their actual proportions
+  // once at the first resize, so switching to fixed layout does not move siblings.
+  const [detailWidths, setDetailWidths] = createSignal<ReadonlyMap<string, string>>();
+  const resizeStartWidth = (handle: HTMLElement) => {
+    const header = handle.closest("th");
+    if (!header) return;
+    if (props.fitColumnHeaders && !customized()) {
+      const total = table.getBoundingClientRect().width;
+      if (!total) return;
+      const widths = new Map<string, string>();
+      for (const cell of table.querySelectorAll<HTMLElement>("thead th[data-column-id]")) {
+        const width = cell.getBoundingClientRect().width;
+        widths.set(cell.dataset.columnId!, `max(${width}px, ${(100 * width) / total}cqw)`);
+      }
+      setDetailWidths(widths);
+    }
+    return header.getBoundingClientRect().width;
+  };
+  const baseWidth = (column: TableColumn<Row>) => {
     if (column.compactWidth) return `${column.compactWidth}px`;
     if (props.fixedWidths) return column.width === undefined ? "auto" : `${column.width}px`;
-    const share = columnWeight(column, layout()) / weightTotal();
     const budget = contentBudget();
-    if (budget) {
-      if (layout().sizing === "content")
-        return `max(${share * budget.basis}px, calc(${share * 100}cqw - ${share * selectionWidth()}px))`;
-      const grow = budget.share(column);
-      if (!grow) return `${column.preferredWidth}px`;
-      return `calc(${column.preferredWidth}px + max(0px, ${grow * 100}cqw - ${grow * (budget.basis + selectionWidth())}px))`;
+    if (budget) return budget.width(column, selectionWidth());
+    const saved = savedWidth(column, layout());
+    if (saved !== undefined) return `${saved}px`;
+    const share = columnWeight(column, layout()) / weightTotal();
+    const reserved = compactWidth() + selectionWidth();
+    if (customized()) {
+      const detail = detailWidths()?.get(column.id);
+      if (detail) return detail;
+      // Percentages of the table itself would resize siblings when the table grows.
+      const area = reportDrawerSize ? `max(100cqw, ${drawerTableWidth() ?? 0}px)` : "100cqw";
+      return `calc((${area} - ${reserved}px) * ${share})`;
     }
-    if (compactWidth())
-      return `calc(${share * 100}% - ${share * (compactWidth() + (props.selection === undefined ? 0 : 28))}px)`;
+    if (compactWidth()) return `calc(${share * 100}% - ${share * reserved}px)`;
     return props.selection === undefined ? `${share * 100}%` : `calc(${share * 100}cqw - ${share * 28}px)`;
   };
+  // Weighted and intrinsically sized tables can also have a gap after a drag.
+  // Give that gap to a data column instead of stretching controls and checkboxes.
+  const remainder = createMemo(() => {
+    if (contentBudget() || !customized()) return undefined;
+    const columns = visibleColumns();
+    const data = columns.filter((column) => !column.compactWidth);
+    const current = layout();
+    const last = Object.keys(current.widths ?? {}).at(-1);
+    const target =
+      data.findLast((column) => !savedWidth(column, current)) ??
+      data.findLast((column) => column.id !== last) ??
+      data.at(-1);
+    const sum = [selectionWidth() + "px", ...columns.map(baseWidth)].join(" + ");
+    return { target, sum };
+  });
+  const columnWidth = (column: TableColumn<Row>) => {
+    const gap = remainder();
+    const base = baseWidth(column);
+    return gap?.target === column ? `calc(${base} + max(0px, 100cqw - (${gap.sum})))` : base;
+  };
+  const tableWidth = () =>
+    contentBudget() ? "100%" : remainder() ? `max(100%, ${remainder()!.sum})` : undefined;
   const fixedWidth = () =>
     visibleColumns().reduce(
       (total, column) => total + (column.width ?? column.minWidth ?? 0),
@@ -204,49 +248,16 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
     if (restoreFrame) cancelAnimationFrame(restoreFrame);
     if (viewport.isConnected) captureScroll();
   });
-  const pairAt = (id: string, handle: HTMLElement) => {
-    const header = handle.closest("th");
-    const next = visibleColumns()[visibleColumns().findIndex((column) => column.id === id) + 1];
-    const neighbor = header?.nextElementSibling;
-    if (
-      !header ||
-      !neighbor ||
-      !next ||
-      next.compactWidth ||
-      visibleColumns().find((column) => column.id === id)?.compactWidth
-    )
-      return null;
-    return {
-      first: id,
-      second: next.id,
-      firstPixels: header.getBoundingClientRect().width,
-      secondPixels: neighbor.getBoundingClientRect().width
-    };
-  };
-  // At the first drag/key press, capture the CSS distribution at this viewport.
-  // Normalizing to the basis also gives newly shown columns the same weight unit.
-  const layoutForResize = (initial: TableLayout): TableLayout => {
-    const budget = contentBudget();
-    if (!budget || initial.sizing === "content") return initial;
-    const available = Math.max(budget.basis, table.getBoundingClientRect().width - selectionWidth());
-    const weights = Object.fromEntries(
-      visibleColumns().map((column) => {
-        const pixels = column.preferredWidth! + (available - budget.basis) * budget.share(column);
-        return [column.id, (pixels / available) * budget.basis];
-      })
-    );
-    return { ...initial, sizing: "content", weights };
-  };
-  const startResize = (id: string, event: PointerEvent & { currentTarget: HTMLElement }) => {
+  const startResize = (column: TableColumn<Row>, event: PointerEvent & { currentTarget: HTMLElement }) => {
     if (props.fixedWidths || event.button !== 0) return;
-    const pair = pairAt(id, event.currentTarget);
-    if (!pair) return;
+    const pixels = resizeStartWidth(event.currentTarget);
+    if (!pixels) return;
     event.preventDefault();
     event.stopPropagation();
     stopResize?.(true);
     const initial = layout();
-    const resizeLayout = layoutForResize(initial);
-    const definitions = props.columns;
+    const budget = contentBudget();
+    const available = viewport.clientWidth - selectionWidth();
     const initialKey = props.tableKey;
     const initialCallback = props.onLayout;
     const applyLayout = (next: TableLayout) => {
@@ -259,21 +270,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
     let frame = 0;
     const apply = () => {
       frame = 0;
-      if (delta === 0) {
-        applyLayout(initial);
-        return;
-      }
-      applyLayout(
-        resizeColumnPair(
-          definitions,
-          resizeLayout,
-          pair.first,
-          pair.second,
-          pair.firstPixels,
-          pair.secondPixels,
-          delta
-        )
-      );
+      applyLayout(resizeColumn(column, initial, pixels, delta, budget, available));
     };
     const movePointer = (next: PointerEvent) => {
       if (next.pointerId !== pointerId) return;
@@ -302,7 +299,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
       setResizing(null);
       stopResize = undefined;
     };
-    setResizing(id);
+    setResizing(column.id);
     window.addEventListener("pointermove", movePointer, { passive: false });
     window.addEventListener("pointerup", endPointer);
     window.addEventListener("pointercancel", cancelPointer);
@@ -361,9 +358,13 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
         data-fixed-widths={props.fixedWidths || undefined}
         data-content-sized={contentBudget() ? true : undefined}
         data-header-sized={props.fitColumnHeaders || undefined}
+        data-resized={customized() || undefined}
         style={
-          contentBudget()
-            ? { "min-width": `${contentBudget()!.basis + selectionWidth()}px` }
+          tableWidth()
+            ? {
+                width: tableWidth(),
+                "min-width": contentBudget() ? `${contentBudget()!.minimum + selectionWidth()}px` : undefined
+              }
             : reportDrawerSize && !props.fixedWidths && !props.fitColumnHeaders
               ? { "min-width": `${drawerTableWidth() ?? 0}px` }
               : props.fitColumnHeaders
@@ -415,7 +416,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
               </th>
             </Show>
             <For each={visibleColumns()}>
-              {(column, index) => (
+              {(column) => (
                 <th
                   scope="col"
                   data-column-id={column.id}
@@ -471,42 +472,40 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                       </span>
                     </Show>
                   </button>
-                  <Show
-                    when={
-                      !props.fixedWidths &&
-                      !column.compactWidth &&
-                      index() < visibleColumns().length - 1 &&
-                      !visibleColumns()[index() + 1]?.compactWidth
-                    }
-                  >
+                  <Show when={!props.fixedWidths && !column.compactWidth}>
                     <span
                       class="column-resize"
                       role="separator"
                       aria-orientation="vertical"
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={Math.round((100 * columnWeight(column, layout())) / weightTotal())}
+                      aria-valuemin={column.minWidth ?? 28}
+                      aria-valuemax={4096}
+                      aria-valuenow={savedWidth(column, layout()) ?? column.preferredWidth}
+                      onFocus={(event) => {
+                        const width = event.currentTarget.closest("th")?.getBoundingClientRect().width;
+                        if (width)
+                          event.currentTarget.setAttribute("aria-valuenow", String(Math.round(width)));
+                      }}
                       aria-label={`${props.text("resizeColumn")}: ${column.label}`}
                       title={props.text("resizeColumn")}
                       tabIndex={0}
-                      onPointerDown={(event) => startResize(column.id, event)}
+                      onPointerDown={(event) => startResize(column, event)}
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => {
                         if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
                         event.preventDefault();
-                        const pair = pairAt(column.id, event.currentTarget);
-                        if (pair)
-                          updateLayout(
-                            resizeColumnPair(
-                              props.columns,
-                              layoutForResize(layout()),
-                              pair.first,
-                              pair.second,
-                              pair.firstPixels,
-                              pair.secondPixels,
-                              (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 24 : 8)
-                            )
-                          );
+                        const pixels = resizeStartWidth(event.currentTarget);
+                        if (!pixels) return;
+                        const delta = (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 24 : 8);
+                        updateLayout(
+                          resizeColumn(
+                            column,
+                            layout(),
+                            pixels,
+                            delta,
+                            contentBudget(),
+                            viewport.clientWidth - selectionWidth()
+                          )
+                        );
                       }}
                     />
                   </Show>

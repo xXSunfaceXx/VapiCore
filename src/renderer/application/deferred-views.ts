@@ -44,6 +44,10 @@ export const DeferredAromaMapCategories = deferredComponent(() =>
   import("./aroma-map/AromaMapCategories").then((module) => module.AromaMapCategories)
 );
 
+export const DeferredLabelsPage = deferredComponent(() =>
+  import("./labels/LabelsPage").then((module) => module.LabelsPage)
+);
+
 export const DeferredLibraryPage = deferredComponent(() =>
   import("./calculator/LibraryPage").then((module) => module.LibraryPage)
 );

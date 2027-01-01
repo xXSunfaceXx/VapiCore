@@ -1,3 +1,4 @@
+import { labelTemplatesSchema, changeLabelTemplateSchema, labelPrintJobSchema } from "./label-templates";
 import {
   aromaMapDetailsRequestSchema,
   aromaTableRequestSchema,
@@ -121,6 +122,7 @@ import {
 import {
   manufacturerContextSchema,
   manufacturerCommandSchema,
+  categoryIconSelectionSchema,
   categoryAdministrationSchema,
   categoryAdministrationCommandSchema
 } from "./administration-contract";
@@ -250,6 +252,7 @@ export const profileCommands = {
   getApplicationInfo: { input: z.undefined(), output: applicationInfoSchema },
   writeAppImageMenuEntry: { input: z.undefined(), output: z.literal(true) },
   openApplicationLink: { input: applicationLinkSchema, output: z.boolean() },
+  openUpdatePage: { input: updatePageSchema, output: z.boolean() },
   previewDataReset: { input: resetRequestSchema, output: resetPreviewSchema },
   commitDataReset: { input: resetTokenSchema, output: resetResultSchema },
   getDiagnostics: { input: z.undefined(), output: diagnosticsStateSchema },
@@ -321,6 +324,7 @@ export const profileCommands = {
   getManufacturerContext: { input: z.undefined(), output: manufacturerContextSchema },
   changeManufacturer: { input: manufacturerCommandSchema, output: manufacturerContextSchema },
   getCategoryAdministration: { input: z.undefined(), output: categoryAdministrationSchema },
+  pickCategoryIcon: { input: z.undefined(), output: categoryIconSelectionSchema },
   changeCategoryAdministration: {
     input: categoryAdministrationCommandSchema,
     output: categoryAdministrationSchema
@@ -378,6 +382,9 @@ export const profileCommands = {
   rateRecipes: { input: recipeRatingSchema, output: z.number().int().nonnegative() },
   getStatus: { input: z.undefined(), output: profileStatusSchema },
   getPreferences: { input: z.undefined(), output: workspacePreferencesSchema },
+  getLabelTemplates: { input: z.undefined(), output: labelTemplatesSchema },
+  changeLabelTemplate: { input: changeLabelTemplateSchema, output: labelTemplatesSchema },
+  printLabels: { input: labelPrintJobSchema, output: z.boolean() },
   patchPreferences: {
     input: z.strictObject({ before: workspacePreferencesSchema, after: workspacePreferencesSchema }),
     output: workspacePreferencesSchema
@@ -507,6 +514,7 @@ import {
   resetPreviewSchema,
   resetResultSchema,
   applicationLinkSchema,
+  updatePageSchema,
   applicationInfoSchema,
   settingsFaultSchema
 } from "./settings-contract";

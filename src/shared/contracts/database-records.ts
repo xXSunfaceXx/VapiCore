@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { atfIngredientSummarySchema } from "./atf-stats";
 import { storageAssignmentSchema } from "../storage-location";
+import { productionBatchSchema } from "../production-batch";
 import { baseIngredientKind, ingredientCarrier } from "../ingredient-composition";
 import type { IngredientRow, StorageContainerRow } from "../types";
 import {
@@ -12,6 +13,7 @@ import {
 
 export const ingredientRowSchema: z.ZodType<IngredientRow> = z
   .object({
+    production_batches: productionBatchSchema.array().optional(),
     id: z.string().trim().min(1),
     row_revision: z.number().int().nonnegative().optional(),
     name: z.string().trim().min(1),
@@ -101,6 +103,7 @@ export const ingredientWriteRowSchema = ingredientRowSchema
   .transform((row) => {
     const write = { ...row };
     delete write.atf_summary;
+    delete write.production_batches;
     return write;
   });
 

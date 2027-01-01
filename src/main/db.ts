@@ -100,6 +100,8 @@ import {
 } from "./package-input";
 import { RecipeQueries } from "./recipe-queries";
 import { queryInChunks } from "./sqlite-query";
+import { premixBatchDetails, recordProductionBatch, withProductionBatches } from "./production-batches";
+import type { PackageOwner } from "../shared/application/packages-contract";
 import { ingredientProjection, buildUpsertSql } from "./inventory-sql";
 import { AtfCatalogRepository } from "./atf-catalog-repository";
 import { CategoryCatalogRepository } from "./category-catalog-repository";
@@ -305,7 +307,16 @@ export class VapiDB {
       vg_pct: snapshot.actual ? roundTo(Math.min(100, Math.max(0, snapshot.actual.vgPct)), 4) : null,
       snapshot_json: JSON.stringify({ ...snapshot, components, formula })
     };
-    return this.liquidInventory.produce(production, output);
+    const liquid = this.liquidInventory.produce(production, output);
+    recordProductionBatch(
+      this.db,
+      { group: "liquids", id: liquid.id },
+      {
+        mixed_at: batch.mixed_at,
+        produced_ml: batch.produced_ml
+      }
+    );
+    return liquid;
   }
 
   private currentPremixProfile(recipeId: string): PremixInventoryProfile | null {
@@ -503,6 +514,10 @@ export class VapiDB {
         "SELECT id, name, manufacturer, kind, stock_ml, nic_strength_mg_ml, pg_pct, vg_pct FROM ingredients WHERE kind IN ('PG','VG','Other','Nicotine') ORDER BY id"
       )
       .all() as import("./premix-stock-mix-service").MixSourceRow[];
+  }
+
+  withProductionBatches<T extends { id: string }>(group: PackageOwner["group"], rows: T[], details = false) {
+    return withProductionBatches(this.db, group, rows, details);
   }
 
   listIngredients(): IngredientRow[] {
@@ -728,6 +743,18 @@ export class VapiDB {
             outputIngredientId
           );
       }
+      recordProductionBatch(
+        this.db,
+        { group: "ingredients", id: outputIngredientId },
+        {
+          mixed_at: new Date().toISOString(),
+          produced_ml: outputPackage.remaining_ml,
+          ...(packageMode && { package_id: outputPackage.id }),
+          pg_pct: commit.outputIngredient.pg_pct,
+          vg_pct: commit.outputIngredient.vg_pct,
+          nic_strength_mg_ml: commit.outputIngredient.nic_strength_mg_ml ?? 0
+        }
+      );
       const result = this.getIngredientPackagesSnapshot(outputIngredientId);
       if (!result) throw new Error("Base mix output could not be loaded.");
       this.setAppState(receiptKey, JSON.stringify({ fingerprint, result }));
@@ -2308,7 +2335,6 @@ export class VapiDB {
                 }
               )
             : null;
-        if (Number(recipeRow.is_premix) === 1 && !productionProfile) throw premixProfileError();
         if (Number(recipeRow.is_premix) !== 1) {
           if (!preserveFormula)
             this.saveRecipe(
@@ -2332,13 +2358,24 @@ export class VapiDB {
           });
           return;
         }
+        if (!productionProfile) throw premixProfileError();
         this.saveRecipe(recipeRow, recipeLines, productionLedger, productionProfile);
-        this.applyRecipePackageOutput(
+        const packageId = this.applyRecipePackageOutput(
           recipeId,
           packageOutput,
           "primary",
           batch.produced_ml,
           productionProfile
+        );
+        recordProductionBatch(
+          this.db,
+          { group: "premixes", id: recipeId },
+          {
+            mixed_at: batch.mixed_at,
+            produced_ml: batch.produced_ml,
+            ...(packageId && { package_id: packageId }),
+            ...premixBatchDetails(productionProfile, recipeLines, batchCommit.components)
+          }
         );
         if (this.packages.recipePackageManagementEnabled()) {
           recordStockEvent(this.db, {

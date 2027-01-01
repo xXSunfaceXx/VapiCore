@@ -1,6 +1,6 @@
 {
   "name": "vapicore",
-  "version": "0.2.5-beta",
+  "version": "0.2.6-beta",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "VapiCore liquid mixing and inventory management",
@@ -29,6 +29,7 @@
     "better-sqlite3-multiple-ciphers": "13.2.0",
     "cytoscape": "3.35.0",
     "jsqr": "1.4.0",
+    "pdf-lib": "1.17.1",
     "pngjs": "5.0.0",
     "qrcode": "1.5.4",
     "semver": "7.8.6",

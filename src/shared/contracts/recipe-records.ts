@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { storageAssignmentSchema } from "../storage-location";
+import { productionBatchSchema } from "../production-batch";
 import { storedRecipeJsonSchema } from "./stored-recipe-payload";
 import {
   binaryFlagSchema,
@@ -10,6 +11,7 @@ import {
 
 export const recipeRowSchema = z
   .object({
+    production_batches: productionBatchSchema.array().optional(),
     id: z.string().trim().min(1),
     row_revision: z.number().int().nonnegative().optional(),
     name: z.string().trim().min(1),
@@ -52,9 +54,16 @@ export const recipeRowSchema = z
   })
   .strict();
 
-export const recipeWriteRowSchema = recipeRowSchema.extend({
-  payload_json: storedRecipeJsonSchema.nullable()
-});
+export function withoutProductionBatches<T extends { production_batches?: unknown }>(row: T): T {
+  delete row.production_batches;
+  return row;
+}
+
+export const recipeWriteRowSchema = recipeRowSchema
+  .extend({
+    payload_json: storedRecipeJsonSchema.nullable()
+  })
+  .transform(withoutProductionBatches);
 
 export const recipeLineSchema = z
   .object({

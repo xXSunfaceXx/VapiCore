@@ -66,7 +66,12 @@ export function createCatalogCommands({
         const active = requireDatabase();
         return ingredientRowSchema
           .array()
-          .parse(withCatalogIngredientSummaries(active, active.listIngredients()));
+          .parse(
+            active.withProductionBatches(
+              "ingredients",
+              withCatalogIngredientSummaries(active, active.listIngredients())
+            )
+          );
       }),
     saveIngredients: (input: unknown) =>
       run(() => {
@@ -74,7 +79,12 @@ export function createCatalogCommands({
         const rows = parseInput(ingredientWriteRowSchema.array().min(1).max(5000), input);
         return ingredientRowSchema
           .array()
-          .parse(withCatalogIngredientSummaries(active, active.saveIngredientEdits(rows)));
+          .parse(
+            active.withProductionBatches(
+              "ingredients",
+              withCatalogIngredientSummaries(active, active.saveIngredientEdits(rows))
+            )
+          );
       }),
     getIngredientCurve: (input: unknown) =>
       run(async () => {

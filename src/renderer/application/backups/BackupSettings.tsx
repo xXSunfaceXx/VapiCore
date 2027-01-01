@@ -151,7 +151,6 @@ export function BackupSettings(props: {
           {props.text("delete")}
         </button>
       </div>
-      <p class="field-hint">{props.text("portable")}</p>
     </section>
   );
 }

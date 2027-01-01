@@ -1,6 +1,7 @@
 import { Show } from "solid-js";
 
 const navigationIconPaths = {
+  tabLabels: "navigation/Etiketten.svg",
   tabSettings: "navigation/Einstellungen.svg",
   tabStorage: "navigation/Lagermanager.svg",
   tabStatistics: "navigation/Statistik.svg",

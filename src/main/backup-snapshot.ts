@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { createBaselineSchema } from "./db-baseline";
-import { BASELINE_SCHEMA_VERSION, inspectOpenVapiDatabase } from "./db-profile";
+import { DB_VERSION } from "./db-migrations";
+import { inspectOpenVapiDatabase } from "./db-profile";
+import { createProductionSchema } from "./production-batches";
 import { readEncryptedBackup } from "./db-security";
 import Database, { openSqliteDatabase } from "./sqlite-driver";
 
@@ -66,7 +68,7 @@ function copyTable(source: Database.Database, target: Database.Database, table: 
 
 export async function restoreProtectedSnapshot(filename: string, stage: string, password: string) {
   await inspectProtectedSnapshot(filename, password, (source) => {
-    const { missingRecipeCurves } = inspectOpenVapiDatabase(source, BASELINE_SCHEMA_VERSION);
+    const { missingRecipeCurves, schemaVersion } = inspectOpenVapiDatabase(source, DB_VERSION);
     const include = (entry: { name: string }) =>
       !missingRecipeCurves || entry.name !== "ingredient_recipe_curves";
     fs.closeSync(fs.openSync(stage, "wx", 0o600));
@@ -78,6 +80,7 @@ export async function restoreProtectedSnapshot(filename: string, stage: string, 
         .transaction(() => {
           target.pragma("defer_foreign_keys = ON");
           createBaselineSchema(target, () => {
+            if (schemaVersion !== null && schemaVersion >= 38) createProductionSchema(target);
             for (const table of schema(target).filter(include)) {
               if (table.type === "table") copyTable(source, target, table.name);
             }

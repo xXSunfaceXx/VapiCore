@@ -85,6 +85,12 @@ export const calculationFor = (
   return calculateMixPreview(byId, active, input);
 };
 
+// Keep the draft selection available if the strength is raised again.
+function activeNicotineId(input: RecipeInput, byId: ReadonlyMap<string, IngredientRow>) {
+  const id = input.selectedNicIngredientId;
+  return id && !input.nicBaseOnlyMode && input.targetNicMgPerMl === 0 && !byId.has(id) ? undefined : id;
+}
+
 export type CalculationRow = {
   id: string;
   kind: IngredientRow["kind"];
@@ -136,7 +142,7 @@ export const calculationRows = (
       base(
         "nic",
         "Nicotine",
-        draft.input.selectedNicIngredientId,
+        activeNicotineId(draft.input, byId),
         totals.nicBaseMl,
         totals.nicBaseGrams,
         (percent(totals.nicBaseMl) * totals.nicPgPctUsed) / 100,
@@ -308,6 +314,7 @@ export const recipeFromDraft = (
   const id = keep?.id ?? newId;
   const result = calculationFor(draft, ingredients);
   const input = draft.input;
+  const byId = new Map(ingredients.map((ingredient) => [ingredient.id, ingredient]));
   const activeLines = draft.lines.filter(
     (line) => line.aromaId && (!input.isPreMix || line.kind === "Flavor")
   );
@@ -342,7 +349,7 @@ export const recipeFromDraft = (
     updated_at: keep?.updated_at ?? null,
     payload_json: JSON.stringify({
       ...previous,
-      target: { ...input, addToPremixStock: false },
+      target: { ...input, selectedNicIngredientId: activeNicotineId(input, byId), addToPremixStock: false },
       recipe: {
         ...((previous.recipe as object) ?? {}),
         id,
@@ -355,7 +362,7 @@ export const recipeFromDraft = (
         steeping: null
       },
       lines: activeLines.map((line) => {
-        const ingredient = ingredients.find((candidate) => candidate.id === line.aromaId);
+        const ingredient = byId.get(line.aromaId);
         return {
           ingredientId: line.aromaId,
           percent: line.percent,

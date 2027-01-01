@@ -66,6 +66,9 @@ export function StoragePanel(props: {
       id: "name",
       label: props.workflow("ui.storageManager.container"),
       weight: 38,
+      preferredWidth: 140,
+      minWidth: 80,
+      grow: 4,
       value: (row) => row.name,
       sortValue: (row) => (editing()?.id === row.id ? editing()!.name : row.name),
       content: (row) => (
@@ -84,6 +87,8 @@ export function StoragePanel(props: {
       id: "code",
       label: props.workflow("ui.storageManager.code"),
       weight: 18,
+      preferredWidth: 90,
+      minWidth: 52,
       value: (row) => row.code,
       sortValue: (row) => (editing()?.id === row.id ? editing()!.code : row.code),
       content: (row) => (
@@ -111,6 +116,8 @@ export function StoragePanel(props: {
       id: "color",
       label: props.workflow("ui.storageManager.color"),
       weight: 15,
+      preferredWidth: 88,
+      minWidth: 50,
       value: (row) => row.color,
       sortValue: (row) => (editing()?.id === row.id ? editing()!.color : row.color),
       content: (row) => (
@@ -127,6 +134,8 @@ export function StoragePanel(props: {
       id: "textColor",
       label: props.workflow("ui.storageManager.textColor"),
       weight: 20,
+      preferredWidth: 116,
+      minWidth: 78,
       value: (row) => storageBadgeColors(row.color, row.text_color)?.color ?? "",
       sortable: false,
       content: (row) => (
@@ -154,6 +163,8 @@ export function StoragePanel(props: {
       id: "usage",
       label: props.workflow("ui.storageManager.usage"),
       weight: 15,
+      preferredWidth: 90,
+      minWidth: 42,
       value: (row) => row.count,
       sortValue: (row) => (editing()?.id === row.id ? editing()!.count : row.count),
       content: (row) => <span title={props.workflow("ui.storageManager.usageHint")}>{row.count}</span>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getLabelTemplates, changeLabelTemplate } from "./label-template-service";
 import { DEFAULT_UI_THEME, type UiThemePreference } from "../../shared/ui-theme";
 import { TOTP_SETUP_PENDING_KEY } from "../../shared/totp-contract";
 import {
@@ -106,6 +107,8 @@ export function createProfilePreferences({
   };
 
   const commands = {
+    getLabelTemplates: () => run(() => getLabelTemplates(requireDatabase())),
+    changeLabelTemplate: (input: unknown) => run(() => changeLabelTemplate(requireDatabase(), input)),
     getTranslations: translations.snapshot,
     pickTranslation: translations.pick,
     commitTranslation: translations.commit,

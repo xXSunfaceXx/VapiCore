@@ -818,13 +818,25 @@ describe("recipe remix and calculator destination native workflows", () => {
   it("replays a committed remix after reopening and rejects an altered request using the same UUID", async () => {
     const state = await harness(true);
     await state.service.saveCalculation(state.command());
+    expect((await state.service.listRecipes())[0]!.production_batches).toBeUndefined();
     const command = await state.remix();
     const result = await state.service.commitRecipeRemix(command);
+    const liquid = (await state.service.listLiquids())[0]!;
+    expect(liquid.production_batches).toMatchObject([
+      {
+        code: expect.stringMatching(/^L-\d{6}-01$/),
+        produced_ml: liquid.produced_ml,
+        mixed_at: liquid.mixed_at
+      }
+    ]);
     await state.service.close();
     const reopened = state.reopen();
     await reopened.getStatus();
     expect(await reopened.commitRecipeRemix(command)).toEqual(result);
-    expect(await reopened.listLiquids()).toHaveLength(1);
+    expect(await reopened.listLiquids()).toEqual([liquid]);
+    expect((await reopened.getLiquid({ id: liquid.id }))?.liquid.production_batches).toEqual(
+      liquid.production_batches
+    );
     expect((await reopened.listIngredients()).find((row) => row.id === "flavor")?.stock_ml).toBe(10);
     await expect(reopened.commitRecipeRemix({ ...command, amountMl: 50 })).rejects.toThrow();
   });
@@ -850,6 +862,30 @@ describe("recipe remix and calculator destination native workflows", () => {
     );
     await expect(premix.service.commitRecipeRemix(stale)).rejects.toThrow("RECIPE_REMIX_CHANGED");
   });
+  it("keeps all bottles of a split liquid together and gives a new mix of the same name a fresh code", async () => {
+    const state = await harness(false, true);
+    await state.service.saveCalculation(state.command());
+    await state.service.commitRecipeRemix(await state.remix());
+    const first = (await state.service.listLiquids())[0]!;
+    const owner = { group: "liquids", id: first.id };
+    const bottle = (await state.service.getPackageContext(owner)).packages[0]!;
+    const secondId = randomUUID();
+    state.withDb((db) =>
+      db.replaceLiquidPackages(first.id, first.row_revision, [
+        { ...bottle, remaining_ml: 40 },
+        { ...bottle, id: secondId, remaining_ml: 60 }
+      ])
+    );
+    const code = first.production_batches![0]!.code;
+    expect((await state.service.getPackageContext(owner)).batchCodes).toEqual({
+      [bottle.id]: code,
+      [secondId]: code
+    });
+    await state.service.commitRecipeRemix(await state.remix());
+    const next = (await state.service.listLiquids()).find((row) => row.id !== first.id)!;
+    expect(next.name).toEqual(first.name);
+    expect(next.production_batches![0]!.code).not.toEqual(code);
+  });
   it("creates located bottles and preserves empty bottles instead of reusing them", async () => {
     const state = await harness(false, true);
     await state.service.saveCalculation(state.command());
@@ -864,6 +900,9 @@ describe("recipe remix and calculator destination native workflows", () => {
     const liquid = (await state.service.listLiquids())[0]!;
     const snapshot = (await state.service.getLiquid({ id: liquid.id }))!;
     expect(snapshot.packages[0]).toMatchObject({ storage_position: "A2", remaining_ml: 100 });
+    expect((await state.service.getPackageContext({ group: "liquids", id: liquid.id })).batchCodes).toEqual({
+      [snapshot.packages[0]!.id]: liquid.production_batches![0]!.code
+    });
     state.withDb((db) =>
       db.replaceLiquidPackages(
         liquid.id,
@@ -971,6 +1010,26 @@ describe("recipe remix and calculator destination native workflows", () => {
       outputPackage: { ...output, package_id: randomUUID() }
     };
     await state.service.saveCalculation(next);
+    const owner = { group: "premixes", id: "recipe:test" };
+    const history = (await state.service.listRecipes())[0]!.production_batches!;
+    expect(history).toMatchObject([
+      { package_id: next.outputPackage.package_id, premix_percent: 10, produced_ml: 10 },
+      {
+        package_id: output.package_id,
+        code: expect.stringMatching(/^P-\d{6}-01$/),
+        premix_percent: 10,
+        produced_ml: 10
+      }
+    ]);
+    expect(history[0]?.code).not.toBe(history[1]?.code);
+    expect(history[0]?.flavours).toBeUndefined();
+    expect(
+      (await state.service.getRecipe({ id: owner.id }))?.recipe.production_batches?.[0]?.flavours
+    ).toEqual([{ name: "Almond", manufacturer: "CAP", percent: 10 }]);
+    expect((await state.service.getPackageContext(owner)).batchCodes).toEqual({
+      [next.outputPackage.package_id]: history[0]!.code,
+      [output.package_id]: history[1]!.code
+    });
     expect(
       state
         .withDb((db) => db.getRecipePackagesSnapshot("recipe:test"))!

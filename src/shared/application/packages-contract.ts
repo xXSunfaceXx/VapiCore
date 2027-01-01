@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { batchCodeSchema } from "../production-batch";
 import {
   storageContextSchema,
   storageRevisionSchema,
@@ -32,6 +33,7 @@ export const packageEntrySchema = z
   .refine((entry) => Boolean(entry.storage_container_id) || !entry.storage_position);
 export const packageContextSchema = z
   .object({
+    batchCodes: z.record(z.string(), batchCodeSchema).optional(),
     owner: packageOwnerSchema.extend({
       name: z.string(),
       manufacturer: z.string(),

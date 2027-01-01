@@ -1,0 +1,37 @@
+.label-entry-menu {
+  gap: 6px;
+}
+.label-entry-menu > :is(input, strong) {
+  margin-inline: 8px;
+  text-align: center;
+}
+.label-entry-menu .label-entry-filters {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+}
+.label-entry-menu .ingredient-picker-option {
+  align-items: baseline;
+  row-gap: 2px;
+  padding-inline: 10px;
+}
+.label-entry-menu .ingredient-picker-option :is(span, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.label-entry-menu .ingredient-picker-option small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+.label-entry-menu .label-entry-state {
+  text-align: center;
+  padding: 8px;
+  color: var(--muted);
+}
+@media (max-width: 430px) {
+  .label-entry-menu .label-entry-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .label-entry-menu .label-entry-filters input:first-of-type {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}

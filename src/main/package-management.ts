@@ -5,6 +5,7 @@ import {
   type PackageKind
 } from "./package-order";
 import type Database from "./sqlite-driver";
+import { detachRemovedPackages } from "./production-batches";
 import type { LiquidInventoryStore } from "./liquid-inventory-store";
 import { randomUUID } from "crypto";
 import type {
@@ -153,6 +154,7 @@ export class PackageManagement {
         );
       }
       this.db.prepare("DELETE FROM ingredient_packages").run();
+      detachRemovedPackages(this.db, "ingredients");
       this.db
         .prepare(
           `UPDATE inventory_config
@@ -258,6 +260,7 @@ export class PackageManagement {
           created_at: previous.get(entry.id)?.created_at ?? new Date().toISOString(),
           sort_order: positions.get(entry.id)!
         });
+      detachRemovedPackages(this.db, "ingredients", ingredientId);
       const totalMl = roundTo(
         packages.reduce((total, entry) => total + entry.remaining_ml, 0),
         6
@@ -452,6 +455,7 @@ export class PackageManagement {
         );
       }
       this.db.prepare("DELETE FROM recipe_packages").run();
+      detachRemovedPackages(this.db, "premixes");
       this.db
         .prepare(
           `UPDATE inventory_config
@@ -567,6 +571,7 @@ export class PackageManagement {
           created_at: previousById.get(entry.id)?.created_at ?? new Date().toISOString(),
           sort_order: positions.get(entry.id)!
         });
+      detachRemovedPackages(this.db, "premixes", recipeId);
       const primaryMl = roundTo(
         packages
           .filter((entry) => entry.inventory_kind === "primary")

@@ -47,6 +47,7 @@ function linux({ arch, env, has, exists, probe, osRelease, root }, format) {
   library("libfido2", "libfido2-dev", "libfido2-devel", "libfido2");
   library("openssl", "libssl-dev", "openssl-devel", "openssl");
   library("glib-2.0", "libglib2.0-dev", "glib2-devel", "glib2");
+  library("gtk+-unix-print-3.0", "libgtk-3-dev", "gtk3-devel", "gtk3");
 
   if (format === "flatpak") {
     tool("flatpak");

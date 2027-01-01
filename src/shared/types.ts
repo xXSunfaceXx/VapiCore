@@ -1,6 +1,8 @@
 import type { CurrencyCode } from "./currency";
+import type { ProductionBatch } from "./production-batch";
 import type { StorageAssignment } from "./storage-location";
 
+export type { ProductionBatch };
 export type Carrier = "PG" | "VG" | "Mixed";
 export type PremixStockUnit = "physical-ml" | "legacy-unknown";
 export type RecipePackageKind = "primary" | "finished";
@@ -62,6 +64,7 @@ export type AtfIngredientSummary = Pick<
 >;
 
 export type IngredientRow = {
+  production_batches?: ProductionBatch[];
   id: string;
   row_revision?: number;
   name: string;
@@ -402,6 +405,7 @@ export type StatisticsDataset = {
 };
 
 export type RecipeRow = {
+  production_batches?: ProductionBatch[];
   id: string;
   row_revision?: number;
   name: string;

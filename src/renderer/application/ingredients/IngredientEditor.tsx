@@ -1,4 +1,6 @@
 import { saveConfirmation } from "../../components/SaveButton";
+import { BatchDetails } from "../labels/batches";
+import type { LabelEntry } from "../labels/entry";
 import type { ProfileBridge } from "../../../shared/application/profile-bridge";
 import { OwnerPackageOverview } from "../packages/OwnerPackageOverview";
 import { STORAGE_POSITION_EXAMPLE, StorageSelect } from "../storage/StorageOptions";
@@ -27,6 +29,7 @@ import { ingredientEditDraft, newIngredient, prepareIngredient } from "./model";
 import { resolveStorageAssignment } from "../../../shared/storage-location";
 
 export function IngredientEditor(props: {
+  onLabel?: (entry: LabelEntry) => void;
   row: IngredientRow;
   bridge: Pick<ProfileBridge, "getPackageContext">;
   language: Language;
@@ -205,6 +208,14 @@ export function IngredientEditor(props: {
         {textField("name", "labels.stashColumns.name", "text", () =>
           props.text(draft().kind === "Flavor" ? "flavorNameExample" : "ui.recipe.namePlaceholder")
         )}
+        <Show when={!props.editing}>
+          <BatchDetails
+            owner={{ kind: "ingredient", id: props.row.id }}
+            batches={props.row.production_batches}
+            language={props.language}
+            onLabel={props.onLabel}
+          />
+        </Show>
         <div class="paired-fields ingredient-identity-fields">
           <label>
             {props.text("labels.stashColumns.kind")}

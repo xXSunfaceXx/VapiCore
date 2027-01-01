@@ -179,7 +179,13 @@ export const inspectOpenVapiDatabase = (
     );
   }
 
-  if (meta.schemaVersion === BASELINE_SCHEMA_VERSION && BASELINE_TABLES.some((table) => !tables.has(table))) {
+  if (
+    BASELINE_TABLES.some((table) => !tables.has(table)) ||
+    (meta.schemaVersion >= 38 &&
+      ["ingredient_recipe_curves", "production_batches", "production_counters"].some(
+        (table) => !tables.has(table)
+      ))
+  ) {
     throw new VapiDatabaseCompatibilityError(
       "invalid-profile",
       "The VapiCore database schema is incomplete."

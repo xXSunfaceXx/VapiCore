@@ -14,6 +14,7 @@ const order = [
   "recipes",
   "premixes",
   "liquids",
+  "labels",
   "packages",
   "storage",
   "shopping",

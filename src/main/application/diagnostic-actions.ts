@@ -31,6 +31,7 @@ const nullablePickers = new Set<ProfileCommand>([
   "pickDatabaseImport",
   "pickProfileLocation",
   "pickTranslation",
+  "pickCategoryIcon",
   "pickRecipeQrImage",
   "pickExchangeFile",
   "pickRecipeImportFolder",
@@ -43,6 +44,7 @@ const booleanPickers = new Set<ProfileCommand>([
   "exportStatistics",
   "exportTranslationTemplate",
   "finishRecipeQr",
+  "printLabels",
   "saveImportTemplate"
 ]);
 

@@ -270,6 +270,7 @@ export function CategoryPanel(props: {
             onReuse={(iconId) => void store.change({ kind: "reuseIcon", id: row().id, iconId })}
             onDelete={(iconId) => setConfirm({ kind: "deleteIcon", iconId })}
             mount={props.mount}
+            onPick={() => bridge.pickCategoryIcon()}
             onUpload={(dataUrl) =>
               store.change({ kind: "upload", id: row().id, dataUrl }).then(() => undefined)
             }

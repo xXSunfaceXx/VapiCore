@@ -1,7 +1,7 @@
 import { ContextMenu } from "./ContextMenu";
 import { isSettingsDrawerPage, type SettingsDrawerPage } from "../settings-navigation";
 import { For, Show, createEffect, createSignal } from "solid-js";
-import type { LabelKey } from "../labels";
+import type { LabelKey, Language } from "../labels";
 
 export const pages = [
   "calculator",
@@ -14,6 +14,7 @@ export const pages = [
   "storage",
   "statistics",
   "aromaMap",
+  "labels",
   "settings"
 ] as const;
 export type PageId = (typeof pages)[number];
@@ -28,6 +29,7 @@ const navigationIcons: Record<PageId, string> = {
   storage: "Lagermanager",
   statistics: "Statistik",
   aromaMap: "Aromakarte",
+  labels: "Etiketten",
   settings: "Einstellungen"
 };
 export const settingsGroups = [
@@ -51,7 +53,7 @@ export function Navigation(props: {
   onlyPage?: PageId;
   statisticsEnabled?: boolean;
   aromaMapEnabled?: boolean;
-  aromaMapLabel?: string;
+  language?: Language;
   onDetach?: (page: PageId) => void;
   menuMount?: () => HTMLElement;
   onToggle: () => void;
@@ -60,6 +62,10 @@ export function Navigation(props: {
   text: (key: LabelKey) => string;
 }) {
   const [menu, setMenu] = createSignal<{ page: PageId; x: number; y: number } | null>(null);
+  const tabLabel = (page: PageId) => {
+    const compact = props.language === "fr" || props.language === "es";
+    return props.text(compact && page === "aromaMap" ? "aromaMapShort" : page);
+  };
   const visible = (page: PageId) =>
     page === "aromaMap"
       ? props.aromaMapEnabled === true
@@ -135,12 +141,7 @@ export function Navigation(props: {
                   height="44"
                 />
               </span>
-              <span class="navigation-label">
-                {(page === "aromaMap"
-                  ? (props.aromaMapLabel ?? props.text(page))
-                  : props.text(page)
-                ).toUpperCase()}
-              </span>
+              <span class="navigation-label">{tabLabel(page).toUpperCase()}</span>
             </button>
           )}
         </For>

@@ -17,7 +17,8 @@ import {
   recipeRenameSchema,
   recipeRatingSchema
 } from "../../shared/application/calculator-contract";
-import { liquidEditSchema } from "../../shared/liquid-inventory";
+import { liquidEditSchema, type LiquidSnapshot } from "../../shared/liquid-inventory";
+import type { VapiDB } from "../db";
 import { saveCalculation } from "./calculator-service";
 import { createPremixStockMixService } from "../premix-stock-mix-service";
 import { premixCommandSchema, premixContextSchema } from "../../shared/application/premix-contract";
@@ -29,6 +30,10 @@ type MixingContext = ProfileCommandContext & {
   inventoryAutomationEnabled: () => boolean;
   calculatorDrafts: ReturnType<typeof createCalculatorDraftSession>;
 };
+
+function withLiquidBatch(db: VapiDB, snapshot: LiquidSnapshot): LiquidSnapshot {
+  return { ...snapshot, liquid: db.withProductionBatches("liquids", [snapshot.liquid])[0]! };
+}
 
 export function createMixingCommands({
   run,
@@ -108,15 +113,40 @@ export function createMixingCommands({
         inventoryAutomationEnabled: inventoryAutomationEnabled(),
         recipePackageManagementEnabled: requireDatabase().getRecipePackageManagementStatus().enabled
       })),
-    listRecipes: () => run(() => requireDatabase().listRecipes()),
+    listRecipes: () =>
+      run(() => {
+        const active = requireDatabase();
+        return active.withProductionBatches("premixes", active.listRecipes());
+      }),
     getRecipe: (input: unknown) =>
-      run(() => requireDatabase().getRecipeWithLines(parseInput(recordIdSchema, input).id)),
-    listLiquids: () => run(() => requireDatabase().listLiquids()),
+      run(() => {
+        const active = requireDatabase();
+        const detail = active.getRecipeWithLines(parseInput(recordIdSchema, input).id);
+        if (!detail || detail.recipe.is_premix !== 1) return detail;
+        return { ...detail, recipe: active.withProductionBatches("premixes", [detail.recipe], true)[0]! };
+      }),
+    listLiquids: () =>
+      run(() => {
+        const active = requireDatabase();
+        return active.withProductionBatches("liquids", active.listLiquids());
+      }),
     getLiquid: (input: unknown) =>
-      run(() => requireDatabase().getLiquidSnapshot(parseInput(recordIdSchema, input).id)),
-    saveLiquidDetails: (input: unknown) => run(() => saveLiquidDetails(requireDatabase(), input)),
+      run(() => {
+        const active = requireDatabase();
+        const snapshot = active.getLiquidSnapshot(parseInput(recordIdSchema, input).id);
+        return snapshot && withLiquidBatch(active, snapshot);
+      }),
+    saveLiquidDetails: (input: unknown) =>
+      run(() => {
+        const active = requireDatabase();
+        return withLiquidBatch(active, saveLiquidDetails(active, input));
+      }),
     editLiquid: (input: unknown) =>
-      run(() => requireDatabase().editLiquid(parseInput(liquidEditSchema, input))),
+      run(() => {
+        const active = requireDatabase();
+        const row = active.editLiquid(parseInput(liquidEditSchema, input));
+        return active.withProductionBatches("liquids", [row])[0]!;
+      }),
     rateRecipes: (input: unknown) =>
       run(() => {
         const command = parseInput(recipeRatingSchema, input);
@@ -126,7 +156,7 @@ export function createMixingCommands({
       run(() => {
         const command = parseInput(recipeRenameSchema, input);
         const active = requireDatabase();
-        return active.runIdempotentMutation("flat-recipe-rename", randomUUID(), command, () => {
+        const saved = active.runIdempotentMutation("flat-recipe-rename", randomUUID(), command, () => {
           const detail = active.getRecipeWithLines(command.id);
           if (!detail) throw new ProfileServiceError("INVALID_INPUT");
           if (detail.recipe.row_revision !== command.expectedRevision)
@@ -146,6 +176,7 @@ export function createMixingCommands({
           assertRecipeNameAvailable(active, changed);
           return active.saveRecipeEdit(changed, detail.lines);
         });
+        return active.withProductionBatches("premixes", [saved], true)[0]!;
       }),
     saveCalculation: (input: unknown) =>
       run(() => saveCalculation(requireDatabase(), input, inventoryAutomationEnabled(), preferredCurrency()))

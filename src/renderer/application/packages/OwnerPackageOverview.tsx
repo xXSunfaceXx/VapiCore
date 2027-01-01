@@ -31,6 +31,7 @@ export function OwnerPackageOverview(props: {
         {(context) => (
           <PackageOverview
             packages={context().packages}
+            batchCodes={context().batchCodes}
             storage={context().storage.containers}
             language={props.language}
             text={props.text}

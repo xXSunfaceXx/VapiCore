@@ -107,17 +107,8 @@ export function NetworkSettings(props: {
             >
               {props.text("update")}
             </button>
-            <button
-              type="button"
-              disabled={props.store.data()?.job.phase !== "running"}
-              onClick={() => void props.store.cancel()}
-            >
-              {props.text("cancel")}
-            </button>
           </div>
-          <Show when={props.store.selection().curves === "all"}>
-            <p class="field-hint">{props.text("durationHint")}</p>
-          </Show>
+          <p class="field-hint">{props.text("durationHint")}</p>
         </section>
         <Show when={props.updates}>
           {(store) => (

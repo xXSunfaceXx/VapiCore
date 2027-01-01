@@ -64,6 +64,10 @@ Node dependency licenses remain included with the installed packages. Production
 
 **pngjs 5.0.0** is used for the VapiCore QR recipe image. Its MIT license is included with the app. [License and copyright notices](licenses/pngjs-MIT.txt)
 
+## PDF labels
+
+VapiCore uses **pdf-lib 1.17.1** to match the PDF page size to the label dimensions. [Licenses and copyright notices for pdf-lib and its dependencies](licenses/pdf-lib.txt)
+
 ## Aroma map
 
 **Cytoscape.js 3.35.0**, MIT licensed by The Cytoscape Consortium. [Upstream](https://github.com/cytoscape/cytoscape.js). The unchanged license is in `licenses/Cytoscape-MIT.txt`. This pinned dependency is bundled locally and loaded only with the Aroma map page. It does not contact a remote graph or layout service.

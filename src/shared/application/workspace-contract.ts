@@ -20,6 +20,8 @@ const additionalLayoutSchema = z
     order: z.array(columnId).max(64),
     hidden: z.array(columnId).max(64),
     weights: z.record(columnId, z.number().finite().positive().max(100000)),
+    widths: z.record(columnId, z.number().min(28).max(4096)).optional(),
+    stretch: z.record(columnId, z.number().min(0).max(1)).optional(),
     sort: z
       .object({ id: columnId, direction: z.union([z.literal(1), z.literal(-1)]) })
       .strict()

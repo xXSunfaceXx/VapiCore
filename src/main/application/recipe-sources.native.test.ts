@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createProfileService, PROFILE_DATABASE_FILENAME, type ProfileService } from "./profile-service";
 import { VapiDB } from "../db";
 import { newIngredient } from "../../renderer/application/ingredients/model";
-import { newCalculatorDraft } from "../../renderer/application/calculator/model";
+import { draftFromRecipe, newCalculatorDraft } from "../../renderer/application/calculator/model";
 import { calculationFromDraft } from "../../renderer/application/calculator/command";
 
 const roots: string[] = [];
@@ -98,6 +98,28 @@ const sources = ["pg", "vg", "vpg", "nicotine", "flavor"];
 const changes = sources.flatMap((id) => [false, true].map((remove) => ({ id, remove })));
 
 describe("recipe source identity at the Main boundary", () => {
+  it("can resave and mix at zero strength after deleting the former nicotine base", async () => {
+    const state = await fixture();
+    const { recipe } = (await state.service.saveCalculation(state.command())).detail;
+    await state.change("nicotine", true);
+    const ingredients = await state.service.listIngredients();
+    const draft = draftFromRecipe((await state.service.getRecipe({ id: recipe.id }))!, ingredients);
+    expect(draft.input.selectedNicIngredientId).toBe("nicotine");
+    const command = () => ({
+      operationId: randomUUID(),
+      ...calculationFromDraft(draft, ingredients, "unused"),
+      fromStock: true,
+      startSteeping: false,
+      outputPackage: null
+    });
+    await expect(state.service.saveCalculation(command())).rejects.toThrow("RECIPE_SOURCE_CHANGED");
+    draft.input.targetNicMgPerMl = 0;
+    const result = await state.service.saveCalculation(command());
+    expect(result.producedMl).toBe(100);
+    expect(result.detail.recipe).toMatchObject({ id: recipe.id, target_nic_mg_ml: 0 });
+    expect(JSON.parse(result.detail.recipe.payload_json!).target.selectedNicIngredientId).toBeUndefined();
+    expect(await state.service.listLiquids()).toMatchObject([{ nic_mg_ml: 0, stock_ml: 100 }]);
+  });
   it.each(["formula", "manual"])(
     "allows deliberately unselected bases with zero stock (%s)",
     async (mode) => {

@@ -3,6 +3,13 @@ import { StatusMessage } from "../../status/Status";
 import type { NetworkStore } from "./store";
 import type { NetworkKey, NetworkText } from "./text";
 export function NetworkStatus(props: { store: NetworkStore; text: NetworkText; quietLoading?: boolean }) {
+  const running = () => props.store.data()?.job.phase === "running";
+  const cancelAction = () => ({
+    id: "cancel",
+    label: props.text("cancel"),
+    disabled: props.store.busy(),
+    run: () => void props.store.cancel()
+  });
   const fault = (): NetworkKey => {
     const value = props.store.error();
     return value === "NETWORK_DISABLED"
@@ -25,7 +32,7 @@ export function NetworkStatus(props: { store: NetworkStore; text: NetworkText; q
       <Show when={props.store.error()}>
         <StatusMessage
           source="network-error"
-          active={props.store.uncertain() || props.store.data()?.job.phase === "running"}
+          active={props.store.uncertain() || running()}
           level="error"
           actions={[
             {
@@ -33,26 +40,15 @@ export function NetworkStatus(props: { store: NetworkStore; text: NetworkText; q
               label: props.text("reload"),
               disabled: props.store.busy(),
               run: () => void props.store.load()
-            }
+            },
+            ...(running() ? [cancelAction()] : [])
           ]}
         >
           {props.text(fault())}
         </StatusMessage>
       </Show>
-      <Show when={!props.store.error() && props.store.data()?.job.phase === "running"}>
-        <StatusMessage
-          source="network-progress"
-          active
-          level="info"
-          actions={[
-            {
-              id: "cancel",
-              label: props.text("cancel"),
-              disabled: props.store.busy(),
-              run: () => void props.store.cancel()
-            }
-          ]}
-        >
+      <Show when={!props.store.error() && running()}>
+        <StatusMessage source="network-progress" active level="info" actions={[cancelAction()]}>
           {props.store.data()!.job.retryAt
             ? props.text("retrying", { attempt: props.store.data()!.job.retryAttempt + 1 })
             : props.text(props.store.data()!.job.stage === "curves" ? "curveProgress" : "progress", {

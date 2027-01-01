@@ -7,6 +7,7 @@ import { ApplicationError, unwrap } from "../operation";
 
 export type UpdateBridge = Pick<
   ProfileBridge,
+  | "getApplicationInfo"
   | "getUpdateState"
   | "getUpdateSettings"
   | "changeUpdateSettings"
@@ -164,6 +165,13 @@ export function createUpdateStore(
     saved,
     enabled,
     load,
+    installedVersion: async () => {
+      try {
+        return (await unwrap(bridge.getApplicationInfo())).version;
+      } catch {
+        return null;
+      }
+    },
     setOptions,
     setAutomatic: (automaticChecks: boolean) => setOptions({ automaticChecks }),
     check: () => {

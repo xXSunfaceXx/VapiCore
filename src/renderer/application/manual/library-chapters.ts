@@ -88,7 +88,7 @@ export const libraryChapters: ManualChapter[] = [
         paragraphs: ["manual.library.recipes.separate.p1"]
       }
     ],
-    related: ["premixes", "liquids", "shopping", "exchange", "aroma-map"],
+    related: ["premixes", "liquids", "labels", "shopping", "exchange", "aroma-map"],
     titleKey: "manual.library.recipes.title",
     leadKey: "manual.library.recipes.lead"
   },
@@ -146,7 +146,7 @@ export const libraryChapters: ManualChapter[] = [
         ]
       }
     ],
-    related: ["recipes", "liquids", "packages", "statistics"],
+    related: ["recipes", "liquids", "labels", "packages", "statistics"],
     titleKey: "manual.library.premixes.title",
     leadKey: "manual.library.premixes.lead"
   },
@@ -201,9 +201,90 @@ export const libraryChapters: ManualChapter[] = [
         ]
       }
     ],
-    related: ["recipes", "premixes", "packages", "storage", "statistics"],
+    related: ["recipes", "premixes", "labels", "packages", "storage", "statistics"],
     titleKey: "manual.library.liquids.title",
     leadKey: "manual.library.liquids.lead"
+  },
+  {
+    id: "labels",
+    icon: "tabLabels",
+    groupId: "library",
+    titleKey: "manual.library.labels.title",
+    leadKey: "manual.library.labels.lead",
+    sections: [
+      {
+        id: "source",
+        titleKey: "manual.library.labels.source.title",
+        paragraphs: [
+          "manual.library.labels.source.p1",
+          "manual.library.labels.source.p2",
+          "manual.library.labels.source.p3"
+        ]
+      },
+      {
+        id: "batches",
+        titleKey: "manual.library.labels.batches.title",
+        paragraphs: [
+          "manual.library.labels.batches.p1",
+          "manual.library.labels.batches.p2",
+          "manual.library.labels.batches.p3"
+        ]
+      },
+      {
+        id: "format",
+        titleKey: "manual.library.labels.format.title",
+        paragraphs: ["manual.library.labels.format.p1", "manual.library.labels.format.p2"]
+      },
+      {
+        id: "edit",
+        titleKey: "manual.library.labels.edit.title",
+        paragraphs: [
+          "manual.library.labels.edit.p1",
+          "manual.library.labels.edit.p2",
+          "manual.library.labels.edit.p3"
+        ]
+      },
+      {
+        id: "qr",
+        titleKey: "manual.library.labels.qr.title",
+        paragraphs: [
+          "manual.library.labels.qr.p1",
+          "manual.library.labels.qr.p2",
+          "manual.library.labels.qr.p3"
+        ]
+      },
+      {
+        id: "templates",
+        titleKey: "manual.library.labels.templates.title",
+        paragraphs: ["manual.library.labels.templates.p1"],
+        controls: [
+          {
+            labelKey: "manual.library.labels.templates.save.label",
+            descriptionKey: "manual.library.labels.templates.save.description",
+            icon: "save"
+          },
+          {
+            labelKey: "manual.library.labels.templates.copy.label",
+            descriptionKey: "manual.library.labels.templates.copy.description"
+          },
+          {
+            labelKey: "manual.library.labels.templates.delete.label",
+            descriptionKey: "manual.library.labels.templates.delete.description"
+          }
+        ]
+      },
+      {
+        id: "print",
+        titleKey: "manual.library.labels.print.title",
+        paragraphs: ["manual.library.labels.print.p1", "manual.library.labels.print.p2"],
+        steps: [
+          "manual.library.labels.print.s1",
+          "manual.library.labels.print.s2",
+          "manual.library.labels.print.s3"
+        ]
+      }
+    ],
+    related: ["ingredients", "recipes", "premixes", "liquids", "base-calculator", "packages"]
   },
   {
     id: "packages",
@@ -266,7 +347,7 @@ export const libraryChapters: ManualChapter[] = [
         paragraphs: ["manual.library.packages.order.p1"]
       }
     ],
-    related: ["storage", "shopping", "premixes", "liquids"],
+    related: ["storage", "shopping", "premixes", "liquids", "labels"],
     titleKey: "manual.library.packages.title",
     leadKey: "manual.library.packages.lead"
   },

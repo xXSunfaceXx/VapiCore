@@ -1,8 +1,10 @@
 import type Database from "better-sqlite3-multiple-ciphers";
 import { createBaseline, RECIPE_CURVES_TABLE } from "./db-baseline";
 import { BASELINE_SCHEMA_VERSION, type VapiDatabaseProfileInspection } from "./db-profile";
+import { createProductionSchema } from "./production-batches";
+import { backfillProductionBatches } from "./production-batch-history";
 
-export const DB_VERSION = 37;
+export const DB_VERSION = 39;
 
 type Migration = {
   version: number;
@@ -10,7 +12,10 @@ type Migration = {
 };
 
 // Append one step for each schema change after the first published database.
-const MIGRATIONS: readonly Migration[] = [];
+const MIGRATIONS: readonly Migration[] = [
+  { version: 38, up: createProductionSchema },
+  { version: 39, up: backfillProductionBatches }
+];
 
 export function validateDbMigrationVersions(versions: readonly number[], target: number): void {
   if (!Number.isSafeInteger(target) || target < BASELINE_SCHEMA_VERSION) {

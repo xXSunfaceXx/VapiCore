@@ -2,7 +2,9 @@ import {
   applicationLinkSchema,
   issueTrackerTargets,
   projectRepositories,
-  type ApplicationLink
+  updatePages,
+  type ApplicationLink,
+  type UpdatePage
 } from "../../shared/application/settings-contract";
 import { SettingsError } from "./reset-service";
 
@@ -15,14 +17,21 @@ export const applicationLinkTargets: Readonly<Record<ApplicationLink, string>> =
   vapicon: "https://vapicon.de/",
   license: "https://www.gnu.org/licenses/agpl-3.0.html"
 });
-export async function openApplicationLink(
-  input: unknown,
-  open: ((target: string) => Promise<void>) | undefined
-) {
+type OpenExternal = ((target: string) => Promise<void>) | undefined;
+
+export async function openApplicationLink(input: unknown, open: OpenExternal) {
   const command = applicationLinkSchema.parse(input);
+  return openLink(applicationLinkTargets[command.link], open);
+}
+
+export function openUpdatePage(link: UpdatePage, open: OpenExternal) {
+  return openLink(updatePages[link], open);
+}
+
+async function openLink(target: string, open: OpenExternal) {
   if (!open) throw new SettingsError("APPLICATION_LINK_FAILED");
   try {
-    await open(applicationLinkTargets[command.link]);
+    await open(target);
   } catch {
     throw new SettingsError("APPLICATION_LINK_FAILED");
   }

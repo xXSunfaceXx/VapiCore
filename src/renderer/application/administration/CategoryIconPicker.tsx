@@ -1,4 +1,5 @@
-import { createSignal, createMemo, createEffect, on, Show, For, untrack } from "solid-js";
+import { createSignal, createMemo, createEffect, on, onCleanup, Show, For, untrack } from "solid-js";
+import type { ProfileBridge } from "../../../shared/application/profile-bridge";
 import { findBundledCategoryIcon, type CategoryRecord } from "../../../shared/category-catalog";
 import options from "../../../shared/application/category-icon-options.json";
 import type { Language } from "../../labels";
@@ -7,8 +8,9 @@ import { BackArrow, Icon } from "../../components/Icon";
 import { ContextMenu, type MenuAction } from "../../components/ContextMenu";
 import { createScrollLoader } from "../../components/createScrollLoader";
 import { StatusMessage } from "../../status/Status";
+import { unwrap } from "../operation";
 import { iconPickerText, type IconPickerKey } from "./icon-picker-text";
-import { CategoryIconImportError, importCategoryIconFile } from "./import-icon";
+import { CategoryIconImportError, importCategoryIconFile, selectedCategoryIconFile } from "./import-icon";
 const iconSizes = ["small", "medium", "large", "huge"] as const;
 const iconPixels = { small: 36, medium: 48, large: 64, huge: 96 };
 export function CategoryIconPicker(props: {
@@ -22,6 +24,7 @@ export function CategoryIconPicker(props: {
   onReuse: (iconId: string) => void;
   onDelete: (iconId: string) => void;
   mount: () => HTMLElement;
+  onPick: ProfileBridge["pickCategoryIcon"];
   onUpload: (dataUrl: string) => Promise<void>;
   onBusy: (busy: boolean) => void;
   onBack: () => void;
@@ -83,14 +86,24 @@ export function CategoryIconPicker(props: {
     reset: group,
     load: () => setLimit((previous) => Math.min(choices().length, previous + 48))
   });
-  let upload!: HTMLInputElement;
-  const importFile = async (file: File | undefined) => {
-    if (!file || props.disabled || busy()) return;
+  let disposed = false;
+  onCleanup(() => {
+    disposed = true;
+  });
+  const importFile = async () => {
+    if (props.disabled || busy()) return;
     setBusy(true);
     props.onBusy(true);
     setError(null);
     try {
-      await props.onUpload(await importCategoryIconFile(file));
+      const selected = await unwrap(props.onPick());
+      if (!selected || disposed) return;
+      if ("error" in selected) throw new CategoryIconImportError(selected.error);
+      const dataUrl = await importCategoryIconFile(
+        selectedCategoryIconFile(selected.extension, selected.base64)
+      );
+      if (disposed || props.disabled) return;
+      await props.onUpload(dataUrl);
       setGroup("custom");
     } catch (error) {
       setError(
@@ -107,7 +120,6 @@ export function CategoryIconPicker(props: {
     } finally {
       setBusy(false);
       props.onBusy(false);
-      upload.value = "";
     }
   };
   return (
@@ -128,18 +140,15 @@ export function CategoryIconPicker(props: {
         >
           <BackArrow /> {props.backLabel}
         </button>
-        <button type="button" disabled={props.disabled} onClick={() => upload.click()}>
+        <button
+          type="button"
+          data-category-icon-upload
+          disabled={props.disabled || busy()}
+          onClick={() => void importFile()}
+        >
           <Icon name="import" />
           {text("ui.settings.categoryIconUpload")}
         </button>
-        <input
-          class="administration-file"
-          type="file"
-          ref={upload}
-          accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"
-          aria-label={text("ui.settings.categoryIconUpload")}
-          onChange={(event) => void importFile(event.currentTarget.files?.[0])}
-        />
         <button
           type="button"
           class="icon-button"

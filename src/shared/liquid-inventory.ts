@@ -1,6 +1,7 @@
 import { currencySchema } from "./zod-helpers";
 import { z } from "zod";
 import { storageAssignmentSchema } from "./storage-location";
+import { productionBatchSchema } from "./production-batch";
 
 const amountSchema = z.number().finite().min(0).max(1_000_000_000);
 const optionalDateSchema = z.string().datetime({ offset: true }).nullable();
@@ -15,6 +16,7 @@ const storageSchema = {
 };
 
 export const liquidRowSchema = z.object({
+  production_batches: productionBatchSchema.array().optional(),
   id: z.string().min(1),
   source_recipe_id: z.string().nullable(),
   source_kind: z.enum(["recipe", "premix"]),

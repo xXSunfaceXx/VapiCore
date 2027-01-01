@@ -137,7 +137,7 @@
   border-radius: 4px;
 }
 .manual-chapter-row.is-current {
-  background: var(--nav-active);
+  background: var(--selected);
   box-shadow: inset 3px 0 var(--focus);
 }
 .manual-branch-toggle {

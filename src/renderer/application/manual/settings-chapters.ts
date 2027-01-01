@@ -25,7 +25,7 @@ export const settingsChapters: ManualChapter[] = [
             icon: "userDatabase"
           }
         ],
-        paragraphs: ["manual.settings.setup.start.p1"]
+        paragraphs: ["manual.settings.setup.start.p1", "manual.settings.setup.start.p2"]
       },
       {
         id: "create",

@@ -29,6 +29,7 @@ import { workflowText, errorText } from "./text";
 import { AccessShell } from "./AccessShell";
 import { Setup } from "./Setup";
 import { Unlock } from "./Unlock";
+import { UpdateRequired } from "./updates/UpdateRequired";
 import { deferredComponent } from "../components/DeferredView";
 import { ViewLoadShell, ViewLoadStatus } from "./ViewLoadStatus";
 import type {
@@ -45,6 +46,7 @@ declare global {
   interface Window {
     vapiCore?: ProfileBridge;
     vapiDesktop?: {
+      labelPrintUsesPdf?: boolean;
       startupTheme?: UiThemePreference;
       onPrepareHide: (handler: () => boolean) => () => void;
     } & Partial<DesktopLockBridge> &
@@ -220,6 +222,13 @@ function ApplicationContent(props: { bridge?: ProfileBridge }) {
                     onStatus={setStatus}
                     onCritical={setCritical}
                     onRestored={setRestoredNotice}
+                  />
+                </Match>
+                <Match when={status()?.phase === "update-required"}>
+                  <UpdateRequired
+                    bridge={props.bridge!}
+                    language={language()}
+                    status={status() as Extract<ProfileStatus, { phase: "update-required" }>}
                   />
                 </Match>
                 <Match when={status()?.phase === "setup-required"}>

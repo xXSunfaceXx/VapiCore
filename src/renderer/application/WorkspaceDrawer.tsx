@@ -19,6 +19,7 @@ import type { WorkflowText } from "./text";
 import type { createWorkspaceDataRefresh } from "./workspace-data-refresh";
 import type { WorkspacePanel as Panel } from "./workspace-panel";
 import { ViewLoadStatus } from "./ViewLoadStatus";
+import type { LabelEntry } from "./labels/entry";
 import { hasDrawerFooter, WorkspaceDrawerFooter } from "./WorkspaceDrawerFooter";
 import { workspaceDrawerTitle } from "./workspace-drawer-title";
 import {
@@ -75,6 +76,7 @@ export function WorkspaceDrawer(props: {
   onClose: () => void;
   onOpen: (panel: Panel) => void;
   onOpenRecipe: (id: string) => void;
+  onLabel: (entry: LabelEntry) => void;
   onTemplates: () => void;
   onMix: (panel: Extract<Panel, { kind: "production" | "premix-mix" }>, amount: number) => void;
   refreshAfter: ReturnType<typeof createWorkspaceDataRefresh>["refreshAfter"];
@@ -337,6 +339,7 @@ export function WorkspaceDrawer(props: {
           <Show when={selectPanel(panel(), "liquid-details")} keyed>
             {(current) => (
               <DeferredLiquidDetailsPanel
+                onLabel={props.onLabel}
                 loadFallback={drawerLoadStatus}
                 bridge={props.bridge}
                 id={current.id}
@@ -354,6 +357,7 @@ export function WorkspaceDrawer(props: {
           <Show when={selectPanel(panel(), "details")} keyed>
             {(current) => (
               <DeferredRecipeDetails
+                onLabel={props.onLabel}
                 loadFallback={drawerLoadStatus}
                 bridge={props.bridge}
                 massUnit={props.preferences.value().massUnit}
@@ -370,6 +374,7 @@ export function WorkspaceDrawer(props: {
           <Show when={selectPanel(panel(), "ingredient")} keyed>
             {(current) => (
               <DeferredIngredientEditor
+                onLabel={props.onLabel}
                 bridge={props.bridge}
                 loadFallback={(state) => (
                   <ViewLoadStatus state={state} text={props.workflow} source="ingredient-load" />

@@ -1,21 +1,37 @@
-// Minimum space for typical list values; grow distributes spare space as the window widens.
+// Grow text fields first. Explicit widths can exceed the old automatic limits.
 export const listColumnSizes = {
-  kind: { preferredWidth: 54, grow: 0.1 },
-  manufacturer: { preferredWidth: 56, grow: 0.1 },
-  name: { preferredWidth: 126, grow: 5 },
-  rating: { preferredWidth: 104 },
-  stock: { preferredWidth: 54, grow: 0.6 },
-  steepDays: { preferredWidth: 47, grow: 0.4 },
-  aroma: { preferredWidth: 74, grow: 1.4 },
-  storage: { preferredWidth: 98, grow: 3 },
-  nicotine: { preferredWidth: 48, grow: 0.2 },
-  dosage: { preferredWidth: 53, grow: 0.2 },
-  dosageRange: { preferredWidth: 84, grow: 0.4 },
-  ratio: { preferredWidth: 56, grow: 0.3 },
-  price: { preferredWidth: 68, grow: 0.6 },
-  link: { preferredWidth: 54, grow: 0.2 },
-  tags: { preferredWidth: 92, grow: 2 },
-  packageCount: { preferredWidth: 48, grow: 0.3 },
-  maturation: { preferredWidth: 88, grow: 1 },
-  updatedAt: { preferredWidth: 116, grow: 0.7 }
+  kind: { preferredWidth: 60, minWidth: 42, legacyLimit: 160 },
+  manufacturer: { preferredWidth: 56, minWidth: 40, legacyLimit: 240 },
+  name: { preferredWidth: 132, minWidth: 76, grow: 5 },
+  rating: { preferredWidth: 104, minWidth: 76, legacyLimit: 104, grow: 0 },
+  stock: { preferredWidth: 70, minWidth: 44, legacyLimit: 160 },
+  steepDays: { preferredWidth: 40, minWidth: 30, legacyLimit: 76 },
+  storage: { preferredWidth: 104, minWidth: 54, legacyLimit: 320, grow: 1 },
+  batch: { preferredWidth: 112, minWidth: 64, legacyLimit: 200 },
+  nicotine: { preferredWidth: 44, minWidth: 35, legacyLimit: 64 },
+  dosage: { preferredWidth: 56, minWidth: 38, legacyLimit: 96 },
+  emptyDosage: { preferredWidth: 48, minWidth: 38, legacyLimit: 96 },
+  dosageRange: { preferredWidth: 84, minWidth: 54, legacyLimit: 160 },
+  ratio: { preferredWidth: 56, minWidth: 44, legacyLimit: 90 },
+  price: { preferredWidth: 80, minWidth: 48, legacyLimit: 164 },
+  link: { preferredWidth: 54, minWidth: 40, legacyLimit: 100 },
+  tags: { preferredWidth: 96, minWidth: 56, grow: 2 },
+  packageCount: { preferredWidth: 48, minWidth: 32, legacyLimit: 80 },
+  maturation: { preferredWidth: 100, minWidth: 52, legacyLimit: 240 },
+  updatedAt: { preferredWidth: 102, minWidth: 68, legacyLimit: 180 }
 };
+
+// Use the full list, not the current page or search result.
+export function maxCategoryCount(rows: readonly { categories: readonly string[] }[]) {
+  let count = 0;
+  for (const row of rows) {
+    if (row.categories.length >= 4) return 4;
+    count = Math.max(count, row.categories.length);
+  }
+  return count;
+}
+
+// Four 20px icons plus gaps and padding fit by default. Larger sets can be widened.
+export function aromaColumnSize(count: number) {
+  return { preferredWidth: Math.max(50, Math.min(4, count) * 23 + 5), minWidth: 30, legacyLimit: 480 };
+}

@@ -19,11 +19,7 @@ function ColumnsPopover(
     id: string;
     trigger: HTMLButtonElement;
     mount: HTMLElement;
-    focusOnOpen: boolean;
     onClose: (restoreFocus?: boolean) => void;
-    onEnter: () => void;
-    onLeave: () => void;
-    onInteract: () => void;
   }
 ) {
   let menu!: HTMLDivElement;
@@ -47,8 +43,7 @@ function ColumnsPopover(
     };
     place();
     const stopObserving = observeResize([menu], place);
-    if (props.focusOnOpen)
-      menu.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus({ preventScroll: true });
+    menu.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus({ preventScroll: true });
     const isInside = (target: EventTarget | null) =>
       target instanceof Node && (menu.contains(target) || props.trigger.contains(target));
     const closeOutside = (event: Event) => {
@@ -94,11 +89,6 @@ function ColumnsPopover(
           top: `${position().top}px`,
           "max-height": `${position().maxHeight}px`
         }}
-        onPointerEnter={() => props.onEnter()}
-        onPointerLeave={() => props.onLeave()}
-        onPointerDown={() => props.onInteract()}
-        onFocusIn={() => props.onInteract()}
-        onDragStart={() => props.onInteract()}
       >
         <header class="table-columns-menu-header">
           <h2>{props.text("columns")}</h2>
@@ -139,33 +129,9 @@ function ColumnsMenuTrigger(props: ColumnsMenuProps) {
   const id = createUniqueId();
   const [open, setOpen] = createSignal(false);
   let trigger!: HTMLButtonElement;
-  let pinned = false;
-  let openTimer: ReturnType<typeof setTimeout> | undefined;
-  const clearTimers = () => {
-    clearTimeout(openTimer);
-  };
   const close = (restoreFocus = false) => {
-    clearTimers();
-    pinned = false;
     setOpen(false);
     if (restoreFocus) trigger.focus({ preventScroll: true });
-  };
-  const pin = () => {
-    clearTimers();
-    pinned = true;
-  };
-  const focusMenu = () =>
-    document
-      .getElementById(id)
-      ?.querySelector<HTMLInputElement>("input:not(:disabled)")
-      ?.focus({ preventScroll: true });
-  const activate = () => {
-    pin();
-    setOpen(true);
-    focusMenu();
-  };
-  const leave = () => {
-    clearTimers();
   };
   createEffect(
     on(
@@ -174,7 +140,6 @@ function ColumnsMenuTrigger(props: ColumnsMenuProps) {
       { defer: true }
     )
   );
-  onCleanup(clearTimers);
   return (
     <>
       <button
@@ -187,20 +152,11 @@ function ColumnsMenuTrigger(props: ColumnsMenuProps) {
         aria-haspopup="dialog"
         aria-expanded={open()}
         aria-controls={open() ? id : undefined}
-        onPointerEnter={(event) => {
-          clearTimers();
-          if (event.pointerType === "mouse" && !event.buttons)
-            openTimer = setTimeout(() => setOpen(true), 140);
-        }}
-        onPointerLeave={leave}
-        onClick={() => {
-          if (open() && pinned) close();
-          else activate();
-        }}
+        onClick={() => setOpen((current) => !current)}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") {
             event.preventDefault();
-            activate();
+            setOpen(true);
           }
         }}
       >
@@ -212,11 +168,7 @@ function ColumnsMenuTrigger(props: ColumnsMenuProps) {
           id={id}
           trigger={trigger}
           mount={props.mount()}
-          focusOnOpen={pinned}
           onClose={close}
-          onEnter={clearTimers}
-          onLeave={leave}
-          onInteract={pin}
           columns={props.columns}
           layout={props.layout}
           onLayout={props.onLayout}

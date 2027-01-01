@@ -21,7 +21,8 @@ import { UI_THEME_PREFERENCES, type UiThemePreference } from "../../shared/ui-th
 import { createDatabaseImport, DatabaseImportError } from "./database-import";
 import { createResetService, SettingsError } from "./reset-service";
 import type { createAppImageMenuEntry } from "./appimage-menu-entry";
-import { openApplicationLink } from "./application-info";
+import { openApplicationLink, openUpdatePage } from "./application-info";
+import { updatePageSchema } from "../../shared/application/settings-contract";
 import { version as applicationVersion } from "../../../package.json";
 import { createDiagnosticsService, type DiagnosticsPorts } from "./diagnostics-service";
 import { createUpdateService, UpdateServiceError, type UpdateConfiguration } from "./update-service";
@@ -62,6 +63,9 @@ import {
 import type { TranslationPorts } from "./translation-service";
 import { createStatisticsService } from "./statistics-service";
 import { createStatisticsExport } from "./statistics-export";
+import { createLabelPrintService, type LabelPdfPicker } from "./label-print-service";
+import { createCategoryIconPicker, type CategoryIconPicker } from "./administration-service";
+import type { LabelDialog } from "./label-print-linux";
 import { getFeatureState, changeFeature } from "./features-service";
 import { readRecipeClipboard } from "./recipe-clipboard";
 import { ExchangeError } from "./exchange-error";
@@ -125,6 +129,7 @@ const assertRegularFile = (filePath: string) => {
 };
 
 export const createProfileService = (options: {
+  flatpak?: boolean;
   saveStartupTheme?: (theme: UiThemePreference) => Promise<void>;
   appImageMenuEntry?: ReturnType<typeof createAppImageMenuEntry>;
   desktop?: DesktopPort;
@@ -136,6 +141,9 @@ export const createProfileService = (options: {
   selection?: ProfileSelection;
   pickDatabaseFile?: (language: BundledLanguage) => Promise<string | null>;
   pickBackupZip?: (suggestion: { name: string; title: string }) => Promise<string | null>;
+  pickLabelPdf?: LabelPdfPicker;
+  pickCategoryIcon?: CategoryIconPicker;
+  linuxLabelDialog?: LabelDialog;
   copyTotpSecret?: (secret: string) => void | Promise<void>;
   copyProfilePath?: (value: string) => void | Promise<void>;
   catalogSeedPath?: string;
@@ -178,6 +186,7 @@ export const createProfileService = (options: {
   let database: VapiDB | null = null;
   let runtime = createAppRuntimeState();
   let initialized = false;
+  let updateRequired = false;
   let setupRequired = false;
   let locationRequired: "missing-directory" | "older-schema" | undefined = options.startupRecovery
     ? "missing-directory"
@@ -293,9 +302,14 @@ export const createProfileService = (options: {
     }
   };
 
-  const offerLocationForOlderSchema = (error: unknown) => {
+  const handleIncompatibleDatabase = (error: unknown) => {
+    if (!(error instanceof VapiDatabaseCompatibilityError) || database) return false;
+    if (["newer-schema", "reader-incompatible", "writer-incompatible"].includes(error.code)) {
+      updateRequired = true;
+      initialized = true;
+      return true;
+    }
     if (
-      !(error instanceof VapiDatabaseCompatibilityError) ||
       error.code !== "older-schema" ||
       !options.location ||
       !options.selection ||
@@ -337,7 +351,7 @@ export const createProfileService = (options: {
     try {
       inspection = inspectVapiDatabaseFile(databasePath(), DB_VERSION, { access: "write" });
     } catch (error) {
-      if (offerLocationForOlderSchema(error)) return;
+      if (handleIncompatibleDatabase(error)) return;
       throw error;
     }
     const factor = factors.info();
@@ -353,8 +367,7 @@ export const createProfileService = (options: {
 
   const run = <Result>(
     operation: () => Promise<Result> | Result,
-    allowRestore = false,
-    allowSwitch = false
+    mode: "normal" | "status" | "update-page" | "switch" | "restore" = "normal"
   ): Promise<Result> => {
     if (closing) return Promise.reject(new ProfileServiceError("PROFILE_CLOSED"));
     if (installation) return Promise.reject(new UpdateInstallationError("UPDATE_INSTALL_BUSY"));
@@ -365,10 +378,14 @@ export const createProfileService = (options: {
       .then(async () => {
         if (installation || expectedInstallationEpoch !== installationEpoch)
           throw new UpdateInstallationError("UPDATE_INSTALL_BUSY");
+        const allowSwitch = mode === "switch" || mode === "status";
+        const allowRestore = mode === "restore" || allowSwitch;
         if (switching && !allowSwitch) throw new ProfileLocationError("LOCATION_RESTART_REQUIRED");
         await initialize();
         if (!allowRestore && (restored || expectedGeneration !== generation))
           throw new BackupError("BACKUP_RESTART_REQUIRED");
+        if (updateRequired && mode !== "status" && mode !== "update-page")
+          throw new ProfileServiceError("PROFILE_NOT_READY");
         diagnostics.sync(database);
         try {
           return await operation();
@@ -454,6 +471,12 @@ export const createProfileService = (options: {
   const status = (): ProfileStatus => {
     if (restored) return restored.status;
     if (switching) return { phase: "location-switch-pending", operationId: switching.command.operationId };
+    if (updateRequired)
+      return {
+        phase: "update-required",
+        version: options.diagnostics?.appVersion ?? applicationVersion,
+        flatpak: options.flatpak === true
+      };
     if (setupRequired)
       return {
         phase: "setup-required",
@@ -546,7 +569,7 @@ export const createProfileService = (options: {
   const { syncDesktop, snapshotForLock, didLock } = createProfileDesktop({
     desktop: options.desktop,
     state: () => {
-      if (closing || restored || switching || setupRequired) return "inactive";
+      if (closing || restored || switching || setupRequired || updateRequired) return "inactive";
       return database ? "ready" : "locked";
     },
     settings: () => getRuntimeSettings(requireDatabase()).values,
@@ -712,6 +735,13 @@ export const createProfileService = (options: {
         if (!readNetworkPermission(requireDatabase()).enabled) throw new NetworkError("NETWORK_DISABLED");
         return openApplicationLink(input, options.exchangePorts?.openExternal);
       }),
+    openUpdatePage: (input: unknown) =>
+      run(() => {
+        const { link } = parseInput(updatePageSchema, input);
+        if (!updateRequired || (link === "flatpakHelper" && !options.flatpak))
+          throw new ProfileServiceError("PROFILE_NOT_READY");
+        return openUpdatePage(link, options.exchangePorts?.openExternal);
+      }, "update-page"),
     previewDataReset: (ownerId: number, input: unknown) =>
       run(() => resets.preview(requireDatabase(), owner(ownerId), input)),
     commitDataReset: (ownerId: number, input: unknown) =>
@@ -824,56 +854,45 @@ export const createProfileService = (options: {
         options.selection.discard(ownerId, command.token);
       }),
     commitProfileLocation: (ownerId: number, input: unknown) =>
-      run(
-        async () => {
-          const command = parseInput(locationCommitSchema, input);
-          owner(ownerId);
-          if (switching) {
-            if (
-              switching.ownerId !== ownerId ||
-              JSON.stringify(switching.command) !== JSON.stringify(command)
-            )
-              throw new ProfileLocationError("LOCATION_CHANGED");
-            return status();
-          }
-          if (restored || !options.selection) throw new ProfileLocationError("LOCATION_CHANGED");
-          if (!setupRequired) requireDatabase();
-          await options.selection.commit(
-            ownerId,
-            command.token,
-            setupRequired ? command.setupTheme : undefined
-          );
-          setupTotp.dispose();
-          calculatorDrafts.clear();
-          generation += 1;
-          switching = { ownerId, command };
-          stopNetworkServices();
-          exchange.reset();
-          translations.reset();
-          backupScheduler.stop();
-          return status();
-        },
-        true,
-        true
-      ),
-    completeProfileSwitch: (ownerId: number, input: unknown) =>
-      run(
-        async () => {
-          const command = parseInput(backupOperationSchema, input);
-          owner(ownerId);
-          if (
-            !switching ||
-            switching.ownerId !== ownerId ||
-            switching.command.operationId !== command.operationId ||
-            !options.selection
-          )
+      run(async () => {
+        const command = parseInput(locationCommitSchema, input);
+        owner(ownerId);
+        if (switching) {
+          if (switching.ownerId !== ownerId || JSON.stringify(switching.command) !== JSON.stringify(command))
             throw new ProfileLocationError("LOCATION_CHANGED");
-          await options.selection.verify();
-          options.selection.restart();
-        },
-        true,
-        true
-      ),
+          return status();
+        }
+        if (restored || !options.selection) throw new ProfileLocationError("LOCATION_CHANGED");
+        if (!setupRequired) requireDatabase();
+        await options.selection.commit(
+          ownerId,
+          command.token,
+          setupRequired ? command.setupTheme : undefined
+        );
+        setupTotp.dispose();
+        calculatorDrafts.clear();
+        generation += 1;
+        switching = { ownerId, command };
+        stopNetworkServices();
+        exchange.reset();
+        translations.reset();
+        backupScheduler.stop();
+        return status();
+      }, "switch"),
+    completeProfileSwitch: (ownerId: number, input: unknown) =>
+      run(async () => {
+        const command = parseInput(backupOperationSchema, input);
+        owner(ownerId);
+        if (
+          !switching ||
+          switching.ownerId !== ownerId ||
+          switching.command.operationId !== command.operationId ||
+          !options.selection
+        )
+          throw new ProfileLocationError("LOCATION_CHANGED");
+        await options.selection.verify();
+        options.selection.restart();
+      }, "switch"),
     getDatabaseFile: () =>
       run(() => {
         requireDatabase();
@@ -940,6 +959,14 @@ export const createProfileService = (options: {
     },
     queryStatistics: (input: unknown) => run(() => statistics.query(requireDatabase(), input)),
     exportStatistics,
+    printLabels: createLabelPrintService({
+      ...context,
+      directory,
+      epoch: () => selectionEpoch,
+      saveTitle: () => translations.nativeText("printing", workspacePreferences().language, "savePdf"),
+      pickPdf: options.pickLabelPdf,
+      linuxDialog: options.linuxLabelDialog
+    }),
     getFeatureState: () => run(() => getFeatureState(requireDatabase())),
     changeFeature: (input: unknown) => run(() => changeFeature(requireDatabase(), input)),
     ...createMixingCommands({ ...context, calculatorDrafts, inventoryAutomationEnabled, preferredCurrency }),
@@ -970,6 +997,17 @@ export const createProfileService = (options: {
     openShoppingLink: exchange.openShop,
     openIngredientLink: exchange.openIngredient,
     stopExchangeOperations: exchange.reset,
+    pickCategoryIcon: createCategoryIconPicker({
+      ...context,
+      pick: options.pickCategoryIcon,
+      title: () =>
+        translations.nativeText(
+          "administration",
+          workspacePreferences().language,
+          "ui.settings.categoryIconPickerTitle"
+        ),
+      epoch: () => selectionEpoch
+    }),
     ...createCatalogCommands({
       ...context,
       preferredCurrency,
@@ -978,7 +1016,7 @@ export const createProfileService = (options: {
       isActive: () => !closing && !restored && !switching && Boolean(database)
     }),
     ...networkCommands,
-    getStatus: () => run(status, true, true),
+    getStatus: () => run(status, "status"),
     getBackups: () => run(() => backupManager.snapshot()),
     exportDatabaseBackupZip: async (senderCurrent?: () => boolean) => {
       if (!options.pickBackupZip) throw new BackupError("BACKUP_FAILED");
@@ -1068,7 +1106,7 @@ export const createProfileService = (options: {
           }
         };
         return restored.status;
-      }, true),
+      }, "restore"),
     completeBackupRestore: (ownerId: number, input: unknown) =>
       run(async () => {
         const command = parseInput(backupOperationSchema, input);
@@ -1091,7 +1129,7 @@ export const createProfileService = (options: {
         initialized = false;
         await initialize();
         return status();
-      }, true),
+      }, "restore"),
     ...preferenceCommands,
     setup: (input: unknown, ownerId?: number) =>
       run(async () => {
@@ -1288,7 +1326,7 @@ export const createProfileService = (options: {
           const code = parseUserError(error)?.code;
           if (code !== "DB_TOTP_REQUIRED") {
             if (code !== "DB_TOTP_INVALID" && code !== "DB_TOTP_RATE_LIMITED") factors.reset();
-            if (offerLocationForOlderSchema(error)) return status();
+            if (handleIncompatibleDatabase(error)) return status();
             throw error;
           }
         }

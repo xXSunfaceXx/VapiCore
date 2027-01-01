@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PG_DENSITY_G_PER_ML, VG_DENSITY_G_PER_ML } from "../constants";
-import { recipeRowSchema } from "../contracts/recipe-records";
+import { recipeRowSchema, withoutProductionBatches } from "../contracts/recipe-records";
 import { PURE_NICOTINE_DENSITY_G_ML } from "../domain/mixing/ingredient-density";
 
 const density = z.number().finite().min(0.2).max(3);
@@ -37,7 +37,7 @@ const draftNumber = z.number().finite().min(-1e9).max(1e9).nullable();
 const selectedId = z.string().max(260).optional();
 export const calculatorDraftSchema = z
   .object({
-    source: recipeRowSchema.nullable(),
+    source: recipeRowSchema.transform(withoutProductionBatches).nullable(),
     name: z.string().max(200),
     rating: z.number().finite().min(0).max(5),
     steepDays: draftNumber,

@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { stageNativePinentry } from "./native-pinentry.mjs";
 import { probeFidoRuntime, verifyFidoRuntime, writeFidoCapability } from "./database-fido-runtime.mjs";
 import { desktopTargets } from "./desktop-packaging.mjs";
+import { readLinuxPrintHelper } from "./build-linux-helper.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -66,6 +67,7 @@ export async function runDesktopBuilder({ build, config, unpacked, validateOnly,
   const verifyReleaseResource = local ? undefined : captureReleaseResource(config);
   const security = path.join(root, "dist/security");
   probeFidoRuntime(security);
+  const printHelper = build.platform === "linux" ? readLinuxPrintHelper(root) : undefined;
   if (validateOnly) return [];
   const output = config.directories.output;
   const parent = fs.realpathSync(path.dirname(output));
@@ -87,6 +89,8 @@ export async function runDesktopBuilder({ build, config, unpacked, validateOnly,
     );
     if (!fs.lstatSync(addon, { throwIfNoEntry: false })?.isFile())
       throw new Error("Missing SQLite prebuild in the desktop package.");
+    if (printHelper && !readLinuxPrintHelper(path.join(resources, "app.asar.unpacked")).equals(printHelper))
+      throw new Error("The packaged print helper differs from the Linux build.");
     if (verifyReleaseResource) {
       verifyReleaseResource(resources);
     } else {

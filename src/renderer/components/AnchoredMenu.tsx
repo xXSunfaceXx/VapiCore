@@ -69,15 +69,19 @@ export function AnchoredMenu(props: {
     document.addEventListener("focusin", outside);
     document.addEventListener("scroll", scroll, true);
     window.addEventListener("resize", close);
-    window.addEventListener("blur", close);
-    panel.querySelector<HTMLInputElement>('input[type="search"]')?.focus({ preventScroll: true });
+    // Keep an active colour input mounted while the system picker has focus.
+    const blur = () => {
+      if (!panel.querySelector('input[type="color"]:focus')) close();
+    };
+    window.addEventListener("blur", blur);
+    panel.querySelector<HTMLInputElement>('input[type="search"]:enabled')?.focus({ preventScroll: true });
     onCleanup(() => {
       stopObserving();
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("scroll", scroll, true);
       window.removeEventListener("resize", close);
-      window.removeEventListener("blur", close);
+      window.removeEventListener("blur", blur);
     });
   });
   return (
@@ -102,7 +106,7 @@ export function AnchoredMenu(props: {
           }
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             const controls = [
-              ...panel.querySelectorAll<HTMLElement>('input[type="search"], ' + props.optionSelector)
+              ...panel.querySelectorAll<HTMLElement>('input[type="search"]:enabled, ' + props.optionSelector)
             ];
             const current = controls.indexOf(document.activeElement as HTMLElement);
             if (current < 0) return;

@@ -1,5 +1,41 @@
 # VapiCore
 
+## v0.2.6 Beta (in development)
+
+### Important database upgrade
+
+**VapiCore 0.2.5 and earlier cannot open a database upgraded by 0.2.6.** Back up your database before updating. If you use it on several devices, update VapiCore on each one before opening it again.
+
+The first time you open your existing database in 0.2.6, VapiCore automatically saves a backup and upgrades the database format. The new format keeps batch numbers for liquids, premixes and homemade bases even when you reset your statistics.
+
+If an older version reports that the database is incompatible, install VapiCore 0.2.6 or later to open it. To return to 0.2.5, use the backup from before the upgrade. It won't include later changes.
+
+### Installation notes
+
+If you use 0.2.2 or 0.2.3, install this update manually once. Flatpak users can also use the VapiCore Flatpak Helper.
+
+The macOS build is experimental. We welcome feedback on Intel and Apple Silicon, especially on FIDO2 and OpenPGP hardware keys.
+
+### New Features
+
+- Starting with 0.2.6, if a database requires a newer version of VapiCore, select “Update app” in the footer to see the official download options. Flatpak users can also open the VapiCore Flatpak Helper page.
+- Create and print bottle labels for ingredients, recipes, premixes and liquids. Choose a bottle format or edit the width and height in millimetres.
+- Save labels directly as a PDF with one page per copy at the exact label size.
+- Move and resize text, category icons and QR codes on the label. Preview the result in colour, greyscale or black and white.
+- Save reusable label templates in your database, update them or delete them from the format menu.
+- New liquids, premixes and homemade bases receive batch numbers. VapiCore also assigns numbers to earlier liquids and premixes with recorded production details.
+- Network & Updates now shows the installed version, even when you are offline. You can cancel a catalog update from the status bar.
+
+### Fixes
+
+- Fixed an issue where printing labels on Linux could fail before the dialog opened or use A4 instead of the selected label size.
+- Fixed an issue where a missing nicotine base in a saved recipe stayed highlighted and prevented saving or mixing after the target was set to 0 mg/ml.
+- Fixed an issue where hovering over a sidebar item could obscure the current selection. The active page now keeps its accent colour and outline in light and dark themes.
+- Fixed an issue where some table filters lost their focus outline when opened, making it hard to see which filter was active.
+- Fixed an issue where moving the pointer over the Columns button opened the menu unintentionally. Click the button to open or close it.
+- Fixed an issue where the file picker for category icons displayed a generic file type. It now lists PNG, JPG, JPEG, WebP and SVG.
+- Fixed an issue where resizing a column could squeeze its neighbour or leave a gap on the right. The main lists remember your widths and fill the available space. You can also resize the star rating column.
+
 ## v0.2.5 Beta
 
 If you use 0.2.2 or 0.2.3, install this update manually once. Flatpak users can also use the VapiCore Flatpak Helper.

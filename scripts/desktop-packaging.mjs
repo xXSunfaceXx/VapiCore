@@ -11,6 +11,7 @@ import {
   verifyMacUpdatePackaging
 } from "./macos-update-packaging.mjs";
 import { flatpakPinentryModules } from "./flatpak-pinentry.mjs";
+import { linuxPrintHelper } from "./build-linux-helper.mjs";
 import { verifyFidoRuntime } from "./database-fido-runtime.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -157,6 +158,8 @@ function desktopPackaging({ platform, arch, format, version }, output, resourceF
     };
     config.extraResources.push(...windowsUpdatePackaging.extraResources);
   } else if (platform === "linux") {
+    config.files.push(linuxPrintHelper);
+    config.asarUnpack.push(linuxPrintHelper);
     const desktopId = {
       appimage: config.appId + ".AppImage",
       tar: config.appId + ".Tar",
@@ -176,6 +179,7 @@ function desktopPackaging({ platform, arch, format, version }, output, resourceF
           "--share=ipc",
           // Linux libfido2 opens /dev/hidraw*, which is outside the Flatpak usb and input device groups.
           "--device=all",
+          "--socket=cups",
           "--socket=pulseaudio",
           "--socket=gpg-agent",
           "--filesystem=xdg-run/gnupg/S.keyboxd:ro",

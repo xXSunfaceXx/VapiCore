@@ -61,6 +61,13 @@ export const projectRepositories = Object.freeze({
   github: "https://github.com/xXSunfaceXx/VapiCore",
   gitlab: "https://gitlab.com/xXSunfaceXx/VapiCore"
 });
+export const updatePages = Object.freeze({
+  github: `${projectRepositories.github}/releases`,
+  gitlab: `${projectRepositories.gitlab}/-/releases`,
+  flatpakHelper: "https://github.com/xXSunfaceXx/VapiCore-Flatpak-Helper"
+});
+export const updatePageSchema = z.strictObject({ link: z.enum(["github", "gitlab", "flatpakHelper"]) });
+export type UpdatePage = z.infer<typeof updatePageSchema>["link"];
 export const issueTrackerTargets = Object.freeze({
   githubIssues: `${projectRepositories.github}/issues`,
   gitlabIssues: `${projectRepositories.gitlab}/-/issues`

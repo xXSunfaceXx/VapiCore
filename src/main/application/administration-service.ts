@@ -1,4 +1,7 @@
 import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { readBoundedFile } from "../bounded-file";
 import type { VapiDB } from "../db";
 import { normalizeManufacturerIdentityLabel } from "../../shared/manufacturer";
 import {
@@ -6,13 +9,60 @@ import {
   manufacturerContextSchema,
   manufacturerCommandSchema,
   manufacturerEnabled,
+  MAX_CATEGORY_ICON_SOURCE_BYTES,
+  categoryIconExtensionSchema,
   categoryAdministrationSchema,
   categoryAdministrationCommandSchema,
   categoryIconsSchema,
   categoryIconLibrarySchema
 } from "../../shared/application/administration-contract";
 import { findBundledCategoryIcon } from "../../shared/category-catalog";
+import { owner, ProfileServiceError, type ProfileCommandContext } from "./profile-command-context";
 import { storageConflict } from "./storage-service";
+
+export type CategoryIconPicker = (
+  owner: number,
+  title: string,
+  filter: { name: string; extensions: string[] }
+) => Promise<string | null>;
+
+export function createCategoryIconPicker(
+  deps: ProfileCommandContext & {
+    pick?: CategoryIconPicker;
+    title: () => string;
+    epoch: () => number;
+  }
+) {
+  let busy = false;
+  return async (ownerId: number, current: () => boolean) => {
+    if (!deps.pick) throw new ProfileServiceError("PROFILE_OPERATION_FAILED");
+    if (busy) throw new ProfileServiceError("WORKSPACE_BUSY");
+    busy = true;
+    try {
+      const source = await deps.run(() => {
+        if (!current()) throw new ProfileServiceError("PROFILE_NOT_READY");
+        return { db: deps.requireDatabase(), epoch: deps.epoch(), title: deps.title() };
+      });
+      const extensions = [...categoryIconExtensionSchema.options];
+      const name = extensions.map((ext) => (ext === "webp" ? "WebP" : ext.toUpperCase())).join(", ");
+      const filename = await deps.pick(owner(ownerId), source.title, { name, extensions });
+      if (!filename) return null;
+      return await deps.run(() => {
+        if (!current() || source.epoch !== deps.epoch() || source.db !== deps.requireDatabase())
+          throw new ProfileServiceError("PROFILE_NOT_READY");
+        const extension = categoryIconExtensionSchema.safeParse(
+          path.extname(filename).slice(1).toLowerCase()
+        );
+        if (!path.isAbsolute(filename) || !extension.success) return { error: "format" } as const;
+        if (fs.lstatSync(filename).size > MAX_CATEGORY_ICON_SOURCE_BYTES) return { error: "size" } as const;
+        const bytes = readBoundedFile(filename, MAX_CATEGORY_ICON_SOURCE_BYTES);
+        return { extension: extension.data, base64: bytes.toString("base64") };
+      });
+    } finally {
+      busy = false;
+    }
+  };
+}
 
 const manufacturerKey = "flat_manufacturers_v1";
 const iconsKey = "flat_category_icons_v1";

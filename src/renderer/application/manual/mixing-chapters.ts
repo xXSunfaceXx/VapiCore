@@ -371,7 +371,7 @@ export const mixingChapters: ManualChapter[] = [
         ]
       }
     ],
-    related: ["basics", "interface", "calculator", "base-calculator"]
+    related: ["basics", "interface", "calculator", "base-calculator", "labels"]
   },
   {
     id: "calculator",
@@ -752,6 +752,6 @@ export const mixingChapters: ManualChapter[] = [
         ]
       }
     ],
-    related: ["ingredients", "calculator", "basics"]
+    related: ["ingredients", "calculator", "basics", "labels"]
   }
 ];

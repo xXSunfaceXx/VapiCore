@@ -21,6 +21,7 @@ const { createHideGuard } = require("./hide-guard.cjs");
 const { createShutdown } = require("./shutdown.cjs");
 const { attachEditContextMenu } = require("./edit-context-menu.cjs");
 const path = require("node:path");
+const childProcess = require("node:child_process");
 const fs = require("node:fs");
 const { pathToFileURL } = require("node:url");
 const { createExchangePorts } = require("./exchange.cjs");
@@ -267,8 +268,8 @@ else {
         });
         return result.canceled ? null : (result.filePaths[0] ?? null);
       };
-      const pickSaveFile = async ({ title, name }, filters) => {
-        const result = await dialog.showSaveDialog(dialogWindow(), {
+      const pickSaveFile = async ({ title, name }, filters, parent = dialogWindow()) => {
+        const result = await dialog.showSaveDialog(parent, {
           title,
           defaultPath: name,
           filters,
@@ -296,13 +297,14 @@ else {
           }
         }
       });
-      const factorWindow = (owner) => {
+      const ownerWindow = (owner) => {
         const sender = webContents.fromId(owner);
         const window = sender && BrowserWindow.fromWebContents(sender);
-        if (!window || window.isDestroyed()) throw new Error("Factor window closed");
+        if (!window || window.isDestroyed()) throw new Error("Owner window closed");
         return window;
       };
       service = createProfileService({
+        flatpak: inFlatpak,
         appImageMenuEntry: core.createAppImageMenuEntry(
           updateInput,
           app.getPath("home"),
@@ -325,7 +327,7 @@ else {
         factorFiles: {
           chooseCertificate: async (owner, language) => {
             const title = service.nativeText("workflow", language, "factorCertificateChoose");
-            const result = await dialog.showOpenDialog(factorWindow(owner), {
+            const result = await dialog.showOpenDialog(ownerWindow(owner), {
               title,
               filters: [
                 { name: "OpenPGP", extensions: ["asc", "gpg", "pgp", "pub"] },
@@ -337,7 +339,7 @@ else {
           },
           confirmCertificate: (owner, language, fingerprint) =>
             showCertificateConfirmation({
-              parent: factorWindow(owner),
+              parent: ownerWindow(owner),
               language,
               fingerprint,
               icon: windowIcon(),
@@ -372,7 +374,33 @@ else {
           }
         },
         pickDatabaseFile: (language) => pickDatabaseFile(language, "database-import", "choose"),
+        pickCategoryIcon: async (owner, title, filter) => {
+          const result = await dialog.showOpenDialog(ownerWindow(owner), {
+            title: `${title} (${filter.name})`,
+            filters: [filter],
+            properties: ["openFile", "dontAddToRecent"]
+          });
+          return result.canceled ? null : (result.filePaths[0] ?? null);
+        },
         pickBackupZip: (suggestion) => pickSaveFile(suggestion, [{ name: "ZIP", extensions: ["zip"] }]),
+        pickLabelPdf: (owner, suggestion) =>
+          pickSaveFile(suggestion, [{ name: "PDF", extensions: ["pdf"] }], ownerWindow(owner)),
+        linuxLabelDialog:
+          process.platform === "linux"
+            ? (owner, width, height) => {
+                const parent = ownerWindow(owner);
+                const xid =
+                  process.env.XDG_SESSION_TYPE === "x11" ? parent.getNativeWindowHandle().readUInt32LE(0) : 0;
+                const root = app.isPackaged
+                  ? path.join(process.resourcesPath, "app.asar.unpacked")
+                  : path.join(__dirname, "..");
+                return childProcess.spawn(
+                  path.join(root, "dist/helper/vapicore-label-print"),
+                  [String(width), String(height), String(xid)],
+                  { stdio: ["pipe", "pipe", "ignore"] }
+                );
+              }
+            : undefined,
         exchangePorts: createExchangePorts(dialogWindow, (scope, language, key) =>
           service.nativeText(scope, language, key)
         ),

@@ -1,6 +1,7 @@
 import type { UpdateSettings as UpdateOptions } from "../../../shared/application/update-settings-contract";
+import { formatApplicationVersion } from "../../../shared/application/application-version";
 import { formatDate } from "../../format-date";
-import { For, Show } from "solid-js";
+import { For, Show, createResource } from "solid-js";
 import { SettingsLayout } from "../../components/SettingsPage";
 import { SettingsHeadingContent } from "../../components/SettingsHeadingContent";
 import { updateCancellable, updateRunning, type UpdateStore } from "./store";
@@ -34,10 +35,16 @@ export function UpdateSettings(props: UpdateSettingsProps) {
   );
 }
 function UpdateControls(props: UpdateSettingsProps) {
+  const [installedVersion] = createResource(() => props.store.installedVersion());
   const disabled = () => Boolean(props.store.error());
   const date = () => formatDate(props.store.data()?.checkedAt, props.language, true);
   return (
     <div class="update-settings" inert={props.store.busy()} aria-busy={props.store.busy()}>
+      <Show when={installedVersion()}>
+        {(version) => (
+          <p>{props.text("installedVersion", { version: formatApplicationVersion(version()) })}</p>
+        )}
+      </Show>
       <label class="settings-field">
         {props.text("frequency")}
         <select

@@ -22,8 +22,12 @@ export const registerProfileIpc = (options: {
   coordinate?: <T>(sender: number, command: ProfileCommand, action: () => Promise<T>) => Promise<T>;
 }) => {
   const channels: string[] = [];
-  const trusted = (event: IpcMainInvokeEvent) => {
+  const trusted = (event: IpcMainInvokeEvent, command?: ProfileCommand) => {
     if (options.registry.assertTrustedSender(event) !== "main") return false;
+    if (command === "printLabels") {
+      const page = options.draftScope?.(event.sender.id);
+      if (page != null && page !== "labels") return false;
+    }
     const address = new URL(event.senderFrame!.url);
     address.hash = "";
     return address.href === options.documentUrl;
@@ -34,7 +38,7 @@ export const registerProfileIpc = (options: {
       const channel = profileChannel(command);
       options.ipcMain.handle(channel, async (event, ...args: unknown[]) => {
         try {
-          if (!trusted(event)) return { ok: false, error: { code: "IPC_DENIED" } };
+          if (!trusted(event, command)) return { ok: false, error: { code: "IPC_DENIED" } };
         } catch {
           return { ok: false, error: { code: "IPC_DENIED" } };
         }
@@ -61,6 +65,12 @@ export const registerProfileIpc = (options: {
               );
             } else if (command === "exportDatabaseBackupZip") {
               result = await options.service.exportDatabaseBackupZip(() => trusted(event));
+            } else if (command === "pickCategoryIcon") {
+              result = await options.service.pickCategoryIcon(event.sender.id, () => trusted(event));
+            } else if (command === "printLabels") {
+              result = await options.service.printLabels(event.sender, request.data, () =>
+                trusted(event, command)
+              );
             } else if (command === "unlock") {
               result = await options.service.unlock(request.data, event.sender.id);
             } else if (command === "setup") {

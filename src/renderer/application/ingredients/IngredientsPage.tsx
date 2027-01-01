@@ -1,4 +1,6 @@
-import { listColumnSizes } from "../lists/column-sizes";
+import type { LabelEntry } from "../labels/entry";
+import { batchColumn, batchSearch, labelMenu } from "../labels/batches";
+import { aromaColumnSize, listColumnSizes, maxCategoryCount } from "../lists/column-sizes";
 import { StorageBadge } from "../../components/StorageBadge";
 import { describeStorage } from "../storage/presentation";
 import { TablePagination } from "../../components/TablePagination";
@@ -64,6 +66,7 @@ export function IngredientsPage(props: {
   onPackages?: PackageHandler;
   onExchange?: (target: ExchangeTarget) => void;
   onCopyQr?: CopyEntryQr;
+  onLabel?: (entry: LabelEntry) => void;
   blocked: boolean;
 }) {
   const iconSource = useCategoryIcon();
@@ -85,6 +88,7 @@ export function IngredientsPage(props: {
     () => props.preferences.language,
     (target) => props.onExchange?.(target)
   );
+  const openDetails = (row: IngredientRow) => props.onOpen(row, false);
   const search = () => state.filters().query;
   const kind = () => state.filters().kind;
   const manufacturer = () => state.filters().manufacturer;
@@ -98,6 +102,39 @@ export function IngredientsPage(props: {
       ...props.preferences,
       ingredientLayout: { ...next, order: [...next.order], hidden: [...next.hidden] }
     });
+  const prepared = createMemo(() =>
+    stashed().map((row) => {
+      const context = props.store.context();
+      const locations = resolveStorageLocations(row);
+      const categories = row.categories_csv?.split(",").filter(Boolean) ?? [];
+      return {
+        row,
+        categories,
+        storage: locations.map((location) => location.storage_container_id),
+        search: [
+          row.manufacturer,
+          row.name,
+          row.id,
+          row.kind,
+          batchSearch(row),
+          categorySearchText(categories, context?.categories.entries ?? []),
+          ...locations.map((location) => {
+            const container = storageContainers().get(location.storage_container_id);
+            return [container?.code, container?.name, location.storage_position].filter(Boolean).join(" ");
+          })
+        ].join(" ")
+      };
+    })
+  );
+  const categoryCount = createMemo(() => maxCategoryCount(prepared()));
+  const hasBatches = createMemo(() => stashed().some((row) => row.production_batches?.length));
+  const hasRanges = createMemo(() => stashed().some((row) => row.steep_days_max != null));
+  const hasAtfRange = createMemo(() => stashed().some((row) => row.atf_summary || row.atf_stats_json));
+  const hasDosage = createMemo(() =>
+    stashed().some(
+      (row) => row.user_single_pct != null || row.user_recommended_pct != null || row.user_max_pct != null
+    )
+  );
   const columns = createMemo<TableColumn<IngredientRow>[]>(() => {
     const definition = (
       id: keyof Pick<IngredientRow, "name" | "manufacturer" | "kind" | "rating">,
@@ -121,7 +158,9 @@ export function IngredientsPage(props: {
         ? listColumnSizes.nicotine
         : id === "stock"
           ? listColumnSizes.stock
-          : listColumnSizes.dosage),
+          : id === "density" || hasDosage()
+            ? listColumnSizes.dosage
+            : listColumnSizes.emptyDosage),
       value: (row) => `${number(row[field] as number | null)}${row[field] == null ? "" : unit}`,
       sortValue: (row) => Number(row[field] ?? -1)
     });
@@ -137,7 +176,7 @@ export function IngredientsPage(props: {
       {
         ...definition("name", 24),
         content: (row) => (
-          <button type="button" class="cell-link" title={row.name} onClick={() => props.onOpen(row, false)}>
+          <button type="button" class="cell-link" title={row.name} onClick={() => openDetails(row)}>
             {row.name}
           </button>
         )
@@ -165,6 +204,7 @@ export function IngredientsPage(props: {
         label: props.workflow("labels.stashColumns.steepDays"),
         weight: 10,
         ...listColumnSizes.steepDays,
+        preferredWidth: hasRanges() ? 58 : listColumnSizes.steepDays.preferredWidth,
         value: (row) =>
           row.steep_days === null
             ? "—"
@@ -175,7 +215,7 @@ export function IngredientsPage(props: {
         id: "aroma",
         label: props.workflow("labels.stashColumns.aroma"),
         weight: 10,
-        ...listColumnSizes.aroma,
+        ...aromaColumnSize(categoryCount()),
         value: (row) =>
           (row.categories_csv ?? "")
             .split(",")
@@ -229,6 +269,7 @@ export function IngredientsPage(props: {
         label: props.workflow("labels.stashColumns.atfRecommended"),
         weight: 12,
         ...listColumnSizes.dosageRange,
+        preferredWidth: hasAtfRange() ? listColumnSizes.dosageRange.preferredWidth : 64,
         value: (row) => {
           const usage = atfUsage(row);
           return usage.minimum === null ? "—" : `${number(usage.minimum)}–${number(usage.maximum)} %`;
@@ -247,6 +288,7 @@ export function IngredientsPage(props: {
         label: props.workflow("labels.stashColumns.price"),
         weight: 10,
         ...listColumnSizes.price,
+        preferredWidth: 66,
         value: (row) =>
           number(
             row.cost_per_ml ??
@@ -263,6 +305,10 @@ export function IngredientsPage(props: {
         value: (row) => location(row).text || "—",
         title: (row) => location(row).title,
         content: (row) => <StorageBadge location={location(row)} />
+      },
+      {
+        ...batchColumn(props.text, openDetails),
+        preferredWidth: hasBatches() ? listColumnSizes.batch.preferredWidth : 64
       },
       {
         id: "url",
@@ -290,31 +336,6 @@ export function IngredientsPage(props: {
       }
     ];
   });
-  const prepared = createMemo(() =>
-    stashed().map((row) => {
-      const context = props.store.context();
-      const locations = resolveStorageLocations(row);
-      return {
-        row,
-        categories: row.categories_csv?.split(",").filter(Boolean) ?? [],
-        storage: locations.map((location) => location.storage_container_id),
-        search: [
-          row.manufacturer,
-          row.name,
-          row.id,
-          row.kind,
-          categorySearchText(
-            row.categories_csv?.split(",").filter(Boolean) ?? [],
-            context?.categories.entries ?? []
-          ),
-          ...locations.map((location) => {
-            const container = storageContainers().get(location.storage_container_id);
-            return [container?.code, container?.name, location.storage_position].filter(Boolean).join(" ");
-          })
-        ].join(" ")
-      };
-    })
-  );
   const filtered = createMemo(() => {
     const filter = state.filters();
     const categoriesFilter = selectedCategories(filter);
@@ -494,7 +515,7 @@ export function IngredientsPage(props: {
           setMenu({
             ...point,
             actions: [
-              { label: props.text("ingredientDetails"), icon: "info", run: () => props.onOpen(row, false) },
+              { label: props.text("ingredientDetails"), icon: "info", run: () => openDetails(row) },
               { label: props.text("edit"), icon: "edit", run: () => props.onOpen(row, true) },
               ...(props.onAtfUsage && !props.blocked && !props.store.busy()
                 ? [
@@ -514,6 +535,12 @@ export function IngredientsPage(props: {
                     }
                   ]
                 : []),
+              ...labelMenu(
+                { kind: "ingredient", id: row.id },
+                props.text,
+                props.onLabel,
+                props.blocked || props.store.busy()
+              ),
               ...(props.onExchange && !props.blocked && !props.store.busy()
                 ? tableExport.menu(row.id, props.onCopyQr)
                 : []),

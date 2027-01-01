@@ -72,6 +72,7 @@ export function PackagePanel(props: {
   };
   const format = (value: number) =>
     new Intl.NumberFormat(props.language, { maximumFractionDigits: 6 }).format(value);
+  const hasBatches = createMemo(() => Object.keys(store.context()?.batchCodes ?? {}).length > 0);
   const columns = createMemo(() => [
     ...packageSequenceColumns<PackageDraft>({
       text: props.workflow,
@@ -83,6 +84,18 @@ export function PackagePanel(props: {
           (store.switchingOwner() ? !store.reorderAvailable() : !store.canReorder()) || deleting() !== null
       }
     }),
+    ...(hasBatches()
+      ? [
+          {
+            id: "batch",
+            label: props.text("batchNumber"),
+            sortable: false,
+            compactWidth: 112,
+            weight: 1,
+            value: (row: PackageDraft) => store.context()?.batchCodes?.[row.id] ?? "—"
+          }
+        ]
+      : []),
     ...packageColumns({
       text: props.workflow,
       rows: () => store.rows,

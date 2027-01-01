@@ -1,6 +1,7 @@
 import { ActionFeedback } from "../components/PointerFeedback";
 import { createAromaMapStore } from "./aroma-map/store";
 import { createManualReadingState } from "./manual/reading-state";
+import type { LabelEntry, LabelSession } from "./labels/entry";
 import { aromaMapText } from "./aroma-map/text";
 import { APP_BUNDLED_LANGUAGE_OPTIONS, languageName } from "../../shared/language";
 import { DEFAULT_MASS_ROUNDING, DEFAULT_MASS_UNIT } from "../../shared/constants";
@@ -34,6 +35,7 @@ import {
   DeferredFeatureSettings,
   DeferredNetworkSettings,
   DeferredTranslationSettings,
+  DeferredLabelsPage,
   DeferredLibraryPage,
   DeferredShoppingPage,
   DeferredIngredientsPage,
@@ -121,6 +123,8 @@ export function Workspace(props: {
   onMaintenanceState?: (held: boolean, closing: boolean) => void;
 }) {
   const listSession = createListSession();
+  const labelSession: LabelSession = {};
+  const [labelEntry, setLabelEntry] = createSignal<LabelEntry | null>(null);
   const manualReading = createManualReadingState();
   const preferences = createPreferences(
     untrack(() => props.bridge),
@@ -168,7 +172,9 @@ export function Workspace(props: {
   );
   const drawer = createDrawerState<Panel>();
   const [collapsed, setCollapsed] = createSignal(window.innerWidth < 720);
-  const [critical, setCritical] = createSignal(false);
+  const [drawerCritical, setCritical] = createSignal(false);
+  const [labelBusy, setLabelBusy] = createSignal(false);
+  const critical = () => drawerCritical() || labelBusy();
   const [settingsCritical, setSettingsCritical] = createSignal(false);
   const [settingsDirty, setSettingsDirty] = createSignal(false);
   const [storageBusy, setStorageBusy] = createSignal(false);
@@ -311,6 +317,7 @@ export function Workspace(props: {
         entry.clearSearch();
       }
       if (!changesPage(destination)) return;
+      setLabelEntry(destination.labelEntry ?? null);
       void props.bridge
         .reportRendererDiagnostic?.({ source: "navigation", page: destination.page })
         .catch(() => undefined);
@@ -647,7 +654,7 @@ export function Workspace(props: {
             page={page()}
             statisticsEnabled={features.data()?.values.statisticsEnabled === true}
             aromaMapEnabled={features.data()?.values.aromaMapEnabled === true}
-            aromaMapLabel={language() === "fr" || language() === "es" ? text("aromaMapShort") : undefined}
+            language={language()}
             settingsPage={settingsPage()}
             settingsDrawer={activeSettingsDrawer()}
             disabled={maintenance.held()}
@@ -750,6 +757,7 @@ export function Workspace(props: {
                         loadFallback={pageLoadStatus}
                         session={listSession}
                         onCopyQr={copyEntryQr}
+                        onLabel={navigation.openLabel}
                         onExchange={(target) => open({ kind: "exchange", target })}
                         page={current}
                         store={calculator}
@@ -787,6 +795,7 @@ export function Workspace(props: {
                   <DeferredIngredientsPage
                     loadFallback={pageLoadStatus}
                     onCopyQr={copyEntryQr}
+                    onLabel={navigation.openLabel}
                     onExchange={(target) => open({ kind: "exchange", target })}
                     session={listSession}
                     store={store}
@@ -868,6 +877,19 @@ export function Workspace(props: {
                     onBusy={setStorageBusy}
                     onDiscardBlocked={setStorageDiscardBlocked}
                     onCommitted={refreshStorageLists}
+                  />
+                </Match>
+                <Match when={page() === "labels"}>
+                  <DeferredLabelsPage
+                    loadFallback={pageLoadStatus}
+                    bridge={props.bridge}
+                    preferences={preferences.value()}
+                    workflow={workflow()}
+                    blocked={busy() || pageBlocked()}
+                    initial={labelEntry()}
+                    session={labelSession}
+                    mount={() => overlays}
+                    onBusy={setLabelBusy}
                   />
                 </Match>
                 <Match when={page() === "aromaMap"}>
@@ -1131,6 +1153,7 @@ export function Workspace(props: {
             onClose={closeDrawer}
             onOpen={open}
             onOpenRecipe={navigation.openRecipeInCalculator}
+            onLabel={navigation.openLabel}
             onTemplates={() => navigation.selectSettings("importTemplates")}
             onMix={mixFeedback.finish}
             refreshAfter={refreshCoordinator.refreshAfter}

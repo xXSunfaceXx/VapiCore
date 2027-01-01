@@ -384,6 +384,30 @@ label.check-field {
   font-size: 1.5rem;
   font-weight: 500;
 }
+.update-required p {
+  margin: 0;
+  line-height: 1.5;
+}
+.update-required-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.update-required-downloads button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.update-required-downloads .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+.update-required-downloads code {
+  user-select: text;
+  overflow-wrap: anywhere;
+}
 .unlock-content fieldset {
   gap: 20px;
 }
@@ -528,8 +552,16 @@ label.check-field {
 .data-table[data-content-sized] :is(th, td)[data-column-id] {
   padding-inline: 3px;
 }
+.data-table[data-content-sized] .star-rating {
+  display: inline-grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 95px);
+}
 .data-table[data-content-sized] .rating-star {
   padding-inline: 1px;
+}
+.data-table[data-content-sized] .rating-star-glyph {
+  max-width: 100%;
 }
 .table-pagination {
   display: flex;

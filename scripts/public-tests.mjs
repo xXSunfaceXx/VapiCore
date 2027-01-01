@@ -17,6 +17,7 @@ export const unitTests = [
 ];
 export const nativeTests = [
   "src/main/application/backup-roundtrip.native.test.ts",
+  "src/main/application/label-template-service.native.test.ts",
   "src/main/application/recipe-remix.native.test.ts",
   "src/main/application/recipe-sources.native.test.ts"
 ];

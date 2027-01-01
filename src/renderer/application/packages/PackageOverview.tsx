@@ -12,6 +12,7 @@ import type { WorkflowText } from "../text";
 
 export function PackageOverview(props: {
   packages: readonly PackageEntry[];
+  batchCodes?: Record<string, string>;
   storage: readonly StorageContainerRow[];
   language: Language;
   text: (key: LabelKey) => string;
@@ -65,7 +66,8 @@ export function PackageOverview(props: {
       sortable: false,
       label: props.workflow("ui.packages.name"),
       weight: 42,
-      value: name
+      value: name,
+      title: (row) => [name(row), props.batchCodes?.[row.id]].filter(Boolean).join(" · ")
     },
     {
       id: "storage",
