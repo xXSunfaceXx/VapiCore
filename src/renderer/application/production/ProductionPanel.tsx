@@ -1,9 +1,10 @@
 import { saveConfirmation } from "../../components/SaveButton";
 import { MixFields } from "./MixFields";
+import { MissingFlavors } from "./MissingFlavors";
 import { MixRequirements } from "./MixRequirements";
 import type { Language, LabelKey } from "../../labels";
 import type { MassRounding, MassUnit } from "../../../shared/application/workspace-contract";
-import { formatCalculation } from "../../format-number";
+import { formatDecimal } from "../../format-number";
 import { StatusForm } from "../../status/StatusForm";
 import { StatusMessage } from "../../status/Status";
 import { createEffect, For, onCleanup, onMount, Show, untrack } from "solid-js";
@@ -38,7 +39,7 @@ export function ProductionPanel(props: {
       props.onCommitted(result.producedMl);
     }
   };
-  const format = (value: number) => formatCalculation(value, props.language);
+  const format = (value: number) => formatDecimal(value, props.language, 6);
   const refreshActions = () =>
     !store.context() || store.needsRefresh() || store.error()
       ? [
@@ -91,6 +92,15 @@ export function ProductionPanel(props: {
             );
           }}
         />
+        <Show when={!store.completed() && store.displayPreview()?.missingFlavors?.length}>
+          <MissingFlavors
+            rows={store.displayPreview()?.missingFlavors ?? []}
+            busy={store.previewing()}
+            language={props.language}
+            text={props.labels}
+            workflow={props.text}
+          />
+        </Show>
         <MixRequirements
           tableKey="recipe-mix-requirements"
           preview={store.displayPreview()}
@@ -148,7 +158,13 @@ export function ProductionPanel(props: {
       </Show>
       <Show when={store.preview() && !store.completed()}>
         <For each={store.preview()!.errors}>
-          {(key) => <StatusMessage level="error">{props.text(key as WorkflowKey)}</StatusMessage>}
+          {(key) => (
+            <StatusMessage level="error">
+              {props.text(
+                key === "calculatorPlanOnly" ? "ui.recipeMix.catalogRequired" : (key as WorkflowKey)
+              )}
+            </StatusMessage>
+          )}
         </For>
         <For each={store.preview()!.shortages}>
           {(shortage) => (

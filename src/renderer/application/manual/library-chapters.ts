@@ -50,7 +50,8 @@ export const libraryChapters: ManualChapter[] = [
           },
           {
             labelKey: "manual.library.recipes.actions.c4.label",
-            descriptionKey: "manual.library.recipes.actions.c4.description"
+            descriptionKey: "manual.library.recipes.actions.c4.description",
+            icon: "remix"
           },
           {
             labelKey: "manual.library.recipes.actions.c5.label",
@@ -121,7 +122,8 @@ export const libraryChapters: ManualChapter[] = [
         controls: [
           {
             labelKey: "manual.library.premixes.dilute.c1.label",
-            descriptionKey: "manual.library.premixes.dilute.c1.description"
+            descriptionKey: "manual.library.premixes.dilute.c1.description",
+            icon: "remix"
           },
           {
             labelKey: "manual.library.premixes.dilute.c2.label",

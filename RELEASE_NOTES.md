@@ -1,5 +1,33 @@
 # VapiCore
 
+## v0.2.7 Beta
+
+### New Features
+
+- Plan recipes with flavours from the ATF catalog alongside your own ingredients. Save the recipe before buying, then use the purple plus or search the shopping list for missing flavours. You can mix the recipe once all planned flavours are in your ingredients.
+- The calculator now highlights flavours you already own in ATF search results using the same colour and opacity as the shopping list.
+- Table filters show selected flavour categories as icons. Open the list to see their names.
+- A gold border makes the update bell easier to spot in the footer.
+- The recipe drawer now lists missing ATF flavours. When you use stock, it also shows how many more millilitres of each flavour you need for the selected batch size.
+- Look for “Make a new batch” in Recipes and “Make from stock” in Premixes. New VapiMoji icons mark the actions for making a batch, creating a label and managing bottles.
+- The label editor now opens the entry picker on Recipes for a blank label. Smaller menus leave more of the label visible while you edit.
+- VapiCore now reopens the main window at its last size or maximized.
+
+### Fixes
+
+- Fixed an issue where clicking the disabled manufacturer filter in the label editor closed the entry picker.
+- Fixed an issue where closing VapiCore right after resizing a column could lose the last adjustment. The last column you resized also keeps its width for longer when space is tight.
+- Fixed an issue where narrowing the window made you scroll sideways to see all your columns. The columns and rating stars now shrink to fit, and VapiCore remembers your preferred widths.
+- Fixed an issue where the selected sidebar item looked too bright in dark themes. It now has a more subtle blue highlight.
+
+### Installation notes
+
+If you're upgrading from 0.2.5 or earlier, back up your database first. Once upgraded, it requires VapiCore 0.2.6 or later on every device.
+
+If you use 0.2.2 or 0.2.3, install this update manually once. Flatpak users can also use the VapiCore Flatpak Helper.
+
+The macOS build is experimental. We welcome feedback on Intel and Apple Silicon, especially on FIDO2 and OpenPGP hardware keys.
+
 ## v0.2.6 Beta
 
 ### Important database upgrade

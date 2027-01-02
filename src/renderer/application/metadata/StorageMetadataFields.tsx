@@ -28,7 +28,7 @@ export function StorageMetadataFields(props: {
       id: "name",
       label: props.workflow("ui.table.name"),
       weight: 70,
-      value: (row) => [row.manufacturer, row.name].filter(Boolean).join(" - ")
+      value: (row) => [row.manufacturer, row.name].filter(Boolean).join(" · ")
     },
     {
       id: "position",

@@ -1,5 +1,6 @@
-.label-entry-menu {
-  gap: 6px;
+.anchored-menu.label-entry-menu {
+  gap: 4px;
+  padding-block: 6px;
 }
 .label-entry-menu > :is(input, strong) {
   margin-inline: 8px;
@@ -11,7 +12,7 @@
 .label-entry-menu .ingredient-picker-option {
   align-items: baseline;
   row-gap: 2px;
-  padding-inline: 10px;
+  padding: 4px 8px;
 }
 .label-entry-menu .ingredient-picker-option :is(span, small) {
   overflow: hidden;

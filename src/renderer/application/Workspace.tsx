@@ -148,7 +148,8 @@ export function Workspace(props: {
   const calculator = createCalculatorStore(
     untrack(() => props.bridge),
     store.rows,
-    store.load
+    store.load,
+    () => refreshShopping()
   );
   const baseMix = createBaseMixStore(
     untrack(() => props.bridge),
@@ -192,7 +193,8 @@ export function Workspace(props: {
     <ViewLoadStatus state={state} text={workflow()} source="page-view-load" />
   );
   const formWritePending = () => storageDiscardBlocked() || drawerDiscardBlocked();
-  const mixUnresolved = () => calculator.retryPending() || Boolean(baseMix.pending());
+  const mixUnresolved = () =>
+    calculator.retryPending() || Boolean(calculator.catalog.pending()) || Boolean(baseMix.pending());
   const activity = createWorkspaceActivity({
     runtimeSettings: () => runtimeSettings.active(),
     resets: () => resets.active(),

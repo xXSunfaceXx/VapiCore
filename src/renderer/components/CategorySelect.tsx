@@ -160,10 +160,12 @@ export function CategorySelect(props: CategorySelectProps) {
       return { id, category, label: category ? props.categoryLabel(category) : id };
     })
   );
-  const names = () =>
-    selected()
-      .map((entry) => entry.label)
-      .join(", ");
+  const summary = createMemo(
+    () =>
+      selected()
+        .map((entry) => entry.label)
+        .join(", ") || props.placeholder
+  );
   const close = (restoreFocus = false) => {
     setOpen(false);
     if (restoreFocus && trigger.isConnected) trigger.focus({ preventScroll: true });
@@ -185,11 +187,12 @@ export function CategorySelect(props: CategorySelectProps) {
         class="category-select-trigger"
         aria-labelledby={props.compact ? undefined : id + "-label"}
         aria-label={props.compact ? props.label : undefined}
+        aria-description={props.compact ? summary() : undefined}
         aria-haspopup="dialog"
         aria-expanded={open()}
         aria-controls={open() ? id : undefined}
         disabled={props.disabled}
-        title={names() || props.placeholder}
+        title={summary()}
         onClick={() => setOpen(!open())}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") {
@@ -206,11 +209,17 @@ export function CategorySelect(props: CategorySelectProps) {
         <span class="category-select-value">
           <For each={selected()} fallback={props.placeholder}>
             {(entry) => (
-              <span class="category-select-item" data-selected-category={entry.id}>
-                <Show when={iconSource(entry.category)}>
+              <span
+                class="category-select-item"
+                data-selected-category={entry.id}
+                title={props.compact ? entry.label : undefined}
+              >
+                <Show when={iconSource(entry.category)} fallback={props.compact && "?"}>
                   {(source) => <img class="category-icon" src={source()} alt="" />}
                 </Show>
-                <span>{entry.label}</span>
+                <Show when={!props.compact}>
+                  <span>{entry.label}</span>
+                </Show>
               </span>
             )}
           </For>

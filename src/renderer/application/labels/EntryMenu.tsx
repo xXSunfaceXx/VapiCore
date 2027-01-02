@@ -44,7 +44,7 @@ function EntryChoices(
   }
 ) {
   const [kind, setKind] = createSignal<LabelEntry["kind"]>(
-    untrack(() => props.batches[0]?.kind ?? props.editor.source()?.kind ?? "ingredient")
+    untrack(() => props.batches[0]?.kind ?? props.editor.source()?.kind ?? "recipe")
   );
   const [query, setQuery] = createSignal("");
   const [maker, setMaker] = createSignal("");
@@ -131,6 +131,11 @@ function EntryChoices(
               autocomplete="off"
               maxLength={120}
               disabled={kind() !== "ingredient"}
+              on:pointerdown={(event) => {
+                if (!event.currentTarget.disabled) return;
+                event.preventDefault();
+                event.stopPropagation();
+              }}
               aria-label={props.t("manufacturer")}
               placeholder={props.t("manufacturer")}
               value={maker()}
@@ -293,8 +298,7 @@ export function EntryMenu(props: Props) {
             class="label-entry-menu"
             trigger={trigger}
             mount={props.mount}
-            matchWidth
-            minWidth={480}
+            width={batches().length ? 304 : 428}
             optionSelector=".ingredient-picker-option, .ingredient-picker-clear"
             onClose={close}
           >

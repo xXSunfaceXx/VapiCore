@@ -47,7 +47,7 @@
     "status.bulkDeleteDone": "{{count}} Einträge gelöscht.",
     "ui.shopping.addDialogTitle": "Zutaten/Aromen hinzufügen",
     "ui.shopping.addManufacturerFilterAria": "Hersteller filtern",
-    "ui.shopping.addSearchPlaceholder": "Zutat oder ATF-Aroma suchen",
+    "ui.shopping.addSearchPlaceholder": "Zutat oder ATF Aroma suchen",
     "ui.shopping.restockWindowTitle": "Bestand auffüllen",
     "ui.shopping.restock": "Bestand auffüllen",
     "ui.shopping.applyRestock": "Bestand übernehmen",
@@ -58,7 +58,7 @@
     "status.recipeShoppingNoFlavors": "Dieses Rezept enthält keine gespeicherten Aromen.",
     "ui.shopping.addSourceFilterAria": "Quelle auswählen",
     "ui.shopping.fromStash": "Aus Zutatenliste",
-    "ui.shopping.fromAtf": "Aus ATF-Katalog"
+    "ui.shopping.fromAtf": "Aus ATF Katalog"
   },
   "en": {
     "ui.bulkEdit.ratingAction": "Set stars",

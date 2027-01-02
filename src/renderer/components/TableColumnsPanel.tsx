@@ -90,9 +90,6 @@ export function TableColumnsPanel(props: TableColumnsProps) {
   onCleanup(() => stopPointerDrag?.());
   return (
     <section class="table-columns-panel" ref={panel}>
-      <Show when={props.reorderable !== false}>
-        <p class="panel-help">{props.text("columnSettingsHelp")}</p>
-      </Show>
       <ul>
         <For each={ordered()}>
           {(id, index) => (

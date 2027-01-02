@@ -142,7 +142,7 @@ export function WorkspaceDrawerFooter(props: {
       </Show>
       <Show when={props.panel.kind === "premix-mix"}>
         <button type="submit" form="premix-stock-mix" disabled={props.critical || !props.mixReady}>
-          <Icon name="reset" />
+          <Icon name="remix" />
           {props.workflow("ui.actions.mixFromStock")}
         </button>
       </Show>

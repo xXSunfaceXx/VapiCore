@@ -24,7 +24,7 @@ export function RecipeImportFlavors(props: {
       id: "name",
       label: text("flavors"),
       weight: 100,
-      value: (row) => [row.manufacturer, row.name].filter(Boolean).join(" - ")
+      value: (row) => [row.manufacturer, row.name].filter(Boolean).join(" · ")
     }
   ]);
   return (

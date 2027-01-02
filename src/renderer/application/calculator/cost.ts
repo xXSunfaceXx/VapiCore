@@ -29,7 +29,7 @@ export function calculationCost(
   let overflow = false;
   let quantitiesComplete = true;
   for (const row of rows) {
-    const ingredient = byId.get(row.ingredientId);
+    const ingredient = row.planned ? undefined : byId.get(row.ingredientId);
     if (!ingredient && (row.ml > 0 || (!row.base && row.percent > 0))) {
       quantitiesComplete = false;
       if (row.ingredientId) missingRows++;

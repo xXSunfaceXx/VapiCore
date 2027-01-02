@@ -5,6 +5,7 @@ export { createHardwarePort } from "../database-factor/hardware";
 export { registerProfileIpc } from "./profile-ipc";
 export { TrustedSenderRegistry } from "../trusted-ipc";
 export { attachViewportWindow } from "./viewport";
+export { createMainWindowState } from "./window-state";
 export { createStartupTheme } from "./startup-theme";
 export { registerStartupThemeIpc } from "./startup-theme-ipc";
 export { startupThemeBackground } from "../../shared/application/startup-theme-contract";

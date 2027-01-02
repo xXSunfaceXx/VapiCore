@@ -15,11 +15,11 @@ import {
   catalogResultSchema,
   catalogAddedSchema
 } from "../../shared/application/catalog-contract";
-const manufacturer = (row: AtfCatalogRow) =>
+export const catalogManufacturer = (row: AtfCatalogRow) =>
   normalizeManufacturerIdentityLabel(row.vendor_abbr?.trim() || row.vendor_name?.trim() || "") || "ATF";
 export const catalogRevision = (row: AtfCatalogRow) =>
   createHash("sha256")
-    .update(JSON.stringify([row.flavor_id, row.name, row.slug, manufacturer(row)]))
+    .update(JSON.stringify([row.flavor_id, row.name, row.slug, catalogManufacturer(row)]))
     .digest("hex");
 export function searchCatalog(db: VapiDB, input: unknown) {
   const request = catalogQuerySchema.parse(input);
@@ -44,7 +44,7 @@ export function searchCatalog(db: VapiDB, input: unknown) {
   )
     .filter((row) => manufacturerEnabled(row.vendor_abbr?.trim() || row.vendor_name?.trim() || "", allowed))
     .map((row) => {
-      const vendor = manufacturer(row);
+      const vendor = catalogManufacturer(row);
       const key = canonicalFlavorKey(vendor, row.name);
       const linked = ingredients.get(key);
       return {
@@ -104,7 +104,7 @@ export function addCatalogToShopping(db: VapiDB, input: unknown) {
   return db.runIdempotentMutation("flat-catalog-shopping", command.operationId, command, () => {
     const source = db.getAtfCatalogReference({ id: "atf:" + command.flavorId });
     if (!source || catalogRevision(source) !== command.revision) throw new Error("CATALOG_CHANGED");
-    const vendor = manufacturer(source);
+    const vendor = catalogManufacturer(source);
     const identity = canonicalFlavorKey(vendor, source.name);
     const identities = indexFlavorIdentities(db.listIngredients());
     if (identities.has(identity) && identities.get(identity) === null) throw new Error("CATALOG_AMBIGUOUS");

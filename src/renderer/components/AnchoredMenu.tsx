@@ -10,6 +10,7 @@ export function AnchoredMenu(props: {
   anchor?: HTMLElement;
   mount: () => HTMLElement;
   align?: "left" | "right";
+  width?: number;
   matchWidth?: boolean;
   minWidth?: number;
   preferAbove?: boolean;
@@ -32,7 +33,7 @@ export function AnchoredMenu(props: {
       const width = Math.max(
         0,
         Math.min(
-          props.matchWidth ? Math.max(props.minWidth ?? 280, bounds.width) : 336,
+          props.matchWidth ? Math.max(props.minWidth ?? 280, bounds.width) : (props.width ?? 336),
           window.innerWidth - 16
         )
       );

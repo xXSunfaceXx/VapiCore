@@ -7,7 +7,11 @@ export const calculationFromDraft = (
   ingredients: readonly IngredientRow[],
   newId: string
 ) => {
-  const selected = new Set(calculationRows(draft, ingredients).map((row) => row.ingredientId));
+  const selected = new Set(
+    calculationRows(draft, ingredients)
+      .filter((row) => !row.planned)
+      .map((row) => row.ingredientId)
+  );
   return {
     ...recipeFromDraft(draft, ingredients, newId),
     sourceCompositions: ingredients.filter((ingredient) => selected.has(ingredient.id)).map(calculationSource)

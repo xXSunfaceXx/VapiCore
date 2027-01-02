@@ -38,6 +38,17 @@ const common = {
   fromStock: z.boolean()
 };
 const token = z.string().regex(/^[a-f0-9]{64}$/);
+const missingFlavorSchema = z
+  .object({
+    ingredientId: z.string().min(1).max(260),
+    name: z.string(),
+    manufacturer: z.string(),
+    catalog: z.boolean(),
+    availableMl: nonNegativeNumberSchema.nullable(),
+    shortfallMl: nonNegativeNumberSchema.nullable()
+  })
+  .strict();
+export type MissingFlavor = z.infer<typeof missingFlavorSchema>;
 export const recipeRemixPreviewInputSchema = z.object({ ...common, sources: sourcesSchema }).strict();
 export const recipeRemixPreviewSchema = z
   .object({
@@ -51,6 +62,7 @@ export const recipeRemixPreviewSchema = z
     costComplete: z.boolean(),
     currency: currencySchema,
     canCommit: z.boolean(),
+    missingFlavors: missingFlavorSchema.array().max(5000).optional(),
     components: z
       .array(
         z

@@ -7,7 +7,7 @@
     "ui.translations.ignored": "Nicht verwendbare oder veraltete Einträge: {{count}}.",
     "ui.translations.import": "Sprachdatei importieren",
     "ui.translations.imported": "Die Übersetzung wurde importiert und kann in der Sprachauswahl aktiviert werden.",
-    "ui.translations.invalid": "Die Datei ist keine gültige VapiCore-Übersetzung. Prüfe Format, Sprachcode, Platzhalter und die Größe von höchstens 1 MiB. Mitgelieferte Sprachen dürfen nicht ersetzt werden.",
+    "ui.translations.invalid": "Die Datei ist keine gültige VapiCore Übersetzung. Prüfe Format, Sprachcode, Platzhalter und die Größe von höchstens 1 MiB. Mitgelieferte Sprachen dürfen nicht ersetzt werden.",
     "ui.translations.invalidFiles": "Nicht ladbare Sprachdateien: {{count}}. Bitte eine gültige Datei erneut importieren.",
     "ui.translations.io": "Die Sprachdatei konnte nicht gelesen oder gespeichert werden. Prüfe den Datenordner und die Zugriffsrechte.",
     "ui.translations.limit": "Es können höchstens zehn eigene Übersetzungen gespeichert werden. Entferne zuerst eine nicht benötigte Sprache.",

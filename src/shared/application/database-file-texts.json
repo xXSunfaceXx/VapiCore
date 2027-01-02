@@ -1,6 +1,6 @@
 {
   "de": {
-    "title": "Datenbank-Dateiname",
+    "title": "Datenbank Dateiname",
     "hint": "Der Dateiname wird für alle Betriebssysteme vereinheitlicht. Unterstützte Endungen: .db, .sqlite, .sqlite3.",
     "rename": "Datenbanknamen ändern",
     "confirm": "Datenbank in „{{name}}“ umbenennen? Daten, Passwort und TOTP bleiben erhalten.",
@@ -9,10 +9,10 @@
     "retry": "Erneut versuchen",
     "saved": "Datenbankname geändert.",
     "busy": "Datenbank wird umbenannt …",
-    "invalid": "Bitte einen gültigen Datenbanknamen eingeben. Reservierte Windows-Gerätenamen sind nicht erlaubt.",
+    "invalid": "Bitte einen gültigen Datenbanknamen eingeben. Reservierte Windows Gerätenamen sind nicht erlaubt.",
     "DB_FILE_CHANGED": "Die Dateiauswahl hat sich geändert. Lade den aktuellen Namen erneut.",
     "DB_FILE_CONFLICT": "Eine Datei mit diesem Namen existiert bereits. Wähle einen anderen Namen.",
-    "DB_FILE_UNSAFE": "Die Datenbank-Dateiauswahl ist nicht sicher lesbar. Prüfe die Dateien und Zugriffsrechte.",
+    "DB_FILE_UNSAFE": "Die Datenbank Dateiauswahl ist nicht sicher lesbar. Prüfe die Dateien und Zugriffsrechte.",
     "DB_FILE_RECOVERY": "Die Dateiumbenennung wurde nicht sicher abgeschlossen. Daten sind erhalten. Beende VapiCore und lasse die Dateien prüfen, nicht löschen oder durch eine neue Datenbank ersetzen.",
     "DB_FILE_FAILED": "Der Dateiname konnte nicht geändert werden.",
     "pending": "Das Ergebnis ist noch nicht bestätigt. Wiederhole denselben Auftrag, bevor du weiterarbeitest."

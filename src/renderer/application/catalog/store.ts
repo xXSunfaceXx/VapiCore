@@ -4,6 +4,7 @@ import type { ProfileBridge, ProfileErrorCode } from "../../../shared/applicatio
 import type {
   CatalogQuery,
   CatalogResult,
+  CatalogTarget,
   CatalogCandidate,
   CatalogAdd
 } from "../../../shared/application/catalog-contract";
@@ -173,6 +174,12 @@ export function createCatalogStore(bridge: ProfileBridge, refreshShopping: () =>
       )
     );
   };
+  // Saved recipes keep a verified ATF reference after their picker has closed.
+  const addPlanned = async ({ flavorId, revision }: CatalogTarget) => {
+    if (disposed || blocked()) return;
+    setResult(null);
+    await write.runAction(() => execute({ operationId: crypto.randomUUID(), flavorId, revision }));
+  };
   const canDrop = (event: DragEvent) =>
     active &&
     !blocked() &&
@@ -241,6 +248,12 @@ export function createCatalogStore(bridge: ProfileBridge, refreshShopping: () =>
       }
     },
     add,
+    addPlanned,
+    clearResult: () => {
+      if (blocked()) return;
+      setResult(null);
+      write.clearError();
+    },
     retry: () =>
       write.runAction(async () => {
         if (pending()) await execute(pending()!);

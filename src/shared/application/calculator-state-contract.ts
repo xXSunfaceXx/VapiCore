@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { catalogEntryId } from "./catalog-contract";
+import { plannedFlavorSchema } from "./planned-flavor";
 import { PG_DENSITY_G_PER_ML, VG_DENSITY_G_PER_ML } from "../constants";
 import { recipeRowSchema, withoutProductionBatches } from "../contracts/recipe-records";
 import { PURE_NICOTINE_DENSITY_G_ML } from "../domain/mixing/ingredient-density";
@@ -74,10 +76,14 @@ export const calculatorDraftSchema = z
       .object({
         id: z.string().min(1).max(260),
         aromaId: z.string().max(260),
+        planned: plannedFlavorSchema.optional(),
         percent: draftNumber,
         kind: z.enum(["Flavor", "Nicotine", "PG", "VG", "Other"])
       })
       .strict()
+      .refine(
+        (line) => !line.planned || (line.kind === "Flavor" && line.aromaId === catalogEntryId(line.planned))
+      )
       .array()
       .max(2048)
       .refine((lines) => new Set(lines.map((line) => line.id)).size === lines.length),

@@ -318,11 +318,11 @@ h2 {
   --nav-width: 224px;
   --nav-collapsed-width: 60px;
   --nav-button: #303030;
-  --nav-active: #89a9c2;
+  --nav-active: rgb(140 170 195 / 60%);
   --nav-button-border: var(--line);
   --nav-active-border: #bbd1e1;
   --nav-button-text: var(--text);
-  --nav-active-text: #102233;
+  --nav-active-text: #fff;
   --nav-button-hover: #38546d;
   --nav-hover-border: #819fb9;
   --nav-hover-text: #eff5fa;
@@ -474,7 +474,7 @@ h2 {
   width: var(--nav-collapsed-width);
 }
 .app-shell[data-theme="dark"] .navigation.is-collapsed {
-  --nav-active: #778fa3;
+  --nav-active: rgb(140 170 195 / 50%);
   --nav-button-hover: #304354;
 }
 .navigation-heading {
@@ -1338,7 +1338,6 @@ h2 {
   margin-bottom: 8px;
   margin-inline: 10px;
 }
-.table-columns-menu .panel-help,
 .table-columns-menu .table-columns-panel li {
   padding-inline: 10px;
 }
@@ -1358,17 +1357,7 @@ h2 {
   height: 14px;
 }
 .table-columns-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
   min-width: 0;
-}
-.panel-help {
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
 }
 .table-columns-panel ul {
   width: 100%;

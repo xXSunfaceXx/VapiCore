@@ -10,9 +10,9 @@
     "default": "Standardordner",
     "argument": "Startparameter",
     "environment": "Umgebungsvariable",
-    "portable-package": "Portable-Anwendung",
-    "portable-flag": "Portable-Modus",
-    "portable-marker": "Portable-Markierung",
+    "portable-package": "Portable Anwendung",
+    "portable-flag": "Portable Modus",
+    "portable-marker": "Portable Markierung",
     "portableHint": "VapiCore vor dem Trennen des Datenträgers vollständig beenden.",
     "failed": "Der Datenordner ist nicht verfügbar. Prüfe den Datenträger und die Zugriffsrechte. Es wird kein anderes Profil geöffnet.",
     "retry": "Erneut prüfen",
@@ -31,13 +31,13 @@
     "changed": "Die Ordnerauswahl hat sich geändert. Wähle den Ordner erneut.",
     "pending": "Der Wechsel ist noch nicht bestätigt. Wiederhole denselben Auftrag, erst danach weiterarbeiten.",
     "restartFailed": "Der Neustart konnte nicht abgeschlossen werden. Prüfe den Datenträger und versuche es erneut. Nicht in einem anderen Profil weiterarbeiten.",
-    "switchFailed": "Der Ordner konnte nicht ausgewählt werden. Wähle einen leeren Ordner oder einen gültigen VapiCore-Datenordner. Die bisherigen Daten bleiben erhalten.",
+    "switchFailed": "Der Ordner konnte nicht ausgewählt werden. Wähle einen leeren Ordner oder einen gültigen VapiCore Datenordner. Die bisherigen Daten bleiben erhalten.",
     "copy": "Kopieren",
     "copied": "Pfad kopiert.",
     "copyFailed": "Der Pfad konnte nicht kopiert werden.",
     "chooseDatabase": "Datenbank wählen",
     "confirmDatabase": "Datenbank „{{name}}“ öffnen? Beim Neustart gehen ungespeicherte Eingaben in allen Fenstern verloren. Geschützte Datenbanken musst du erneut entsperren.",
-    "databaseProfileRequired": "Wähle die Datenbank im Profilordner eines VapiCore-Datenordners. Einzelne Datenbankdateien kannst du beim Einrichten eines neuen Datenordners übernehmen."
+    "databaseProfileRequired": "Wähle die Datenbank im Profilordner eines VapiCore Datenordners. Einzelne Datenbankdateien kannst du beim Einrichten eines neuen Datenordners übernehmen."
   },
   "en": {
     "missingDirectory": "Please select your database location again.",

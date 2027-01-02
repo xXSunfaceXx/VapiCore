@@ -2,6 +2,7 @@ import type { CurrencyCode } from "../../shared/currency";
 import { validateOutputPackage } from "./output-package-service";
 import { validateRecipeIngredientMode } from "./recipe-mode-validation";
 import { validateRecipeSources } from "./recipe-source-validation";
+import { calculationSourceDetail } from "./planned-recipe";
 import { assertRecipeNameAvailable } from "./recipe-name";
 import { encodeUserError } from "../../shared/user-error";
 import type { VapiDB } from "../db";
@@ -35,7 +36,7 @@ export const saveCalculation = (
     if (command.intent === "produce-premix" && (!command.recipe.is_premix || !command.fromStock))
       throw new Error(encodeUserError({ code: "MIX_INVALID" }));
     assertRecipeNameAvailable(database, command.recipe);
-    const sources = validateRecipeSources(database, command);
+    const sources = validateRecipeSources(database, calculationSourceDetail(database, command));
     if (!calculationSourcesMatch(sources, command.sourceCompositions))
       throw new Error("RECIPE_COMPOSITION_CHANGED");
     validateRecipeIngredientMode(database, command);

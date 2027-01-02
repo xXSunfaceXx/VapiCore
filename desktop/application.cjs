@@ -63,6 +63,9 @@ try {
 const rendererDirectory = path.join(__dirname, "../dist/renderer");
 const documentUrl = pathToFileURL(path.join(rendererDirectory, "index.html")).href;
 let window = null;
+let mainWindowState = null;
+let mainWindowReady = false;
+let savingWindow = Promise.resolve();
 let service = null;
 let disposeIpc = null;
 let disposeStartupTheme = null;
@@ -98,6 +101,11 @@ const shutdown = createShutdown({
     autoLock?.dispose();
     powerMonitor.removeListener("resume", resumeAutoLock);
     lockGuard?.dispose();
+    if (mainWindowReady && mainWindowState && window) {
+      savingWindow = mainWindowState.save(window).catch(() => {
+        service?.recordDiagnostic("WARN", "window:size-save-failed");
+      });
+    }
     for (const target of BrowserWindow.getAllWindows()) if (!target.isDestroyed()) target.destroy();
   },
   cleanup: async () => {
@@ -113,6 +121,7 @@ const shutdown = createShutdown({
       disposeStartupTheme?.();
       workspaceWindows?.dispose();
       updateInstallation?.dispose();
+      await savingWindow;
       if (restartRequested) {
         await selection.verify();
         if (prepareImageRelaunch) pendingImageRelaunch = prepareImageRelaunch();
@@ -182,6 +191,8 @@ else {
       const { createProfileService, registerProfileIpc, TrustedSenderRegistry } = core;
       await location.verify();
       const startupTheme = core.createStartupTheme(location.runtimePaths.userData);
+      if (!location.missingDirectory && !location.recovery?.pending)
+        mainWindowState = core.createMainWindowState(location.runtimePaths.userData);
       const updateInput = {
         isPackaged: app.isPackaged,
         defaultApp: process.defaultApp,
@@ -477,11 +488,12 @@ else {
           (location.missingDirectory ||
             location.recovery?.pending ||
             !core.inspectProfileLocation(location.info, { allowMissingDatabase: true }).profileCreated);
+        const initial = page === null ? mainWindowState?.initial(area, setup) : null;
         const current = new BrowserWindow({
           title: "VapiCore",
           icon: windowIcon(),
-          width: Math.min(1280, area.width),
-          height: Math.min(setup ? 1000 : 800, area.height),
+          width: initial?.width ?? Math.min(1280, area.width),
+          height: initial?.height ?? Math.min(setup ? 1000 : 800, area.height),
           minWidth: Math.min(320, area.width),
           minHeight: Math.min(240, area.height),
           hasShadow: false,
@@ -553,7 +565,12 @@ else {
             service.stopExchangeOperations();
           }
         });
-        current.once("ready-to-show", () => current.show());
+        current.once("ready-to-show", () => {
+          if (current.isDestroyed()) return;
+          if (initial?.maximized) current.maximize();
+          current.show();
+          if (page === null) mainWindowReady = true;
+        });
         return current;
       };
       workspaceWindows = core.createWorkspaceWindows({

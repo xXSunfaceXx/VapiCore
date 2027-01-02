@@ -35,6 +35,7 @@ export const iconPaths = {
   columns: "original/overview.svg",
   density: "original/sort.svg",
   reset: "actions/reset.svg",
+  remix: "actions/context-remix.svg",
   import: "actions/import.svg",
   export: "actions/export.svg",
   exportQr: "actions/context-qr-export.svg",
@@ -102,6 +103,7 @@ export function BackArrow() {
 }
 
 export const contextIconPaths: Partial<Record<IconName, string>> = {
+  tabLabels: "actions/context-create-label.svg",
   aromaMap: "actions/context-aroma-map.svg",
   storage: "actions/context-storage.svg",
   calculator: "actions/context-calculator.svg",

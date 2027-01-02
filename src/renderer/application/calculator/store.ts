@@ -1,4 +1,7 @@
 import { createLibraryList } from "./library-list";
+import { createCatalogStore } from "../catalog/store";
+import { catalogEntryId, type CatalogRow } from "../../../shared/application/catalog-contract";
+import { ownedPlannedFlavor, type PlannedFlavor } from "../../../shared/application/planned-flavor";
 import { createRecipeCostIndex } from "./recipe-cost-index";
 import { ingredientKindsFor } from "./ingredient-selection";
 import { calculationFromDraft } from "./command";
@@ -35,8 +38,10 @@ type LibraryPage = "recipes" | "premixes" | "liquids";
 export function createCalculatorStore(
   bridge: ProfileBridge,
   ingredients: () => readonly IngredientRow[],
-  refreshIngredients: () => Promise<unknown>
+  refreshIngredients: () => Promise<unknown>,
+  refreshShopping: () => Promise<void> = async () => {}
 ) {
+  const catalog = createCatalogStore(bridge, refreshShopping);
   const persistence = createDraftPersistence(bridge);
   const [defaults, setDefaults] = createSignal(defaultCalculatorDefaults());
   const [defaultsReady, setDefaultsReady] = createSignal(false);
@@ -91,7 +96,8 @@ export function createCalculatorStore(
     draft().input.addToPremixStock ? calculationShortages(draft(), ingredients(), rows()) : []
   );
   let retry: { signature: string; command: CalculationSave } | null = null;
-  const editingLocked = () => !persistence.ready() || operation.busy() || retryPending();
+  const editingLocked = () => !persistence.ready() || operation.busy() || retryPending() || catalog.blocked();
+  const planning = createMemo(() => draft().lines.some((line) => line.planned));
   const producing = () =>
     Boolean(
       draft().input.addToPremixStock ||
@@ -122,12 +128,14 @@ export function createCalculatorStore(
   };
   const update = (next: CalculatorDraft) => {
     if (editingLocked()) return;
+    catalog.clearResult();
     setDraft(next);
     persistence.update(next, dirty());
     setSaved(false);
     operation.clearError();
   };
   const installDraft = (next: CalculatorDraft) => {
+    catalog.clearResult();
     setCompositionChanged(false);
     setCleanDraft(next);
     persistence.update(next, false);
@@ -208,6 +216,8 @@ export function createCalculatorStore(
     setCompositionChanged(true);
   };
   return {
+    catalog,
+    planning,
     invalidateComposition,
     persistence,
     defaults,
@@ -260,6 +270,51 @@ export function createCalculatorStore(
     attempted,
     saved,
     confirmReplace,
+    pickCatalog: (row: CalculationRow, entry: CatalogRow) => {
+      const current = draft();
+      const line = current.lines.find((candidate) => candidate.id === row.id);
+      if (
+        editingLocked() ||
+        confirmReplace() ||
+        current.input.isPreMix ||
+        row.base ||
+        !line ||
+        line.kind !== row.kind ||
+        line.aromaId !== row.ingredientId ||
+        !ingredientKindsFor(row, current.input).includes("Flavor")
+      )
+        return;
+      const { flavorId, revision, manufacturer, name } = entry;
+      const plan: PlannedFlavor = { flavorId, revision, manufacturer, name };
+      const owned = ownedPlannedFlavor(plan, ingredients());
+      if (entry.owned && !owned) {
+        void operation.runAction(async () => {
+          throw new ApplicationError("CATALOG_AMBIGUOUS");
+        });
+        return;
+      }
+      update({
+        ...current,
+        startSteeping: owned ? current.startSteeping : false,
+        input: owned ? current.input : { ...current.input, addToPremixStock: false },
+        lines: current.lines.map((item) =>
+          item.id === line.id
+            ? {
+                ...item,
+                aromaId: owned?.id ?? catalogEntryId(plan),
+                kind: "Flavor",
+                planned: owned ? undefined : plan
+              }
+            : item
+        )
+      });
+    },
+    addPlanned: (id: string) => {
+      const plan = draft().lines.find((line) => line.id === id)?.planned;
+      if (editingLocked() || confirmReplace() || !plan) return;
+      setSaved(false);
+      return catalog.addPlanned(plan);
+    },
     pick: (row: CalculationRow, choice: IngredientRow | null) => {
       const active = rows().find((candidate) => candidate.id === row.id);
       const ingredient = choice ? ingredients().find((candidate) => candidate.id === choice.id) : null;
@@ -298,12 +353,17 @@ export function createCalculatorStore(
           ...current,
           lines: current.lines.map((line) =>
             line.id === row.id
-              ? { ...line, aromaId: ingredient?.id ?? "", kind: ingredient?.kind ?? line.kind }
+              ? {
+                  ...line,
+                  aromaId: ingredient?.id ?? "",
+                  kind: ingredient?.kind ?? line.kind,
+                  planned: undefined
+                }
               : line
           )
         });
     },
-    busy: operation.busy,
+    busy: () => operation.busy() || catalog.busy(),
     error: (page?: LibraryPage) =>
       operation.error() ??
       listFor(page).error() ??

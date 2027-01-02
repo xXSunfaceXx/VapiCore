@@ -41,5 +41,8 @@ export const normalizeManufacturerGroupLabel = (valueRaw: string): string => {
 
 export const normalizeManufacturerLabel = normalizeManufacturerGroupLabel;
 
+export const ingredientLabel = (row: { manufacturer: string; name: string }) =>
+  [normalizeManufacturerLabel(row.manufacturer), row.name].filter(Boolean).join(" · ");
+
 export const normalizeManufacturerFilterKey = (valueRaw: string): string =>
   normalizeManufacturerGroupLabel(valueRaw).toLowerCase();

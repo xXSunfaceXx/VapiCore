@@ -618,7 +618,7 @@ export function LibraryPage(props: {
               ...(props.page === "recipes"
                 ? [
                     {
-                      icon: "reset" as const,
+                      icon: "remix" as const,
                       label: props.workflow(
                         props.store.context()?.inventoryAutomationEnabled
                           ? "ui.actions.restartSteeping"
@@ -631,7 +631,7 @@ export function LibraryPage(props: {
               ...(props.page === "premixes"
                 ? [
                     {
-                      icon: "reset" as const,
+                      icon: "remix" as const,
                       label: props.workflow("ui.actions.mixFromStock"),
                       run: () => props.onMixPremix(row.id)
                     }

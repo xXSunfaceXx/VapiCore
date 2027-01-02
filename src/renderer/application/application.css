@@ -550,7 +550,25 @@ label.check-field {
   overflow: hidden;
 }
 .data-table[data-content-sized] :is(th, td)[data-column-id] {
-  padding-inline: 3px;
+  padding-inline: min(3px, 0.3cqw);
+}
+.data-table[data-content-sized]
+  td:is([data-column-id$="Pct"], [data-column-id="atfAverage"], [data-column-id="nic"]) {
+  padding-inline: 1px;
+}
+@container (max-width: 900px) {
+  .data-table[data-content-sized] .storage-badge {
+    font-size: 0.9em;
+    padding-inline: 1px;
+  }
+}
+.data-table[data-content-sized] :is(.category-cell, .category-icons) {
+  display: flex;
+  justify-content: center;
+  gap: min(3px, 0.25cqw);
+}
+.data-table[data-content-sized] :is(.category-cell, .category-icons) img {
+  min-width: 0;
 }
 .data-table[data-content-sized] .star-rating {
   display: inline-grid;
@@ -1003,6 +1021,52 @@ label.check-field {
   white-space: nowrap;
   margin-left: 4px;
 }
+.calculator-picker-cell:has(.calculator-add-shopping) {
+  position: relative;
+  anchor-scope: --catalog-label;
+}
+.calculator-picker.has-planned-flavor {
+  container-type: inline-size;
+}
+.calculator-picker.has-planned-flavor .calculator-picker-value {
+  anchor-name: --catalog-label;
+  margin-inline-end: 20px;
+}
+.calculator-picker.has-planned-flavor .calculator-picker-stock {
+  font-size: 0.9em;
+}
+@container (width < 240px) {
+  .calculator-picker.has-planned-flavor .calculator-picker-stock {
+    font-size: 0;
+  }
+  .calculator-picker.has-planned-flavor .calculator-picker-stock::after {
+    content: " · ATF";
+    font-size: 0.75rem;
+  }
+}
+.calculator-picker-cell .calculator-add-shopping {
+  position: absolute;
+  position-anchor: --catalog-label;
+  left: calc(anchor(right) + 3px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #824dc4;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+.calculator-picker-cell .calculator-add-shopping:enabled:hover {
+  background: #6634a6;
+}
 .ingredient-picker-strength {
   flex: none;
   max-width: 40%;
@@ -1205,17 +1269,27 @@ label.check-field {
   width: 100%;
   font-size: 12px;
 }
+.recipe-missing-flavors,
 .premix-mix-requirements {
   min-width: 0;
   flex: none;
 }
+.recipe-missing-flavors h3,
 .premix-mix-requirements h3 {
   text-align: center;
   margin: 0 0 8px;
 }
+.recipe-missing-flavors .table-scroll,
 .premix-mix-requirements .table-scroll {
   overflow: auto;
   flex: none;
+}
+.recipe-missing-flavors .table-scroll {
+  max-height: 28vh;
+}
+.recipe-missing-flavors .data-table td .cell-value {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .premix-mix-summary {
   margin: 8px 0 0;
@@ -1241,6 +1315,25 @@ label.check-field {
   flex: none;
   align-items: center;
   gap: 6px;
+}
+.calculator-ingredient-picker.has-source {
+  container-type: inline-size;
+}
+.calculator-ingredient-picker.has-source .ingredient-picker-tools {
+  grid-template-columns: minmax(0, 1fr) clamp(6.6em, 20%, 8.6em) clamp(7.7em, 24%, 10.3em) clamp(
+      8.9em,
+      27%,
+      11.2em
+    );
+}
+@container (width < 480px) {
+  .calculator-ingredient-picker.has-source .ingredient-picker-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ingredient-picker-retry {
+  display: block;
+  margin-inline: auto;
 }
 .ingredient-picker-tools :is(input, select) {
   width: 100%;
@@ -1638,11 +1731,22 @@ label.check-field {
 }
 .ingredient-picker-list
   > li:nth-child(even)
-  > .ingredient-picker-option:not([aria-pressed="true"]):not(:hover):not(:focus-visible),
+  > .ingredient-picker-option:not(.is-owned):not([aria-pressed="true"]):not(:hover):not(:focus-visible),
 .recipe-picker-list
   > li:nth-child(even)
   > .recipe-picker-option:not([aria-pressed="true"]):not(:hover):not(:focus-visible) {
   background: var(--stripe);
+}
+.ingredient-picker-option.is-owned {
+  background: var(--shopping-owned);
+}
+.ingredient-picker-option.is-owned:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--hover) 20%, transparent),
+      color-mix(in srgb, var(--hover) 20%, transparent)
+    ),
+    var(--shopping-owned);
 }
 .ingredient-single-field {
   width: calc((100% - 10px) / 2);

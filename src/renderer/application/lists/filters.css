@@ -40,6 +40,19 @@
   min-height: var(--control-height, 30px);
 }
 
+.list-category-filter .category-select-value:has(.category-select-item) {
+  gap: 3px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  max-height: 18px;
+}
+
+.list-category-filter .category-select-item {
+  width: 18px;
+  height: 18px;
+  justify-content: center;
+}
+
 select.manufacturer-filter option {
   text-align: left;
   justify-content: flex-start;

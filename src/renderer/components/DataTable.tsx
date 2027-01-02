@@ -70,7 +70,8 @@ type DataTableProps<Row> = {
 
 export function DataTable<Row>(props: DataTableProps<Row>) {
   const [localLayout, setLocalLayout] = createSignal(emptyTableLayout());
-  const layout = () => props.layout ?? localLayout();
+  const [resizePreview, setResizePreview] = createSignal<TableLayout>();
+  const layout = () => resizePreview() ?? props.layout ?? localLayout();
   const updateLayout = (next: TableLayout) => {
     if (props.onLayout) props.onLayout(next, props.tableKey);
     else setLocalLayout(next);
@@ -268,15 +269,16 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
     const start = event.clientX;
     let delta = 0;
     let frame = 0;
-    const apply = () => {
+    const resized = () => resizeColumn(column, initial, pixels, delta, budget, available);
+    const preview = () => {
       frame = 0;
-      applyLayout(resizeColumn(column, initial, pixels, delta, budget, available));
+      setResizePreview(resized());
     };
     const movePointer = (next: PointerEvent) => {
       if (next.pointerId !== pointerId) return;
       next.preventDefault();
       delta = next.clientX - start;
-      if (!frame) frame = requestAnimationFrame(apply);
+      if (!frame) frame = requestAnimationFrame(preview);
     };
     const endPointer = (next: PointerEvent) => {
       if (next.pointerId !== pointerId) return;
@@ -293,8 +295,8 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
       window.removeEventListener("pointercancel", cancelPointer);
       window.removeEventListener("blur", cancel);
       if (frame) cancelAnimationFrame(frame);
-      if (cancelled) applyLayout(initial);
-      else apply();
+      if (!cancelled && delta !== 0) applyLayout(resized());
+      setResizePreview(undefined);
       suppressSortUntil = performance.now() + 150;
       setResizing(null);
       stopResize = undefined;
@@ -361,10 +363,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
         data-resized={customized() || undefined}
         style={
           tableWidth()
-            ? {
-                width: tableWidth(),
-                "min-width": contentBudget() ? `${contentBudget()!.minimum + selectionWidth()}px` : undefined
-              }
+            ? { width: tableWidth() }
             : reportDrawerSize && !props.fixedWidths && !props.fitColumnHeaders
               ? { "min-width": `${drawerTableWidth() ?? 0}px` }
               : props.fitColumnHeaders
@@ -477,7 +476,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                       class="column-resize"
                       role="separator"
                       aria-orientation="vertical"
-                      aria-valuemin={column.minWidth ?? 28}
+                      aria-valuemin={contentBudget() ? 28 : (column.minWidth ?? 28)}
                       aria-valuemax={4096}
                       aria-valuenow={savedWidth(column, layout()) ?? column.preferredWidth}
                       onFocus={(event) => {

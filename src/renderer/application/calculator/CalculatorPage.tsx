@@ -5,6 +5,7 @@ import { RichNoteEditor } from "../../components/RichNote";
 import { formatCalculation, formatDecimal, formatMass, formatVolume } from "../../format-number";
 import { DecimalInput } from "../../components/DecimalInput";
 import { typeColorStyle } from "../colors/presentation";
+import { functionColors } from "../../../shared/application/function-colors-contract";
 import type { CategoryRecord } from "../../../shared/category-catalog";
 import { CategorySelect } from "../../components/CategorySelect";
 import { categoryLabel } from "../categories";
@@ -32,6 +33,9 @@ import { actualCarrier, emptyCalculatorLine, type CalculationRow } from "./model
 import { createCalculatorRowOrder } from "./row-order";
 import { RecipeDropdown } from "./RecipeDropdown";
 import { IngredientDropdown } from "./IngredientDropdown";
+import { ingredientLabel } from "./manufacturer";
+import { CatalogWriteStatus } from "../catalog/CatalogStatus";
+import { isStashedIngredient } from "../ingredients/model";
 
 export function CalculatorPage(props: {
   store: CalculatorStore;
@@ -51,7 +55,10 @@ export function CalculatorPage(props: {
 }) {
   const draft = () => props.store.draft();
   const massUnit = () => props.preferences.massUnit ?? DEFAULT_MASS_UNIT;
-  const disabled = () => !props.store.persistence.ready() || props.store.retryPending();
+  const disabled = () =>
+    !props.store.persistence.ready() || props.store.retryPending() || props.store.catalog.blocked();
+  const planHint = () => (props.store.planning() ? props.workflow("calculatorPlanOnly") : undefined);
+  const ownIngredients = createMemo(() => props.ingredients.filter(isStashedIngredient));
   const input = createMemo(() => draft().input);
   const nicotineTargetInactive = () =>
     input().nicBaseOnlyMode || (input().isPreMix && !input().allowNicInPreMix);
@@ -183,16 +190,20 @@ export function CalculatorPage(props: {
       weight: 38,
       minWidth: 160,
       value: (row) => {
-        const ingredient = ingredientsById().get(row.ingredientId);
-        return ingredient
-          ? `${ingredient.manufacturer} · ${ingredient.name}`
-          : props.workflow("ui.actions.selectIngredient");
+        const ingredient = row.planned ?? ingredientsById().get(row.ingredientId);
+        return ingredient ? ingredientLabel(ingredient) : props.workflow("ui.actions.selectIngredient");
       },
       content: (row) => (
         <div class="calculator-picker-cell">
           <IngredientDropdown
-            rows={props.ingredients}
+            rows={ownIngredients()}
             target={row}
+            catalog={!row.base && !input().isPreMix ? props.store.catalog : undefined}
+            highlightOwned={functionColors(props.preferences).shoppingOwnedHighlightEnabled}
+            onCatalogSelect={(entry) => props.store.pickCatalog(row, entry)}
+            planned={row.planned}
+            onAddPlanned={() => void props.store.addPlanned(row.id)}
+            addingPlanned={props.store.catalog.blocked()}
             showNicotineStrength
             mode={input()}
             language={props.preferences.language}
@@ -410,13 +421,13 @@ export function CalculatorPage(props: {
           </fieldset>
           <fieldset class="form-frame">
             <legend>{props.workflow("ui.recipe.premixTitle")}</legend>
-            <label class="check-field">
+            <label class="check-field" title={planHint()}>
               <input
                 name="calc-premix"
                 type="checkbox"
                 role="switch"
                 checked={input().isPreMix}
-                disabled={disabled()}
+                disabled={disabled() || props.store.planning()}
                 onChange={(event) =>
                   props.store.update({
                     ...draft(),
@@ -447,13 +458,13 @@ export function CalculatorPage(props: {
           <fieldset class="form-frame">
             <legend>{props.workflow("ui.recipe.stockPanelLabel")}</legend>
             <Show when={!props.store.context()?.inventoryAutomationEnabled}>
-              <label class="check-field">
+              <label class="check-field" title={planHint()}>
                 <input
                   name="calc-steeping"
                   type="checkbox"
                   role="switch"
                   checked={draft().startSteeping}
-                  disabled={disabled() || input().isPreMix}
+                  disabled={disabled() || input().isPreMix || props.store.planning()}
                   onChange={(event) =>
                     props.store.update({ ...draft(), startSteeping: event.currentTarget.checked })
                   }
@@ -461,14 +472,14 @@ export function CalculatorPage(props: {
                 <span>{props.workflow("ui.recipe.mixRecipeLabel")}</span>
               </label>
             </Show>
-            <label class="check-field">
+            <label class="check-field" title={planHint()}>
               <input
                 name="calc-stock"
                 aria-invalid={invalid("premix-production") || undefined}
                 type="checkbox"
                 role="switch"
                 checked={input().addToPremixStock}
-                disabled={disabled()}
+                disabled={disabled() || props.store.planning()}
                 onChange={(event) => updateInput({ addToPremixStock: event.currentTarget.checked })}
               />
               <span>
@@ -834,6 +845,12 @@ export function CalculatorPage(props: {
           {props.workflow("calculatorPriceUnavailable")}
         </StatusMessage>
       </Show>
+      <Show when={props.store.planning() && !props.store.saved() && !props.store.catalog.result()}>
+        <StatusMessage level="info" source="calculator-planning">
+          {planHint()} {props.workflow("calculatorPlanEstimate")}
+        </StatusMessage>
+      </Show>
+      <CatalogWriteStatus store={props.store.catalog} text={props.workflow} />
       <Show when={props.store.saved() && !props.store.error() && !props.productionOpen}>
         <StatusMessage level="success" source="calculator-save">
           {props.workflow("saved")}

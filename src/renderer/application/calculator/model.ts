@@ -3,9 +3,17 @@ import {
   type CalculatorDefaults
 } from "../../../shared/application/calculator-state-contract";
 import type { IngredientRow, RecipeDetail, RecipeRow } from "../../../shared/types";
+import { catalogEntryId } from "../../../shared/application/catalog-contract";
+import {
+  indexOwnedPlannedFlavors,
+  readPlannedFlavor,
+  type PlannedFlavor
+} from "../../../shared/application/planned-flavor";
 import {
   calculateMixCarrierTotals,
+  PG_DENSITY_G_PER_ML,
   type CalcResult,
+  type MixIngredient,
   type RecipeInput,
   type RecipeLine
 } from "../../../shared/domain/mixing/calculate-mix";
@@ -14,8 +22,9 @@ import { findRecipeMixStockShortages } from "../../../shared/domain/inventory/re
 import { defaultNicotineSolutionDensity } from "../../../shared/domain/mixing/ingredient-density";
 import { purchasedRecipeIngredients } from "./recipe-ingredients";
 import { recipeDetails } from "./recipe-details";
+import { ingredientLabel } from "./manufacturer";
 
-export type CalculatorLine = RecipeLine & { kind: IngredientRow["kind"] };
+export type CalculatorLine = RecipeLine & { kind: IngredientRow["kind"]; planned?: PlannedFlavor };
 export type CalculatorDraft = {
   source: RecipeRow | null;
   name: string;
@@ -76,12 +85,26 @@ const payloadOf = (recipe: RecipeRow | null): Record<string, unknown> => {
     return {};
   }
 };
+// The catalogue provides no measured density. Match the default PG carrier used on purchase.
+const catalogComposition: MixIngredient = {
+  kind: "Flavor",
+  carrier: "PG",
+  pg_pct: 100,
+  vg_pct: 0,
+  density_g_ml: PG_DENSITY_G_PER_ML,
+  nic_strength_mg_ml: null
+};
 export const calculationFor = (
   { input, lines }: Pick<CalculatorDraft, "input" | "lines">,
   ingredients: readonly IngredientRow[]
 ): CalcResult => {
-  const byId = Object.fromEntries(ingredients.map((ingredient) => [ingredient.id, ingredient]));
+  const byId: Record<string, MixIngredient> = Object.fromEntries(
+    ingredients.map((ingredient) => [ingredient.id, ingredient])
+  );
   const active = input.isPreMix ? lines.filter((line) => line.kind === "Flavor") : lines;
+  for (const line of active) {
+    if (line.planned) byId[catalogEntryId(line.planned)] = catalogComposition;
+  }
   return calculateMixPreview(byId, active, input);
 };
 
@@ -93,6 +116,7 @@ function activeNicotineId(input: RecipeInput, byId: ReadonlyMap<string, Ingredie
 
 export type CalculationRow = {
   id: string;
+  planned?: PlannedFlavor;
   kind: IngredientRow["kind"];
   ingredientId: string;
   name: string;
@@ -188,20 +212,21 @@ export const calculationRows = (
   let savedNames: Map<string, string> | undefined;
   for (const line of draft.lines) {
     if (draft.input.isPreMix && line.kind !== "Flavor") continue;
-    const ingredient = byId.get(line.aromaId);
-    if (!ingredient && line.aromaId && draft.source && !savedNames) {
+    const ingredient = line.planned ? undefined : byId.get(line.aromaId);
+    if (!line.planned && !ingredient && line.aromaId && draft.source && !savedNames) {
       const saved = recipeDetails({ recipe: draft.source, lines: [] }, []);
       savedNames = new Map(
         saved.rows
           .filter((row) => row.name && row.name !== row.ingredientId)
-          .map((row) => [row.ingredientId, [row.manufacturer, row.name].filter(Boolean).join(" - ")])
+          .map((row) => [row.ingredientId, ingredientLabel(row)])
       );
     }
     const amount = result.lines[line.id];
     rows.push({
       id: line.id,
       ingredientId: line.aromaId,
-      name: ingredient?.name ?? savedNames?.get(line.aromaId) ?? "",
+      planned: line.planned,
+      name: line.planned?.name ?? ingredient?.name ?? savedNames?.get(line.aromaId) ?? "",
       kind: ingredient?.kind ?? line.kind,
       percent: line.percent,
       ml: amount?.ml ?? 0,
@@ -209,7 +234,7 @@ export const calculationRows = (
       pg: amount?.pgPct ?? 0,
       vg: amount?.vgPct ?? 0,
       nicotine: amount?.nicMgPerMl ?? 0,
-      aroma: ingredient?.kind === "Flavor" ? line.percent : 0
+      aroma: line.planned || ingredient?.kind === "Flavor" ? line.percent : 0
     });
   }
   return rows;
@@ -253,6 +278,12 @@ export const draftFromRecipe = (
   const recipe = detail.recipe;
   const payload = payloadOf(recipe);
   const purchased = purchasedRecipeIngredients(detail, ingredients);
+  const plans = new Map<string, PlannedFlavor>();
+  for (const stored of Array.isArray(payload.lines) ? payload.lines : []) {
+    const plan = readPlannedFlavor(stored);
+    if (plan) plans.set(catalogEntryId(plan), plan);
+  }
+  const resolvePlan = plans.size ? indexOwnedPlannedFlavors(ingredients) : undefined;
   const target = (payload.target ?? {}) as Record<string, unknown>;
   const density = (key: string) =>
     typeof target[key] === "number" && Number.isFinite(target[key]) && target[key] > 0
@@ -290,12 +321,19 @@ export const draftFromRecipe = (
       selectedVgIngredientId: selected("selectedVgIngredientId"),
       addToPremixStock: false
     },
-    lines: detail.lines.map((line) => ({
-      id: crypto.randomUUID(),
-      aromaId: purchased.get(line.ingredient_id) ?? line.ingredient_id,
-      percent: line.percent,
-      kind: ingredients.find((ingredient) => ingredient.id === line.ingredient_id)?.kind ?? "Flavor"
-    })),
+    lines: detail.lines.map((line) => {
+      const plan = plans.get(line.ingredient_id);
+      const ownedId = plan ? resolvePlan?.(plan)?.id : purchased.get(line.ingredient_id);
+      return {
+        id: crypto.randomUUID(),
+        aromaId: ownedId ?? line.ingredient_id,
+        percent: line.percent,
+        kind: plan
+          ? "Flavor"
+          : (ingredients.find((ingredient) => ingredient.id === line.ingredient_id)?.kind ?? "Flavor"),
+        ...(plan && !ownedId ? { planned: plan } : {})
+      };
+    }),
     startSteeping: false,
     showVpg: Boolean(selected("selectedVpgIngredientId"))
   };
@@ -362,6 +400,18 @@ export const recipeFromDraft = (
         steeping: null
       },
       lines: activeLines.map((line) => {
+        if (line.planned)
+          return {
+            ingredientId: line.aromaId,
+            percent: line.percent,
+            name: line.planned.name,
+            manufacturer: line.planned.manufacturer,
+            catalogRevision: line.planned.revision,
+            kind: catalogComposition.kind,
+            pgPct: catalogComposition.pg_pct,
+            vgPct: catalogComposition.vg_pct,
+            nicMgPerMl: 0
+          };
         const ingredient = byId.get(line.aromaId);
         return {
           ingredientId: line.aromaId,

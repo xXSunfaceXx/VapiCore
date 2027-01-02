@@ -138,7 +138,7 @@ export function LabelsPage(props: {
             notice={notice}
           />
           <Popup
-            picker
+            kind="formats"
             label={t("formats")}
             mount={props.mount}
             disabled={busy()}
@@ -173,6 +173,7 @@ export function LabelsPage(props: {
                   {(template) => (
                     <div class="label-saved">
                       <button
+                        title={template.title}
                         onClick={() => {
                           ed.useTemplate(template);
                           close();

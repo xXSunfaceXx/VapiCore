@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { unavailableAmounts } from "../../shared/domain/mixing/mix-preview";
+import { findRecipeMixStockShortages } from "../../shared/domain/inventory/recipe-mix-stock";
 import { calculateMixCarrierTotals } from "../../shared/domain/mixing/calculate-mix";
 import { mixSourceOptions } from "../premix-stock-mix-service";
 import { unavailablePremixSources } from "../../shared/application/premix-sources";
@@ -13,12 +14,14 @@ import {
   recipeRemixCommandSchema,
   recipeRemixContextSchema,
   recipeRemixPreviewInputSchema,
+  type MissingFlavor,
   type RecipeRemixSources,
   type RecipeRemixPreview
 } from "../../shared/application/recipe-remix-contract";
 import { getOutputPackageContext, validateOutputPackage } from "./output-package-service";
 import { recipeIngredientModeConflict, validateRecipeIngredientMode } from "./recipe-mode-validation";
 import { validateRecipeSources, recipeSourceRequirements, sourcesMatch } from "./recipe-source-validation";
+import { resolvePlannedRecipe } from "./planned-recipe";
 
 function savedPayload(detail: NonNullable<RecipeDetail>) {
   try {
@@ -59,12 +62,59 @@ export function getRecipeRemixContext(db: VapiDB, recipeId: string, inventoryAut
 }
 
 type PreviewRequest = ReturnType<typeof recipeRemixPreviewInputSchema.parse>;
+type MixPlan = ReturnType<ReturnType<typeof createRecipeMixService>["planRecipeMix"]>;
+type Resolution = ReturnType<typeof resolvePlannedRecipe>;
+
+function missingFlavors(plan: MixPlan, missing: Resolution["missing"]) {
+  const flavors: MissingFlavor[] = [];
+  const valid = plan.calculation.errors.length === 0;
+  if (missing.size) {
+    // A hidden catalog entry can have an old stock value. Only a resolved purchase counts.
+    const planned = plan.stockRequirements
+      .filter((row) => row.ingredientId && missing.has(row.ingredientId))
+      .map((row) => ({ ...row, availableMl: null }));
+    const needs = new Map(
+      findRecipeMixStockShortages(planned).map((row) => [row.ingredientId, row.shortfallMl])
+    );
+    for (const [ingredientId, { name, manufacturer }] of missing) {
+      flavors.push({
+        ingredientId,
+        name,
+        manufacturer,
+        catalog: true,
+        availableMl: null,
+        shortfallMl: valid ? (needs.get(ingredientId) ?? null) : null
+      });
+    }
+  }
+  if (plan.stockShortages.length) {
+    const flavorIds = new Set(
+      plan.stockRequirements
+        .filter((row) => row.kind === "Flavor" && row.key.startsWith("recipe-line:"))
+        .map((row) => row.ingredientId)
+    );
+    for (const row of plan.stockShortages) {
+      const { ingredientId, ingredientName: name, manufacturer, availableMl } = row;
+      if (!ingredientId || missing.has(ingredientId) || !flavorIds.has(ingredientId)) continue;
+      flavors.push({
+        ingredientId,
+        name,
+        manufacturer,
+        catalog: false,
+        availableMl,
+        shortfallMl: valid ? row.shortfallMl : null
+      });
+    }
+  }
+  return flavors;
+}
+
 function buildRemix(
   db: VapiDB,
   request: PreviewRequest,
   automation: boolean,
   currency: CurrencyCode,
-  stored: NonNullable<RecipeDetail>
+  { detail: stored, missing }: Resolution
 ) {
   const source = request.sources;
   const payload = savedPayload(stored);
@@ -103,9 +153,9 @@ function buildRemix(
   const plan = service.planRecipeMix(command, working);
   const rows = plan.stockRequirements.filter((row) => row.requiredMl > 0);
   const carrier = calculateMixCarrierTotals(plan.calculation, request.amountMl);
-  const errors = [...plan.calculation.errors];
+  const errors = missing.size ? ["calculatorPlanOnly"] : [...plan.calculation.errors];
   const modeConflict = recipeIngredientModeConflict(db, working);
-  if (modeConflict && !errors.includes(modeConflict)) errors.push(modeConflict);
+  if (!missing.size && modeConflict && !errors.includes(modeConflict)) errors.push(modeConflict);
   const sourceChanged =
     unavailablePremixSources(
       { ...source, recipeId: recipe.id, targetMl: request.amountMl },
@@ -116,7 +166,8 @@ function buildRemix(
         recipeSourceRequirements(working),
         new Map(plan.actualIngredients.map((row) => [row.id, row]))
       ));
-  if (sourceChanged) errors.push("premixSourceUnavailable");
+  if (!missing.size && sourceChanged) errors.push("premixSourceUnavailable");
+  const missingRows = missingFlavors(plan, missing);
   const totals = plan.calculation.totals;
   const preview: RecipeRemixPreview = {
     targetMl: request.amountMl,
@@ -137,6 +188,7 @@ function buildRemix(
       percent: (row.requiredMl / request.amountMl) * 100
     })),
     errors,
+    ...(missingRows.length ? { missingFlavors: missingRows } : {}),
     shortages: plan.stockShortages,
     canCommit: !errors.length && !plan.stockShortages.length,
     previewToken: ""
@@ -150,7 +202,7 @@ function buildRemix(
   return {
     preview,
     commit(startSteeping: boolean, outputPackage: RecordRecipeMixCommand["outputPackage"]) {
-      if (sourceChanged) throw new Error("RECIPE_SOURCE_CHANGED");
+      if (sourceChanged || missing.size) throw new Error("RECIPE_SOURCE_CHANGED");
       if (errors.length) throw new Error(encodeUserError({ code: "MIX_INVALID" }));
       return service.recordPlannedMix(
         { ...command, startSteeping: request.fromStock || startSteeping, outputPackage },
@@ -166,7 +218,8 @@ export function previewRecipeRemix(db: VapiDB, input: unknown, automation: boole
   const stored = db.getRecipeWithLines(request.recipeId);
   if (!stored || stored.recipe.is_premix || stored.recipe.row_revision !== request.expectedRevision)
     throw new Error("RECIPE_REMIX_CHANGED");
-  return buildRemix(db, request, automation, currency, stored).preview;
+  const resolved = resolvePlannedRecipe(db, stored);
+  return buildRemix(db, request, automation, currency, resolved).preview;
 }
 
 export function commitRecipeRemix(
@@ -183,7 +236,11 @@ export function commitRecipeRemix(
     if (inventoryAutomationEnabled && !command.fromStock)
       throw new Error(encodeUserError({ code: "MIX_STOCK_REQUIRED" }));
     validateOutputPackage(db, command.recipeId, "finished", command.outputPackage);
-    if (command.sources && command.previewToken) {
+    const resolved = resolvePlannedRecipe(db, detail);
+    if (resolved.missing.size) throw new Error("RECIPE_SOURCE_CHANGED");
+    // A legacy request without a preview must also use the newly purchased
+    // ingredients, never a manual output based on the original placeholders.
+    if (command.sources || resolved.detail !== detail) {
       const prepared = buildRemix(
         db,
         {
@@ -191,13 +248,14 @@ export function commitRecipeRemix(
           expectedRevision: command.expectedRevision,
           amountMl: command.amountMl,
           fromStock: command.fromStock,
-          sources: command.sources
+          sources: command.sources ?? initialSources(detail)
         },
         inventoryAutomationEnabled,
         currency,
-        detail
+        resolved
       );
-      if (prepared.preview.previewToken !== command.previewToken) throw new Error("RECIPE_REMIX_CHANGED");
+      if (command.previewToken && prepared.preview.previewToken !== command.previewToken)
+        throw new Error("RECIPE_REMIX_CHANGED");
       return { producedMl: prepared.commit(command.startSteeping, command.outputPackage).producedBatchMl };
     }
     if (command.fromStock) validateRecipeSources(db, detail);

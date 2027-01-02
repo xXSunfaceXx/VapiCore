@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="11b-neu-mischen-tropfen-title" aria-describedby="11b-neu-mischen-tropfen-desc">
+  <title id="11b-neu-mischen-tropfen-title">Neu mischen · Erneut mischen</title>
+  <desc id="11b-neu-mischen-tropfen-desc">Liquid nach einem vorhandenen Rezept erneut herstellen. Ein goldener Wiederholungspfeil um einen blauen Liquidtropfen.</desc>
+  <defs>
+    <linearGradient id="11b-neu-mischen-tropfen-linear-gradient-1" x1="96.776" y1="54.557" x2="250.908" y2="476.558" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffdf37" />
+      <stop offset="0.5" stop-color="#ffb10c" />
+      <stop offset="1" stop-color="#f17e06" />
+    </linearGradient>
+    <linearGradient id="11b-neu-mischen-tropfen-linear-gradient-2" x1="208.55" y1="46.073" x2="377.534" y2="295.277" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#46c9ff" />
+      <stop offset="0.5" stop-color="#0a92f5" />
+      <stop offset="1" stop-color="#0053c2" />
+    </linearGradient>
+  </defs>
+  <g id="11b-neu-mischen-tropfen-_11b-neu-mischen-tropfen-motiv" data-name="11b-neu-mischen-tropfen-motiv">
+    <g id="11b-neu-mischen-tropfen-_11b-neu-mischen-tropfen-wiederholung" data-name="11b-neu-mischen-tropfen-wiederholung">
+      <path d="M393.157 184.022 C429.694 247.304 415.52 327.685 359.544 374.655 C303.567 421.625 221.946 421.625 165.97 374.655 C109.993 327.685 95.819 247.304 132.356 184.022 L141.139 189.089 C146.287 192.146 149.183 189.491 149.826 181.126 L169.13 71.091 C170.417 60.796 165.591 57.9 154.652 62.404 L42.687 115.491 C33.678 119.996 33.357 124.822 41.722 129.97 L75.504 151.204 C23.053 242.072 43.41 357.483 123.785 424.921 C204.161 492.36 321.352 492.36 401.728 424.921 C482.103 357.483 502.46 242.072 450.009 151.204 C427.809 112.596 372.791 146.378 393.157 184.022 Z" fill="#b75a0b" />
+      <path d="M392.192 178.23 C428.728 241.513 414.555 321.894 358.578 368.864 C302.602 415.834 220.981 415.834 165.004 368.864 C109.027 321.894 94.854 241.513 131.39 178.23 L140.174 183.298 C145.322 186.354 148.217 183.7 148.861 175.335 L168.165 65.3 C169.452 55.004 164.626 52.109 153.687 56.613 L41.722 109.7 C32.713 114.204 32.391 119.03 40.757 124.178 L74.539 145.413 C22.088 236.281 42.445 351.691 122.82 419.13 C203.195 486.569 320.387 486.569 400.762 419.13 C481.138 351.691 501.495 236.281 449.043 145.413 C426.843 106.804 371.826 140.587 392.192 178.23 Z" fill="url(#11b-neu-mischen-tropfen-linear-gradient-1)" />
+    </g>
+    <g id="11b-neu-mischen-tropfen-_11b-neu-mischen-tropfen-lichtkante" data-name="11b-neu-mischen-tropfen-lichtkante">
+      <path d="M57.165 115.491 L152.722 70.126 M78.4 168.578 C68.748 189.813 62.957 210.404 61.026 230.352" fill="none" stroke="#fff6a0" stroke-width="8.687" stroke-linecap="round" stroke-linejoin="round" opacity="0.86" />
+      <path d="M405.609 156.996 C413.33 143.483 423.626 142.196 436.496 153.135" fill="none" stroke="#ffef89" stroke-width="7.722" stroke-linecap="round" stroke-linejoin="round" opacity="0.86" />
+    </g>
+    <g id="11b-neu-mischen-tropfen-_11b-neu-mischen-tropfen-liquid" data-name="11b-neu-mischen-tropfen-liquid">
+      <path d="M258.896 44.065 C262.757 36.343 266.617 36.343 270.478 44.065 C306.191 111.63 367.965 177.265 367.965 244.83 C367.965 308.535 323.565 353.9 263.722 353.9 C203.878 353.9 159.478 309.5 159.478 244.83 C159.478 174.37 224.148 111.63 258.896 44.065 Z" fill="#064b9e" />
+      <path d="M257.93 39.239 C261.791 31.517 265.652 31.517 269.513 39.239 C305.226 106.804 367 172.439 367 240.004 C367 303.709 322.6 349.074 262.757 349.074 C202.913 349.074 158.513 304.674 158.513 240.004 C158.513 169.543 223.183 106.804 257.93 39.239 Z" fill="url(#11b-neu-mischen-tropfen-linear-gradient-2)" />
+    </g>
+    <g id="11b-neu-mischen-tropfen-_11b-neu-mischen-tropfen-mischwelle" data-name="11b-neu-mischen-tropfen-mischwelle">
+      <path d="M159.478 225.526 C200.983 179.196 241.522 201.396 275.304 218.77 C306.191 234.213 338.043 228.422 363.139 206.222 C365.07 213.943 366.035 225.526 366.035 234.213 C338.043 263.17 295.574 266.065 258.896 244.83 C222.217 221.665 189.4 219.735 158.513 248.691 Z" fill="#005fc8" opacity="0.4" />
+    </g>
+    <g id="11b-neu-mischen-tropfen-_11b-neu-mischen-tropfen-reflex" data-name="11b-neu-mischen-tropfen-reflex">
+      <path d="M188.435 234.213 C188.435 211.691 199.374 184.343 221.252 152.17" fill="none" stroke="#c7f6ff" stroke-width="17.374" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <path d="M192.296 266.065 C196.157 278.935 203.235 287.943 213.53 293.091" fill="none" stroke="#a4e7ff" stroke-width="10.617" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    </g>
+  </g>
+</svg>

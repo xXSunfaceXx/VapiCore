@@ -28,10 +28,16 @@
   flex: 0 1 auto;
 }
 .status-controls .update-bell {
+  --bell-accent: #ffac1c;
   width: calc(26 * var(--status-unit, 1px));
   height: calc(24 * var(--status-unit, 1px));
   padding: calc(3 * var(--status-unit, 1px));
-  color: var(--text);
+  color: var(--status-warning);
+  border-color: color-mix(in srgb, var(--status-warning) 65%, var(--bell-accent));
+  background: color-mix(in srgb, var(--bell-accent) 16%, var(--panel));
+}
+.status-controls .update-bell:is(:hover, [aria-expanded="true"]):not(:disabled) {
+  background: color-mix(in srgb, var(--bell-accent) 32%, var(--panel));
 }
 .update-bell .ui-icon {
   width: calc(16 * var(--status-unit, 1px));

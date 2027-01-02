@@ -1,8 +1,11 @@
 import { createEffect, createMemo, createSignal, createUniqueId, on, Show } from "solid-js";
+import type { CatalogRow } from "../../../shared/application/catalog-contract";
+import type { PlannedFlavor } from "../../../shared/application/planned-flavor";
 import type { IngredientRow } from "../../../shared/types";
 import { AnchoredMenu } from "../../components/AnchoredMenu";
 import { Icon } from "../../components/Icon";
 import type { LabelKey, Language } from "../../labels";
+import type { CatalogStore } from "../catalog/store";
 import type { WorkflowText } from "../text";
 import { IngredientPicker } from "./IngredientPicker";
 import {
@@ -11,7 +14,7 @@ import {
   type IngredientSelectionMode,
   type IngredientSelectionTarget
 } from "./ingredient-selection";
-import { normalizeManufacturerLabel } from "./manufacturer";
+import { ingredientLabel } from "./manufacturer";
 import { formatDecimal } from "../../format-number";
 
 export function IngredientDropdown<Row extends IngredientChoice>(props: {
@@ -26,6 +29,12 @@ export function IngredientDropdown<Row extends IngredientChoice>(props: {
   disabled: boolean;
   invalid: boolean;
   onSelect: (ingredient: Row | null) => void;
+  catalog?: CatalogStore;
+  highlightOwned?: boolean;
+  onCatalogSelect?: (flavor: CatalogRow) => void;
+  planned?: PlannedFlavor;
+  onAddPlanned?: () => void;
+  addingPlanned?: boolean;
   showStock?: boolean;
   showNicotineStrength?: boolean;
   allowUnknownManufacturer?: boolean;
@@ -42,17 +51,20 @@ export function IngredientDropdown<Row extends IngredientChoice>(props: {
   );
   const ingredient = createMemo(() => props.rows.find((row) => row.id === props.target?.ingredientId));
   const name = () => {
-    const selected = ingredient();
+    const selected = props.planned ?? ingredient();
     return selected
-      ? `${selected.manufacturer ? normalizeManufacturerLabel(selected.manufacturer) + " - " : ""}${selected.name}`
+      ? ingredientLabel(selected)
       : props.target?.name || props.workflow("ui.actions.selectIngredient");
   };
-  const stock = () => ` · ${formatDecimal(ingredient()?.stock_ml ?? 0, props.language)} ml`;
-  const strength = () => props.showNicotineStrength && nicotineStrengthLabel(ingredient(), props.language);
-  const label = () =>
-    name() +
-    (ingredient() && props.showStock !== false ? stock() : "") +
-    (strength() ? ` · ${strength()}` : "");
+  const stock = () =>
+    props.planned
+      ? props.workflow("calculatorFromCatalog")
+      : ingredient() && props.showStock !== false
+        ? `${formatDecimal(ingredient()?.stock_ml ?? 0, props.language)} ml`
+        : "";
+  const strength = () =>
+    !props.planned && props.showNicotineStrength && nicotineStrengthLabel(ingredient(), props.language);
+  const label = () => name() + (stock() ? ` · ${stock()}` : "") + (strength() ? ` · ${strength()}` : "");
   const close = (restoreFocus = false) => {
     setOpen(false);
     if (restoreFocus && trigger.isConnected && !trigger.disabled) trigger.focus({ preventScroll: true });
@@ -67,6 +79,7 @@ export function IngredientDropdown<Row extends IngredientChoice>(props: {
         ref={trigger}
         type="button"
         class="calculator-picker"
+        classList={{ "has-planned-flavor": Boolean(props.planned) }}
         title={label()}
         aria-label={props.label}
         aria-invalid={props.invalid}
@@ -84,8 +97,8 @@ export function IngredientDropdown<Row extends IngredientChoice>(props: {
       >
         <span class="calculator-picker-value">
           <span class="calculator-picker-name">{name()}</span>
-          <Show when={ingredient() && props.showStock !== false}>
-            <span class="calculator-picker-stock">{stock()}</span>
+          <Show when={stock()}>
+            {(value) => <span class="calculator-picker-stock">{" · " + value()}</span>}
           </Show>
           <Show when={strength()}>
             {(value) => <small class="ingredient-picker-strength">{" · " + value()}</small>}
@@ -93,6 +106,20 @@ export function IngredientDropdown<Row extends IngredientChoice>(props: {
         </span>
         <Icon name="search" />
       </button>
+      <Show when={props.planned && props.onAddPlanned}>
+        <button
+          type="button"
+          class="calculator-add-shopping"
+          title={props.workflow("calculatorAddShopping")}
+          aria-label={props.workflow("calculatorAddShopping")}
+          disabled={disabled() || props.addingPlanned}
+          onClick={() => {
+            if (!disabled() && !props.addingPlanned && props.planned) props.onAddPlanned?.();
+          }}
+        >
+          +
+        </button>
+      </Show>
       <Show when={open()}>
         <AnchoredMenu
           id={id}
@@ -118,6 +145,17 @@ export function IngredientDropdown<Row extends IngredientChoice>(props: {
             showStock={props.showStock}
             showNicotineStrength={props.showNicotineStrength}
             allowUnknownManufacturer={props.allowUnknownManufacturer}
+            catalog={props.catalog}
+            highlightOwned={props.highlightOwned}
+            plannedFlavorId={props.planned?.flavorId}
+            onCatalogSelect={
+              props.onCatalogSelect &&
+              ((row) => {
+                if (!open() || disabled()) return;
+                props.onCatalogSelect?.(row);
+                close(true);
+              })
+            }
             onSelect={(ingredient) => {
               if (disabled()) return;
               props.onSelect(ingredient);

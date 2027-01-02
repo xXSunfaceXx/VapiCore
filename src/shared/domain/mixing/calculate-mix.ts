@@ -1,9 +1,14 @@
-import type { Carrier, IngredientRow as Ingredient } from "../../types";
+import type { Carrier, IngredientRow } from "../../types";
 import { PG_DENSITY_G_PER_ML, VG_DENSITY_G_PER_ML } from "../../constants";
 import { clamp } from "../../utils/math";
 import { getIngredientModePolicy } from "./ingredient-mode";
 
 export { PG_DENSITY_G_PER_ML, VG_DENSITY_G_PER_ML };
+
+export type MixIngredient = Pick<
+  IngredientRow,
+  "kind" | "carrier" | "pg_pct" | "vg_pct" | "nic_strength_mg_ml" | "density_g_ml"
+>;
 
 export type RecipeInput = {
   pgDensity?: number;
@@ -142,7 +147,7 @@ const zeroTotals = (): CalcResult["totals"] => ({
 });
 
 export function calcRecipe(
-  ingredients: Record<string, Ingredient>,
+  ingredients: Record<string, MixIngredient>,
   lines: RecipeLine[],
   input: RecipeInput,
   densityOptions?: CalcDensityOptions

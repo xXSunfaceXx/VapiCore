@@ -17,6 +17,7 @@ import { DataTable, type TableColumn } from "../../components/DataTable";
 import { TableLayoutControls } from "../../components/TableLayoutControls";
 import { emptyTableLayout, type TableLayout } from "../../table-layout";
 import { IngredientDropdown } from "../calculator/IngredientDropdown";
+import { ingredientLabel } from "../calculator/manufacturer";
 import { Icon } from "../../components/Icon";
 import { StatusMessage } from "../../status/Status";
 import { StatusForm } from "../../status/StatusForm";
@@ -149,9 +150,7 @@ export function BaseMixPanel(props: {
   };
   const sourceName = (row: BaseRowDraft) => {
     const ingredient = source(row);
-    return ingredient
-      ? `${ingredient.manufacturer} - ${ingredient.name}`
-      : row.ingredientId || copy("chooseSource");
+    return ingredient ? ingredientLabel(ingredient) : row.ingredientId || copy("chooseSource");
   };
   function ManualTypeSelect(cell: { row: BaseRowDraft }) {
     const binding = createSelectBinding(

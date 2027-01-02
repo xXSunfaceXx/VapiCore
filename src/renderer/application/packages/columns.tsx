@@ -78,7 +78,9 @@ export function packageColumns(options: {
       weight: 21,
       value: (row) => {
         const container = containerFor(row);
-        return container ? [container.code, container.name].join(" - ") : row.storage_container_id || "—";
+        return container
+          ? [container.code, container.name].filter(Boolean).join(" · ")
+          : row.storage_container_id || "—";
       },
       content: (row) => (
         <StorageSelect

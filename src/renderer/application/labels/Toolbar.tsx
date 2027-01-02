@@ -131,7 +131,7 @@ export function Toolbar(props: {
   return (
     <div class="label-tools">
       <div>
-        <Popup label={t("blocks")} mount={props.mount} trigger={<Glyph name="blocks" />}>
+        <Popup kind="blocks" label={t("blocks")} mount={props.mount} trigger={<Glyph name="blocks" />}>
           {(close) => (
             <For each={fieldChoices(ed.source())}>
               {(k) => (
@@ -151,10 +151,10 @@ export function Toolbar(props: {
           )}
         </Popup>
         <Tool name="text" label={t("frei")} click={() => ed.add("frei")} />
-        <Popup label={t("symbol")} mount={props.mount} trigger={<Glyph name="symbol" />}>
+        <Popup kind="symbols" label={t("symbol")} mount={props.mount} trigger={<Glyph name="symbol" />}>
           {(close) => <Symbols {...props} close={close} />}
         </Popup>
-        <Popup label={t("qr")} mount={props.mount} trigger={<Glyph name="qr" />}>
+        <Popup kind="qr" label={t("qr")} mount={props.mount} trigger={<Glyph name="qr" />}>
           {(close) => <QrMenu {...props} close={close} />}
         </Popup>
       </div>
@@ -208,6 +208,7 @@ export function Toolbar(props: {
         <For each={["ink", "fill", "accent"] as const}>
           {(key) => (
             <Popup
+              kind="palette"
               label={t(key)}
               mount={props.mount}
               disabled={key !== "accent" && (!part() || (key === "fill" && part()?.k === "qr"))}
@@ -260,6 +261,7 @@ export function Toolbar(props: {
       </div>
       <div>
         <Popup
+          kind="mode"
           label={t("mode") + " · " + t(ed.mode())}
           align="right"
           mount={props.mount}
@@ -291,6 +293,7 @@ export function Toolbar(props: {
           )}
         </Popup>
         <Popup
+          kind="copies"
           label={t("copies")}
           align="right"
           mount={props.mount}
@@ -303,13 +306,15 @@ export function Toolbar(props: {
         >
           {(close) => (
             <>
-              <strong>{t("copies")}</strong>
-              <Measure
-                label={t("copies")}
-                value={ed.copies()}
-                range={[1, 99]}
-                commit={(n) => ed.setCopies(Math.round(n))}
-              />
+              <div class="label-copy-count">
+                <strong>{t("copies")}</strong>
+                <Measure
+                  label={t("copies")}
+                  value={ed.copies()}
+                  range={[1, 99]}
+                  commit={(n) => ed.setCopies(Math.round(n))}
+                />
+              </div>
               <button
                 title={t("printDialog")}
                 disabled={!props.canPrint}
@@ -324,7 +329,13 @@ export function Toolbar(props: {
             </>
           )}
         </Popup>
-        <Popup label={t("zoom")} align="right" mount={props.mount} trigger={<Glyph name="zoom" />}>
+        <Popup
+          kind="zoom"
+          label={t("zoom")}
+          align="right"
+          mount={props.mount}
+          trigger={<Glyph name="zoom" />}
+        >
           {(close) => (
             <>
               <label>

@@ -162,6 +162,9 @@ describe("recipe remix and calculator destination native workflows", () => {
             };
             const preview = await state.service.previewRecipeRemix(request);
             expect(preview.canCommit).toBe(stock === 10);
+            expect(preview.missingFlavors ?? []).toMatchObject(
+              stock === 10 ? [] : [{ ingredientId: "flavor", availableMl: stock, shortfallMl: 0.000001 }]
+            );
             submit = (service, changed = false) =>
               service.commitRecipeRemix({
                 ...request,
@@ -781,6 +784,46 @@ describe("recipe remix and calculator destination native workflows", () => {
       expect(await state.service.listLiquids()).toHaveLength(0);
     }
   );
+  it("combines repeated flavor lines and keeps base shortages out of the missing flavors table", async () => {
+    const { service, command, draft, ingredients } = await harness();
+    draft.lines.push({ ...draft.lines[0]!, id: "repeat", percent: 5 });
+    const saved = await service.saveCalculation(command());
+    await service.saveIngredients([
+      { ...ingredients.find((row) => row.id === "flavor")!, stock_ml: 12 },
+      { ...ingredients.find((row) => row.id === "pg")!, stock_ml: 0 }
+    ]);
+    const recipeId = saved.detail.recipe.id;
+    const context = await service.getRecipeRemixContext({ id: recipeId });
+    const preview = async (amountMl: number, fromStock: boolean) =>
+      recipeRemixPreviewSchema.parse(
+        await service.previewRecipeRemix({
+          recipeId,
+          expectedRevision: context.detail.recipe.row_revision!,
+          sources: context.sources,
+          amountMl,
+          fromStock
+        })
+      );
+    const blocked = await preview(100, true);
+    expect(blocked.canCommit).toBe(false);
+    expect(blocked.shortages.map((row) => row.ingredientId)).toContain("pg");
+    expect(blocked.missingFlavors).toEqual([
+      {
+        ingredientId: "flavor",
+        name: "Almond",
+        manufacturer: "CAP",
+        catalog: false,
+        availableMl: 12,
+        shortfallMl: 3
+      }
+    ]);
+    const smaller = await preview(80, true);
+    expect(smaller.canCommit).toBe(false);
+    expect(smaller.missingFlavors ?? []).toEqual([]);
+    const manual = await preview(100, false);
+    expect(manual.canCommit).toBe(true);
+    expect(manual.missingFlavors ?? []).toEqual([]);
+  });
   it("creates a manual liquid with no ingredient stock and optional steeping, not recipe stock", async () => {
     const state = await harness();
     await state.service.saveIngredients(state.ingredients.map((row) => ({ ...row, stock_ml: 0 })));

@@ -3,7 +3,7 @@
     "changed": "Skalierung: {{value}}%",
     "control": "Skalierung",
     "decrease": "Verkleinern",
-    "enableAuto": "Auto-Zoom aktivieren",
+    "enableAuto": "Auto Zoom aktivieren",
     "hint": "Auto Zoom passt die Skalierung an die Fenstergröße an.",
     "increase": "Vergrößern",
     "modeManual": "Manuell",

@@ -5,8 +5,11 @@ export function mergePreferenceChanges(before: unknown, after: unknown, current:
     Boolean(value && typeof value === "object" && !Array.isArray(value));
   if ((object(before) || before === undefined) && object(after) && object(current)) {
     const previous = before ?? {};
+    // Keep the new key order. The last width identifies the column adjusted
+    // most recently, even when a different window has added other columns.
+    const otherKeys = Object.keys(current).filter((key) => !Object.hasOwn(after, key));
     return Object.fromEntries(
-      [...new Set([...Object.keys(previous), ...Object.keys(after), ...Object.keys(current)])]
+      [...otherKeys, ...Object.keys(after)]
         .map((key) => [key, mergePreferenceChanges(previous[key], after[key], current[key])])
         .filter(([, value]) => value !== undefined)
     );

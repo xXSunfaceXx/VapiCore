@@ -1,10 +1,15 @@
-import type { IngredientRow } from "../../types";
-import { calcRecipe, type CalcResult, type RecipeInput, type RecipeLine } from "./calculate-mix";
+import {
+  calcRecipe,
+  type CalcResult,
+  type MixIngredient,
+  type RecipeInput,
+  type RecipeLine
+} from "./calculate-mix";
 
 // Keep the selected source available for correction. Recalculate without it only to
 // identify which error the base caused. This fallback can never authorize a mix.
 export function calculateMixPreview(
-  byId: Record<string, IngredientRow>,
+  byId: Record<string, MixIngredient>,
   active: RecipeLine[],
   input: RecipeInput
 ): CalcResult {

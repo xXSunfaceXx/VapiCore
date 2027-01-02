@@ -4,6 +4,8 @@ export type ColumnDefinition = {
   preferredWidth?: number;
   grow?: number;
   minWidth?: number;
+  /** Target for tight layouts, separate from the manual resize limit. */
+  fitWidth?: number;
   legacyLimit?: number;
   compactWidth?: number;
 };
@@ -16,7 +18,7 @@ export type TableLayout = {
   hidden: readonly string[];
   weights: Readonly<Record<string, number>>;
   widths?: Readonly<Record<string, number>>;
-  /** Shares of spare space only. Never reduce a column below its chosen width. */
+  /** Shares of the space left after all preferred widths fit. */
   stretch?: Readonly<Record<string, number>>;
   sort: { id: string; direction: 1 | -1 } | null;
 };
@@ -46,13 +48,15 @@ export function columnWeight(column: ColumnDefinition, layout: TableLayout) {
   return Number.isFinite(column.weight) && column.weight > 0 ? column.weight : 1;
 }
 
-function boundedWidth(column: ColumnDefinition, width: number) {
-  return Math.min(4096, Math.max(column.minWidth ?? 28, width));
+function boundedWidth(width: number, minimum = 28) {
+  return Math.min(4096, Math.max(minimum, width));
 }
 
 export function savedWidth(column: ColumnDefinition, layout: TableLayout) {
   const width = layout.widths?.[column.id];
-  return width && Number.isFinite(width) ? boundedWidth(column, width) : undefined;
+  return width && Number.isFinite(width)
+    ? boundedWidth(width, column.preferredWidth ? 28 : column.minWidth)
+    : undefined;
 }
 
 // Old layouts saved proportions, sometimes for all columns at once. Keep useful
@@ -93,22 +97,39 @@ export function contentColumnBudget(columns: readonly ColumnDefinition[], layout
   if (!columns.length || !columns.every((column) => column.compactWidth || column.preferredWidth))
     return null;
   const data = columns.filter((column) => !column.compactWidth);
-  const bases = new Map(
-    columns.map((column) => [
-      column.id,
-      column.compactWidth ?? savedWidth(column, layout) ?? automaticBase(column, layout)
-    ])
-  );
-  const minimum = [...bases.values()].reduce((sum, value) => sum + value, 0);
+  const reserved = columns.reduce((sum, column) => sum + (column.compactWidth ?? 0), 0);
   const shares = stretchShares(data, layout, layout.stretch);
   const share = (id: string) => shares[id] ?? 0;
+  const last = Object.keys(layout.widths ?? {}).at(-1);
+  // CSS handles window and zoom changes. Give up space in automatic columns
+  // first, then in saved columns, and finally in the column being adjusted.
+  const bands: [number, number, number] = [0, 0, 0];
+  const sizes = new Map(
+    data.map((column) => {
+      const saved = savedWidth(column, layout);
+      const base = saved ?? automaticBase(column, layout);
+      const band = column.id === last ? 2 : saved === undefined ? 0 : 1;
+      const compact = Math.min(base, column.fitWidth ?? (column.minWidth ?? 28) * 0.7);
+      const room = base - compact;
+      bands[band] += room;
+      return [column.id, { base, compact, room, band }] as const;
+    })
+  );
+  const compactTotal = data.reduce((sum, column) => sum + sizes.get(column.id)!.compact, 0);
+  const preferred = data.reduce((sum, column) => sum + sizes.get(column.id)!.base, reserved);
   return {
-    minimum,
+    preferred,
     width(column: ColumnDefinition, selection: number) {
-      const base = bases.get(column.id)!;
-      const fraction = share(column.id);
-      if (!fraction) return `${base}px`;
-      return `calc(${base}px + max(0px, 100cqw - ${minimum + selection}px) * ${fraction})`;
+      if (column.compactWidth) return `${column.compactWidth}px`;
+      const { base, compact, room, band } = sizes.get(column.id)!;
+      const start = preferred + selection - bands.slice(0, band).reduce((a, b) => a + b, 0);
+      const parts = [`${base}px`];
+      if (share(column.id))
+        parts.push(`+ max(0px, 100cqw - ${preferred + selection}px) * ${share(column.id)}`);
+      if (room) parts.push(`- clamp(0px, ${start}px - 100cqw, ${bands[band]}px) * ${room / bands[band]}`);
+      // Even below the compact sizes, keep every visible column on screen.
+      parts.push(`- max(0px, ${compactTotal + reserved + selection}px - 100cqw) * ${compact / compactTotal}`);
+      return `calc(${parts.join(" ")})`;
     },
     // Keep the divider under the pointer by using space on its right first.
     // Only the surplus is shared. Base sizes never depend on the viewport.
@@ -116,8 +137,8 @@ export function contentColumnBudget(columns: readonly ColumnDefinition[], layout
       const index = data.findIndex((column) => column.id === id);
       const left = data.slice(0, index);
       const right = data.slice(index + 1);
-      const free = available - minimum;
-      const remaining = free + bases.get(id)! - width;
+      const free = available - preferred;
+      const remaining = free + sizes.get(id)!.base - width;
       if (!right.length || remaining <= 0) return stretchShares([...left, ...right], layout, shares);
 
       const leftShare = left.reduce((sum, col) => sum + share(col.id), 0);
@@ -173,8 +194,10 @@ export function resizeColumn(
   available = 0
 ): TableLayout {
   if (column.compactWidth || pixels <= 0 || !Number.isFinite(pixels + delta) || !delta) return layout;
-  const width = boundedWidth(column, pixels + delta);
-  if (width === pixels) return layout;
+  // A displayed column can already be narrower than its normal drag limit.
+  const minimum = column.minWidth ?? 28;
+  const width = boundedWidth(pixels + delta, budget && pixels < minimum ? 28 : minimum);
+  if (width === pixels || (delta < 0 && width > pixels)) return layout;
   // Keep the most recent field last for local tables with no automatic fields left.
   const widths = { ...layout.widths };
   delete widths[column.id];

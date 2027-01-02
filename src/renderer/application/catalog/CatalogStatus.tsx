@@ -39,6 +39,14 @@ export function CatalogStatus(props: { store: CatalogStore; text: WorkflowText; 
           {errorText(props.store.readError()!, props.text)}
         </StatusMessage>
       </Show>
+      <CatalogWriteStatus store={props.store} text={props.text} canReload />
+    </>
+  );
+}
+
+export function CatalogWriteStatus(props: { store: CatalogStore; text: WorkflowText; canReload?: boolean }) {
+  return (
+    <>
       <Show when={props.store.busy()}>
         <StatusMessage source="catalog-saving" active level="info">
           {props.text("ui.packages.saving")}
@@ -52,7 +60,9 @@ export function CatalogStatus(props: { store: CatalogStore; text: WorkflowText; 
           actions={
             props.store.pending()
               ? [{ id: "retry", label: props.text("ui.common.retry"), run: () => void props.store.retry() }]
-              : [{ id: "reload", label: props.text("refresh"), run: () => void props.store.reload() }]
+              : props.canReload
+                ? [{ id: "reload", label: props.text("refresh"), run: () => void props.store.reload() }]
+                : []
           }
         >
           {props.store.pending() && props.store.error() !== "LOCATION_WRITE_FAILED"

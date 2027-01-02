@@ -4,12 +4,23 @@ import { NumericInput } from "../../components/NumericInput";
 import { parseDecimalInput } from "../../components/numeric-input";
 import { Glyph, type GlyphName } from "./icons";
 
+const popupWidths = {
+  formats: 248,
+  blocks: 176,
+  symbols: 240,
+  qr: 252,
+  palette: 204,
+  mode: 184,
+  copies: 176,
+  zoom: 208
+};
+
 export function Popup(props: {
+  kind: keyof typeof popupWidths;
   label: string;
   mount: () => HTMLElement;
   disabled?: boolean;
   align?: "left" | "right";
-  picker?: boolean;
   trigger: JSX.Element;
   children: (close: () => void) => JSX.Element;
 }) {
@@ -31,7 +42,7 @@ export function Popup(props: {
     <>
       <button
         ref={trigger}
-        class={props.picker ? "label-picker" : "label-tool"}
+        class={props.kind === "formats" ? "label-picker" : "label-tool"}
         title={props.label}
         aria-label={props.label}
         aria-haspopup="dialog"
@@ -46,7 +57,8 @@ export function Popup(props: {
         <AnchoredMenu
           id={id}
           label={props.label}
-          class="label-popup"
+          class={"label-popup label-popup-" + props.kind}
+          width={popupWidths[props.kind]}
           trigger={trigger}
           mount={props.mount}
           align={props.align}

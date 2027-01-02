@@ -96,6 +96,7 @@ export function ShoppingPage(props: {
       label: props.workflow("labels.stashColumns.price"),
       weight: 20,
       ...listColumnSizes.price,
+      fitWidth: 60,
       value: (row) =>
         row.cost_per_ml == null ? "—" : formatDecimal(row.cost_per_ml, props.preferences.language, 6) + "/ml",
       sortValue: (row) => row.cost_per_ml ?? -1
