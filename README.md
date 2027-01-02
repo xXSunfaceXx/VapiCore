@@ -16,7 +16,7 @@
 </p>
 
 <p>
-  <a href="RELEASE_NOTES.md#v026-beta"><img alt="Beta 0.2.6" src="https://img.shields.io/badge/Beta-0.2.6-2563eb?style=flat"></a>
+  <a href="RELEASE_NOTES.md#v027-beta"><img alt="Beta 0.2.7" src="https://img.shields.io/badge/Beta-0.2.7-2563eb?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore-Wiki/wiki/Home#languages"><img alt="Wiki in German, English, French and Spanish" src="https://img.shields.io/badge/Wiki-DE%20EN%20FR%20ES-087e77?style=flat"></a>
   <a href="https://github.com/xXSunfaceXx/VapiCore/issues"><img alt="Feedback on GitHub" src="https://img.shields.io/badge/Feedback-Issues-7c3aed?style=flat"></a>
   <a href="LICENSE"><img alt="AGPL v3 or later" src="https://img.shields.io/badge/License-AGPL%20v3%2B-b45309?style=flat"></a>
@@ -31,7 +31,7 @@
 
 </div>
 
-## 📥 Downloads · v0.2.6 Beta
+## 📥 Downloads · v0.2.7 Beta
 
 | System     | Architecture          | Package                           | Download                                             |
 | ---------- | --------------------- | --------------------------------- | ---------------------------------------------------- |
@@ -43,7 +43,7 @@
 | 🪟 Windows | x64                   | Portable ZIP · for USB drives     | [GitHub][windows-zip] · [GitLab][windows-zip-gitlab] |
 | 🍎 macOS   | Intel & Apple Silicon | Universal DMG · **experimental**  | [GitHub][mac] · [GitLab][mac-gitlab]                 |
 
-[Release notes](RELEASE_NOTES.md#v026-beta) · [GitHub releases](https://github.com/xXSunfaceXx/VapiCore/releases) · [GitLab releases](https://gitlab.com/xXSunfaceXx/VapiCore/-/releases)
+[Release notes](RELEASE_NOTES.md#v027-beta) · [GitHub releases](https://github.com/xXSunfaceXx/VapiCore/releases) · [GitLab releases](https://gitlab.com/xXSunfaceXx/VapiCore/-/releases)
 
 > **Using 0.2.2 or 0.2.3?** The built-in update check can fail in these versions. Install the latest version manually once. For Flatpak, you can also use the [VapiCore Flatpak Helper][flatpak-helper].
 
@@ -60,7 +60,7 @@ Choose one of the four packages. To use the commands below, open a terminal in y
 Open the `.flatpak` file in Discover or another software center and select **Install**. To install or update from the terminal, run this command.
 
 ```sh
-flatpak install --user --or-update --bundle ./VapiCore-0.2.6-beta-linux-x64.flatpak
+flatpak install --user --or-update --bundle ./VapiCore-0.2.7-beta-linux-x64.flatpak
 ```
 
 🧰 **VapiCore Flatpak Helper** · [GitHub][flatpak-helper] · [GitLab][flatpak-helper-gitlab]
@@ -74,13 +74,13 @@ Right-click the file, open **Properties → Permissions** and allow it to run as
 If you prefer the terminal, make the downloaded file executable once.
 
 ```sh
-chmod u+x ./VapiCore-0.2.6-beta-linux-x64.AppImage
+chmod u+x ./VapiCore-0.2.7-beta-linux-x64.AppImage
 ```
 
 Start VapiCore.
 
 ```sh
-./VapiCore-0.2.6-beta-linux-x64.AppImage
+./VapiCore-0.2.7-beta-linux-x64.AppImage
 ```
 
 #### TAR.GZ
@@ -88,13 +88,13 @@ Start VapiCore.
 Extract the archive.
 
 ```sh
-tar -xzf VapiCore-0.2.6-beta-linux-x64.tar.gz
+tar -xzf VapiCore-0.2.7-beta-linux-x64.tar.gz
 ```
 
 From the same terminal, start VapiCore.
 
 ```sh
-./VapiCore-0.2.6-beta-linux-x64/VapiCore
+./VapiCore-0.2.7-beta-linux-x64/VapiCore
 ```
 
 #### Portable ZIP
@@ -167,19 +167,19 @@ VapiCore and its original [Vapimoji](licenses/Vapimoji-AGPL-3.0-or-later.txt) ar
 - [All The Flavors](https://alltheflavors.com/) retains all rights to its flavor catalog and logo.
 - [Vapicon](https://vapicon.de/) retains all rights to its logo.
 
-[flatpak]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-linux-x64.flatpak
-[flatpak-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-linux-x64.flatpak
-[appimage]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-linux-x64.AppImage
-[appimage-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-linux-x64.AppImage
-[tar]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-linux-x64.tar.gz
-[tar-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-linux-x64.tar.gz
-[linux-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-linux-x64-portable.zip
-[linux-zip-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-linux-x64-portable.zip
-[windows-exe]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-win32-x64.exe
-[windows-exe-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-win32-x64.exe
-[windows-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-win32-x64-portable.zip
-[windows-zip-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-win32-x64-portable.zip
-[mac]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.6-beta/VapiCore-0.2.6-beta-darwin-universal.dmg
-[mac-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.6-beta/downloads/VapiCore-0.2.6-beta-darwin-universal.dmg
+[flatpak]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-linux-x64.flatpak
+[flatpak-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-linux-x64.flatpak
+[appimage]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-linux-x64.AppImage
+[appimage-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-linux-x64.AppImage
+[tar]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-linux-x64.tar.gz
+[tar-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-linux-x64.tar.gz
+[linux-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-linux-x64-portable.zip
+[linux-zip-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-linux-x64-portable.zip
+[windows-exe]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-win32-x64.exe
+[windows-exe-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-win32-x64.exe
+[windows-zip]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-win32-x64-portable.zip
+[windows-zip-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-win32-x64-portable.zip
+[mac]: https://github.com/xXSunfaceXx/VapiCore/releases/download/v0.2.7-beta/VapiCore-0.2.7-beta-darwin-universal.dmg
+[mac-gitlab]: https://gitlab.com/xXSunfaceXx/VapiCore/-/releases/v0.2.7-beta/downloads/VapiCore-0.2.7-beta-darwin-universal.dmg
 [flatpak-helper]: https://github.com/xXSunfaceXx/VapiCore-Flatpak-Helper
 [flatpak-helper-gitlab]: https://gitlab.com/xXSunfaceXx/vapicore-flatpak-helper
